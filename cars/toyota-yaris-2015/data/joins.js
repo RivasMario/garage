@@ -1,0 +1,23 @@
+// Key part relationships on the 2015 Toyota Yaris L 5-Door.
+export default {
+  wheelFront: { on: ['frontRotor'] },
+  wheelRear: { on: ['rearDrum'] },
+  rearDrum: { on: ['rearAxleBeam'] },
+  rearBrakeShoes: { on: ['rearAxleBeam'] },
+  rearWheelCylinder: { on: ['rearAxleBeam'] },
+  frontStrut: { on: ['unibodyFloor', 'frontLowerArm'] },
+  rearShock: { on: ['rearAxleBeam', 'unibodyFloor'] },
+  ignitionCoils: { on: ['engine1nzfe'] },
+  sparkPlugs: { on: ['engine1nzfe'] },
+  oilDrainPlug: { on: ['oilPan'] },
+  oilFilter: { on: ['engine1nzfe'] },
+  oilFillCap: { on: ['engine1nzfe'] },
+  oilPan: { on: ['engine1nzfe'] },
+  transDrainPlug: { on: ['transU340e'] },
+  batteryNegCable: { on: ['battery'] },
+  driverAirbag: { on: ['steeringWheel'] },
+  steeringWheel: { on: ['steeringColumn'] },
+  spiralCable: { on: ['steeringColumn'] },
+  cabinAirFilter: { on: ['dashboard'] },
+  atotoHeadUnit: { on: ['dashboard'] },
+};

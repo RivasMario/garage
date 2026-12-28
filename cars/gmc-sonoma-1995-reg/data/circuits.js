@@ -1,0 +1,238 @@
+// Complete 3D-routed, factory-verified wiring circuits for the 1995 GMC Sonoma Regular Cab (Queenie — 4.3L VIN Z, 4L60-E).
+// Every stop highlights real 3D wires, connectors, modules and grounds from Mitchell 1995 GMC Sonoma diagrams.
+export { colors } from '../../../data/circuits.js';
+
+export default {
+  powerDistribution: {
+    name: 'Power distribution & fusible links (Fig. 43)',
+    system: 'Power & grounds',
+    look: [0.9, 1.0, 0.7],
+    does: 'Battery positive feeds the alternator through fusible link G (12 ga rust) and the engine-bay junction block through fusible link F (12 ga blue). Five 16-ga black fusible links (A–E) at the junction block feed the interior fuse block and ignition switch.',
+    legs: [
+      {
+        name: 'Battery -> Alternator -> Junction Block',
+        path: ['battery', 'battery_pos_cable', 'wire_bat_to_alt', 'alternator', 'wire_alt_to_jb', 'junction_block'],
+      },
+      {
+        name: 'Fusible links D & E -> Interior fuse block (always hot)',
+        branch: true,
+        path: [
+          'junction_block',
+          'conn_c100',
+          'wire_jb_to_fuse',
+          { node: 'fuse_block', name: 'Fuses 1 (STOP-HAZ), 2 (HORN-DIM), 3 (T/L-CTSY), 7 (PWR AUX), 9 (ECM BATT), 13 (RDO/BATT)' },
+        ],
+      },
+      {
+        name: 'Fusible links B & C -> Ignition switch -> RUN/ACC fuses',
+        branch: true,
+        path: [
+          'junction_block',
+          'conn_c100',
+          'wire_jb_to_ign',
+          'conn_c206',
+          { node: 'steering_column', name: 'Ignition switch (ACC / RUN / START)' },
+          { node: 'fuse_block', name: 'Fuses 4 (GAUGES), 5 (ENG1), 10 (ECM IGN), 11 (RADIO), 16 (TURN-B/U), 17 (WIPER), 18 (BRAKE), 22 (AIR BAG), 23 (TRANS)' },
+        ],
+      },
+    ],
+  },
+
+  groundDistribution: {
+    name: 'Master ground points G108–G402 (Figs. 31–32)',
+    system: 'Power & grounds',
+    look: [0.8, 0.9, 0.6],
+    does: 'Battery negative grounds at G119 (lower right engine) and G103. Check G108 (left radiator support — front-left impact zone) and G402 (left rear frame rail) carefully on Queenie.',
+    legs: [
+      {
+        name: 'Battery negative -> G119 engine block',
+        path: ['battery', 'battery_neg_cable', 'ground_g119'],
+      },
+      {
+        name: 'G117 — rear of right cylinder head (dash bus, wiper, PCM)',
+        path: ['fuse_block', 'wiper_motor', 'pcm_module', 'wire_ground_bus', 'ground_g117'],
+      },
+      {
+        name: 'G114 — rear of left cylinder head (PCM grounds A1/A2)',
+        branch: true,
+        path: ['pcm_module', 'wire_ground_bus', 'ground_g114'],
+      },
+      {
+        name: 'G108 & G109 — front radiator support (check front-left G108 damage!)',
+        branch: true,
+        path: ['horn', 'wire_ground_bus', 'ground_g108', 'ground_g109'],
+      },
+      {
+        name: 'G402 — left rear frame rail (all rear exterior lamps)',
+        path: ['taillight', 'wire_rear_frame', 'ground_g402'],
+      },
+    ],
+  },
+
+  startingCharging: {
+    name: 'Starting & charging circuits (Figs. 54–55)',
+    system: 'Power & grounds',
+    look: [-0.8, 0.9, 0.7],
+    does: 'Heavy battery cable feeds starter B directly. Key START sends 12 V (YEL) through the 4L60-E Park/Neutral switch (PPL) to starter solenoid S. Charging excites alternator L (BRN) via Fuse 4 GAUGES and the cluster BATTERY lamp.',
+    legs: [
+      {
+        name: 'Heavy cranking power (Battery -> Starter B)',
+        path: ['battery', 'wire_bat_to_starter', 'starter_motor'],
+      },
+      {
+        name: 'Crank command (Key START -> 4L60-E P/N switch -> Starter S)',
+        path: ['steering_column', 'conn_c206', 'wire_start_pnp', 'trans_4l60e', 'starter_motor'],
+      },
+      {
+        name: 'Charging field & cluster BATTERY lamp',
+        path: ['fuse_block', 'instrument_cluster', 'wire_charge_lamp', 'conn_c100', 'alternator', 'wire_bat_to_alt', 'battery'],
+      },
+    ],
+  },
+
+  brakeWarning: {
+    name: 'Red BRAKE warning lamp circuit (Fig. 39, W/ PCM)',
+    system: 'Brakes & safety',
+    look: [0.9, 0.85, -0.6],
+    does: 'The cluster BRAKE lamp (TAN/WHT) passes through the Left I/P Diode Module above the fuse block to the parking brake switch, Brake Pressure Warning Switch (left rear engine bay), and ABS BPMV (pin H).',
+    legs: [
+      {
+        name: 'Cluster -> Diode Module -> Parking brake switch & DRL',
+        path: ['instrument_cluster', 'wire_brake_warn', 'diode_module', 'drl_module', 'parking_brake_pedal'],
+      },
+      {
+        name: 'Hydraulic pressure switch & ABS BPMV branch',
+        branch: true,
+        path: ['diode_module', 'conn_c100', 'wire_brake_warn', 'abs_bpmv', 'master_cylinder'],
+      },
+    ],
+  },
+
+  hornCircuit: {
+    name: 'Horn power, relay and ground (Fig. 38)',
+    system: 'Horn',
+    look: [1.0, 0.9, 0.8],
+    does: 'Fuse 2 (HORN-DIM 20 A) sends ORG power through S210 to Relay Center pins C3/C4. Pressing the horn button grounds pin A3 via C206 A11, sending DK GRN power from pin A4 through C200 and C100 to both horns and G108/G109 (check G108 impact area!).',
+    legs: [
+      {
+        name: 'Always-hot supply (Fuse 2 -> S210 -> Relay Center C3/C4)',
+        path: ['battery', 'junction_block', 'wire_jb_to_fuse', 'fuse_block', 'wire_horn_feed', 'relay_center'],
+      },
+      {
+        name: 'Steering wheel ground trigger (A3 -> C200 -> C206 A11)',
+        branch: true,
+        path: ['relay_center', 'conn_c200', 'wire_horn_trigger', 'conn_c206', 'steering_wheel'],
+      },
+      {
+        name: 'Relay output to horns & radiator grounds (A4 -> DK GRN -> G108/G109)',
+        branch: true,
+        path: ['relay_center', 'conn_c200', 'conn_c100', 'wire_horn_out', 'horn', 'wire_ground_bus', 'ground_g108', 'ground_g109'],
+      },
+    ],
+  },
+
+  turnSignals: {
+    name: 'Turn signals & backup light feed (Fig. 30)',
+    system: 'Lights',
+    look: [0.8, 0.8, -0.7],
+    does: 'Fuse 16 (TURN-B/U 15 A, hot in RUN) feeds both the backup lights and the turn flasher on the convenience center (pin E PNK -> pin D PPL -> column C206 A2).',
+    legs: [
+      {
+        name: 'Fuse 16 -> Convenience Center flasher -> Column C206 A2',
+        path: ['fuse_block', 'wire_turn_flash', 'convenience_center', 'conn_c206', 'multifunction_switch'],
+      },
+      {
+        name: 'Rear turn & backup harness along left frame rail',
+        branch: true,
+        path: ['conn_c100', 'wire_rear_frame', 'taillight', 'ground_g402'],
+      },
+    ],
+  },
+
+  wiperCircuit: {
+    name: 'Windshield wiper motor & module (Fig. 64)',
+    system: 'Wipers',
+    look: [0.6, 1.0, 0.4],
+    does: 'Fuse 17 (WIPER 25 A, hot in ACC/RUN) feeds the column switch and firewall wiper pulse module pin C on yellow. Module pin B grounds directly at G117 on the rear of the right cylinder head.',
+    legs: [
+      {
+        name: 'Fuse 17 -> Column switch -> Firewall wiper module -> G117',
+        path: ['fuse_block', 'conn_c206', 'multifunction_switch', 'wire_wiper_feed', 'wiper_motor', 'wire_ground_bus', 'ground_g117'],
+      },
+    ],
+  },
+
+  courtesyDome: {
+    name: 'Dome & courtesy lamps (Fig. 41)',
+    system: 'Interior',
+    look: [0.9, 0.9, -0.6],
+    does: 'Fuse 2 (HORN-DIM 20 A) feeds ORG constant 12 V through white 10-pin connector C208 near the left A-pillar up to the overhead dome lamp. Door jamb switches and the dimmer ground the WHT wire to G117.',
+    legs: [
+      {
+        name: 'Fuse 2 -> White 10-pin C208 -> Overhead dome lamp -> G117',
+        path: ['fuse_block', 'conn_c208', 'wire_dome_power', 'dome_lamp', 'wire_ground_bus', 'ground_g117'],
+      },
+    ],
+  },
+
+  engineTbiPcm: {
+    name: '4.3L VIN Z TBI fuel, spark & PCM (Figs. 26–27)',
+    system: 'Engine & 4L60-E',
+    look: [0.5, 1.0, 0.6],
+    does: 'PCM behind right dash commands the Fuel Pump Relay (Fuse 9 ORG -> GRY along left frame to tank) and fires dual TBI injectors (Fuse 10) and rear distributor timing.',
+    legs: [
+      {
+        name: 'Fuel pump relay -> Left frame rail -> 20-gal fuel tank',
+        path: ['fuse_block', 'fuel_pump_relay', 'pcm_module', 'wire_fuel_pump', 'fuel_tank'],
+      },
+      {
+        name: 'PCM -> Dual TBI injectors & rear distributor',
+        path: ['pcm_module', 'wire_tbi_pcm', 'tbi_unit', 'distributor'],
+      },
+      {
+        name: 'PCM dual grounds (G114 left head & G117 right head)',
+        branch: true,
+        path: ['pcm_module', 'wire_ground_bus', 'ground_g114', 'ground_g117'],
+      },
+    ],
+  },
+
+  trans4l60eCircuit: {
+    name: '4L60-E automatic transmission controls (Fig. 61)',
+    system: 'Engine & 4L60-E',
+    look: [0.7, 0.5, -0.8],
+    does: 'Fuse 23 (TRANS 10 A, PNK) supplies 12 V to all 4L60-E shift, TCC, and pressure solenoids while the PCM behind the right dash grounds each solenoid. Fuse 18 BRAKE unlocks TCC on braking.',
+    legs: [
+      {
+        name: 'Fuse 23 TRANS & PCM -> 4L60-E case connector',
+        path: ['fuse_block', 'pcm_module', 'wire_trans_4l60e', 'trans_4l60e'],
+      },
+    ],
+  },
+
+  aldlDiagnostic: {
+    name: 'OBD1 ALDL 16-pin diagnostic connector (A217)',
+    system: 'Diagnostics',
+    look: [1.0, 0.7, -0.8],
+    does: 'Under-dash 16-pin DLC carrying 8192-baud GM ALDL serial data (TAN ckt 800 from PCM F9) on pin 9, flash-code enable (WHT/BLK from PCM A14) on pin 6, ground on pin 5, and always-hot +12 V from Fuse 7 on pin 16.',
+    legs: [
+      {
+        name: 'Fuse 7 (+12 V pin 16) & PCM F9/A14 -> 16-pin ALDL DLC',
+        path: ['fuse_block', 'wire_aldl_data', 'aldl_dlc', 'pcm_module', 'ground_g114'],
+      },
+    ],
+  },
+
+  factoryRadio: {
+    name: 'Factory radio & front speakers (Fig. 53)',
+    system: 'Audio',
+    look: [0.6, 0.85, -1.0],
+    does: 'Factory C1 carries Fuse 11 YEL (key ON), Fuse 13 ORG (constant), BLK ground. Factory C2 uses TAN/GRY (FL) and LT GRN/DK GRN (FR) through both door boots C209/C214.',
+    legs: [
+      {
+        name: 'Fuses 11 & 13 -> Radio -> Front door & dash speakers',
+        path: ['fuse_block', 'wire_radio_power', 'radio_harness', 'radio_unit', 'wire_audio_front', 'conn_c209', 'door_speaker', 'dash_speaker'],
+      },
+    ],
+  },
+};

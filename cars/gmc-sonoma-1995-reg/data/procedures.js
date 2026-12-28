@@ -1,0 +1,290 @@
+// Reusable repair procedures for the 1995 GMC Sonoma Regular Cab (4.3L VIN Z TBI, 4L60-E, 2WD).
+// Facts from 1995 GMC Sonoma Owner's Manual, Haynes 24071, Chilton S-series 1994-04, and Mitchell 1995 diagrams.
+
+const hoodOpen = { parts: ['hood'], pivot: [0, 10.4, -5.65], axis: [1, 0, 0], deg: -50 };
+const hoodClosed = { parts: ['hood'], pivot: [0, 10.4, -5.65], axis: [1, 0, 0], deg: 0 };
+
+export default {
+  openHood: {
+    name: 'Open the hood',
+    steps: [
+      { part: 'hood', do: 'Pull the interior hood release, release the safety latch at the grille, and lift the hood.', tools: [], pose: hoodOpen, view: { from: [18, 17, 16], at: [0, 9.5, 0] } },
+    ],
+  },
+
+  closeHood: {
+    name: 'Close the hood',
+    steps: [
+      { part: 'hood', do: 'Check that no tools or rags remain in the engine bay, then lower and latch the hood.', tools: [], pose: hoodClosed, view: { from: [18, 17, 16], at: [0, 9.5, 0] } },
+    ],
+  },
+
+  raiseFront: {
+    name: 'Raise the front on jack stands',
+    safety: ['wheels', 'stands'],
+    steps: [
+      { part: 'wheelRear', do: 'Park on level concrete, shift to Park, set the parking brake, and chock both rear wheels.', tools: ['chocks2'], view: { from: [23, 9, -24], at: [0, 4, -27.5] } },
+      { part: 'frontCrossmember', do: 'Position a floor jack under the center front crossmember and raise the front until both tires clear the ground.', tools: ['jack'], view: { from: [14, 3.5, 10], at: [0, 3.2, 0] } },
+      { part: 'frameRails', do: 'Place two jack stands under the boxed front frame rails behind the front wheels and lower the truck onto them. Rock the bumper to verify it is solid.', tools: ['stands'], specs: [['Support point', 'Boxed front frame rails (never body sheet metal or oil pan)']], view: { from: [15, 4.0, -3], at: [3.8, 3.0, -3] } },
+    ],
+  },
+
+  lowerFront: {
+    name: 'Lower the front off jack stands',
+    safety: ['stands'],
+    steps: [
+      { part: 'frontCrossmember', do: 'Lift the front slightly with the floor jack under the front crossmember, pull out both jack stands, and lower the truck gently.', tools: ['jack', 'stands'], view: { from: [14, 3.5, 10], at: [0, 3.2, 0] } },
+      { part: 'wheelRear', do: 'Remove the chocks from the rear wheels.', tools: ['chocks2'], view: { from: [23, 9, -24], at: [0, 4, -27.5] } },
+    ],
+  },
+
+  // ---- Engine oil & filter (4.3L VIN Z) ----
+  drainEngineOil: {
+    name: 'Drain oil and change filter',
+    safety: ['hotOil', 'usedOil'],
+    supplies: ['4.5 qt motor oil (5W-30 or 10W-30 per temp chart)', 'New oil filter', 'New drain plug gasket if worn'],
+    steps: [
+      { part: 'oilFillCap', do: 'Unscrew the oil filler cap on the driver-side valve cover so the oil drains smoothly.', tools: [], motion: { kind: 'turn', deg: -360 }, removes: ['oilFillCap'], view: { from: [9, 14, 6], at: [2.0, 8.5, 0.8] } },
+      { part: 'oilDrainPlug', do: 'Place a drain pan under the rear of the oil pan, remove the drain plug, and let all oil drain.', tools: ['socket14?', 'ratchet', 'drainPan', 'gloves'], specs: [['Capacity', '4.5 qt (4.3 L) with filter']], motion: { kind: 'turn', deg: -360 }, removes: ['oilDrainPlug'], view: { from: [8, 2.0, -5], at: [0, 3.1, -2.7] } },
+      { part: 'oilDrainPlug', do: 'Wipe the drain plug and pan mating face clean, thread the plug in by hand, and tighten to specification.', tools: ['socket14?', 'torqueFt', 'rags'], specs: [['Torque', '15–20 ft-lb (20–27 N·m)']], motion: { kind: 'turn', deg: 360 }, fits: ['oilDrainPlug'], view: { from: [8, 2.0, -5], at: [0, 3.1, -2.7] } },
+      { part: 'oilFilter', do: 'Slide the drain pan under the spin-on oil filter on the lower left rear of the block and unscrew the filter.', tools: ['filterWrench', 'drainPan', 'gloves'], stuck: ['Confirm the old rubber gasket came off with the filter and is not stuck to the engine block.'], motion: { kind: 'turn', deg: -360 }, removes: ['oilFilter'], view: { from: [9, 2.5, -5], at: [2.1, 4.3, -2.5] } },
+      { part: 'oilFilter', do: 'Wipe the filter boss clean, film the new gasket with fresh oil, thread the new filter on, and tighten 3/4 turn after gasket contact by hand.', tools: ['rags'], specs: [['Tighten', '3/4 turn after gasket contacts base']], motion: { kind: 'turn', deg: 270 }, fits: ['oilFilter'], view: { from: [9, 2.5, -5], at: [2.1, 4.3, -2.5] } },
+    ],
+  },
+
+  refillEngineOil: {
+    name: 'Refill oil and check level',
+    safety: ['running'],
+    steps: [
+      { part: 'oilFillCap', do: 'Pour 4.5 qt of fresh engine oil through a funnel into the filler neck, then reinstall the oil filler cap by hand.', tools: ['funnel'], specs: [['Capacity', '4.5 qt (4.3 L) with filter']], motion: { kind: 'turn', deg: 360 }, fits: ['oilFillCap'], view: { from: [9, 14, 6], at: [2.0, 8.5, 0.8] } },
+      { part: 'oilDipstick', do: 'Start the engine for 30 seconds, verify oil pressure, shut it off, wait 5 minutes, and verify the level is in the cross-hatched range on the dipstick. Check underneath for leaks.', tools: ['rags', 'flashlight'], view: { from: [9, 13, 3], at: [2.8, 8.5, -0.8] } },
+    ],
+  },
+
+  // ---- 4L60-E Automatic transmission fluid & filter ----
+  serviceTransPan: {
+    name: 'Drain pan and replace 4L60-E filter',
+    safety: ['hotOil', 'usedOil'],
+    supplies: ['4–5 qt Dexron III or GM Dexron VI ATF', '4L60-E transmission filter and pan gasket kit'],
+    steps: [
+      { part: 'transPanBolts', do: 'Place a wide drain pan under the 4L60-E pan. Remove the front and side pan bolts, then loosen the rear bolts about 4 turns so the front edge tips down to drain.', tools: ['socket13?', 'ratchet', 'extension', 'drainPan', 'gloves', 'glasses'], specs: [['Note', '4L60-E has no factory drain plug; let fluid empty before dropping the pan']], motion: { kind: 'turn', deg: -360 }, removes: ['transPanBolts'], view: { from: [9, 2.0, -8], at: [0, 3.4, -7.7] } },
+      { part: 'transPan', do: 'Support the pan, remove the remaining rear bolts, and lower the pan straight down. Inspect the magnet for normal fine gray paste versus metal chunks.', tools: ['drainPan', 'gloves', 'rags'], motion: { kind: 'pull', out: [[0, -1.2, 0], [0, -2.4, 0]] }, removes: ['transPan'], view: { from: [9, 2.0, -8], at: [0, 3.4, -7.7] } },
+      { part: 'trans4l60e', do: 'Pull the old filter downward out of the valve body, carefully pry the old filter neck seal out of the aluminum bore without scratching it, and seat the new seal and filter.', tools: ['gloves', 'flashlight'], stuck: ['Verify the old rubber seal is out of the case bore; double-sealing causes pump cavitation.'], view: { from: [9, 2.0, -8], at: [0, 4.1, -7.7] } },
+      { part: 'transPan', do: 'Clean the pan and case mating rails completely dry, lay the new gasket on the pan, and lift the pan back into place.', tools: ['rags'], motion: { kind: 'fit', out: [[0, -1.2, 0], [0, -2.4, 0]] }, fits: ['transPan'], view: { from: [9, 2.0, -8], at: [0, 3.4, -7.7] } },
+      { part: 'transPanBolts', do: 'Start all pan bolts by hand and tighten evenly in a crisscross pattern in small stages.', tools: ['socket13?', 'extension', 'torqueFt'], specs: [['Torque', '8–10 ft-lb (11–14 N·m)']], motion: { kind: 'turn', deg: 360 }, fits: ['transPanBolts'], view: { from: [9, 2.0, -8], at: [0, 3.4, -7.7] } },
+    ],
+  },
+
+  refillTransFluid: {
+    name: 'Refill ATF and check hot in Park',
+    safety: ['running'],
+    steps: [
+      { part: 'transDipstick', do: 'Pull the transmission dipstick at the rear passenger side of the engine bay and pour in 3.5 qt of Dexron III or Dexron VI fluid through a clean funnel.', tools: ['funnel', 'rags'], specs: [['Initial fill', '3.5 qt (total pan service is 3.5–5 qt; do not overfill)']], view: { from: [-9, 14, -1], at: [-2.6, 8.6, -4.2] } },
+      { part: 'transDipstick', do: 'Start the engine, foot on brake, pause briefly in each gear range, return to Park at idle, and check the dipstick hot. Top up in 1/2-pint steps into the cross-hatched HOT zone.', tools: ['rags', 'flashlight'], specs: [['Check condition', 'Level ground, engine idling, transmission warm, shifter in Park']], view: { from: [-9, 14, -1], at: [-2.6, 8.6, -4.2] } },
+    ],
+  },
+
+  // ---- Battery test & replacement (GM side-terminal) ----
+  testBattery: {
+    name: 'Test the battery',
+    safety: ['batteryGas'],
+    steps: [
+      { part: 'battery', do: 'With the engine off, measure DC voltage across the two side terminals.', tools: ['multimeter'], specs: [['Good resting voltage', '12.4 V or more'], ['Engine running', '13.5–14.8 V', 'check']], view: { from: [-11, 13, 8], at: [-6.0, 7.3, 3.2] } },
+    ],
+  },
+
+  removeBattery: {
+    name: 'Disconnect and remove the battery',
+    safety: ['batteryShort', 'batteryGas'],
+    steps: [
+      { part: 'batteryNegCable', do: 'Loosen the negative side-terminal bolt and pull the black ground cable clear of the post.', tools: ['wrench8?'], specs: [['Order', 'Negative off first, on last']], motion: { kind: 'turn', deg: -180 }, removes: ['batteryNegCable'], view: { from: [-9, 11, 8], at: [-4.7, 7.5, 3.8] } },
+      { part: 'batteryPosCable', do: 'Loosen the positive side-terminal bolt and pull the red cable clear so it cannot touch metal.', tools: ['wrench8?'], motion: { kind: 'turn', deg: -180 }, removes: ['batteryPosCable'], view: { from: [-9, 11, 7], at: [-4.7, 7.5, 2.7] } },
+      { part: 'batteryHoldDown', do: 'Remove the hold-down bolt and wedge at the base of the battery tray.', tools: ['socket13?', 'ratchet', 'extension'], motion: { kind: 'turn', deg: -360 }, removes: ['batteryHoldDown'], view: { from: [-10, 12, 9], at: [-5.9, 6.4, 4.6] } },
+      { part: 'battery', do: 'Lift the battery straight up and out of the tray, keeping it level.', tools: ['workGloves'], motion: { kind: 'pull', out: [[0, 2.2, 0], [0, 4.0, 0]] }, removes: ['battery'], view: { from: [-11, 14, 8], at: [-6.0, 7.3, 3.2] } },
+    ],
+  },
+
+  installBattery: {
+    name: 'Clean contacts and install the battery',
+    safety: ['batteryShort', 'batteryGas'],
+    steps: [
+      { part: 'battery', do: 'Brush corrosion from both cable ends, then lower the battery into the tray with the side terminals facing the engine.', tools: ['terminalBrush', 'workGloves'], motion: { kind: 'fit', out: [[0, 2.2, 0], [0, 4.0, 0]] }, fits: ['battery'], view: { from: [-11, 14, 8], at: [-6.0, 7.3, 3.2] } },
+      { part: 'batteryHoldDown', do: 'Fit the hold-down wedge against the battery base lip and tighten the bolt until the battery cannot shift.', tools: ['socket13?', 'ratchet', 'extension'], specs: [['Torque', 'No value given. Snug, by hand']], motion: { kind: 'turn', deg: 360 }, fits: ['batteryHoldDown'], view: { from: [-10, 12, 9], at: [-5.9, 6.4, 4.6] } },
+      { part: 'batteryPosCable', do: 'Fit the positive (red) cable onto the rear side terminal and tighten the side bolt.', tools: ['wrench8?'], specs: [['Torque', 'No value given. Snug, by hand']], stuck: ['Do not overtighten side-terminal bolts; the lead threads strip easily.'], motion: { kind: 'turn', deg: 180 }, fits: ['batteryPosCable'], view: { from: [-9, 11, 7], at: [-4.7, 7.5, 2.7] } },
+      { part: 'batteryNegCable', do: 'Fit the negative (black) cable onto the front side terminal and tighten the side bolt.', tools: ['wrench8?'], specs: [['Order', 'Negative last'], ['Torque', 'No value given. Snug, by hand']], motion: { kind: 'turn', deg: 180 }, fits: ['batteryNegCable'], view: { from: [-9, 11, 8], at: [-4.7, 7.5, 3.8] } },
+    ],
+  },
+
+  // ---- Tune-up (4.3L VIN Z TBI) ----
+  tuneUpService: {
+    name: 'Replace air filter, inspect distributor, and change spark plugs',
+    safety: ['hotOil'],
+    supplies: ['Round TBI air filter', '6x ACDelco CR43TS (or CR43TSM) copper spark plugs', 'Matching distributor cap, rotor, and wire set if worn'],
+    steps: [
+      { part: 'airCleaner', do: 'Unscrew the center wing nut, lift off the round TBI air cleaner lid, replace the round paper filter, and inspect the TBI bore.', tools: [], motion: { kind: 'pull', out: [[0, 1.8, 0], [0, 3.0, 0]] }, removes: ['airCleaner'], view: { from: [8, 15, 6], at: [0, 9.2, -0.5] } },
+      { part: 'distributor', do: 'Inspect the distributor cap at the rear center of the V6 for cracks or carbon tracking. Confirm whether your 1995 truck uses a vertical or horizontal cap before ordering a replacement.', tools: ['flashlight'], specs: [['Firing order', '1-6-5-4-3-2'], ['1995 note', 'Wires out top = vertical cap; wires out sides = horizontal cap', 'check']], view: { from: [7, 15, 2], at: [0, 8.6, -3.6] } },
+      { part: 'sparkPlugs', do: 'Swap spark plugs one cylinder at a time so wires never cross. Verify the gap against the underhood VECI sticker, thread each plug in by hand, and tighten to spec.', tools: ['sparkSocket', 'ratchet', 'extension', 'torqueFt', 'feeler'], specs: [['Plug', 'ACDelco CR43TS copper'], ['Gap', '0.035–0.045 in (match VECI sticker)', 'check'], ['Torque', '11 ft-lb (15 N·m)']], stuck: ['Number 3 cylinder behind the steering shaft is easiest with a short extension and swivel from the wheel well.'], motion: { kind: 'turn', deg: 360 }, view: { from: [11, 11, 2], at: [2.7, 6.8, -0.8] } },
+      { part: 'airCleaner', do: 'Reinstall the round air cleaner housing and tighten the center wing nut by hand.', tools: [], motion: { kind: 'fit', out: [[0, 1.8, 0], [0, 3.0, 0]] }, fits: ['airCleaner'], view: { from: [8, 15, 6], at: [0, 9.2, -0.5] } },
+    ],
+  },
+
+  // ---- Horn ground clean ----
+  cleanHornGrounds: {
+    name: 'Clean radiator support grounds G108 and G109',
+    steps: [
+      { part: 'groundG108', do: 'Unbolt ground G108 on the left radiator support (and G109 on the right), wire-brush the ring terminal and sheet metal to bright bare metal, and tighten the bolt.', tools: ['socket10?', 'ratchet', 'wireBrush'], specs: [['Torque', 'No value given. Snug, by hand']], motion: { kind: 'turn', deg: 360 }, view: { from: [11, 11, 11], at: [6.1, 8.2, 6.0] } },
+      { part: 'horn', do: 'Press the horn pad on the steering wheel to confirm both horns sound cleanly.', tools: [], view: { from: [10, 10, 12], at: [5.5, 7.4, 6.3] } },
+    ],
+  },
+
+  // ---- OBD1 ALDL diagnostic code check ----
+  checkAldlCodes: {
+    name: 'Verify DLC pin voltages and flash OBD1 trouble codes',
+    safety: ['dlcPower'],
+    steps: [
+      { part: 'aldlDlc', do: 'Locate the 16-pin ALDL connector under the driver dash left of the steering column. Turn key ON (engine off) and measure pin voltages to bare metal before plugging anything in.', tools: ['multimeter', 'key', 'flashlight'], specs: [['Pin 16', '~12 V always hot (hands off)'], ['Pin 5', '0 V, < 1 ohm to ground'], ['Pin 9', '~4–5 V flickering (8192-baud A217 data)']], view: { from: [8, 7.5, -13.5], at: [5.2, 6.6, -9.2] } },
+      { part: 'aldlDlc', do: 'Turn key OFF, bridge pin 5 to pin 6 with a short jumper wire, then turn key ON (engine off) and count the Service Engine Soon flashes.', tools: ['jumperWire', 'key'], specs: [['Code 12', '1 flash, pause, 2 flashes = system OK (repeats 3 times)']], stuck: ['Key OFF and pull the jumper wire before starting the engine.'], view: { from: [8, 7.5, -13.5], at: [5.2, 6.6, -9.2] } },
+    ],
+  },
+
+  // ---- Brake warning light & parking brake check ----
+  checkBrakeLight: {
+    name: 'Rule out hydraulic loss and test parking brake switch',
+    safety: ['brakeSafety'],
+    steps: [
+      { part: 'masterCylinder', do: 'Check the DOT 3 fluid level through both windows of the master cylinder reservoir. If low, stop and inspect every wheel cylinder, caliper, and line for leaks.', tools: ['flashlight'], specs: [['Fluid', 'DOT 3 (must be above MIN)']], view: { from: [9, 13, -1], at: [3.5, 8.8, -3.8] } },
+      { part: 'parkingBrakePedal', do: 'Press the service brake pedal firmly to confirm it does not sink. Then pull the parking brake release handle and lift the parking brake pedal fully by hand to see if the BRAKE light goes out.', tools: [], view: { from: [9, 8.5, -13.5], at: [6.5, 5.8, -8.5] } },
+      { part: 'parkingBrakePedal', do: 'Unplug the single TAN/WHT wire at the parking brake pedal switch with the key ON. If the BRAKE light goes out, the fault is the pedal or switch; if it stays on, check the Left I/P Diode Module, Brake Pressure Warning Switch (left rear engine bay, TAN/WHT), and ABS BPMV pin H (Fig. 39).', tools: ['key', 'flashlight'], view: { from: [9, 8.5, -13.5], at: [6.5, 6.2, -8.2] } },
+      { part: 'rearDrum', do: 'Have a helper press and release the parking brake while you inspect the front cable along the left frame rail and the split to both rear drum cables. A cable that stays slack is seized inside its housing.', tools: ['helper', 'flashlight'], view: { from: [14, 4.0, -21], at: [5.5, 3.5, -27.5] } },
+    ],
+  },
+
+  // ---- Front shock absorbers (2WD, mirrored sides) ----
+  removeFrontWheel: {
+    name: 'Remove the front wheel',
+    steps: [
+      { part: 'wheelFront', do: 'Crack the five lug nuts loose half a turn while the tire touches the ground, then remove the lug nuts and pull the wheel off once the front is on stands.', tools: ['socket19?', 'breakerBar', 'ratchet'], specs: [['Bolt pattern', '5 x 4.75 in']], motion: { kind: 'pull', out: [[2.5, 0, 0], [4.5, 0, 0]] }, removes: ['wheelFront'], view: { from: [18, 5.5, 4], at: [7.0, 3.4, 0] } },
+    ],
+  },
+
+  replaceFrontShock: {
+    name: 'Replace the 2WD front shock absorber',
+    safety: ['coilSpring'],
+    supplies: ['New 2WD front shock absorber (non-ZQ8) with upper bushings and retainer washers'],
+    steps: [
+      { part: 'frontShock', do: 'Hold the upper shock stem flat from inside the wheel well and remove the upper stem nut, retainer washer, and rubber grommet.', tools: ['wrench14?', 'socket14?', 'ratchet'], stuck: ['Soak rusty stem threads with penetrating oil first.'], motion: { kind: 'turn', deg: -360 }, view: { from: [13, 6.2, 3], at: [4.85, 5.7, 0] } },
+      { part: 'frontShock', do: 'Remove the two lower shock mounting bolts beneath the lower control arm and pull the shock straight down through the coil spring pocket.', tools: ['socket12?', 'wrench10?', 'ratchet', 'extension'], motion: { kind: 'pull', out: [[0, -2.5, 0], [0, -4.0, 0]] }, removes: ['frontShock'], view: { from: [12, 2.2, 3], at: [4.85, 3.2, 0] } },
+      { part: 'frontShock', do: 'Slide the new shock up through the lower control arm with the lower washer and bushing in place, install both lower bolts, and tighten to specification.', tools: ['socket12?', 'torqueFt'], specs: [['Torque', '20 ft-lb (27 N·m)']], motion: { kind: 'fit', out: [[0, -2.5, 0], [0, -4.0, 0]] }, fits: ['frontShock'], view: { from: [12, 2.2, 3], at: [4.85, 3.2, 0] } },
+      { part: 'frontShock', do: 'Install the upper rubber grommet, retainer washer, and new stem nut, then tighten to specification while holding the stem.', tools: ['wrench14?', 'torqueIn'], specs: [['Torque', '132 in-lb (14.9 N·m)']], motion: { kind: 'turn', deg: 360 }, view: { from: [13, 6.2, 3], at: [4.85, 5.7, 0] } },
+    ],
+  },
+
+  fitFrontWheel: {
+    name: 'Refit the front wheel and torque lugs',
+    steps: [
+      { part: 'wheelFront', do: 'Lift the wheel onto the five studs, hand-thread all five lug nuts tapered side in, and snug them in a star pattern.', tools: ['socket19?', 'ratchet'], motion: { kind: 'fit', out: [[2.5, 0, 0], [4.5, 0, 0]] }, fits: ['wheelFront'], view: { from: [18, 5.5, 4], at: [7.0, 3.4, 0] } },
+      { part: 'wheelFront', do: 'After lowering the truck onto its tires, torque all five lug nuts in a star pattern.', tools: ['socket19?', 'torqueFt'], specs: [['Torque', '95 ft-lb (129 N·m)']], motion: { kind: 'turn', deg: 180 }, view: { from: [18, 5.5, 4], at: [7.0, 3.4, 0] } },
+    ],
+  },
+
+  // ---- Shared airbag disarm/rearm & G117 ground clean ----
+  disarmAirbag: {
+    name: 'Disarm the 1995 driver airbag and lock the steering wheel',
+    safety: ['airbag', 'batteryShort'],
+    steps: [
+      { part: 'steeringWheel', do: 'Point the front wheels straight ahead, turn the ignition key to LOCK, remove the key, and loop the driver seat belt through the steering wheel rim and buckle it so the shaft cannot spin.', tools: ['key'], view: { from: [2, 11.5, -16], at: [3.7, 9.6, -11.8] } },
+      { part: 'batteryNegCable', do: 'Disconnect the negative battery cable first and tuck it clear of the post.', tools: ['wrench8?'], specs: [['Order', 'Negative off first']], motion: { kind: 'turn', deg: -180 }, removes: ['batteryNegCable'], view: { from: [-9, 11, 8], at: [-4.7, 7.5, 3.8] } },
+      { part: 'fuseBlock', do: 'Pull Fuse 22 (AIR BAG 10 A) from the left dash fuse block and wait 10 minutes.', tools: ['flashlight'], view: { from: [11, 9.0, -12], at: [7.2, 8.4, -8.5] } },
+      { part: 'airbagCpaConnector', do: 'Remove the lower dash knee panel and unplug the bright yellow CPA connector at the base of the steering column.', tools: ['socket7?', 'ratchet', 'flashlight'], removes: ['airbagCpaConnector'], view: { from: [6, 7.5, -12.5], at: [3.7, 7.2, -7.5] } },
+    ],
+  },
+
+  rearmAirbag: {
+    name: 'Re-enable the driver airbag and verify warning lamp',
+    safety: ['airbag'],
+    steps: [
+      { part: 'airbagCpaConnector', do: 'Plug the yellow CPA connector back together until it clicks, snap its lock tab in, and refit the lower dash knee panel.', tools: ['socket7?', 'ratchet'], fits: ['airbagCpaConnector'], view: { from: [6, 7.5, -12.5], at: [3.7, 7.2, -7.5] } },
+      { part: 'fuseBlock', do: 'Reinstall the AIRBAG fuse in the left dash fuse block and unbuckle the seatbelt from the steering wheel.', tools: [], view: { from: [11, 9.0, -12], at: [7.2, 8.4, -8.5] } },
+      { part: 'batteryNegCable', do: 'Reconnect the negative battery cable and tighten the side-terminal bolt.', tools: ['wrench8?'], specs: [['Torque', 'No value given. Snug, by hand']], motion: { kind: 'turn', deg: 180 }, fits: ['batteryNegCable'], view: { from: [-9, 11, 8], at: [-4.7, 7.5, 3.8] } },
+      { part: 'instrumentCluster', do: 'Stand clear of the wheel, turn key ON, and confirm the AIRBAG light flashes 7 times and goes out.', tools: ['key'], specs: [['Normal self-test', 'Flashes 7 times then turns off']], view: { from: [3.5, 11, -15], at: [3.7, 9.5, -9.4] } },
+    ],
+  },
+
+  cleanGroundG117: {
+    name: 'Clean ground G117 at rear of right cylinder head',
+    steps: [
+      { part: 'groundG117', do: 'Locate ground G117 on the rear of the passenger-side cylinder head. Remove the ground nut or bolt, wire-brush the eyelets and contact face to bright bare metal, and retighten.', tools: ['socket10?', 'ratchet', 'extension', 'wireBrush', 'flashlight'], specs: [['Serves', 'Wiper module, dash ground bus, cluster, convenience center'], ['Torque', 'No value given. Snug, by hand']], motion: { kind: 'turn', deg: 360 }, view: { from: [-8, 13, -1], at: [-2.0, 7.3, -3.9] } },
+    ],
+  },
+
+  // ---- Queenie Job 1: 2WD Front Suspension, Spindle & Coil Spring Rebuild ----
+  stripFrontCorner: {
+    name: 'Remove caliper, shock, sway link, tie rod, spindle, arms & coil spring',
+    safety: ['coilSpring', 'steeringSafety'],
+    supplies: ['Replacement 2WD 1994–2004 donor spindle/caliper/rotor, upper arm, lower arm, coil spring + insulator, shock, sway link', 'New cotter pins for ball joints and tie rod'],
+    steps: [
+      { part: 'frontCaliper', do: 'Unbolt the brake caliper guide pins and hang the caliper from the upper frame rail with strong wire — NEVER let it hang by the rubber brake hose. Unbolt the hose bracket and ABS wire from the upper arm.', tools: ['socket14?', 'ratchet', 'strongWire'], specs: [['Donor check', 'Count caliper pistons (1998+ donors may be dual-piston: match both sides)']], motion: { kind: 'pull', out: [[1.0, 0.8, -0.5], [1.6, 1.8, -1.0]] }, removes: ['frontCaliper'], view: { from: [13, 4.5, -3], at: [6.0, 3.5, -1.0] } },
+      { part: 'frontSwayLink', do: 'Remove the stabilizer bar end link nut and slide out the bolt, keeping the exact order of washers, rubber grommets, and center spacer.', tools: ['socket14?', 'wrench14?', 'ratchet'], motion: { kind: 'pull', out: [[0, -1.2, 0], [0, -2.0, 0]] }, removes: ['frontSwayLink'], view: { from: [12, 3.5, 4], at: [5.1, 3.0, 0.7] } },
+      { part: 'tieRod', do: 'Pull the cotter pin, remove the outer tie-rod castle nut, and separate the tie-rod stud from the steering knuckle arm using a puller. Keep Queenie’s 1982–95 tie rod and test-fit its taper in any 1996+ donor spindle.', tools: ['needlePliers', 'socket18?', 'ratchet', 'ballJointTool'], specs: [['Fitment rule', 'Tie rods differ 1982–95 vs 1996–05']], motion: { kind: 'pull', out: [[0, -1.0, 0], [0, -1.8, 0]] }, removes: ['tieRod'], view: { from: [12, 3.5, 4], at: [5.2, 3.1, 1.0] } },
+      { part: 'coilSpring', do: 'Loop a heavy safety chain through the lower control arm and coil spring coils (with slack to drop), then position a floor jack snugly under the inner edge of the lower control arm.', tools: ['safetyChain', 'jack'], specs: [['Critical safety', 'Chain MUST capture the spring before separating any ball joint or lower pivot']], view: { from: [12, 4.2, 4], at: [4.85, 4.0, 0] } },
+      { part: 'frontSpindle', do: 'Remove the cotter pins and loosen the upper and lower ball joint castle nuts (leave each nut on 2 threads to catch the pop), break both tapers with a separator, then remove the nuts and pull the spindle/rotor assembly.', tools: ['needlePliers', 'socket21?', 'breakerBar', 'ballJointTool'], motion: { kind: 'pull', out: [[2.0, 0, 0], [3.5, 0, 0]] }, removes: ['frontSpindle', 'frontRotor'], view: { from: [13, 4.2, 3], at: [5.8, 3.6, 0] } },
+      { part: 'upperControlArm', do: 'Mark, count, and bag the front vs rear alignment shims behind the upper control arm shaft BEFORE unbolting the upper arm frame nuts (equal shims = camber, unequal = caster). Remove the upper arm.', tools: ['paintMarker', 'socket18?', 'ratchet', 'extension'], specs: [['Donor rule', '2WD 1994–2004 S10/Sonoma only (no 4WD/ZR2)']], motion: { kind: 'pull', out: [[1.8, 0.5, 0], [3.2, 0.8, 0]] }, removes: ['upperControlArm'], view: { from: [12, 6.0, 3], at: [4.8, 5.2, 0] } },
+      { part: 'lowerControlArm', do: 'With the floor jack supporting the lower control arm and safety chain secured, remove the REAR lower pivot bolt first, then the front pivot bolt, and slowly lower the jack until the coil spring relaxes completely.', tools: ['socket21?', 'breakerBar', 'jack', 'safetyChain'], motion: { kind: 'pull', out: [[0, -1.6, 0], [0, -3.0, 0]] }, removes: ['lowerControlArm', 'coilSpring'], view: { from: [12, 3.2, 3], at: [4.8, 2.8, 0] } },
+    ],
+  },
+
+  installFrontCorner: {
+    name: 'Install arms, coil spring, spindle, tie rod, shock & torque at ride height',
+    safety: ['coilSpring', 'rideHeightTorque', 'steeringSafety'],
+    steps: [
+      { part: 'coilSpring', do: 'Seat the coil spring with the flat end (gripper notch) and rubber insulator UP in the frame pocket, and the taped end DOWN in the lower arm covering one drain hole while leaving the other drain hole open.', tools: ['safetyChain', 'jack'], motion: { kind: 'fit', out: [[0, -1.6, 0], [0, -3.0, 0]] }, fits: ['coilSpring', 'lowerControlArm'], view: { from: [12, 3.8, 3], at: [4.85, 3.8, 0] } },
+      { part: 'lowerControlArm', do: 'Jack the lower control arm smoothly into the frame brackets with safety chain attached, insert both pivot bolts FROM THE FRONT, and snug the nuts loosely (DO NOT final-torque until ride height!).', tools: ['socket21?', 'ratchet', 'jack'], specs: [['Final torque at ride height', 'Front 85 ft-lb (115 N·m), Rear 72 ft-lb (98 N·m)']], view: { from: [12, 3.2, 3], at: [4.8, 2.8, 0] } },
+      { part: 'upperControlArm', do: 'Fit the upper control arm with bolt heads facing inward toward each other, reinstall the exact recorded alignment shim packs, and torque the frame nuts and shaft nuts.', tools: ['socket18?', 'torqueFt'], specs: [['Frame nuts Torque', '65 ft-lb (88 N·m)'], ['Shaft nuts Torque', '85 ft-lb (115 N·m)']], motion: { kind: 'fit', out: [[1.8, 0.5, 0], [3.2, 0.8, 0]] }, fits: ['upperControlArm'], view: { from: [12, 6.0, 3], at: [4.8, 5.2, 0] } },
+      { part: 'frontSpindle', do: 'Mount the spindle onto both ball joints, torque the lower and upper castle nuts, advance ONLY tighter to line up the cotter pin holes, and install NEW cotter pins. Remove the safety chain once seated.', tools: ['socket21?', 'torqueFt', 'pliers', 'needlePliers'], specs: [['Upper ball joint Torque', '61 ft-lb (83 N·m)'], ['Lower ball joint Torque', '79 ft-lb (107 N·m)']], stuck: ['If a ball joint stud spins while tightening, press it firmly into the taper with big pliers or light jack pressure under the lower arm.'], motion: { kind: 'fit', out: [[2.0, 0, 0], [3.5, 0, 0]] }, fits: ['frontSpindle', 'frontRotor'], view: { from: [13, 4.2, 3], at: [5.8, 3.6, 0] } },
+      { part: 'tieRod', do: 'Seat the outer tie-rod stud into the spindle, torque the castle nut, fit a new cotter pin, and verify adjuster sleeve threads are equal within 3 turns with the sleeve slot NOT in the clamp gap.', tools: ['socket18?', 'torqueFt', 'needlePliers'], specs: [['Tie-rod-to-knuckle Torque', '39 ft-lb (53 N·m)', 'check'], ['Relay rod Torque', '35 ft-lb (47 N·m)']], motion: { kind: 'fit', out: [[0, -1.0, 0], [0, -1.8, 0]] }, fits: ['tieRod'], view: { from: [12, 3.5, 4], at: [5.2, 3.1, 1.0] } },
+      { part: 'frontSwayLink', do: 'Reinstall the stabilizer end link with washers, grommets, and spacer in order (bushing slits on the frame bar face forward) and torque the link nut.', tools: ['socket14?', 'wrench14?', 'torqueIn'], specs: [['Link nut Torque', '150 in-lb (17.0 N·m)'], ['Frame clamp bolts', '26 ft-lb (35 N·m)']], motion: { kind: 'fit', out: [[0, -1.2, 0], [0, -2.0, 0]] }, fits: ['frontSwayLink'], view: { from: [12, 3.5, 4], at: [5.1, 3.0, 0.7] } },
+      { part: 'frontCaliper', do: 'Slide the caliper over the rotor, torque the guide pins (37 ft-lb single-piston / 85 ft-lb dual-piston), and bolt the brake hose bracket and ABS wire back to the upper arm. Pump the brake pedal firm before moving the truck.', tools: ['socket14?', 'torqueFt'], specs: [['Single-piston Torque', '37 ft-lb (50 N·m)'], ['Dual-piston donor', '85 ft-lb (115 N·m)'], ['Banjo bolt', '32 ft-lb (43 N·m)']], motion: { kind: 'fit', out: [[1.0, 0.8, -0.5], [1.6, 1.8, -1.0]] }, fits: ['frontCaliper'], view: { from: [13, 4.5, -3], at: [6.0, 3.5, -1.0] } },
+      { part: 'lowerControlArm', do: 'With the wheels on and the truck resting on the ground at normal ride height, final-torque both lower control arm pivot bolts, then book a professional front-end alignment.', tools: ['socket21?', 'torqueFt'], specs: [['Front pivot Torque', '85 ft-lb (115 N·m)'], ['Rear pivot Torque', '72 ft-lb (98 N·m)']], view: { from: [12, 3.2, 3], at: [4.8, 2.8, 0] } },
+    ],
+  },
+
+  // ---- Queenie Job 2: Steering Gear Box, Pitman Arm & Power Steering Bleed ----
+  swapSteeringBox: {
+    name: 'Remove and replace steering box, pitman arm & bleed system',
+    safety: ['airbag', 'steeringSafety'],
+    supplies: ['Replacement pitman arm and/or steering gear box', 'NEW pitman-to-relay-rod nut', 'Power steering fluid'],
+    steps: [
+      { part: 'columnShaftJoint', do: 'Pry off the plastic U-joint shield, paint-mark the intermediate shaft to the steering box input shaft, and remove the pinch bolt.', tools: ['paintMarker', 'socket12?', 'ratchet', 'extension'], motion: { kind: 'turn', deg: -360 }, removes: ['columnShaftJoint'], view: { from: [10, 7.5, -1], at: [4.3, 5.4, -0.8] } },
+      { part: 'steeringBox', do: 'Place a drain pan underneath. Use a flare-nut wrench on the high-pressure power steering line and hose clamp pliers on the return line, then cap the ports.', tools: ['flareWrench', 'clampPliers', 'drainPan', 'rags'], view: { from: [11, 5.5, 6], at: [4.7, 4.2, 2.7] } },
+      { part: 'pitmanArm', do: 'Paint-mark the pitman arm to the steering box shaft, remove the pitman-to-relay-rod nut, and separate the pitman arm from the relay rod with a puller.', tools: ['paintMarker', 'socket18?', 'ratchet', 'ballJointTool'], view: { from: [11, 3.2, 5], at: [4.3, 3.2, 1.8] } },
+      { part: 'steeringBox', do: 'Remove the three steering gear-to-frame bolts from outside the left frame rail and lower the steering box out.', tools: ['socket18?', 'breakerBar', 'ratchet'], motion: { kind: 'pull', out: [[0, -1.8, 0], [0, -3.5, 0]] }, removes: ['steeringBox', 'pitmanArm'], view: { from: [11, 5.0, 6], at: [4.7, 4.2, 2.7] } },
+      { part: 'pitmanArm', do: 'Clamp the steering box securely in a heavy vise to remove the pitman nut and pull the pitman arm with a pitman puller. Fit the replacement pitman arm aligned to the splines (NEVER hammer it on) and torque the gear-shaft nut.', tools: ['pitmanPuller', 'torqueFt'], specs: [['Pitman-to-gear Torque', '185 ft-lb (251 N·m)']], view: { from: [11, 3.2, 5], at: [4.3, 3.2, 1.8] } },
+      { part: 'steeringBox', do: 'Lift the steering box into place, torque the three frame bolts, connect the relay rod with a NEW nut, torque the power steering line fittings, and align/torque the intermediate shaft pinch bolt.', tools: ['socket18?', 'socket12?', 'flareWrench', 'torqueFt'], specs: [['Frame bolts Torque', '55 ft-lb (75 N·m)'], ['Pitman-to-relay NEW nut', '35 ft-lb (47 N·m)'], ['Pressure line', '21 ft-lb (28 N·m)'], ['Pinch bolt', '26 ft-lb (35 N·m)']], motion: { kind: 'fit', out: [[0, -1.8, 0], [0, -3.5, 0]] }, fits: ['steeringBox', 'pitmanArm', 'columnShaftJoint'], view: { from: [11, 5.0, 6], at: [4.7, 4.2, 2.7] } },
+      { part: 'powerSteeringPump', do: 'Fill the power steering reservoir to COLD, start the engine at fast idle, and slowly turn the steering wheel side-to-side (without hitting the stops) while topping off until air bubbles disappear.', tools: ['funnel', 'rags'], view: { from: [9, 12, 6], at: [2.5, 7.6, 1.9] } },
+    ],
+  },
+
+  // ---- Queenie Job 3: 1994-97 Front Fender, Grille & Manual Mirror ----
+  swapFenderAndMirror: {
+    name: 'Replace left front fender, grille and manual side mirror',
+    safety: ['airbag'],
+    supplies: ['1994–2004 non-ZR2 left fender (after frame is straightened)', '1994–97 grille / bumper / headlamp parts if damaged', 'Manual left side mirror'],
+    steps: [
+      { part: 'grille', do: 'Remove the upper and inner grille bolts, release the lower clips gently, and lift off the 1994–97 grille (1998+ grilles and headlights do not fit 1994–97 core supports).', tools: ['socket10?', 'ratchet', 'extension'], motion: { kind: 'pull', out: [[0, 0, 1.5], [0, 0, 3.0]] }, removes: ['grille'], view: { from: [10, 9.5, 16], at: [0, 7.4, 7.3] } },
+      { part: 'fenderFront', do: 'Remove the front bumper, wheelhouse liner, cowl vent end piece, and all fender bolts (rear lower wheelhouse, inside door opening, two top-rear, and radiator support bolt), then swap the fender.', tools: ['socket10?', 'socket13?', 'ratchet', 'extension', 'helper'], specs: [['Donor rule', 'Any 1994–2004 non-ZR2 S10/Sonoma/Blazer/Jimmy fender fits after frame straightening'], ['Torque', 'No value given. Snug, by hand']], motion: { kind: 'pull', out: [[2.5, 0, 0], [4.5, 0, 0]] }, view: { from: [18, 9.0, 5], at: [7.6, 7.5, 0] } },
+      { part: 'grille', do: 'Reinstall the grille, align the lower clips, and tighten the grille bolts.', tools: ['socket10?', 'ratchet'], specs: [['Torque', 'No value given. Snug, by hand']], motion: { kind: 'fit', out: [[0, 0, 1.5], [0, 0, 3.0]] }, fits: ['grille'], view: { from: [10, 9.5, 16], at: [0, 7.4, 7.3] } },
+      { part: 'door', do: 'To replace the manual mirror: press in the door panel behind the manual window crank, pull the spring clip with hooked wire, remove door pull screws, and lift the door panel UP to unhook it (never pull straight out).', tools: ['trimTool', 'socket7?', 'ratchet'], view: { from: [17, 9.0, -11], at: [8.2, 7.6, -11.5] } },
+      { part: 'mirror', do: 'Remove the three mirror mounting nuts inside the upper front door corner, swap the manual mirror, tighten the nuts, and hook the door panel back down into place.', tools: ['socket10?', 'ratchet'], specs: [['Torque', 'No value given. Snug, by hand']], motion: { kind: 'pull', out: [[1.5, 0, 0], [2.5, 0, 0]] }, view: { from: [15, 12.0, -8.5], at: [9.3, 11.0, -8.6] } },
+    ],
+  },
+
+  // ---- Queenie Job 4: Steering Column / Multifunction Switch ----
+  swapSteeringColumn: {
+    name: 'Inspect multifunction switch and service 1995–97 tilt column',
+    safety: ['airbag'],
+    steps: [
+      { part: 'multifunctionSwitch', do: 'Pull the lower dash panel and column covers (T25 Torx and small bolts). Inspect the BOXI / GM 26100986 multifunction switch and mounting threads before ordering a full column.', tools: ['torx25?', 'socket7?', 'ratchet', 'flashlight'], view: { from: [6, 11.5, -14.5], at: [4.2, 9.5, -11.1] } },
+      { part: 'columnShaftJoint', do: 'If removing the column, paint-mark the lower steering shaft joint, remove the pinch bolt, disconnect shift/park cables and plugs, and torque the pinch bolt on reassembly.', tools: ['paintMarker', 'socket12?', 'torqueFt'], specs: [['Torque', '26 ft-lb (35 N·m)']], motion: { kind: 'turn', deg: 360 }, view: { from: [10, 8.0, -2], at: [4.1, 6.2, -3.5] } },
+    ],
+  },
+};
