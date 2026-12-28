@@ -2,7 +2,9 @@
 export default {
   canopy: {
     name: 'Bed canopy',
-    now: 'Open bed',
-    options: { leer: 'LEER cab-height canopy' },
+    now: 'LEER canopy',
+    options: { open: 'Open bed' },
+    takesOff: { open: ['leerCanopy'] },
   },
+  dashSpeakers: { name: 'Dash corner speakers', now: 'None', options: { added: 'Added, wired with the doors' } },
 };

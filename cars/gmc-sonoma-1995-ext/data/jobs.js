@@ -17,7 +17,7 @@ export default {
     parts: ['rearCabSeam', 'rearWindow'],
     procedures: ['resealRearCabSeam'],
     related: [['seatbeltAndTrim', 'Do the interior trim pull, drying, and rusty fastener swap after sealing the outside seam.']],
-    view: { from: [-15, 13.5, -26.5], at: [-7.1, 10.6, -22.7] },
+    view: { from: [-15, 13.5, -26.5], at: [-7.1, 10.6, -21.8] },
   },
   seatbeltAndTrim: {
     name: '3. Pull rear cab trim around stuck belt bolt & swap rusty screws',
@@ -44,6 +44,7 @@ export default {
     files: ['base', 'body'],
     part: 'radioUnit',
     parts: ['radioUnit', 'radioHarness', 'dashSpeaker'],
+    installs: 'dashSpeakers/added',
     procedures: ['openHood', 'wireKenwoodSixSpeakers', 'closeHood'],
     view: { from: [1, 11.0, -14.5], at: [0, 8.8, -8.8] },
   },
@@ -91,7 +92,7 @@ export default {
     part: 'battery',
     parts: ['battery'],
     procedures: ['openHood', 'testBattery', 'removeBattery', 'installBattery', 'closeHood'],
-    view: { from: [-12, 14, 9], at: [-6.0, 7.3, 3.2] },
+    view: { from: [-9, 15, 9], at: [-5.1, 8.2, 4.2] },
   },
   hornDiag: {
     name: 'Horn not working (diagnosis)',
@@ -164,6 +165,6 @@ export default {
     part: 'acCompressor',
     parts: ['acCompressor', 'acAccumulator', 'acCondenser'],
     procedures: ['openHood', 'serviceAcBracketAndPrep', 'closeHood'],
-    view: { from: [-8, 13, 9], at: [-2.45, 8.15, 1.2] },
+    view: { from: [-6, 14.5, 7], at: [-2.15, 9.2, 1.2] },
   },
 };

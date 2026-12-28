@@ -11,10 +11,13 @@ This generates `base.glb` (chassis, ladder frame, 4.3L V6 TBI engine, 4L60-E tra
 ## Dimensions and shape status
 
 - **Published 1995 GMC Sonoma 2WD Extended Cab Short Bed dimensions:** length 517 cm (203.7 in), width 173 cm (67.9 in, without mirrors), height 158 cm (62.2 in), wheelbase 312 cm (122.9 in), track 140 cm (55.0 in), standard tire P205/75R15.
-- **3D shapes:** initial procedural estimate built from published GM dimensions and component layouts. Planned to be refined with phone 3D scans (`car-src/README.md`, steps 2–5).
+- **Outer body, canopy, wheels and visible engine bay** (`kinger.py`): sizes read from two phone scans of the truck, scaled to the published wheelbase. The scans stay local. The passenger side mirrors the driver side. Heights in the bay are good to 2–3 cm.
+- **Estimated:** number of wheel holes, battery terminals and hold-down, oil fill cap, distributor, horns, grounds, wire routes, and everything under the truck, inside the cab or hidden in the bay (`sonoma_model.py`). The scans don't show these.
+- **Left out:** a silver bracket or canister at the front of the engine and a red cap behind the air cleaner, until someone names them.
 
 ## Sources for values and procedures
 
+- **Speaker sizes and places:** Crutchfield's 1995 Sonoma page (dash corners 4x6) and owners' posts on 1996–97 extended cabs (rear pillars 4x10). The owner confirms empty openings in the dash corners and speakers in the rear pillars; sizes are not measured on the truck. The upright mounting follows from the pillar's width.
 - **1995 GMC Sonoma Owner's Manual (Section 6):** wheel lug torque (95 ft-lb / 129 N·m), oil capacity (4.5 qt with filter), coolant capacity (12.1 qt), fuel tank (20 gal), bulb codes (9006, 9005, 3157NA, 3057).
 - **Haynes Repair Manual 24071 (Chevrolet S-10 & GMC Sonoma 1994–2004):** routine maintenance specs (Chapter 1: oil drain plug 15–20 ft-lb, 4L60-E pan bolts 8–10 ft-lb, spark plug torque 11 ft-lb, firing order 1-6-5-4-3-2, radiator cap 15 psi, DOT 3 brake fluid, Dexron III ATF, jacking/stand safety).
 - **Chilton S-Series 1994–2004:** 2WD front suspension and steering torques (ball joints, control arms, shocks, stabilizer bar, steering box, calipers), oil pan and valve cover torques.
@@ -23,4 +26,4 @@ This generates `base.glb` (chassis, ladder frame, 4.3L V6 TBI engine, 4L60-E tra
 ## Not yet verified on a truck
 
 - Socket sizes marked with `?` and specs marked `'check'` (e.g. exact 1995 vertical vs horizontal distributor cap style, VECI spark plug gap, dual-piston donor caliper swap).
-- None of the step camera animations have been walk-tested against a phone 3D scan yet.
+- Engine-bay step cameras fit the scanned layout, but no step has been walked through on the truck.

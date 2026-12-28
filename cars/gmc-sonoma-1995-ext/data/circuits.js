@@ -262,16 +262,21 @@ export default {
     name: 'Kenwood DPX502BT 6-speaker wiring (Fig. 53 + Metra 70-1858)',
     system: 'Audio',
     look: [0.6, 0.85, -1.0],
-    does: 'Factory C1 carries Fuse 11 YEL (key ON), Fuse 13 ORG (constant), BLK ground. Metra 70-1858 adapts to Kenwood colors with zero cut truck wires; front channels feed both door boots (C209/C214) and parallel capped dash speakers via staggered T-taps.',
+    does: 'Factory C1 carries Fuse 11 YEL (key ON), Fuse 13 ORG (constant), BLK ground. Metra 70-1858 adapts to Kenwood colors with zero cut truck wires; front channels feed both door boots (C209/C214). Dash corner speakers are not on the truck yet; job 5 adds them through staggered T-taps, each with a capacitor.',
     legs: [
       {
         name: 'Power & ground (Fuses 11/13 -> Metra 70-1858 -> Kenwood)',
         path: ['fuse_block', 'wire_radio_power', 'radio_harness', 'radio_unit'],
       },
       {
-        name: 'Front doors (C209/C214) & parallel capped dash speakers',
+        name: 'Front doors (C209/C214)',
         branch: true,
-        path: ['radio_unit', 'radio_harness', 'wire_audio_front', 'conn_c209', 'door_speaker', 'dash_speaker'],
+        path: ['radio_unit', 'radio_harness', 'wire_audio_front', 'conn_c209', 'door_speaker'],
+      },
+      {
+        name: 'Dash corner speakers, once added (T-taps, capacitor on each +)',
+        branch: true,
+        path: ['radio_unit', 'radio_harness', 'wire_audio_dash', 'dash_speaker'],
       },
       {
         name: 'Rear extended-cab pillar speakers (Fig. 53: LH YEL/BRN, RH LT BLU/DK BLU)',

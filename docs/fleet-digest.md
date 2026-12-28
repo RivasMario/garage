@@ -20,7 +20,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 
 ## 1995 GMC Sonoma SLS Ext Cab (Kinger) (`gmc-sonoma-1995-ext`)
 
-- **Parts modeled:** 156
+- **Parts modeled:** 157
 - **Jobs / diagnostic trees:** 18 (4 interactive fault-finders)
 - **Routed 3D wiring circuits:** 19
 
@@ -94,12 +94,12 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Convenience center (behind center dash):** Turn flasher: Pin E (PNK in) -> Pin D (PPL out)
 - **Diagnostic Link Connector (ALDL 16-pin):** Data stream: GM A217 (8192 baud) | Pin 5 / 6 / 9 / 16: GND / Diag enable / Serial data / +12 V (do not connect)
 - **Audio head unit (Kenwood DPX502BT):** Speaker rating: 4–8 ohms (4 channels, 10 A harness fuse) | Adapter harness: Metra 70-1858 (never cut truck plug)
-- **Dash corner speaker (capped, parallel with door):** Inline capacitor: 2.2–10 uF non-polarized (NP/BP) on + lead *(verify on vehicle)*
+- **Dash corner speaker (capped, parallel with door):** Size: 4x6 in *(verify on vehicle)* | Inline capacitor: 2.2–10 uF non-polarized (NP/BP) on + lead *(verify on vehicle)*
 - **Front door speaker:** Impedance: 3–4 ohms (check with meter)
 - **Upper seat belt B-pillar anchor bolt:** Bit size: GM T47 impact Torx (verify T47 vs T50) *(verify on vehicle)* | Threadlocker: Factory high-strength threadlocker; heat head before impact
 - **Illuminated sun visor (vanity mirror):** Pin A / Pin B (Fig. 41): ORG (Fuse 2 +12 V) / BLK (ground -> G112)
 - **Inside rearview mirror (map lamps & auto-dim):** Pins C / D (Fig. 41): ORG (Fuse 2 +12 V) / YEL (Fuse 11 ACC/RUN) | Pins A / B (Fig. 41): WHT (courtesy ground trigger) / BLK (shared visor ground)
-- **Extended cab rear pillar speaker:** Impedance: 3–4 ohms
+- **Extended cab rear pillar speaker:** Size: 4x10 in *(verify on vehicle)* | Impedance: 3–4 ohms
 - **Powertrain Control Module (PCM):** Location: Behind right side of dash (4.3L VIN Z A/T)
 - **Brake warning Diode Module:** Location: On harness above left dash fuse block (Fig. 39)
 - **Daytime Running Lamps (DRL) Module:** Location: Above left dash fuse block
@@ -140,7 +140,8 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **4L60-E transmission solenoid & sensor harness:** Runs from: Fuse 23 TRANS & PCM | Runs to: 4L60-E case connector | Carries: Shift solenoids, TCC, PCS, TFT
 - **OBD1 ALDL 16-pin DLC power & data harness:** Runs from: Fuse 7 & PCM F9/A14 | Runs to: 16-pin ALDL DLC | Carries: Pin 16 +12 V, Pin 9 TAN 8192-baud data, Pin 6 WHT/BLK diag
 - **Radio constant & switched power wires:** Runs from: Fuses 11 & 13 | Runs to: Radio C1 plug | Carries: 12 V switched YEL + constant ORG
-- **Front door & parallel capped dash tweeter wires (Fig. 53):** Runs from: Radio C2 pins A–D (GRY/TAN LF, DK GRN/LT GRN RF) | Runs to: Front doors (C209/C214) & dash corners via S135–S138 | Carries: Front left & right audio
+- **Front door speaker wires (Fig. 53):** Runs from: Radio C2 pins A–D (GRY/TAN LF, DK GRN/LT GRN RF) | Runs to: Front doors (C209/C214) via S135–S138 | Carries: Front left & right audio
+- **Added dash corner speaker wires:** Runs from: T-taps on the Kenwood harness front wires | Runs to: Both dash corner speakers, capacitor on each + lead
 - **Extended-cab rear pillar speaker wires (Fig. 53):** Runs from: Radio C2 pins G/H (YEL/BRN LR) & E/F (LT BLU/DK BLU RR) | Runs to: Both door sills & up extended-cab rear pillars | Carries: Rear left & right extended-cab speaker audio
 - **Master dash, PCM & horn ground harness:** Runs from: Dash bus, wiper, PCM & horns | Runs to: G117, G114, G108, G109 | Carries: Chassis ground return
 - **Left rear frame lighting harness to G402:** Runs from: C100 bulkhead along left frame rail | Runs to: Rear taillamps & G402 | Carries: Tail, stop, turn & backup lamps
@@ -159,7 +160,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **4.3L VIN Z TBI fuel, spark & PCM (Figs. 26–27)** (Engine & 4L60-E): PCM behind right dash commands the Fuel Pump Relay (Fuse 9 ORG -> GRY along left frame to tank) and fires dual TBI injectors (Fuse 10) and rear distributor timing.
 - **4L60-E automatic transmission controls (Fig. 61)** (Engine & 4L60-E): Fuse 23 (TRANS 10 A, PNK) supplies 12 V to all 4L60-E shift, TCC, and pressure solenoids while the PCM behind the right dash grounds each solenoid. Fuse 18 BRAKE unlocks TCC on braking.
 - **OBD1 ALDL 16-pin diagnostic connector (A217)** (Diagnostics): Under-dash 16-pin DLC carrying 8192-baud GM ALDL serial data (TAN ckt 800 from PCM F9) on pin 9, flash-code enable (WHT/BLK from PCM A14) on pin 6, ground on pin 5, and always-hot +12 V from Fuse 7 on pin 16.
-- **Kenwood DPX502BT 6-speaker wiring (Fig. 53 + Metra 70-1858)** (Audio): Factory C1 carries Fuse 11 YEL (key ON), Fuse 13 ORG (constant), BLK ground. Metra 70-1858 adapts to Kenwood colors with zero cut truck wires; front channels feed both door boots (C209/C214) and parallel capped dash speakers via staggered T-taps.
+- **Kenwood DPX502BT 6-speaker wiring (Fig. 53 + Metra 70-1858)** (Audio): Factory C1 carries Fuse 11 YEL (key ON), Fuse 13 ORG (constant), BLK ground. Metra 70-1858 adapts to Kenwood colors with zero cut truck wires; front channels feed both door boots (C209/C214). Dash corner speakers are not on the truck yet; job 5 adds them through staggered T-taps, each with a capacitor.
 - **Headlights low/high beam & DRL (Figs. 35–37)** (Lights): Headlamp switch and column dimmer feed TAN (low beam) and LT GRN (high beam) through C100 along the left inner fender and across the upper radiator core support to both headlamps and grounds G108/G109.
 - **Park, tail, stop & backup lamps (Fig. 30)** (Lights): Rear lighting feeds drop out of firewall connector C100 into the corrugated loom inside the left boxed frame rail, branching across the rear crossmember to both taillights and ground G402.
 - **HVAC blower motor, resistor & A/C clutch (Figs. 5 & 7)** (HVAC): Dash blower switch routes power through the passenger firewall grommet to the cowl resistor pack, blower motor, accumulator pressure cycling switch, and the 2-wire A/C compressor clutch plug on the passenger side of the 4.3L V6.

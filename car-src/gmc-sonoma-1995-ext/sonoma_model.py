@@ -15,6 +15,8 @@ import math
 import os
 import struct
 
+import kinger  # Kinger's measured body and bay
+
 
 # ---- Vector helpers ----
 
@@ -65,6 +67,8 @@ class MeshPart:
     def __init__(self, name):
         self.name = name
         self.prims = {}  # mat_idx -> (pos[], nor[], idx[])
+        self.outward = False  # sides of bevel_box face out; they face in on the trucks not rebuilt since
+        self.warp = None  # moves the points of tubes, for a truck whose parts sit elsewhere
 
     def _buf(self, mat):
         if mat not in self.prims:
@@ -177,7 +181,7 @@ class MeshPart:
                 (xa, yb - b, z),
                 (xa, ya + b, z),
             ])
-        self.smooth_grid(rings, mat, closed_u=False, closed_v=True, flip=False)
+        self.smooth_grid(rings, mat, closed_u=False, closed_v=True, flip=self.outward)
         # End caps
         c0 = ((x0 + x1) * 0.5, (y0 + y1) * 0.5, z0)
         c1 = ((x0 + x1) * 0.5, (y0 + y1) * 0.5, z1)
@@ -348,6 +352,8 @@ class MeshPart:
                 self.tri(p1, ring1[i], ring1[j], mat, w)
 
     def tube(self, pts, r, mat, segs=12):
+        if self.warp:
+            pts = [self.warp(p) for p in pts]
         for i in range(len(pts) - 1):
             self.cyl(pts[i], pts[i + 1], r, r, mat, segs=segs, cap=(i == 0 or i == len(pts) - 2))
 
@@ -443,6 +449,8 @@ class GlbScene:
     def __init__(self):
         self.materials = []
         self.parts = []
+        self.outward = False
+        self.warp = None
 
     def mat(self, name, rgba, metal=0.0, rough=0.6, alpha=None):
         m = {
@@ -461,6 +469,7 @@ class GlbScene:
 
     def part(self, name):
         p = MeshPart(name)
+        p.warp, p.outward = self.warp, self.outward
         self.parts.append(p)
         return p
 
@@ -556,10 +565,10 @@ SPECS = {
     'ext': {
         'wheelbase': 31.2,      # 122.9 in = 312 cm
         'length': 51.7,         # 203.7 in = 517 cm
-        'cab_rear': -22.9,      # extended cab rear wall
-        'bed_front': -23.4,
-        'bed_rear': -42.1,      # 6 ft Fleetside box
-        'rear_bumper': -43.1,
+        'cab_rear': -21.9,      # these four measured on Kinger's scan
+        'bed_front': -22.0,
+        'bed_rear': -41.45,     # 6 ft Fleetside box
+        'rear_bumper': -42.7,
         'paint': (0.90, 0.91, 0.92, 1.0),   # GM Summit White
         'has_jump_seats': True,
         'has_canopy': True,
@@ -616,6 +625,7 @@ def build_base(variant, out_path):
     wb = cfg['wheelbase']
     rear_z = -wb
     sc = GlbScene()
+    sc.outward = variant == 'ext'
     m = _make_materials(sc, cfg['paint'])
 
     # ---- Boxed GMT325 2WD ladder frame & core support ----
@@ -634,10 +644,12 @@ def build_base(variant, out_path):
     fr.box(-4.3, 3.6, rear_z + 4.6, 4.3, 4.5, rear_z + 5.6, m['frame'])
     fr.box(-4.3, 3.3, cfg['rear_bumper'] + 1.0, 4.3, 4.2, cfg['rear_bumper'] + 1.8, m['frame'])
     # Radiator core support & firewall bulkhead
-    fr.box(-6.9, 3.6, 5.7, -4.2, 9.3, 6.1, m['frame'])
-    fr.box(4.2, 3.6, 5.7, 6.9, 9.3, 6.1, m['frame'])
-    fr.box(-6.9, 8.9, 5.6, 6.9, 9.4, 6.2, m['frame'])
-    fr.box(-7.4, 4.0, -6.0, 7.4, 9.7, -5.7, m['frame'])  # firewall sheet metal
+    if variant != 'ext':
+        fr.box(-6.9, 3.6, 5.7, -4.2, 9.3, 6.1, m['frame'])
+        fr.box(4.2, 3.6, 5.7, 6.9, 9.3, 6.1, m['frame'])
+        fr.box(-6.9, 8.9, 5.6, 6.9, 9.4, 6.2, m['frame'])
+    if variant != 'ext':
+        fr.box(-7.4, 4.0, -6.0, 7.4, 9.7, -5.7, m['frame'])  # firewall sheet metal
 
     fc = sc.part('front_crossmember')
     fc.bevel_box(-4.4, 2.4, -1.5, 4.4, 3.8, 1.5, 0.12, m['frame'])
@@ -1056,6 +1068,8 @@ def build_base(variant, out_path):
     rspk.cyl((6.95, rspk_y, rspk_z), (7.35, rspk_y, rspk_z), 0.65, 0.65, m['trim'], segs=18)
     sc.mirror(rspk)
 
+    if variant == 'ext':
+        kinger.bay(sc, m)
     sc.export_glb(out_path)
 
 
@@ -1069,7 +1083,13 @@ def build_body(variant, out_path):
     rb_z = cfg['rear_bumper']
 
     sc = GlbScene()
+    sc.outward = variant == 'ext'
     m = _make_materials(sc, cfg['paint'])
+
+    if variant == 'ext':
+        kinger.body(sc, m)
+        sc.export_glb(out_path)
+        return
 
     # ---- Sculpted, Crowned, Tapered 1995 Sonoma Hood ----
     hood = sc.part('hood')
@@ -1450,6 +1470,7 @@ def build_wiring(variant, out_path):
     bed_r = cfg['bed_rear']
     cab_r = cfg['cab_rear']
     sc = GlbScene()
+    sc.outward = variant == 'ext'
     m = _make_materials(sc, cfg['paint'])
 
     # Corrugated black automotive split-loom & wire jacket materials
@@ -1468,6 +1489,9 @@ def build_wiring(variant, out_path):
 
     def offset_pts(pts, dx=0.0, dy=0.0, dz=0.0):
         return [(x + dx, y + dy, z + dz) for (x, y, z) in pts]
+
+    if variant == 'ext':
+        sc.warp = kinger.warp
 
     # ---- Electrical modules, sensors & major multi-pin connectors ----
     pcm = sc.part('pcm_module')
@@ -1592,8 +1616,8 @@ def build_wiring(variant, out_path):
     lcab.tube(spine_sill_r, 0.085, m_loom, segs=8)
     for sx in (1, -1):
         lcab.tube([(sx * 7.25, 6.7, -7.3), (sx * 7.9, 6.7, -6.5), (sx * 7.9, 6.2, -10.2)], 0.07, m_loom, segs=8)
-    rspk_z = -21.2 if variant == 'ext' else cab_r + 1.4
-    rspk_y = 9.4 if variant == 'ext' else 8.8
+    rspk_z = -20.95 if variant == 'ext' else cab_r + 1.4
+    rspk_y = 11.05 if variant == 'ext' else 8.8
     for sx in (1, -1):
         lcab.tube([(sx * 7.25, 4.7, cab_r + 1.6), (sx * 7.15, rspk_y, rspk_z)], 0.065, m_loom, segs=8)
 
@@ -1739,7 +1763,8 @@ def build_wiring(variant, out_path):
     w.tube([(0.0, 8.65, -8.4), (0.0, 8.40, -7.58), (7.2, 8.40, -7.58), (7.25, 6.7, -7.3), (7.9, 6.7, -6.5), (7.9, 6.2, -10.2)], r_w, w_gry, segs=6)
     w.tube([(0.0, 8.65, -8.4), (0.0, 8.40, -7.58), (-6.2, 8.40, -7.58), (-7.25, 6.7, -7.3), (-7.9, 6.7, -6.5), (-7.9, 6.2, -10.2)], r_w, w_grn, segs=6)
     if variant == 'ext':
-        # Aftermarket parallel capped dash corner speakers (Kinger)
+        # Dash corner speakers are an add-on, so their wires are a part of their own
+        w = sc.part('wire_audio_dash')
         w.tube([(0.0, 8.52, -7.55), (6.1, 8.52, -7.55), (6.1, 10.3, -7.6)], r_w, w_tan, segs=6)
         w.tube([(0.0, 8.52, -7.55), (-6.1, 8.52, -7.55), (-6.1, 10.3, -7.6)], r_w, w_lgn, segs=6)
 
@@ -1763,6 +1788,11 @@ def build_wiring(variant, out_path):
     w.tube(offset_pts(spine_frame_l, -0.03, -0.02, 0.0) + offset_pts(spine_rear_x[1:], 0.0, 0.02, 0.0), r_w, w_brn, segs=6)
     w.tube(offset_pts(spine_rear_xr, 0.0, -0.02, 0.0), r_w, w_grn, segs=6)
 
+    if variant == 'ext':
+        sc.warp = None
+        for p in sc.parts:
+            p.warp = None
+        kinger.wiring(sc, m)
     sc.export_glb(out_path)
 
 
