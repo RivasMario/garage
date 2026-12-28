@@ -1172,6 +1172,11 @@ def build_body(variant, out_path):
         ])
     fb.smooth_grid(bf_grid, bumper_mat, flip=False)
     fb.bevel_box(-8.2, 4.72, 8.46, 8.2, 5.00, 8.67, 0.05, m['molding'])
+    if variant == 'ext':
+        # Kinger SLS bumper details from scan: black center plate bezel + twin lower bumper slots
+        fb.bevel_box(-1.65, 4.22, 8.48, 1.65, 5.10, 8.66, 0.05, m['trim'])
+        fb.bevel_box(4.6, 4.32, 8.38, 6.2, 4.62, 8.58, 0.04, m['trim'])
+        fb.bevel_box(-6.2, 4.32, 8.38, -4.6, 4.62, 8.58, 0.04, m['trim'])
     fb.bevel_box(-8.35, 3.25, 7.35, 8.35, 4.18, 8.28, 0.16, valance_mat)
 
     rb = sc.part('bumper_rear')
@@ -1237,7 +1242,7 @@ def build_body(variant, out_path):
             cab.bevel_box(sx * 8.52, 5.25, cab_r + 0.15, sx * 8.76, 5.75, -17.85, 0.06, m['molding'])
             # B-pillar post (tumblehomed)
             cab.tube([(sx * 8.30, 10.55, -18.0), (sx * 7.65, 12.95, -18.05), (sx * 7.12, 15.25, -18.10)], 0.42, m['paint'], segs=10)
-            # Tinted extended-cab quarter glass matching tumblehome
+            # Tinted extended-cab quarter glass matching tumblehome + crisp black surround trim
             q_pts = [
                 (sx * 8.28, 10.85, cab_r + 1.45),
                 (sx * 8.28, 10.85, -18.35),
@@ -1248,8 +1253,9 @@ def build_body(variant, out_path):
                 cab.quad(q_pts[0], q_pts[1], q_pts[2], q_pts[3], m['tint'])
             else:
                 cab.quad(q_pts[0], q_pts[3], q_pts[2], q_pts[1], m['tint'])
+            cab.tube(q_pts + [q_pts[0]], 0.11, m['trim'], segs=6)
 
-    # ---- Curved Tinted Windshield, Back Glass & Rear Cab Seam ----
+    # ---- Curved Tinted Windshield (w/ full black rubber gasket), Back Glass & Rear Cab Seam ----
     ws = sc.part('windshield')
     ws_grid = []
     for row_f in (0.0, 0.5, 1.0):
@@ -1263,6 +1269,11 @@ def build_body(variant, out_path):
             row.append((u * hw, y, z + curve_z))
         ws_grid.append(row)
     ws.smooth_grid(ws_grid, m['glass'], flip=True)
+    # Full perimeter black rubber windshield gasket (top, bottom, left, right)
+    ws.tube(ws_grid[0], 0.10, m['trim'], segs=6)
+    ws.tube(ws_grid[-1], 0.11, m['trim'], segs=6)
+    ws.tube([ws_grid[0][0], ws_grid[1][0], ws_grid[2][0]], 0.10, m['trim'], segs=6)
+    ws.tube([ws_grid[0][-1], ws_grid[1][-1], ws_grid[2][-1]], 0.10, m['trim'], segs=6)
     # Windshield wiper arms resting at cowl
     ws.tube([(4.2, 10.68, -6.2), (0.8, 11.15, -6.7)], 0.07, m['trim'], segs=6)
     ws.tube([(-0.4, 10.68, -6.2), (-4.0, 11.15, -6.7)], 0.07, m['trim'], segs=6)
@@ -1304,8 +1315,9 @@ def build_body(variant, out_path):
         [(7.22, 15.05, -17.55), (7.18, 15.05, -11.00)],
     ]
     dgl.smooth_grid(dg_grid, m['glass'], flip=True)
-    # Black window trim frame around door glass
+    # Full perimeter black window channel & beltline trim around door glass
     dgl.tube([(8.38, 10.65, -17.60), (8.38, 10.65, -6.50)], 0.10, m['trim'], segs=6)
+    dgl.tube([(8.38, 10.65, -17.60), (7.80, 12.85, -17.60), (7.22, 15.05, -17.60), (7.18, 15.05, -11.00), (7.78, 12.85, -8.75), (8.38, 10.65, -6.50)], 0.09, m['trim'], segs=6)
     sc.mirror(dgl)
 
     mir = sc.part('mirror')
