@@ -98,7 +98,7 @@ export default {
   },
   rearBrakeShoes: {
     does: 'Leading and trailing drum brake shoes, return springs, hold-down pins, and star-wheel self-adjuster (4.0 mm std, 1.0 mm min).',
-    find: 'Inside each rear brake drum; urgent priority because right-rear lining measured 2 mm at 114k miles.',
+    find: 'Inside each rear brake drum.',
   },
   rearWheelCylinder: {
     does: 'Dual-piston hydraulic wheel cylinder that pushes the top of both rear brake shoes outward against the drum.',

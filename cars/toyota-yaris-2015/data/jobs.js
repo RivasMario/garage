@@ -2,7 +2,7 @@
 // Ordered by Mario's priority list: urgent rear drum shoes & SRS airbag first, then overdue 120k maintenance.
 export default {
   rearBrakeShoes: {
-    name: '1. URGENT: Rear drum brake shoes & inspection',
+    name: 'Rear drum brake shoes & inspection (200 mm drum)',
     area: 'rear',
     files: ['base', 'body'],
     part: 'rearBrakeShoes',
@@ -14,7 +14,7 @@ export default {
   },
 
   driverAirbag: {
-    name: '2. Driver SRS airbag (45130-) & spiral cable safe install',
+    name: 'Driver SRS airbag (45130-) & spiral cable safe install',
     area: 'cabin',
     files: ['base', 'body', 'wiring'],
     part: 'driverAirbag',
@@ -24,7 +24,7 @@ export default {
   },
 
   brakeFluidFlush: {
-    name: '3. Brake fluid flush (DOT 3 — overdue since Oct 2023)',
+    name: 'Brake fluid flush (DOT 3)',
     area: 'bay',
     files: ['base', 'body'],
     part: 'brakeMaster',
@@ -35,7 +35,7 @@ export default {
   },
 
   sparkPlugsFilters: {
-    name: '4. 120k Tune-up: spark plugs (1NZ-FE), engine & cabin filters',
+    name: '120k Tune-up: spark plugs (1NZ-FE), engine & cabin filters',
     area: 'bay',
     files: ['base', 'body', 'wiring'],
     part: 'sparkPlugs',
@@ -45,7 +45,7 @@ export default {
   },
 
   oilChange: {
-    name: '5. Engine oil (SAE 0W-20) and filter (1NZ-FE)',
+    name: 'Engine oil (SAE 0W-20) and filter (1NZ-FE)',
     area: 'under',
     files: ['base', 'body'],
     part: 'oilDrainPlug',
@@ -55,7 +55,7 @@ export default {
   },
 
   transFluid: {
-    name: '6. U340E automatic transaxle drain & fill (Toyota ATF WS)',
+    name: 'U340E automatic transaxle drain & fill (Toyota ATF WS)',
     area: 'under',
     files: ['base', 'body'],
     part: 'transDrainPlug',
@@ -76,7 +76,7 @@ export default {
   },
 
   atotoRecovery: {
-    name: 'ATOTO Android head unit boot-loop & 6-speaker audio check',
+    name: 'ATOTO Android head unit & 6-speaker audio reference (recovered/working)',
     area: 'cabin',
     files: ['base', 'body', 'wiring'],
     part: 'atotoHeadUnit',

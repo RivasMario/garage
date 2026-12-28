@@ -9,6 +9,13 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 2. **1995 GMC Sonoma SL Reg Cab (Queenie)** (`gmc-sonoma-1995-reg`)
 3. **2015 Toyota Yaris L 5-Door** (`toyota-yaris-2015`)
 
+## Confirmed Fleet Status (2026-12-27)
+
+- **Kinger (1995 Sonoma SLS Ext Cab):** Active priority truck. Interior apart for right-rear cab seam water leak & stuck upper seatbelt bolt; red BRAKE light / rusted parking brake, dead horn, dome/visor/mirror wiring (Fig. 41), Kenwood DPX502BT 6-speaker wiring, rusted unbelted A/C (missing 1994–95 4.3L VIN Z bracket), rear squat + Blazer 23 mm sway bar prep.
+- **Queenie (1995 Sonoma SL Reg Cab):** Still parked at home — **NOT at Morning Star Auto Body yet** (no quote yet). Front-left V-bent frame rail & suspension/spindle/steering box rebuild, **confirmed leaking front shocks** (10/05/26 Firestone report was on Queenie), jammed driver door, left manual mirror, dead horn (check crash-zone G108), broken left visor plug dome bridge + mirror removed, long cold cranking, oil pan & 4L60-E leaks, 4 speakers only (doors + behind-seat rears, no dash speakers). Donor rules: non-ZR2 1994–2004 front fenders fit; 1994–1997 only for headlights/grille/bumper/core support; 1994–2004 2WD only for suspension.
+- **2015 Toyota Yaris L 5-Door:** **Currently good** (daily driver, ATOTO head unit recovered and working). All factory Toyota specs, torques, and circuits kept here for routine maintenance.
+- **Remaining open question:** Confirm which Sonoma has the stripped steering-column multifunction switch holes (Conflict #1).
+
 ---
 
 ## 1995 GMC Sonoma SLS Ext Cab (Kinger) (`gmc-sonoma-1995-ext`)
@@ -307,19 +314,19 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 
 ### Jobs & Diagnostics
 
-**Urgent safety (do first)**
-- 1. URGENT: Rear drum brake shoes & inspection *(left/right)*
-- 2. Driver SRS airbag (45130-) & spiral cable safe install
-- 3. Brake fluid flush (DOT 3 — overdue since Oct 2023)
+**Brakes & SRS reference**
+- Rear drum brake shoes & inspection (200 mm drum) *(left/right)*
+- Driver SRS airbag (45130-) & spiral cable safe install
+- Brake fluid flush (DOT 3)
 
-**Overdue 120k maintenance**
-- 4. 120k Tune-up: spark plugs (1NZ-FE), engine & cabin filters
-- 5. Engine oil (SAE 0W-20) and filter (1NZ-FE)
-- 6. U340E automatic transaxle drain & fill (Toyota ATF WS)
+**Routine maintenance & fluids**
+- 120k Tune-up: spark plugs (1NZ-FE), engine & cabin filters
+- Engine oil (SAE 0W-20) and filter (1NZ-FE)
+- U340E automatic transaxle drain & fill (Toyota ATF WS)
 
 **Suspension & ATOTO audio**
 - Front struts & rear shocks (future lift prep) *(left/right)*
-- ATOTO Android head unit boot-loop & 6-speaker audio check *(interactive fault-finder)*
+- ATOTO Android head unit & 6-speaker audio reference (recovered/working) *(interactive fault-finder)*
 
 ### Verified Specs, Torques & Rules
 
