@@ -170,14 +170,42 @@ export default {
   },
 
   courtesyDome: {
-    name: 'Dome & courtesy lamps (Fig. 41 — check C208!)',
+    name: 'Dome, sun visors & rearview mirror courtesy circuit (Fig. 41)',
     system: 'Interior',
     look: [0.9, 0.9, -0.6],
-    does: 'Fuse 2 (HORN-DIM 20 A) feeds ORG constant 12 V through white 10-pin connector C208 near the left A-pillar up to the overhead dome lamp. Door jamb switches and the dimmer ground the WHT wire to G117.',
+    does: 'Fuse 2 (HORN-DIM 20 A) feeds ORG constant 12 V through C208 up the left A-pillar to the dome lamp, both sun visor vanity mirrors, and inside rearview mirror pin C. Both visors share their BLK ground with rearview mirror pin B, while door jamb switches & dimmer ground WHT.',
     legs: [
       {
-        name: 'Fuse 2 -> White 10-pin C208 (left A-pillar) -> Overhead dome lamp -> G117',
+        name: 'Fuse 2 -> C208 (left A-pillar) -> Overhead dome lamp',
         path: ['fuse_block', 'conn_c208', 'wire_dome_power', 'dome_lamp', 'wire_ground_bus', 'ground_g117'],
+      },
+      {
+        name: 'Left & right sun visor vanity lamps (Pin A ORG / Pin B BLK)',
+        branch: true,
+        path: ['conn_c208', 'wire_sun_visor', 'sun_visor'],
+      },
+      {
+        name: 'Inside rearview mirror map lamps & auto-dim (ORG/YEL/WHT/BLK)',
+        branch: true,
+        path: ['conn_c208', 'wire_rearview_mirror', 'rearview_mirror'],
+      },
+    ],
+  },
+
+  visorAndMirror: {
+    name: 'Sun visors & auto-dim rearview mirror harness (Fig. 41)',
+    system: 'Interior',
+    look: [0.5, 0.95, -0.9],
+    does: 'Overhead windshield-header harness: sun visors get ORG (Fuse 2) & BLK ground; the inside rearview mirror gets ORG (pin C, Fuse 2), YEL (pin D, Fuse 11 ACC/RUN for auto-dim), WHT (pin A, courtesy ground trigger), and BLK (pin B, shared ground with visors). If interior lights glow weakly only when bridging the driver visor wires, inspect C208 and the shared BLK ground splice.',
+    legs: [
+      {
+        name: 'Sun visor vanity mirror feeds (Pin A ORG / Pin B BLK)',
+        path: ['fuse_block', 'conn_c208', 'wire_sun_visor', 'sun_visor'],
+      },
+      {
+        name: 'Inside rearview mirror 4-wire feed (C ORG, D YEL, A WHT, B BLK)',
+        branch: true,
+        path: ['fuse_block', 'conn_c208', 'wire_rearview_mirror', 'rearview_mirror'],
       },
     ],
   },
@@ -246,9 +274,9 @@ export default {
         path: ['radio_unit', 'radio_harness', 'wire_audio_front', 'conn_c209', 'door_speaker', 'dash_speaker'],
       },
       {
-        name: 'Rear extended-cab pillar speakers (GRN/PPL)',
+        name: 'Rear extended-cab pillar speakers (Fig. 53: LH YEL/BRN, RH LT BLU/DK BLU)',
         branch: true,
-        path: ['radio_unit', 'radio_harness', 'wire_audio_front', 'rear_speaker'],
+        path: ['radio_unit', 'radio_harness', 'wire_audio_rear', 'rear_speaker'],
       },
     ],
   },

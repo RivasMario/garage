@@ -1018,6 +1018,16 @@ def build_base(variant, out_path):
     seat.bevel_box(2.35, 11.85, -17.0, 4.65, 13.45, -15.95, 0.30, m['seat']) # headrest
     sc.mirror(seat)
 
+    # Overhead sun visors (illuminated vanity mirrors) & center rearview mirror
+    sv = sc.part('sun_visor')
+    sv.bevel_box(1.15, 14.15, -11.35, 5.85, 14.48, -10.35, 0.08, m['interior'])
+    sv.cyl((5.65, 14.48, -10.45), (5.65, 14.88, -10.45), 0.11, 0.11, m['trim'], segs=8)  # pivot mount
+    sc.mirror(sv)
+
+    rvm = sc.part('rearview_mirror')
+    rvm.bevel_box(-1.15, 13.35, -10.45, 1.15, 14.05, -10.05, 0.10, m['trim'])
+    rvm.cyl((0.0, 14.05, -10.2), (0.0, 14.82, -10.25), 0.10, 0.10, m['trim'], segs=8)  # windshield mount arm
+
     if cfg['has_jump_seats']:
         js = sc.part('jump_seat')
         js.bevel_box(5.0, 6.0, -21.8, 6.8, 10.6, -18.5, 0.25, m['seat'])
@@ -1494,13 +1504,14 @@ def build_wiring(variant, out_path):
 
     lcab = sc.part('wire_loom_cab_body')
     lcab.tube(spine_apillar_l, 0.075, m_loom, segs=8)
+    lcab.tube([(6.6, 14.9, -10.55), (5.65, 14.88, -10.45), (0.0, 14.88, -10.35), (-5.65, 14.88, -10.45)], 0.068, m_loom, segs=8)
     lcab.tube(spine_sill_l, 0.085, m_loom, segs=8)
     lcab.tube(spine_sill_r, 0.085, m_loom, segs=8)
     for sx in (1, -1):
         lcab.tube([(sx * 7.25, 6.7, -7.3), (sx * 7.9, 6.7, -6.5), (sx * 7.9, 6.2, -10.2)], 0.07, m_loom, segs=8)
     if variant == 'ext':
         for sx in (1, -1):
-            lcab.tube([(sx * 7.25, 4.7, cab_r + 1.6), (sx * 7.15, 8.6, cab_r + 1.4)], 0.065, m_loom, segs=8)
+            lcab.tube([(sx * 7.25, 4.7, cab_r + 1.6), (sx * 7.15, 9.4, -21.2)], 0.065, m_loom, segs=8)
 
     lrear = sc.part('wire_loom_chassis_rear')
     lrear.tube(spine_frame_l, 0.105, m_loom, segs=10)
@@ -1567,10 +1578,26 @@ def build_wiring(variant, out_path):
     w.tube([(7.1, 8.35, -7.52), (3.7, 8.35, -7.52), (4.1, 9.3, -10.9)], r_w, m['yellow'], segs=6)
     w.tube([(3.7, 8.50, -7.45), (5.8, 8.50, -7.45), (5.8, 9.0, -5.5), (1.3, 9.0, -5.5), (1.3, 9.2, -5.3)], r_w, w_ppl, segs=6)
 
-    # 6. Courtesy / Dome (Fig. 41 — strictly up left A-pillar & roof rail!)
+    # 6. Courtesy / Dome, Sun Visor Vanity Mirrors & Inside Rearview Mirror (Mitchell Fig. 41!)
     w = sc.part('wire_dome_power')
     w.tube(offset_pts(spine_apillar_l, 0.02, 0.02, 0.0), r_w, w_org, segs=6)
     w.tube(offset_pts(spine_apillar_l, -0.02, -0.02, 0.0), r_w, w_wht, segs=6)
+
+    # Left & Right Sun Visor Vanity Mirror wires (Pin A ORG Fuse 2 + Pin B BLK shared ground -> G112)
+    spine_visor = [(7.2, 8.5, -7.5), (7.25, 10.1, -7.0), (7.05, 12.4, -8.55), (6.6, 14.9, -10.55), (5.65, 14.88, -10.45), (-5.65, 14.88, -10.45)]
+    w = sc.part('wire_sun_visor')
+    w.tube(offset_pts(spine_visor, 0.0, 0.02, 0.02) + [(-5.65, 14.48, -10.45)], r_w, w_org, segs=6)
+    w.tube([(5.65, 14.90, -10.43), (5.65, 14.48, -10.45)], r_w, w_org, segs=6)
+    w.tube(offset_pts(spine_visor, 0.0, -0.02, -0.02) + [(-5.65, 14.48, -10.47)], r_w, w_blk, segs=6)
+    w.tube([(5.65, 14.86, -10.47), (5.65, 14.48, -10.47)], r_w, w_blk, segs=6)
+
+    # Inside Rearview Mirror wires (Pin C ORG Fuse 2, Pin D YEL Fuse 11 auto-dim, Pin A WHT courtesy, Pin B BLK ground)
+    spine_rvm = [(7.2, 8.5, -7.5), (7.25, 10.1, -7.0), (7.05, 12.4, -8.55), (6.6, 14.9, -10.55), (0.0, 14.88, -10.35), (0.0, 14.0, -10.2)]
+    w = sc.part('wire_rearview_mirror')
+    w.tube(offset_pts(spine_rvm, 0.02, 0.02, 0.0), r_w, m['yellow'], segs=6)
+    w.tube(offset_pts(spine_rvm, -0.02, 0.02, 0.0), r_w, w_org, segs=6)
+    w.tube(offset_pts(spine_rvm, 0.02, -0.02, 0.0), r_w, w_wht, segs=6)
+    w.tube(offset_pts(spine_rvm, -0.02, -0.02, 0.0), r_w, w_blk, segs=6)
 
     # 7. Red BRAKE warning lamp (Fig. 39) & 4WAL ABS (Fig. 11)
     w = sc.part('wire_brake_warn')
@@ -1622,13 +1649,18 @@ def build_wiring(variant, out_path):
     w.tube([(7.1, 8.46, -7.56), (0.0, 8.46, -7.56), (0.0, 8.7, -8.4)], r_w, m['yellow'], segs=6)
 
     w = sc.part('wire_audio_front')
-    w.tube([(0.0, 8.65, -8.4), (0.0, 8.40, -7.58), (7.2, 8.40, -7.58), (7.25, 6.7, -7.3), (7.9, 6.7, -6.5), (7.9, 6.2, -10.2)], r_w, w_wht, segs=6)
-    w.tube([(0.0, 8.65, -8.4), (0.0, 8.40, -7.58), (-6.2, 8.40, -7.58), (-7.25, 6.7, -7.3), (-7.9, 6.7, -6.5), (-7.9, 6.2, -10.2)], r_w, w_gry, segs=6)
-    w.tube([(0.0, 8.52, -7.55), (6.1, 8.52, -7.55), (6.1, 10.3, -7.6)], r_w, w_wht, segs=6)
-    w.tube([(0.0, 8.52, -7.55), (-6.1, 8.52, -7.55), (-6.1, 10.3, -7.6)], r_w, w_gry, segs=6)
+    w.tube([(0.0, 8.65, -8.4), (0.0, 8.40, -7.58), (7.2, 8.40, -7.58), (7.25, 6.7, -7.3), (7.9, 6.7, -6.5), (7.9, 6.2, -10.2)], r_w, w_gry, segs=6)
+    w.tube([(0.0, 8.65, -8.4), (0.0, 8.40, -7.58), (-6.2, 8.40, -7.58), (-7.25, 6.7, -7.3), (-7.9, 6.7, -6.5), (-7.9, 6.2, -10.2)], r_w, w_grn, segs=6)
+    w.tube([(0.0, 8.52, -7.55), (6.1, 8.52, -7.55), (6.1, 10.3, -7.6)], r_w, w_tan, segs=6)
+    w.tube([(0.0, 8.52, -7.55), (-6.1, 8.52, -7.55), (-6.1, 10.3, -7.6)], r_w, w_lgn, segs=6)
+
     if variant == 'ext':
-        w.tube([(0.0, 8.40, -7.58), (7.2, 8.40, -7.58)] + offset_pts(spine_sill_l[1:], -0.02, 0.02, 0.0) + [(7.15, 8.6, cab_r + 1.4)], r_w, w_grn, segs=6)
-        w.tube([(0.0, 8.40, -7.58), (-6.2, 8.40, -7.58)] + offset_pts(spine_sill_r[1:], 0.02, 0.02, 0.0) + [(-7.15, 8.6, cab_r + 1.4)], r_w, w_ppl, segs=6)
+        # Dedicated extended-cab rear speaker wires (Mitchell Fig. 53: LH YEL/BRN, RH LT BLU/DK BLU)
+        w = sc.part('wire_audio_rear')
+        w.tube([(0.0, 8.60, -8.4), (0.0, 8.38, -7.58), (7.2, 8.38, -7.58)] + offset_pts(spine_sill_l[1:], -0.02, 0.02, 0.0) + [(7.15, 9.4, -21.2)], r_w, m['yellow'], segs=6)
+        w.tube([(0.0, 8.56, -8.4), (0.0, 8.34, -7.58), (7.2, 8.34, -7.58)] + offset_pts(spine_sill_l[1:], 0.02, -0.02, 0.0) + [(7.18, 9.4, -21.2)], r_w, w_brn, segs=6)
+        w.tube([(0.0, 8.60, -8.4), (0.0, 8.38, -7.58), (-6.2, 8.38, -7.58)] + offset_pts(spine_sill_r[1:], 0.02, 0.02, 0.0) + [(-7.15, 9.4, -21.2)], r_w, m['blue'], segs=6)
+        w.tube([(0.0, 8.56, -8.4), (0.0, 8.34, -7.58), (-6.2, 8.34, -7.58)] + offset_pts(spine_sill_r[1:], -0.02, -0.02, 0.0) + [(-7.18, 9.4, -21.2)], r_w, w_wht, segs=6)
 
     # 15. Master Ground Bus (G117, G114, G119, G108/G109)
     w = sc.part('wire_ground_bus')

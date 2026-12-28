@@ -153,4 +153,9 @@ export default {
   wireHvacBlower: { does: 'HVAC blower motor, resistor pack, and A/C compressor clutch feed wires routed through the passenger firewall grommet.' },
   wireSirAirbag: { does: 'Dedicated yellow GM SIR airbag safety conduit running from the floor DERM to the yellow column CPA plug and clockspring.' },
   wireClusterIllum: { does: 'Dimmed gray panel illumination and Fuse 4 gauge power wires feeding the instrument cluster and center dash.' },
+  sunVisor: { does: 'Driver and passenger overhead sun visors with illuminated vanity mirror lamps (Pin A ORG Fuse 2 +12 V, Pin B BLK ground).' },
+  rearviewMirror: { does: 'Windshield-mounted inside rearview mirror with twin map lamps and solid-state auto-dimming (ORG Fuse 2, YEL Fuse 11, WHT courtesy, BLK ground).' },
+  wireSunVisor: { does: 'Front windshield-header harness feeding Fuse 2 orange +12 V and shared black ground to both left and right sun visor vanity lamps (Fig. 41).' },
+  wireRearviewMirror: { does: '4-wire overhead mirror harness running across the windshield header to the rearview mirror plug: C ORG (Fuse 2), D YEL (Fuse 11), A WHT (courtesy trigger), B BLK (shared visor ground).' },
+  wireAudioRear: { does: 'Factory extended-cab rear speaker pairs (Fig. 53: LH YEL/BRN, RH LT BLU/DK BLU) running down both kick panels, along both floor sills, and straight up to the rear pillar speakers.' },
 };
