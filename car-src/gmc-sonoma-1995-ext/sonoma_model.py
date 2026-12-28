@@ -992,9 +992,10 @@ def build_base(variant, out_path):
     rhar = sc.part('radio_harness')
     rhar.bevel_box(-0.7, 8.45, -8.5, 0.5, 9.05, -7.75, 0.06, m['yellow'])
 
-    dspk = sc.part('dash_speaker')
-    dspk.cyl((6.1, 10.25, -7.6), (6.1, 10.55, -7.6), 0.55, 0.55, m['trim'], segs=16)
-    sc.mirror(dspk)
+    if variant == 'ext':
+        dspk = sc.part('dash_speaker')
+        dspk.cyl((6.1, 10.25, -7.6), (6.1, 10.55, -7.6), 0.55, 0.55, m['trim'], segs=16)
+        sc.mirror(dspk)
 
     drspk = sc.part('door_speaker')
     drspk.cyl((7.55, 6.2, -10.2), (7.85, 6.2, -10.2), 0.72, 0.72, m['trim'], segs=18)
@@ -1032,9 +1033,13 @@ def build_base(variant, out_path):
         js = sc.part('jump_seat')
         js.bevel_box(5.0, 6.0, -21.8, 6.8, 10.6, -18.5, 0.25, m['seat'])
         sc.mirror(js)
-        rspk = sc.part('rear_speaker')
-        rspk.cyl((6.95, 9.4, -21.2), (7.35, 9.4, -21.2), 0.65, 0.65, m['trim'], segs=18)
-        sc.mirror(rspk)
+
+    # Rear cab speakers: extended-cab rear pillars (Kinger) or regular-cab behind-seat corners (Queenie)
+    rspk_z = -21.2 if cfg['has_jump_seats'] else cfg['cab_rear'] + 1.4
+    rspk_y = 9.4 if cfg['has_jump_seats'] else 8.8
+    rspk = sc.part('rear_speaker')
+    rspk.cyl((6.95, rspk_y, rspk_z), (7.35, rspk_y, rspk_z), 0.65, 0.65, m['trim'], segs=18)
+    sc.mirror(rspk)
 
     sc.export_glb(out_path)
 
@@ -1509,9 +1514,10 @@ def build_wiring(variant, out_path):
     lcab.tube(spine_sill_r, 0.085, m_loom, segs=8)
     for sx in (1, -1):
         lcab.tube([(sx * 7.25, 6.7, -7.3), (sx * 7.9, 6.7, -6.5), (sx * 7.9, 6.2, -10.2)], 0.07, m_loom, segs=8)
-    if variant == 'ext':
-        for sx in (1, -1):
-            lcab.tube([(sx * 7.25, 4.7, cab_r + 1.6), (sx * 7.15, 9.4, -21.2)], 0.065, m_loom, segs=8)
+    rspk_z = -21.2 if variant == 'ext' else cab_r + 1.4
+    rspk_y = 9.4 if variant == 'ext' else 8.8
+    for sx in (1, -1):
+        lcab.tube([(sx * 7.25, 4.7, cab_r + 1.6), (sx * 7.15, rspk_y, rspk_z)], 0.065, m_loom, segs=8)
 
     lrear = sc.part('wire_loom_chassis_rear')
     lrear.tube(spine_frame_l, 0.105, m_loom, segs=10)
@@ -1651,16 +1657,17 @@ def build_wiring(variant, out_path):
     w = sc.part('wire_audio_front')
     w.tube([(0.0, 8.65, -8.4), (0.0, 8.40, -7.58), (7.2, 8.40, -7.58), (7.25, 6.7, -7.3), (7.9, 6.7, -6.5), (7.9, 6.2, -10.2)], r_w, w_gry, segs=6)
     w.tube([(0.0, 8.65, -8.4), (0.0, 8.40, -7.58), (-6.2, 8.40, -7.58), (-7.25, 6.7, -7.3), (-7.9, 6.7, -6.5), (-7.9, 6.2, -10.2)], r_w, w_grn, segs=6)
-    w.tube([(0.0, 8.52, -7.55), (6.1, 8.52, -7.55), (6.1, 10.3, -7.6)], r_w, w_tan, segs=6)
-    w.tube([(0.0, 8.52, -7.55), (-6.1, 8.52, -7.55), (-6.1, 10.3, -7.6)], r_w, w_lgn, segs=6)
-
     if variant == 'ext':
-        # Dedicated extended-cab rear speaker wires (Mitchell Fig. 53: LH YEL/BRN, RH LT BLU/DK BLU)
-        w = sc.part('wire_audio_rear')
-        w.tube([(0.0, 8.60, -8.4), (0.0, 8.38, -7.58), (7.2, 8.38, -7.58)] + offset_pts(spine_sill_l[1:], -0.02, 0.02, 0.0) + [(7.15, 9.4, -21.2)], r_w, m['yellow'], segs=6)
-        w.tube([(0.0, 8.56, -8.4), (0.0, 8.34, -7.58), (7.2, 8.34, -7.58)] + offset_pts(spine_sill_l[1:], 0.02, -0.02, 0.0) + [(7.18, 9.4, -21.2)], r_w, w_brn, segs=6)
-        w.tube([(0.0, 8.60, -8.4), (0.0, 8.38, -7.58), (-6.2, 8.38, -7.58)] + offset_pts(spine_sill_r[1:], 0.02, 0.02, 0.0) + [(-7.15, 9.4, -21.2)], r_w, m['blue'], segs=6)
-        w.tube([(0.0, 8.56, -8.4), (0.0, 8.34, -7.58), (-6.2, 8.34, -7.58)] + offset_pts(spine_sill_r[1:], -0.02, -0.02, 0.0) + [(-7.18, 9.4, -21.2)], r_w, w_wht, segs=6)
+        # Aftermarket parallel capped dash corner speakers (Kinger)
+        w.tube([(0.0, 8.52, -7.55), (6.1, 8.52, -7.55), (6.1, 10.3, -7.6)], r_w, w_tan, segs=6)
+        w.tube([(0.0, 8.52, -7.55), (-6.1, 8.52, -7.55), (-6.1, 10.3, -7.6)], r_w, w_lgn, segs=6)
+
+    # Dedicated rear speaker wires (Mitchell Fig. 53: LH YEL/BRN, RH LT BLU/DK BLU)
+    w = sc.part('wire_audio_rear')
+    w.tube([(0.0, 8.60, -8.4), (0.0, 8.38, -7.58), (7.2, 8.38, -7.58)] + offset_pts(spine_sill_l[1:], -0.02, 0.02, 0.0) + [(7.15, rspk_y, rspk_z)], r_w, m['yellow'], segs=6)
+    w.tube([(0.0, 8.56, -8.4), (0.0, 8.34, -7.58), (7.2, 8.34, -7.58)] + offset_pts(spine_sill_l[1:], 0.02, -0.02, 0.0) + [(7.18, rspk_y, rspk_z)], r_w, w_brn, segs=6)
+    w.tube([(0.0, 8.60, -8.4), (0.0, 8.38, -7.58), (-6.2, 8.38, -7.58)] + offset_pts(spine_sill_r[1:], 0.02, 0.02, 0.0) + [(-7.15, rspk_y, rspk_z)], r_w, m['blue'], segs=6)
+    w.tube([(0.0, 8.56, -8.4), (0.0, 8.34, -7.58), (-6.2, 8.34, -7.58)] + offset_pts(spine_sill_r[1:], -0.02, -0.02, 0.0) + [(-7.18, rspk_y, rspk_z)], r_w, w_wht, segs=6)
 
     # 15. Master Ground Bus (G117, G114, G119, G108/G109)
     w = sc.part('wire_ground_bus')

@@ -234,14 +234,24 @@ export default {
   },
 
   factoryRadio: {
-    name: 'Factory radio & front speakers (Fig. 53)',
+    name: 'Radio & 4-speaker audio — doors & behind-seat rears (Fig. 53)',
     system: 'Audio',
     look: [0.6, 0.85, -1.0],
-    does: 'Factory C1 carries Fuse 11 YEL (key ON), Fuse 13 ORG (constant), BLK ground. Factory C2 uses TAN/GRY (FL) and LT GRN/DK GRN (FR) through both door boots C209/C214.',
+    does: 'Factory C1 carries Fuse 11 YEL (key ON), Fuse 13 ORG (constant), BLK ground. Queenie runs 4 speakers (no dash speakers): front doors via C209/C214 (GRY/TAN LF, DK GRN/LT GRN RF) and behind-seat rear cab corners (YEL/BRN LR, LT BLU/DK BLU RR).',
     legs: [
       {
-        name: 'Fuses 11 & 13 -> Radio -> Front door & dash speakers',
-        path: ['fuse_block', 'wire_radio_power', 'radio_harness', 'radio_unit', 'wire_audio_front', 'conn_c209', 'door_speaker', 'dash_speaker'],
+        name: 'Power & ground (Fuses 11 & 13 -> Radio)',
+        path: ['fuse_block', 'wire_radio_power', 'radio_harness', 'radio_unit'],
+      },
+      {
+        name: 'Front door speakers via C209/C214 (GRY/TAN & DK GRN/LT GRN)',
+        branch: true,
+        path: ['radio_unit', 'radio_harness', 'wire_audio_front', 'conn_c209', 'door_speaker'],
+      },
+      {
+        name: 'Behind-seat rear speakers (YEL/BRN LH & LT BLU/DK BLU RH)',
+        branch: true,
+        path: ['radio_unit', 'radio_harness', 'wire_audio_rear', 'rear_speaker'],
       },
     ],
   },
