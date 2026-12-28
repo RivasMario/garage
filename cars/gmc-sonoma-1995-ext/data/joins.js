@@ -22,5 +22,12 @@ export default {
   radioHarness: { on: ['radioUnit'] },
   seatbeltUpperAnchor: { on: ['cabShell'] },
   acCompressor: { on: ['engineBlock'] },
+  acClutchSocket: { on: ['acCompressor'] },
+  beltTensioner: { on: ['engineBlock'] },
+  batteryAddedFuse: { on: ['battery'] },
+  hoodReleaseCable: { on: ['hoodLatch'] },
+  parkingBrakeFrontCable: { on: ['parkingBrakePedal', 'parkingBrakeEqualizer'] },
+  parkingBrakeLeftCable: { on: ['parkingBrakeEqualizer', 'rearDrum'] },
+  parkingBrakeRightCable: { on: ['parkingBrakeEqualizer', 'rearDrum'] },
   acCondenser: { on: ['radiator'] },
 };

@@ -44,7 +44,7 @@ export default {
     safety: ['hotOil', 'usedOil'],
     supplies: ['4.5 qt motor oil (5W-30 or 10W-30 per temp chart)', 'New oil filter', 'New drain plug gasket if worn'],
     steps: [
-      { part: 'oilFillCap', do: 'Unscrew the oil filler cap on the driver-side valve cover so the oil drains smoothly.', tools: [], motion: { kind: 'turn', deg: -360 }, removes: ['oilFillCap'], view: { from: [9, 14, 6], at: [2.0, 8.5, 0.8] } },
+      { part: 'oilFillCap', do: 'Unscrew the oil filler cap on the passenger side so the oil drains smoothly.', tools: [], motion: { kind: 'turn', deg: -360 }, removes: ['oilFillCap'], view: { from: [-5, 15, 4], at: [-2.7, 9.1, -1.4] } },
       { part: 'oilDrainPlug', do: 'Place a drain pan under the rear of the oil pan, remove the drain plug, and let all oil drain.', tools: ['socket14?', 'ratchet', 'drainPan', 'gloves'], specs: [['Capacity', '4.5 qt (4.3 L) with filter']], motion: { kind: 'turn', deg: -360 }, removes: ['oilDrainPlug'], view: { from: [8, 2.0, -5], at: [0, 3.1, -2.7] } },
       { part: 'oilDrainPlug', do: 'Wipe the drain plug and pan mating face clean, thread the plug in by hand, and tighten to specification.', tools: ['socket14?', 'torqueFt', 'rags'], specs: [['Torque', '15–20 ft-lb (20–27 N·m)']], motion: { kind: 'turn', deg: 360 }, fits: ['oilDrainPlug'], view: { from: [8, 2.0, -5], at: [0, 3.1, -2.7] } },
       { part: 'oilFilter', do: 'Slide the drain pan under the spin-on oil filter on the lower left rear of the block and unscrew the filter.', tools: ['filterWrench', 'drainPan', 'gloves'], stuck: ['Confirm the old rubber gasket came off with the filter and is not stuck to the engine block.'], motion: { kind: 'turn', deg: -360 }, removes: ['oilFilter'], view: { from: [9, 2.5, -5], at: [2.1, 4.3, -2.5] } },
@@ -56,8 +56,8 @@ export default {
     name: 'Refill oil and check level',
     safety: ['running'],
     steps: [
-      { part: 'oilFillCap', do: 'Pour 4.5 qt of fresh engine oil through a funnel into the filler neck, then reinstall the oil filler cap by hand.', tools: ['funnel'], specs: [['Capacity', '4.5 qt (4.3 L) with filter']], motion: { kind: 'turn', deg: 360 }, fits: ['oilFillCap'], view: { from: [9, 14, 6], at: [2.0, 8.5, 0.8] } },
-      { part: 'oilDipstick', do: 'Start the engine for 30 seconds, verify oil pressure, shut it off, wait 5 minutes, and verify the level is in the cross-hatched range on the dipstick. Check underneath for leaks.', tools: ['rags', 'flashlight'], view: { from: [9, 13, 3], at: [2.8, 8.5, -0.8] } },
+      { part: 'oilFillCap', do: 'Pour 4.5 qt of fresh engine oil through a funnel into the filler neck, then reinstall the oil filler cap by hand.', tools: ['funnel'], specs: [['Capacity', '4.5 qt (4.3 L) with filter']], motion: { kind: 'turn', deg: 360 }, fits: ['oilFillCap'], view: { from: [-5, 15, 4], at: [-2.7, 9.1, -1.4] } },
+      { part: 'oilDipstick', do: 'Start the engine for 30 seconds, verify oil pressure, shut it off, wait 5 minutes, and verify the level is in the cross-hatched range on the dipstick. Check underneath for leaks.', tools: ['rags', 'flashlight'], view: { from: [-4.5, 13.5, 7], at: [-3, 8.8, 1.9] } },
     ],
   },
 
@@ -79,8 +79,8 @@ export default {
     name: 'Refill ATF and check hot in Park',
     safety: ['running'],
     steps: [
-      { part: 'transDipstick', do: 'Pull the transmission dipstick at the rear passenger side of the engine bay and pour in 3.5 qt of Dexron III or Dexron VI fluid through a clean funnel.', tools: ['funnel', 'rags'], specs: [['Initial fill', '3.5 qt (total pan service is 3.5–5 qt; do not overfill)']], view: { from: [-8, 15, 3], at: [-2.7, 8.9, -2] } },
-      { part: 'transDipstick', do: 'Start the engine, foot on brake, pause briefly in each gear range, return to Park at idle, and check the dipstick hot. Top up in 1/2-pint steps into the cross-hatched HOT zone.', tools: ['rags', 'flashlight'], specs: [['Check condition', 'Level ground, engine idling, transmission warm, shifter in Park']], view: { from: [-8, 15, 3], at: [-2.7, 8.9, -2] } },
+      { part: 'transDipstick', do: 'Pull the transmission dipstick at the rear passenger side of the engine bay and pour in 3.5 qt of Dexron III or Dexron VI fluid through a clean funnel.', tools: ['funnel', 'rags'], specs: [['Initial fill', '3.5 qt (total pan service is 3.5–5 qt; do not overfill)']], view: { from: [-6.5, 15.5, 1], at: [-1.9, 8.8, -2.8] } },
+      { part: 'transDipstick', do: 'Start the engine, foot on brake, pause briefly in each gear range, return to Park at idle, and check the dipstick hot. Top up in 1/2-pint steps into the cross-hatched HOT zone.', tools: ['rags', 'flashlight'], specs: [['Check condition', 'Level ground, engine idling, transmission warm, shifter in Park']], view: { from: [-6.5, 15.5, 1], at: [-1.9, 8.8, -2.8] } },
     ],
   },
 
@@ -324,12 +324,71 @@ export default {
     safety: ['batteryShort', 'running'],
     supplies: ['Heavy tape or plastic caps for open A/C line fittings', 'Junkyard pull: 1994–95 4.3L VIN Z A/C bracket + ALL mounting bolts/spacers + rear support brace + 2-wire clutch pigtail', 'For future recharge: NEW/reman compressor, new accumulator/drier, orifice tube, green R-134a O-ring kit, PAG oil & free loaner vacuum pump/gauges'],
     steps: [
-      { part: 'acAccumulator', do: 'Confirm the A/C lines are already open/disconnected and the system has zero pressure before loosening any fitting. Never vent pressurized R-134a.', tools: ['glasses', 'flashlight'], view: { from: [-9, 14, 5], at: [-4.2, 9.4, 0.65] } },
+      { part: 'acAccumulator', do: 'The hoses still look connected on the scan. Treat the system as pressurized: have a shop check it and recover any refrigerant before you loosen a fitting. Never vent R-134a.', tools: ['glasses', 'flashlight'], view: { from: [-9, 14, 5], at: [-4.2, 9.4, 0.65] } },
       { part: 'acCompressor', do: 'Do NOT loop a serpentine belt over the rusted compressor pulley (a seized clutch or bearing will shred the belt and kill the water pump and alternator). Keep running the shorter non-A/C serpentine belt for now.', tools: ['flashlight'], view: { from: [-6, 14.5, 7], at: [-2.15, 9.2, 1.2] } },
-      { part: 'acCompressor', do: 'Unplug the 2-wire clutch connector (if attached), unbolt any remaining loose fasteners, and lift the rusted dead compressor out of the engine bay.', tools: ['socket13?', 'socket14?', 'ratchet', 'extension', 'workGloves'], motion: { kind: 'pull', out: [[0, 2.2, 0], [0, 3.5, 0]] }, removes: ['acCompressor'], view: { from: [-6, 14.5, 7], at: [-2.15, 9.2, 1.2] } },
+      { part: 'acClutchSocket', do: 'On the scan the clutch socket looks empty. Check it on the truck, then look for a loose 2-wire plug near the compressor and check it for damage. Tape it off, away from the belt and fan.', tools: ['flashlight', 'tape'], specs: [['Wires', 'Dark green = feed, black = ground', 'check'], ['Voltage now', '0 V is normal if the refrigerant has leaked out: the pressure switch stays open']], stuck: ['No plug to be found: follow the A/C wires from the pressure switch on the accumulator. The donor truck can supply the pigtail.'], view: { from: [-4.5, 14, 5], at: [-2.5, 9.8, 1.5] } },
+      { part: 'batteryAddedFuse', do: 'Follow the added red wire from the battery, through its inline fuse, to its other end near the passenger fender. Write down what it feeds. Do not connect it to the compressor.', tools: ['flashlight'], stuck: ['Pull its fuse and see what stops working.'], view: { from: [-8, 14, -1], at: [-5.3, 9, 2.2] } },
+      { part: 'acCompressor', do: 'Unbolt any remaining loose fasteners, and lift the rusted dead compressor out of the engine bay.', tools: ['socket13?', 'socket14?', 'ratchet', 'extension', 'workGloves'], motion: { kind: 'pull', out: [[0, 2.2, 0], [0, 3.5, 0]] }, removes: ['acCompressor'], view: { from: [-6, 14.5, 7], at: [-2.15, 9.2, 1.2] } },
       { part: 'acAccumulator', do: 'Tape or cap every open A/C line end tightly right away so rain, grit, and bugs stay out of the condenser and cabin evaporator until you rebuild the system.', tools: ['tape', 'rags'], view: { from: [-9, 14, 5], at: [-4.2, 9.4, 0.65] } },
       { part: 'acCondenser', do: 'At the junkyard, pull ONLY the metal mounting hardware from a 1994–1995 4.3L VIN Z S10/Sonoma with factory A/C (never 1996+ Vortec): main bracket, ALL bolts/spacers, the rear support brace (prevents vibration cracking), and the 2-wire clutch pigtail if Kinger’s is damaged. Leave the junkyard compressor behind.', tools: ['socket13?', 'socket14?', 'ratchet', 'extension'], specs: [['Donor match', '1994–1995 4.3L VIN Z S10/Sonoma w/ factory A/C (skip 1996+ Vortec)']], seeThrough: ['grille'], view: { from: [0, 11, 14], at: [0, 6.8, 5.8] } },
       { part: 'acCompressor', do: 'When ready for cold A/C later, bolt on the 1994–95 bracket + rear brace with a NEW/reman compressor, new accumulator/drier, new orifice tube, and green R-134a O-rings; flush lines, install the A/C-length serpentine belt, pull vacuum 30–45 min with a loaner pump to verify zero leaks, then charge R-134a.', tools: ['socket13?', 'socket14?', 'torqueFt'], specs: [['Torque', 'No value given. Snug, by hand', 'check']], motion: { kind: 'fit', out: [[0, 2.2, 0], [0, 3.5, 0]] }, fits: ['acCompressor'], view: { from: [-6, 14.5, 7], at: [-2.15, 9.2, 1.2] } },
+    ],
+  },
+
+  // ---- Parking brake cables and pedal (Haynes 9-13 to 9-15, 1995 and later) ----
+  findSeizedParkingBrake: {
+    name: 'Find which part is seized',
+    safety: ['noParkingBrake', 'stands'],
+    steps: [
+      { part: 'wheelFront', do: 'Park on level concrete, shift to Park and chock both front wheels, front and back.', tools: ['chocks2'], view: { from: [20, 7, 9], at: [5, 3.4, 0] } },
+      { part: 'wheelRear', do: 'Crack the rear lug nuts loose half a turn while the tires are on the ground.', tools: ['socket19?', 'breakerBar'], view: { from: [20, 6, -27], at: [7, 3.4, -31.2] } },
+      { part: 'rearAxle', do: 'Lift the rear by the axle and set jack stands under both axle tubes. Rock the truck to check that it is solid.', tools: ['jack', 'stands'], view: { from: [13, 2.5, -41], at: [0, 3.4, -31.2] } },
+      { part: 'parkingBrakePedal', do: 'Pull the release handle. If the pedal stays down, lift it by hand.', tools: [], view: { from: [9, 8.5, -13.5], at: [6.5, 5.8, -8.5] } },
+      { part: 'parkingBrakeEqualizer', do: 'Soak the threads with penetrating oil. Hold the flat of the threaded cable end and back off the nut at the rear of the equalizer until the cables are slack.', tools: ['pliers', 'wrench14?'], motion: { kind: 'turn', deg: -360 }, view: { from: [12, 1.6, -13], at: [4.6, 3.1, -16.4] } },
+      { part: 'parkingBrakeFrontCable', do: 'Unhook the rear end of the front cable from the connector just ahead of the equalizer. Have a helper work the pedal: the cable should pull and slide back freely.', tools: ['helper', 'pliers'], stuck: ['Pedal still does not spring back: unhook the cable at the pedal as well. If the pedal stays stiff, it is the pedal. If it now moves freely, it is the front cable.'], view: { from: [12, 1.6, -9], at: [4.7, 3.2, -13.5] } },
+      { part: 'parkingBrakeLeftCable', do: 'Pull each rear cable by hand. It should slide in its housing and spring back. One that sticks is rusted inside: replace both rear cables.', tools: ['workGloves'], view: { from: [13, 2, -19], at: [4.6, 3.6, -24] } },
+    ],
+  },
+
+  replaceParkingBrakeCables: {
+    name: 'Replace what is seized',
+    safety: ['noParkingBrake', 'stands', 'brakeDust', 'airbag'],
+    supplies: ['New cables for a 1995 Sonoma 2WD extended cab, matched to the old ones for length and ends', 'Pedal assembly if stiff (used is fine)', 'Penetrating oil', 'Brake cleaner', 'White lithium grease'],
+    steps: [
+      { part: 'parkingBrakePedal', do: 'For the front cable or the pedal: remove the three bolts that hold the pedal assembly to the kick panel. Unplug its switch wire.', tools: ['socket13?', 'ratchet', 'extension', 'flashlight'], stuck: ['Skip this and the next step if both are fine.'], view: { from: [9, 8.5, -13.5], at: [6.5, 6.2, -8.2] } },
+      { part: 'parkingBrakeFrontCable', do: 'Pull the plug on the cable end out of the ratcheting cam. Squeeze the fingers on the ferrule evenly and slide the cable out of its bracket. Fit the new one the same way.', tools: ['pliers'], stuck: ['A small hose clamp around the fingers squeezes them all at once.'], view: { from: [12, 5.5, -13], at: [6.2, 5.2, -8] } },
+      { part: 'wheelRear', do: 'For a rear cable: take off the wheel.', tools: ['socket19?', 'ratchet'], motion: { kind: 'pull', out: [[2.5, 0, 0], [4.5, 0, 0]] }, removes: ['wheelRear'], view: { from: [18, 5.5, -27], at: [7, 3.4, -31.2] } },
+      { part: 'rearDrum', do: 'Take off the drum and photograph the springs and shoes. Do one side at a time so the other shows how it goes together. Remove the shoes and unhook the cable from the parking brake lever.', tools: ['pliers', 'glasses', 'gloves'], motion: { kind: 'pull', out: [[1.5, 0, 0], [3, 0, 0]] }, removes: ['rearDrum'], stuck: ['Drum will not come off: the shoes are still applied. Back off the star wheel adjuster.'], view: { from: [15, 5, -27], at: [5.8, 3.4, -31.2] } },
+      { part: 'parkingBrakeLeftCable', do: 'Left side: unhook the front end at the connector, squeeze the fingers at the front of the equalizer and at the backing plate, and slide the cable out. Route the new one along the same path.', tools: ['pliers'], view: { from: [13, 2, -19], at: [4.6, 3.6, -24] } },
+      { part: 'parkingBrakeRightCable', do: 'Right side: take the adjusting nut all the way off, squeeze the fingers at the bracket, and free the cable from the clip on top of the differential. Then squeeze the fingers at the backing plate and slide it out.', tools: ['pliers', 'wrench14?'], seeThrough: ['bedOuter', 'leerCanopy'], view: { from: [6, 11, -24], at: [0, 4.8, -30.8] } },
+      { part: 'rearDrum', do: 'Hook the new cable to the lever, refit the shoes and springs to match your photo, and slide the drum on. It must turn freely.', tools: ['pliers', 'glasses'], motion: { kind: 'fit', out: [[1.5, 0, 0], [3, 0, 0]] }, fits: ['rearDrum'], view: { from: [15, 5, -27], at: [5.8, 3.4, -31.2] } },
+      { part: 'wheelRear', do: 'Fit the wheel and snug the lug nuts by hand in a star pattern.', tools: ['socket19?', 'ratchet'], motion: { kind: 'fit', out: [[2.5, 0, 0], [4.5, 0, 0]] }, fits: ['wheelRear'], view: { from: [18, 5.5, -27], at: [7, 3.4, -31.2] } },
+    ],
+  },
+
+  adjustParkingBrake: {
+    name: 'Adjust and test',
+    safety: ['noParkingBrake', 'stands'],
+    steps: [
+      { part: 'parkingBrakePedal', do: 'With the rear still on stands, press the pedal down four clicks.', tools: [], view: { from: [9, 8.5, -13.5], at: [6.5, 5.8, -8.5] } },
+      { part: 'parkingBrakeEqualizer', do: 'Hold the flat of the cable end and turn the nut at the rear of the equalizer until you feel a slight drag when you turn the rear wheels.', tools: ['pliers', 'wrench14?'], motion: { kind: 'turn', deg: 360 }, view: { from: [12, 1.6, -13], at: [4.6, 3.1, -16.4] } },
+      { part: 'wheelRear', do: 'Release the brake. Both rear wheels must turn without drag. Then count the clicks at the pedal.', tools: ['helper'], specs: [['Pedal travel', '9–13 clicks']], stuck: ['Less than 9 is too tight, more than 13 too loose.'], view: { from: [20, 6, -27], at: [7, 3.4, -31.2] } },
+      { part: 'wheelRear', do: 'Lower the truck and torque the lug nuts in a star pattern.', tools: ['jack', 'socket19?', 'torqueFt'], specs: [['Torque', '95 ft-lb (129 N·m)']], view: { from: [20, 6, -27], at: [7, 3.4, -31.2] } },
+      { part: 'parkingBrakePedal', do: 'Set the brake on a slight slope with the chocks still in place and your foot ready on the brake pedal. It must hold, spring back when released, and the BRAKE light must go out.', tools: ['chocks2'], view: { from: [9, 8.5, -13.5], at: [6.5, 5.8, -8.5] } },
+    ],
+  },
+
+  // ---- Hood latch (Haynes 11-5) ----
+  serviceHoodLatch: {
+    name: 'Test, clean and adjust the latch',
+    safety: ['openLatch'],
+    supplies: ['Penetrating oil', 'Brake cleaner', 'White lithium grease'],
+    steps: [
+      { part: 'hoodLatch', do: 'With the hood open, push the latch closed with a screwdriver. Have a helper pull the handle inside. It should snap open by itself.', tools: ['flat', 'helper'], specs: [['Snaps open', 'Latch and cable are fine, so adjust the height'], ['Opens slowly or not at all', 'Clean it, then check the cable']], view: { from: [1, 13.5, 10.5], at: [0.7, 8.7, 6.6] } },
+      { part: 'hoodLatch', do: 'Spray the latch with penetrating oil, brush off the rust, and work it until it moves freely. Rinse with brake cleaner, let it dry, and coat the moving parts with white lithium grease.', tools: ['wireBrush', 'rags', 'glasses'], view: { from: [1, 13.5, 10.5], at: [0.7, 8.7, 6.6] } },
+      { part: 'hoodReleaseCable', do: 'Watch the cable end at the latch while the helper pulls the handle. Little or no movement means a stretched, frayed or rusted cable, or a loose handle.', tools: ['helper', 'flashlight'], stuck: ['To replace it: tie a string to the latch end, unclip the cable, take off the left kick panel and the two handle bolts, and pull the cable into the cab. The string pulls in the new one.'], view: { from: [5, 15, 10], at: [4.5, 8.8, 4.5] } },
+      { part: 'hoodLatch', do: 'If it only sticks with the hood shut, scribe a line around the latch bolts, loosen them, and move the latch up a little. Tighten and try again.', tools: ['socket10?', 'ratchet', 'paintMarker'], specs: [['Torque', 'No value given. Snug, by hand']], stuck: ['Still tight: screw the rubber hood bumpers on the radiator support down a little. The hood must end up flush with the fenders and must not rattle.'], view: { from: [1, 13.5, 10.5], at: [0.7, 8.7, 6.6] } },
+      { part: 'hoodLatch', do: 'Pull the handle once more to be sure the latch is open. Then close the hood and open it three times. Check that the safety catch still holds the hood each time.', tools: [], view: { from: [1, 13.5, 10.5], at: [0.7, 8.7, 6.6] } },
     ],
   },
 };

@@ -12,11 +12,13 @@ This generates `base.glb` (chassis, ladder frame, 4.3L V6 TBI engine, 4L60-E tra
 
 - **Published 1995 GMC Sonoma 2WD Extended Cab Short Bed dimensions:** length 517 cm (203.7 in), width 173 cm (67.9 in, without mirrors), height 158 cm (62.2 in), wheelbase 312 cm (122.9 in), track 140 cm (55.0 in), standard tire P205/75R15.
 - **Outer body, canopy, wheels and visible engine bay** (`kinger.py`): sizes read from two phone scans of the truck, scaled to the published wheelbase. The scans stay local. The passenger side mirrors the driver side. Heights in the bay are good to 2–3 cm.
-- **Estimated:** number of wheel holes, battery terminals and hold-down, oil fill cap, distributor, horns, grounds, wire routes, and everything under the truck, inside the cab or hidden in the bay (`sonoma_model.py`). The scans don't show these.
-- **Left out:** a silver bracket or canister at the front of the engine and a red cap behind the air cleaner, until someone names them.
+- **Estimated:** number of wheel holes, battery hold-down, distributor, horns, grounds, wire routes, and everything under the truck, inside the cab or hidden in the bay (`sonoma_model.py`). The scans don't show these.
+- **Left out:** a red cap behind the air cleaner, until someone names it. The belt tensioner was named from the scan, not on the truck.
 
 ## Sources for values and procedures
 
+- **Parking brake and hood latch:** Haynes 24071, pages 9-13 to 9-15 and 11-5. Cable paths between the named points are estimates.
+- **A/C clutch wire colors:** web answers for later S-10s, and they disagree on polarity. Check with a meter.
 - **Speaker sizes and places:** Crutchfield's 1995 Sonoma page (dash corners 4x6) and owners' posts on 1996–97 extended cabs (rear pillars 4x10). The owner confirms empty openings in the dash corners and speakers in the rear pillars; sizes are not measured on the truck. The upright mounting follows from the pillar's width.
 - **1995 GMC Sonoma Owner's Manual (Section 6):** wheel lug torque (95 ft-lb / 129 N·m), oil capacity (4.5 qt with filter), coolant capacity (12.1 qt), fuel tank (20 gal), bulb codes (9006, 9005, 3157NA, 3057).
 - **Haynes Repair Manual 24071 (Chevrolet S-10 & GMC Sonoma 1994–2004):** routine maintenance specs (Chapter 1: oil drain plug 15–20 ft-lb, 4L60-E pan bolts 8–10 ft-lb, spark plug torque 11 ft-lb, firing order 1-6-5-4-3-2, radiator cap 15 psi, DOT 3 brake fluid, Dexron III ATF, jacking/stand safety).

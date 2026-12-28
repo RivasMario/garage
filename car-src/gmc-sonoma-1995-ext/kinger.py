@@ -545,7 +545,6 @@ def bay(sc, m):
     fr.bevel_box(-6.75, 6.2, 5.25, -4.3, 8.8, 5.45, .05, m['frame'])
     fr.bevel_box(4.3, 6.2, 5.25, 6.75, 8.8, 5.45, .05, m['frame'])
     sheet(fr, span(-4.1, 4.1, .5), 0, 1, 2, lambda x, t: (x, 8.62 - .12 * t, 5.75 + (HEAD_Z(abs(x)) - .75 - 5.75) * t), grey, out=lambda p: (0, 1, 0))
-    fr.bevel_box(-.35, 8.55, 6.3, 1.75, 8.72, 6.95, .05, rust)                   # hood latch
     fr.bevel_box(-6.6, 6.2, 3.2, -3.5, 7.2, 5.2, .06, m['frame'])                # battery tray
 
     # Air cleaner with its housing to the driver side, bellows and the box behind the core support
@@ -613,8 +612,59 @@ def bay(sc, m):
     cap.cyl((-3.72, 8.9, 4.88), (-3.72, 9.15, 4.88), .30, .30, m['chrome'], segs=20)
     cap.bevel_box(-4.05, 9.12, 4.78, -3.39, 9.2, 4.98, .03, m['chrome'])
 
-    oil = new('oil_fill_cap')                                                   # clear of the alternator; the scan does not show which cover it is on
-    oil.cyl((2.0, 8.4, .15), (2.0, 8.8, .15), .28, .32, m['trim'], segs=16)
+    oil = new('oil_fill_cap')                                                   # passenger side on this truck, as scanned
+    oil.cyl((-2.75, 7.6, -1.4), (-2.75, 9.0, -1.4), .24, .26, m['trim'], segs=16)
+    oil.cyl((-2.75, 9.0, -1.4), (-2.75, 9.28, -1.4), .34, .32, m['trim'], segs=20)
+    oil.cyl((-2.75, 9.28, -1.4), (-2.75, 9.30, -1.4), .22, .22, m['yellow'], segs=16)
+    stick = new('oil_dipstick')
+    stick.tube([(-2.6, 5.2, .3), (-2.95, 7.2, 1.5), (-3.05, 8.75, 1.95)], .07, m['frame'], segs=8)
+    stick.tube([(-3.05 + .17 * math.sin(a * math.pi / 8), 8.93 - .19 * math.cos(a * math.pi / 8), 1.95) for a in range(17)], .055, m['yellow'], segs=8)
+
+    # Belt tensioner: spring housing and pulley on the cast accessory bracket
+    ten = sc.part('belt_tensioner')
+    ten.bevel_box(-2.75, 7.75, 1.25, -1.15, 8.45, 2.15, .12, m['alum'])
+    ten.bevel_box(-1.25, 8.0, 1.5, -.35, 9.1, 2.0, .14, m['alum'])
+    ten.cyl((-.55, 8.95, 1.9), (-.55, 8.95, 2.75), .52, .48, m['alum'], segs=28)
+    ten.cyl((-.55, 8.95, 2.75), (-.55, 8.95, 2.83), .17, .15, m['steel'], segs=6)
+    ten.cyl((-1.65, 8.3, 2.25), (-1.65, 8.3, 2.7), .55, .55, m['trim'], segs=28)
+    ten.cyl((-1.65, 8.3, 2.7), (-1.65, 8.3, 2.78), .14, .14, m['chrome'], segs=6)
+
+    if 'ac_compressor' in parts:                                                # two-prong socket of the clutch coil, nothing plugged in on the scan
+        plug = sc.part('ac_clutch_socket')
+        plug.bevel_box(-2.72, 9.72, 1.28, -2.36, 9.98, 1.62, .05, m['plastic_w'])
+        for z in (1.38, 1.52):
+            plug.box(-2.58, 9.98, z - .02, -2.50, 10.10, z + .02, m['copper'])
+
+    fuse = sc.part('battery_added_fuse')                                        # not factory: battery + through an inline fuse, over the tank to the fender
+    fuse.tube([(-4.55, 8.42, 3.02), (-4.18, 8.55, 2.86), (-4.25, 8.80, 2.72), (-4.66, 9.20, 2.62), (-5.0, 9.28, 2.30)], .045, m['red'], segs=8)
+    fuse.cyl((-5.0, 9.28, 2.30), (-5.72, 9.12, 2.0), .15, .15, m['trim'], segs=14)
+    fuse.tube([(-5.72, 9.12, 2.0), (-6.25, 8.85, 2.0), (-6.72, 8.3, 2.1), (-6.78, 7.5, 2.2)], .035, m['trim'], segs=8)
+
+    # Hood latch on the panel behind the grille; its cable route is an estimate
+    latch = sc.part('hood_latch')
+    latch.bevel_box(-.35, 8.52, 6.35, 1.75, 8.64, 6.95, .04, rust)
+    latch.bevel_box(.45, 8.64, 6.5, .60, 9.0, 6.85, .03, rust)
+    latch.bevel_box(.95, 8.64, 6.5, 1.10, 9.0, 6.85, .03, rust)
+    latch.tube([(.2, 8.72, 6.6), (.55, 8.86, 6.68), (.85, 8.80, 6.68), (.95, 8.70, 6.62)], .06, m['steel'], segs=8)
+    for x in (-.15, 1.5):
+        latch.cyl((x, 8.64, 6.65), (x, 8.74, 6.65), .11, .11, m['steel'], segs=6)
+    pull = sc.part('hood_release_cable')
+    pull.tube([(1.4, 8.66, 6.6), (3.6, 8.62, 6.0), (6.3, 8.55, 5.0), (6.72, 9.1, 3.4), (6.72, 9.35, -1.2), (6.5, 8.9, -3.5), (6.75, 7.4, -6.6), (6.75, 6.9, -7.6)], .05, m['trim'], segs=8)
+    pull.bevel_box(6.45, 6.75, -8.05, 6.95, 7.0, -7.55, .05, m['trim'])
+
+    # Parking brake cables: order and connections from Haynes 9-14 and 9-15 (1995 and later), exact path between them estimated
+    front = sc.part('parking_brake_front_cable')
+    front.tube([(6.5, 7.0, -7.9), (6.4, 5.4, -7.6), (5.9, 4.3, -8.3), (4.75, 3.35, -10.2), (4.62, 3.1, -15.0)], .07, m['steel'], segs=10)
+    eq = sc.part('parking_brake_equalizer')
+    eq.bevel_box(4.44, 2.95, -15.35, 4.80, 3.25, -15.0, .05, m['steel'])
+    eq.cyl((4.62, 3.1, -15.75), (4.62, 3.1, -17.4), .17, .17, m['alum'], segs=16)
+    eq.tube([(4.62, 3.1, -15.35), (4.62, 3.1, -15.75)], .05, m['steel'], segs=8)
+    eq.cyl((4.62, 3.1, -17.4), (4.62, 3.1, -17.6), .13, .13, m['chrome'], segs=6)
+    left = sc.part('parking_brake_left_cable')
+    left.tube([(4.68, 3.18, -17.4), (4.68, 3.3, -21.0), (4.62, 3.9, -26.0), (4.6, 4.5, -29.0), (5.0, 4.1, -30.4), (5.5, 3.7, -30.75)], .07, m['tire'], segs=10)
+    right = sc.part('parking_brake_right_cable')
+    right.tube([(4.56, 3.02, -17.6), (4.5, 3.0, -20.5), (4.6, 4.0, -26.5), (3.9, 5.35, -28.2), (1.2, 5.1, -30.2), (0, 4.95, -31.0), (-2.6, 4.5, -31.0), (-4.9, 4.0, -30.7), (-5.5, 3.7, -30.75)], .07, m['tire'], segs=10)
+    right.bevel_box(-.15, 4.78, -31.12, .15, 5.06, -30.88, .03, m['steel'])
 
     tank = new('coolant_reservoir')
     tank.bevel_box(-6.75, 6.7, -.35, -4.95, 8.68, 2.15, .28, beige)
@@ -677,8 +727,8 @@ def bay(sc, m):
         g = new(name)
         g.cyl((x, 7.3, -3.05), (x, 7.3, -3.30), .14, .14, m['copper'], segs=8)
     dip = new('trans_dipstick')
-    dip.tube([(-1.4, 4.5, -6.0), (-2.4, 6.4, -3.7), (-2.7, 9.0, -2.0)], .08, m['frame'], segs=8)
-    dip.cyl((-2.7, 9.0, -2.0), (-2.7, 9.25, -2.0), .18, .18, m['red'], segs=12)
+    dip.tube([(-1.4, 4.5, -6.0), (-2.0, 6.4, -3.7), (-1.9, 8.75, -2.85)], .08, m['frame'], segs=8)
+    dip.cyl((-1.9, 8.75, -2.85), (-1.9, 9.0, -2.85), .18, .18, m['red'], segs=12)
 
     # The cab's upper parts, moved in to the real pillars, and a dash top that reaches the glass
     belt = new('seatbelt_upper_anchor')

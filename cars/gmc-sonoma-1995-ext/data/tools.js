@@ -18,6 +18,8 @@ const use = [
   'scraper',
   'tinSnips',
   'crimper',
+  'pliers',
+  'flat',
   'heatGun',
   'paintMarker',
   'ruler',

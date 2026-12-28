@@ -320,7 +320,7 @@ export default {
     legs: [
       {
         name: 'Fuse block -> Dash trunk -> Right firewall -> Blower, accumulator switch & A/C clutch',
-        path: ['fuse_block', 'wire_hvac_blower', 'hvac_blower', 'ac_accumulator', 'ac_compressor', 'wire_ground_bus', 'ground_g117'],
+        path: ['fuse_block', 'wire_hvac_blower', 'hvac_blower', 'ac_accumulator', 'ac_clutch_socket', 'ac_compressor', 'wire_ground_bus', 'ground_g117'],
       },
     ],
   },

@@ -167,4 +167,23 @@ export default {
     procedures: ['openHood', 'serviceAcBracketAndPrep', 'closeHood'],
     view: { from: [-6, 14.5, 7], at: [-2.15, 9.2, 1.2] },
   },
+  parkingBrakeCables: {
+    name: 'Parking brake: find the seized part and replace cables or pedal',
+    area: 'under',
+    files: ['base', 'body'],
+    part: 'parkingBrakeEqualizer',
+    parts: ['parkingBrakePedal', 'parkingBrakeFrontCable', 'parkingBrakeEqualizer', 'parkingBrakeLeftCable', 'parkingBrakeRightCable'],
+    procedures: ['findSeizedParkingBrake', 'replaceParkingBrakeCables', 'adjustParkingBrake'],
+    related: [['brakeSafety', 'Rule out low fluid and check the pedal switch first.']],
+    view: { from: [13, 3.2, -11], at: [4.6, 3.1, -16.5] },
+  },
+  hoodLatchService: {
+    name: 'Hood only opens when pushed down: free or adjust the latch',
+    area: 'bay',
+    files: ['base', 'body'],
+    part: 'hoodLatch',
+    parts: ['hoodLatch', 'hoodReleaseCable'],
+    procedures: ['openHood', 'serviceHoodLatch', 'closeHood'],
+    view: { from: [1, 14, 12], at: [0.7, 8.7, 6.6] },
+  },
 };

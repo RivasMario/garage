@@ -20,14 +20,16 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 
 ## 1995 GMC Sonoma SLS Ext Cab (Kinger) (`gmc-sonoma-1995-ext`)
 
-- **Parts modeled:** 157
-- **Jobs / diagnostic trees:** 18 (4 interactive fault-finders)
+- **Parts modeled:** 166
+- **Jobs / diagnostic trees:** 20 (4 interactive fault-finders)
 - **Routed 3D wiring circuits:** 19
 
 ### Jobs & Diagnostics
 
 **Kinger priority repairs**
 - 1. Brake warning light and parking brake check
+- Parking brake: find the seized part and replace cables or pedal
+- Hood only opens when pushed down: free or adjust the latch
 - 2. Rear window & right cab seam water leak
 - 3. Pull rear cab trim around stuck belt bolt & swap rusty screws
 - 4. Steering column & multifunction switch (1995–97 tilt)
@@ -77,6 +79,10 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Ignition distributor:** Note: 1995 transition year: check vertical vs horizontal cap before buying *(verify on vehicle)*
 - **Spark plugs (set of 6):** Torque: 11 ft-lb (15 N·m) | Gap: 0.035–0.045 in (verify underhood VECI label) *(verify on vehicle)*
 - **A/C compressor & clutch (rusted / missing bracket):** Donor bracket: 1994–1995 4.3L VIN Z S10/Sonoma ONLY (grab bracket + all bolts + rear brace; never 1996+ Vortec) | Rebuild rule: Do not reuse rusty/open compressor — buy new/reman compressor + accumulator + orifice tube + green R-134a O-rings
+- **A/C clutch plug (on the compressor):** Wires: Dark green = feed, black = ground *(verify on vehicle)* | Rule: Feed comes from the factory A/C circuit, never straight from the battery
+- **Added red wire with inline fuse (not factory):** Runs from: Battery positive | Runs to: Over the coolant tank to the passenger fender, end not found yet *(verify on vehicle)*
+- **Belt tensioner and accessory bracket:** Identity: Read from the scan *(verify on vehicle)*
+- **Hood latch:** Grease: White lithium
 - **A/C accumulator / receiver-drier & lines:** Rule: Replace new whenever A/C system has been open to air; cap open lines tightly in the meantime
 - **A/C condenser core (in front of radiator):** Refrigerant: R-134a (1995 factory)
 - **Radiator and hoses:** Coolant capacity: 12.1 qt (50/50 green ethylene glycol)
@@ -93,6 +99,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Relay center (behind glove box):** Horn relay: GM 12077866 / ACDelco D1780C
 - **Convenience center (behind center dash):** Turn flasher: Pin E (PNK in) -> Pin D (PPL out)
 - **Diagnostic Link Connector (ALDL 16-pin):** Data stream: GM A217 (8192 baud) | Pin 5 / 6 / 9 / 16: GND / Diag enable / Serial data / +12 V (do not connect)
+- **Parking brake connector, equalizer and adjuster:** Pedal travel: 9–13 clicks
 - **Audio head unit (Kenwood DPX502BT):** Speaker rating: 4–8 ohms (4 channels, 10 A harness fuse) | Adapter harness: Metra 70-1858 (never cut truck plug)
 - **Dash corner speaker (capped, parallel with door):** Size: 4x6 in *(verify on vehicle)* | Inline capacitor: 2.2–10 uF non-polarized (NP/BP) on + lead *(verify on vehicle)*
 - **Front door speaker:** Impedance: 3–4 ohms (check with meter)
