@@ -157,4 +157,13 @@ export default {
     procedures: ['inspectAndServiceRear'],
     view: { from: [18, 6.5, -34], at: [4.0, 4.0, -31.2] },
   },
+  acPrep: {
+    name: 'A/C compressor pull, line cap & 1994–95 bracket swap',
+    area: 'bay',
+    files: ['base', 'body', 'wiring'],
+    part: 'acCompressor',
+    parts: ['acCompressor', 'acAccumulator', 'acCondenser'],
+    procedures: ['openHood', 'serviceAcBracketAndPrep', 'closeHood'],
+    view: { from: [8, 13, 9], at: [2.0, 8.4, 1.2] },
+  },
 };

@@ -21,4 +21,6 @@ export default {
   columnShaftJoint: { on: ['steeringColumn', 'steeringBox'] },
   radioHarness: { on: ['radioUnit'] },
   seatbeltUpperAnchor: { on: ['cabShell'] },
+  acCompressor: { on: ['engineBlock'] },
+  acCondenser: { on: ['radiator'] },
 };

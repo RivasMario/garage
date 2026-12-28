@@ -831,6 +831,19 @@ def build_base(variant, out_path):
     psp.cyl((2.5, 7.0, 1.5), (2.5, 7.0, 2.55), 0.62, 0.62, m['trim'], segs=18)
     psp.cyl((2.5, 7.6, 1.9), (2.5, 8.0, 1.9), 0.25, 0.28, m['trim'], segs=14)
 
+    if variant == 'ext':
+        # Kinger: factory A/C components (rusted/unbelted compressor, missing bracket, open lines, condenser & firewall accumulator)
+        acc = sc.part('ac_compressor')
+        acc.cyl((2.45, 8.45, 0.55), (2.45, 8.45, 2.15), 0.66, 0.66, m['exhaust'], segs=20)
+        acc.cyl((2.45, 8.45, 2.15), (2.45, 8.45, 2.55), 0.58, 0.58, m['iron'], segs=18)  # rusted clutch pulley (unbelted)
+
+        acacc = sc.part('ac_accumulator')
+        acacc.cyl((-4.15, 7.35, -4.55), (-4.15, 8.85, -4.55), 0.44, 0.44, m['alum'], segs=18)
+        acacc.tube([(-4.15, 8.75, -4.55), (-4.4, 8.75, -1.5), (-4.4, 8.2, 4.9)], 0.08, m['alum'], segs=8)
+
+        accon = sc.part('ac_condenser')
+        accon.box(-4.0, 4.3, 5.55, 4.0, 8.7, 5.80, m['alum'])
+
     belt = sc.part('serpentine_belt')
     belt.tube([
         (0.0, 4.5, 2.55),
@@ -1618,7 +1631,10 @@ def build_wiring(variant, out_path):
     # 8. HVAC Blower Motor, Resistor & A/C Clutch (Figs. 5 & 7)
     w = sc.part('wire_hvac_blower')
     w.tube([(7.1, 8.42, -7.45), (0.0, 8.42, -7.45), (-5.8, 8.42, -7.45), (-5.9, 8.5, -5.5), (-5.6, 7.6, -4.9)], r_w, w_org, segs=6)
-    w.tube([(-5.6, 7.6, -4.9), (-4.0, 8.5, -5.2), (-3.5, 8.4, -4.5), (-2.5, 7.8, 1.5)], r_w, w_lgn, segs=6)
+    if variant == 'ext':
+        w.tube([(-5.6, 7.6, -4.9), (-4.15, 8.85, -4.55), (-3.8, 8.95, -5.4), (2.45, 8.95, -5.4), (2.45, 8.8, 1.8)], r_w, w_lgn, segs=6)
+    else:
+        w.tube([(-5.6, 7.6, -4.9), (-4.0, 8.5, -5.2), (-3.5, 8.4, -4.5), (-2.5, 7.8, 1.5)], r_w, w_lgn, segs=6)
 
     # 9. SIR Driver Airbag & DERM Yellow Conduit (Fig. 56)
     w = sc.part('wire_sir_airbag')
