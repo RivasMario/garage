@@ -158,7 +158,7 @@ export default {
   wireSunVisor: { does: 'Front windshield-header harness feeding Fuse 2 orange +12 V and shared black ground to both left and right sun visor vanity lamps (Fig. 41).' },
   wireRearviewMirror: { does: '4-wire overhead mirror harness running across the windshield header to the rearview mirror plug: C ORG (Fuse 2), D YEL (Fuse 11), A WHT (courtesy trigger), B BLK (shared visor ground).' },
   wireAudioRear: { does: 'Factory extended-cab rear speaker pairs (Fig. 53: LH YEL/BRN, RH LT BLU/DK BLU) running down both kick panels, along both floor sills, and straight up to the rear pillar speakers.' },
-  acCompressor: { does: 'Driver-side R-134a A/C compressor (currently rusted, disconnected, unbelted, and missing its mounting bracket on Kinger — scavenge a 1994–95 4.3L VIN Z bracket + rear brace, buy a new compressor when ready).' },
+  acCompressor: { does: 'Passenger-side R-134a A/C compressor (verified on Kinger engine bay scan — currently rusted, disconnected, unbelted, and missing its mounting bracket; scavenge a 1994–95 4.3L VIN Z bracket + rear brace, buy a new compressor when ready).' },
   acAccumulator: { does: 'Passenger-firewall aluminum A/C accumulator/drier and lines; mandatory new replacement before pulling vacuum and recharging R-134a.' },
   acCondenser: { does: 'Front-mounted aluminum A/C condenser core sitting directly ahead of the radiator.' },
 };

@@ -311,7 +311,7 @@ export default {
     name: 'HVAC blower motor, resistor & A/C clutch (Figs. 5 & 7)',
     system: 'HVAC',
     look: [-0.8, 0.9, 0.6],
-    does: 'Dash blower switch routes power through the passenger firewall grommet to the cowl resistor pack, blower motor, accumulator pressure cycling switch, and the 2-wire A/C compressor clutch plug on the driver side of the 4.3L V6.',
+    does: 'Dash blower switch routes power through the passenger firewall grommet to the cowl resistor pack, blower motor, accumulator pressure cycling switch, and the 2-wire A/C compressor clutch plug on the passenger side of the 4.3L V6.',
     legs: [
       {
         name: 'Fuse block -> Dash trunk -> Right firewall -> Blower, accumulator switch & A/C clutch',

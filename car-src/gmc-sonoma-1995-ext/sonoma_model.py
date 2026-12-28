@@ -793,7 +793,8 @@ def build_base(variant, out_path):
     air = sc.part('air_cleaner')
     air.cyl((0.0, 8.90, -0.5), (0.0, 9.58, -0.5), 1.98, 1.90, m['trim'], segs=32)
     air.cyl((0.0, 9.58, -0.5), (0.0, 9.72, -0.5), 1.75, 1.25, m['trim'], segs=32)
-    air.tube([(-1.5, 9.25, -0.2), (-3.8, 9.1, 1.5), (-4.5, 8.9, 3.8)], 0.36, m['trim'], segs=14)
+    # Verified from Kinger engine bay scan: corrugated intake snorkel sweeps to DRIVER side (+X) toward core support!
+    air.tube([(1.2, 9.25, -0.1), (3.5, 9.0, 1.6), (4.6, 8.65, 4.1)], 0.36, m['trim'], segs=14)
     air.cyl((0.0, 9.72, -0.5), (0.0, 9.90, -0.5), 0.15, 0.12, m['chrome'], segs=8)
 
     opan = sc.part('oil_pan')
@@ -823,19 +824,20 @@ def build_base(variant, out_path):
             # Spark plug wire arching back to rear distributor
             plugs.tube([(sx * 3.05, 6.95, pz), (sx * 2.75, 8.15, pz - 0.5), (sx * 0.45, 9.0, -3.65)], 0.055, m['trim'], segs=6)
 
+    # Verified from Kinger engine bay scan: Alternator is UPPER DRIVER SIDE (+X), P/S pump LOWER DRIVER SIDE (+X), A/C is UPPER PASSENGER SIDE (-X)!
     alt = sc.part('alternator')
-    alt.cyl((-2.5, 8.0, 1.5), (-2.5, 8.0, 2.55), 0.68, 0.68, m['alum'], segs=20)
-    alt.cyl((-2.5, 8.0, 2.55), (-2.5, 8.0, 2.82), 0.32, 0.32, m['steel'], segs=14)
+    alt.cyl((2.45, 8.15, 1.35), (2.45, 8.15, 2.40), 0.68, 0.68, m['alum'], segs=20)
+    alt.cyl((2.45, 8.15, 2.40), (2.45, 8.15, 2.70), 0.32, 0.32, m['steel'], segs=14)
 
     psp = sc.part('power_steering_pump')
-    psp.cyl((2.5, 7.0, 1.5), (2.5, 7.0, 2.55), 0.62, 0.62, m['trim'], segs=18)
-    psp.cyl((2.5, 7.6, 1.9), (2.5, 8.0, 1.9), 0.25, 0.28, m['trim'], segs=14)
+    psp.cyl((2.55, 6.50, 1.35), (2.55, 6.50, 2.40), 0.60, 0.60, m['trim'], segs=18)
+    psp.cyl((2.55, 7.10, 1.80), (2.55, 7.50, 1.80), 0.24, 0.26, m['trim'], segs=14)
 
     if variant == 'ext':
-        # Kinger: factory A/C components (rusted/unbelted compressor, missing bracket, open lines, condenser & firewall accumulator)
+        # Kinger (verified from bay scan): rusted unbelted A/C compressor & missing bracket on PASSENGER side (-X), right ahead of firewall accumulator
         acc = sc.part('ac_compressor')
-        acc.cyl((2.45, 8.45, 0.55), (2.45, 8.45, 2.15), 0.66, 0.66, m['exhaust'], segs=20)
-        acc.cyl((2.45, 8.45, 2.15), (2.45, 8.45, 2.55), 0.58, 0.58, m['iron'], segs=18)  # rusted clutch pulley (unbelted)
+        acc.cyl((-2.45, 8.15, 0.60), (-2.45, 8.15, 2.15), 0.64, 0.64, m['exhaust'], segs=20)
+        acc.cyl((-2.45, 8.15, 2.15), (-2.45, 8.15, 2.55), 0.56, 0.56, m['iron'], segs=18)
 
         acacc = sc.part('ac_accumulator')
         acacc.cyl((-4.15, 7.35, -4.55), (-4.15, 8.85, -4.55), 0.44, 0.44, m['alum'], segs=18)
@@ -847,15 +849,14 @@ def build_base(variant, out_path):
     belt = sc.part('serpentine_belt')
     belt.tube([
         (0.0, 4.5, 2.55),
-        (-2.9, 7.8, 2.65),
-        (-2.2, 8.6, 2.65),
+        (2.8, 6.4, 2.55),
+        (2.8, 8.4, 2.60),
         (0.0, 7.3, 2.55),
-        (2.7, 7.5, 2.55),
-        (2.8, 6.5, 2.55),
+        (-1.6, 7.6, 2.55),
         (0.0, 4.5, 2.55),
     ], 0.085, m['tire'], segs=8)
 
-    # ---- Cooling (radiator + fan shroud + hoses) & Washer ----
+    # ---- Cooling (radiator + fan shroud + scan-verified upper hose to DRIVER side) & Washer ----
     rad = sc.part('radiator')
     rad.box(-4.2, 4.0, 4.85, 4.2, 8.9, 5.45, m['alum'])
     rad.bevel_box(-4.55, 3.9, 4.75, -4.1, 9.0, 5.55, 0.08, m['trim'])
@@ -865,8 +866,9 @@ def build_base(variant, out_path):
     rad.box(-4.1, 4.0, 3.7, 4.1, 4.6, 4.85, m['trim'])
     rad.box(-4.1, 4.6, 3.7, -2.4, 8.3, 4.85, m['trim'])
     rad.box(2.4, 4.6, 3.7, 4.1, 8.3, 4.85, m['trim'])
-    rad.tube([(0.0, 7.8, 1.5), (-1.4, 8.4, 3.6), (-3.2, 8.4, 4.85)], 0.24, m['tire'], segs=12)
-    rad.tube([(0.8, 5.4, 2.1), (2.4, 4.7, 3.6), (3.4, 4.6, 4.85)], 0.24, m['tire'], segs=12)
+    # Upper hose sweeps from center thermostat -> DRIVER side (+X) of radiator (verified on scan!)
+    rad.tube([(0.0, 7.8, 1.5), (1.3, 8.35, 3.5), (3.3, 8.35, 4.85)], 0.24, m['tire'], segs=12)
+    rad.tube([(-0.8, 5.4, 2.1), (-2.4, 4.7, 3.6), (-3.4, 4.6, 4.85)], 0.24, m['tire'], segs=12)
 
     rcap = sc.part('radiator_cap')
     rcap.cyl((-3.7, 9.0, 5.15), (-3.7, 9.25, 5.15), 0.30, 0.30, m['chrome'], segs=16)
@@ -1606,12 +1608,12 @@ def build_wiring(variant, out_path):
     # ---- Slim, parallel-offset color-coded wires INSIDE every loom (r_w = 0.028!) ----
     r_w = 0.028
 
-    # 1. Power distribution & fusible links (Fig. 43)
+    # 1. Power distribution & fusible links (Fig. 43 — alternator verified on DRIVER side +X!)
     w = sc.part('wire_bat_to_alt')
-    w.tube([(-4.65, 7.55, 2.7), (-4.0, 8.0, 2.6), (-3.0, 8.1, 1.8), (-2.5, 8.0, 1.6)], 0.044, m['red'], segs=8)
+    w.tube([(-4.65, 7.55, 2.7), (-5.8, 8.5, 2.7), (-5.8, 8.75, 5.82), (2.45, 8.75, 5.82), (2.45, 8.3, 1.5)], 0.044, m['red'], segs=8)
 
     w = sc.part('wire_alt_to_jb')
-    w.tube([(-2.5, 8.0, 1.6), (-3.4, 8.4, -4.5), (-3.8, 8.98, -5.45), (5.8, 8.98, -5.45), (6.45, 8.92, -5.45), (6.5, 8.5, -3.5)], 0.040, m['blue'], segs=8)
+    w.tube([(2.45, 8.2, 1.5), (3.6, 8.6, -4.6), (5.8, 8.98, -5.45), (6.45, 8.92, -5.45), (6.5, 8.5, -3.5)], 0.040, m['blue'], segs=8)
 
     w = sc.part('wire_bat_to_starter')
     w.tube([(-4.65, 7.55, 2.7), (-4.2, 6.8, 1.8), (-3.2, 5.1, -1.2), (-2.45, 4.9, -2.1)], 0.055, w_blk, segs=8)
@@ -1629,7 +1631,7 @@ def build_wiring(variant, out_path):
 
     w = sc.part('wire_charge_lamp')
     w.tube([(7.1, 8.52, -7.5), (3.7, 8.52, -7.5), (3.7, 9.4, -9.2)], r_w, w_pnk, segs=6)
-    w.tube([(3.7, 9.35, -9.2), (3.7, 8.54, -7.46), (5.8, 8.54, -7.46), (5.8, 8.95, -5.45), (-3.5, 8.95, -5.45), (-3.5, 8.4, -4.5), (-2.5, 8.2, 1.6)], r_w, w_brn, segs=6)
+    w.tube([(3.7, 9.35, -9.2), (3.7, 8.54, -7.46), (5.8, 8.54, -7.46), (5.8, 8.95, -5.45), (3.6, 8.95, -5.45), (2.45, 8.25, 1.5)], r_w, w_brn, segs=6)
 
     # 3. Horn circuit (Fig. 38)
     w = sc.part('wire_horn_feed')
@@ -1691,13 +1693,13 @@ def build_wiring(variant, out_path):
     w.tube([(5.25, 7.8, -2.4), (6.5, 8.6, -2.4), (6.5, 8.6, 0.35), (5.65, 3.8, 0.35)], r_w, w_brn, segs=6)
     w.tube([(5.25, 7.8, -2.4), (5.8, 8.92, -5.45), (-6.0, 8.6, -5.45), (-6.5, 8.4, 0.35), (-5.65, 3.8, 0.35)], r_w, w_lgn, segs=6)
 
-    # 8. HVAC Blower Motor, Resistor & A/C Clutch (Figs. 5 & 7)
+    # 8. HVAC Blower Motor, Resistor & A/C Clutch (Figs. 5 & 7 — A/C verified on PASSENGER side -X!)
     w = sc.part('wire_hvac_blower')
     w.tube([(7.1, 8.42, -7.45), (0.0, 8.42, -7.45), (-5.8, 8.42, -7.45), (-5.9, 8.5, -5.5), (-5.6, 7.6, -4.9)], r_w, w_org, segs=6)
     if variant == 'ext':
-        w.tube([(-5.6, 7.6, -4.9), (-4.15, 8.85, -4.55), (-3.8, 8.95, -5.4), (2.45, 8.95, -5.4), (2.45, 8.8, 1.8)], r_w, w_lgn, segs=6)
+        w.tube([(-5.6, 7.6, -4.9), (-4.15, 8.85, -4.55), (-3.5, 8.4, -2.5), (-2.45, 8.25, 1.6)], r_w, w_lgn, segs=6)
     else:
-        w.tube([(-5.6, 7.6, -4.9), (-4.0, 8.5, -5.2), (-3.5, 8.4, -4.5), (-2.5, 7.8, 1.5)], r_w, w_lgn, segs=6)
+        w.tube([(-5.6, 7.6, -4.9), (-4.0, 8.5, -5.2), (-3.5, 8.4, -4.5), (-2.45, 8.1, 1.5)], r_w, w_lgn, segs=6)
 
     # 9. SIR Driver Airbag & DERM Yellow Conduit (Fig. 56)
     w = sc.part('wire_sir_airbag')

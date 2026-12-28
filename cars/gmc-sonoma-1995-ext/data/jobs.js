@@ -164,6 +164,6 @@ export default {
     part: 'acCompressor',
     parts: ['acCompressor', 'acAccumulator', 'acCondenser'],
     procedures: ['openHood', 'serviceAcBracketAndPrep', 'closeHood'],
-    view: { from: [8, 13, 9], at: [2.0, 8.4, 1.2] },
+    view: { from: [-8, 13, 9], at: [-2.45, 8.15, 1.2] },
   },
 };
