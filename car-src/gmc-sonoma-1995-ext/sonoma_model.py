@@ -990,9 +990,7 @@ def build_base(variant, out_path):
     rad_u.box(-1.05, 8.35, -9.80, 0.85, 9.25, -9.72, m['blue'])
 
     rhar = sc.part('radio_harness')
-    rhar.bevel_box(-0.9, 8.4, -8.5, 0.7, 9.1, -7.6, 0.08, m['yellow'])
-    rhar.tube([(-0.1, 8.75, -8.0), (3.5, 8.5, -7.8), (6.8, 8.6, -7.8)], 0.08, m['red'], segs=8)
-    rhar.tube([(-0.1, 8.75, -8.0), (-3.5, 8.5, -7.8), (-6.8, 8.6, -7.8)], 0.08, m['blue'], segs=8)
+    rhar.bevel_box(-0.7, 8.45, -8.5, 0.5, 9.05, -7.75, 0.06, m['yellow'])
 
     dspk = sc.part('dash_speaker')
     dspk.cyl((6.1, 10.25, -7.6), (6.1, 10.55, -7.6), 0.55, 0.55, m['trim'], segs=16)
@@ -1347,28 +1345,38 @@ def build_body(variant, out_path):
 
 
 def build_wiring(variant, out_path):
-    """Build 3D routed, color-coded 1995 GMC Sonoma wiring harnesses, connectors, modules & grounds.
+    """Build realistic bundled 3D automotive wiring looms, connectors, modules & color-coded wires.
 
-    Locations verified against Mitchell 1995 GMC Sonoma System Wiring Diagrams and
-    1995 S-Series Electrical Component Locator (4.3L VIN Z).
+    Locations & circuits verified against Mitchell 1995 GMC Sonoma System Wiring Diagrams (Figs. 5-64)
+    and 1995 S-Series Electrical Component Locator (4.3L VIN Z, 4L60-E).
+    Loom jacket nodes contain `_loom_` so garage's viewer automatically fades the black corrugated tape
+    when inspecting circuits, revealing slim parallel-routed factory wire colors inside every trunk.
     """
     cfg = SPECS[variant]
     rear_z = -cfg['wheelbase']
     bed_r = cfg['bed_rear']
+    cab_r = cfg['cab_rear']
     sc = GlbScene()
     m = _make_materials(sc, cfg['paint'])
-    # Additional wire-jacket colors matching Mitchell 1995 schematics
+
+    # Corrugated black automotive split-loom & wire jacket materials
+    m_loom = sc.mat('w_loom', (0.08, 0.085, 0.095, 1.0), metal=0.05, rough=0.82)
+    m_clip = sc.mat('w_clip', (0.18, 0.19, 0.21, 1.0), metal=0.0, rough=0.65)
     w_org = sc.mat('w_org', (0.92, 0.45, 0.06, 1.0), metal=0.0, rough=0.45)
     w_pnk = sc.mat('w_pnk', (0.92, 0.48, 0.64, 1.0), metal=0.0, rough=0.45)
     w_ppl = sc.mat('w_ppl', (0.48, 0.24, 0.68, 1.0), metal=0.0, rough=0.45)
     w_grn = sc.mat('w_grn', (0.10, 0.56, 0.22, 1.0), metal=0.0, rough=0.45)
+    w_lgn = sc.mat('w_lgn', (0.46, 0.78, 0.24, 1.0), metal=0.0, rough=0.45)
     w_tan = sc.mat('w_tan', (0.82, 0.74, 0.58, 1.0), metal=0.0, rough=0.45)
     w_gry = sc.mat('w_gry', (0.58, 0.60, 0.63, 1.0), metal=0.0, rough=0.45)
     w_brn = sc.mat('w_brn', (0.46, 0.28, 0.14, 1.0), metal=0.0, rough=0.45)
     w_wht = sc.mat('w_wht', (0.94, 0.94, 0.91, 1.0), metal=0.0, rough=0.45)
     w_blk = sc.mat('w_blk', (0.12, 0.12, 0.13, 1.0), metal=0.0, rough=0.55)
 
-    # ---- Electrical modules & major connectors ----
+    def offset_pts(pts, dx=0.0, dy=0.0, dz=0.0):
+        return [(x + dx, y + dy, z + dz) for (x, y, z) in pts]
+
+    # ---- Electrical modules, sensors & major multi-pin connectors ----
     pcm = sc.part('pcm_module')
     pcm.bevel_box(-6.8, 6.7, -8.0, -5.2, 8.1, -6.4, 0.08, m['alum'])
     pcm.box(-6.6, 6.9, -8.1, -5.4, 7.9, -7.95, m['blue'])
@@ -1384,11 +1392,25 @@ def build_wiring(variant, out_path):
 
     st = sc.part('starter_motor')
     st.cyl((-2.2, 4.4, -3.4), (-2.2, 4.4, -1.6), 0.48, 0.48, m['iron'], segs=16)
-    st.cyl((-2.45, 4.9, -3.1), (-2.45, 4.9, -2.0), 0.26, 0.26, m['trim'], segs=12)  # solenoid
+    st.cyl((-2.45, 4.9, -3.1), (-2.45, 4.9, -2.0), 0.26, 0.26, m['trim'], segs=12)
 
     bpmv = sc.part('abs_bpmv')
     bpmv.bevel_box(4.6, 6.7, -3.1, 5.9, 7.9, -1.7, 0.10, m['alum'])
     bpmv.cyl((5.25, 7.9, -2.4), (5.25, 8.3, -2.4), 0.35, 0.35, m['trim'], segs=12)
+
+    abs_wss = sc.part('abs_wheel_sensor')
+    abs_wss.cyl((5.55, 3.8, 0.35), (5.75, 3.8, 0.35), 0.11, 0.11, m['trim'], segs=10)
+    sc.mirror(abs_wss)
+
+    hvac = sc.part('hvac_blower')
+    hvac.cyl((-5.6, 7.6, -5.4), (-5.6, 7.6, -4.3), 0.72, 0.68, m['trim'], segs=18)
+    hvac.bevel_box(-4.5, 8.2, -5.6, -3.6, 8.8, -4.9, 0.05, m['alum'])  # resistor pack
+
+    hsw = sc.part('headlamp_switch')
+    hsw.bevel_box(5.7, 8.9, -9.6, 6.5, 9.6, -8.9, 0.06, m['trim'])
+
+    derm = sc.part('sir_derm')
+    derm.bevel_box(-0.9, 4.5, -13.5, 0.9, 5.3, -11.9, 0.08, m['yellow'])
 
     dome = sc.part('dome_lamp')
     dome.bevel_box(-0.9, 14.75, -15.4, 0.9, 15.10, -14.2, 0.12, m['plastic_w'])
@@ -1407,7 +1429,7 @@ def build_wiring(variant, out_path):
 
     c209 = sc.part('conn_c209')
     c209.cyl((7.3, 6.7, -6.5), (8.0, 6.7, -6.5), 0.24, 0.22, m['tire'], segs=10)
-    sc.mirror(c209)  # conn_c209_r = C214 right door boot
+    sc.mirror(c209)
 
     g109 = sc.part('ground_g109')
     g109.cyl((-6.1, 8.2, 5.95), (-6.1, 8.2, 6.25), 0.14, 0.14, m['copper'], segs=8)
@@ -1421,104 +1443,205 @@ def build_wiring(variant, out_path):
     g402 = sc.part('ground_g402')
     g402.cyl((4.1, 3.5, rear_z + 3.0), (4.45, 3.5, rear_z + 3.0), 0.14, 0.14, m['copper'], segs=8)
 
-    # ---- Color-coded 3D wire runs (matching 1995 Mitchell wiring diagrams) ----
-    r_w = 0.075
+    # ---- Canonical orthogonal chassis loom corridors (hug sheet metal & frame!) ----
+    spine_fw = [(6.4, 8.95, -5.5), (5.8, 8.95, -5.5), (1.3, 9.0, -5.5), (-3.8, 8.95, -5.5), (-6.0, 8.6, -5.5)]
+    spine_fend_l = [(5.8, 8.75, -5.5), (6.55, 8.65, -3.5), (6.55, 8.65, 1.5), (6.55, 8.75, 5.85)]
+    spine_core = [(6.55, 8.75, 5.85), (5.5, 8.75, 5.85), (0.0, 8.80, 5.85), (-5.5, 8.75, 5.85), (-6.55, 8.75, 5.85)]
+    spine_dash = [(7.1, 8.45, -7.5), (6.0, 8.45, -7.5), (3.7, 8.45, -7.5), (0.0, 8.45, -7.5), (-4.4, 8.45, -7.5), (-6.2, 8.3, -7.5)]
+    spine_apillar_l = [(7.2, 8.5, -7.5), (7.25, 10.1, -7.0), (7.05, 12.4, -8.55), (6.6, 14.9, -10.55), (6.5, 14.95, -14.8), (0.0, 14.92, -14.8)]
+    spine_frame_l = [(5.8, 8.5, -5.5), (5.8, 4.2, -5.5), (4.12, 3.45, -5.5), (4.12, 3.45, -12.0), (4.12, 3.45, rear_z + 4.5), (4.12, 4.65, rear_z), (4.12, 3.85, bed_r + 1.0)]
+    spine_rear_x = [(4.12, 3.85, bed_r + 1.0), (7.6, 3.85, bed_r + 1.0), (7.6, 7.2, bed_r + 0.4)]
+    spine_rear_xr = [(4.12, 3.85, bed_r + 1.0), (-7.6, 3.85, bed_r + 1.0), (-7.6, 7.2, bed_r + 0.4)]
+    spine_sill_l = [(7.15, 8.3, -7.5), (7.25, 4.7, -7.3), (7.25, 4.7, cab_r + 1.6)]
+    spine_sill_r = [(-6.2, 8.2, -7.5), (-7.25, 4.7, -7.3), (-7.25, 4.7, cab_r + 1.6)]
 
-    # Power distribution & fusible links (Fig. 43)
+    # ---- Black corrugated automotive split-loom trunks (`_loom_` auto-fades in Wiring mode!) ----
+    lf = sc.part('wire_loom_forward')
+    lf.tube(spine_fend_l, 0.11, m_loom, segs=10)
+    lf.tube(spine_core, 0.10, m_loom, segs=10)
+    lf.tube([(-6.55, 8.75, 5.85), (-6.55, 8.3, 3.0), (-6.55, 8.4, -2.0), (-6.0, 8.6, -5.5)], 0.095, m_loom, segs=10)
+    # Drops to headlights, horns & grounds
+    for sx in (1, -1):
+        lf.tube([(sx * 6.55, 8.75, 5.85), (sx * 6.55, 8.0, 6.4)], 0.075, m_loom, segs=8)
+        lf.tube([(sx * 5.5, 8.75, 5.85), (sx * 5.5, 7.4, 6.2)], 0.065, m_loom, segs=8)
+
+    lfw = sc.part('wire_loom_firewall')
+    lfw.tube(spine_fw, 0.12, m_loom, segs=10)
+    lfw.tube([(6.4, 8.95, -5.5), (6.5, 8.5, -3.5)], 0.09, m_loom, segs=8)
+    lfw.tube([(5.8, 8.95, -5.5), (5.25, 7.8, -2.4)], 0.08, m_loom, segs=8)
+    lfw.tube([(-5.6, 8.75, -5.5), (-5.6, 7.6, -4.9)], 0.08, m_loom, segs=8)
+    # Molded rubber firewall grommets & harness clips
+    lfw.cyl((5.8, 8.65, -6.05), (5.8, 8.65, -5.55), 0.32, 0.28, m['tire'], segs=14)
+    lfw.cyl((-5.9, 8.45, -6.05), (-5.9, 8.45, -5.55), 0.30, 0.26, m['tire'], segs=14)
+    for cx in (-4.5, -1.5, 1.5, 4.2):
+        lfw.cyl((cx, 8.95, -5.55), (cx, 8.95, -5.45), 0.15, 0.15, m_clip, segs=8)
+
+    leng = sc.part('wire_loom_engine')
+    leng.tube([(-5.8, 8.5, -5.5), (-3.5, 8.4, -4.5), (-0.8, 8.4, -3.7), (0.0, 8.4, -0.8)], 0.10, m_loom, segs=10)
+    leng.tube([(-3.5, 8.4, -4.5), (-3.0, 8.1, 1.6)], 0.085, m_loom, segs=8)
+    leng.tube([(-3.5, 8.4, -4.5), (-2.2, 5.6, -5.2), (-1.45, 5.0, -7.5)], 0.09, m_loom, segs=8)
+    leng.tube([(-2.2, 5.6, -5.2), (-2.45, 4.9, -2.5)], 0.08, m_loom, segs=8)
+
+    ldash = sc.part('wire_loom_dash')
+    ldash.tube(spine_dash, 0.135, m_loom, segs=12)
+    ldash.tube([(3.7, 8.45, -7.5), (3.7, 7.9, -8.4), (3.7, 9.3, -11.0)], 0.09, m_loom, segs=8)
+    ldash.tube([(3.7, 8.45, -7.5), (3.7, 9.4, -9.2)], 0.085, m_loom, segs=8)
+    ldash.tube([(0.0, 8.45, -7.5), (0.0, 8.7, -8.4)], 0.09, m_loom, segs=8)
+    ldash.tube([(-4.4, 8.45, -7.5), (-4.6, 8.4, -8.0)], 0.09, m_loom, segs=8)
+    ldash.tube([(-6.2, 8.3, -7.5), (-6.0, 7.4, -7.2)], 0.10, m_loom, segs=8)
+    for cx in (-5.0, -2.2, 0.8, 2.8, 5.2):
+        ldash.cyl((cx, 8.45, -7.55), (cx, 8.45, -7.45), 0.16, 0.16, m_clip, segs=8)
+
+    lcab = sc.part('wire_loom_cab_body')
+    lcab.tube(spine_apillar_l, 0.075, m_loom, segs=8)
+    lcab.tube(spine_sill_l, 0.085, m_loom, segs=8)
+    lcab.tube(spine_sill_r, 0.085, m_loom, segs=8)
+    for sx in (1, -1):
+        lcab.tube([(sx * 7.25, 6.7, -7.3), (sx * 7.9, 6.7, -6.5), (sx * 7.9, 6.2, -10.2)], 0.07, m_loom, segs=8)
+    if variant == 'ext':
+        for sx in (1, -1):
+            lcab.tube([(sx * 7.25, 4.7, cab_r + 1.6), (sx * 7.15, 8.6, cab_r + 1.4)], 0.065, m_loom, segs=8)
+
+    lrear = sc.part('wire_loom_chassis_rear')
+    lrear.tube(spine_frame_l, 0.105, m_loom, segs=10)
+    lrear.tube(spine_rear_x, 0.08, m_loom, segs=8)
+    lrear.tube(spine_rear_xr, 0.08, m_loom, segs=8)
+    lrear.tube([(4.12, 3.45, rear_z + 9.0), (2.2, 5.2, rear_z + 9.0)], 0.075, m_loom, segs=8)
+    for cz in (-9.0, -16.0, -24.0, rear_z + 5.0):
+        lrear.cyl((4.12, 3.45, cz), (4.12, 3.45, cz + 0.12), 0.13, 0.13, m_clip, segs=8)
+
+    # ---- Slim, parallel-offset color-coded wires INSIDE every loom (r_w = 0.028!) ----
+    r_w = 0.028
+
+    # 1. Power distribution & fusible links (Fig. 43)
     w = sc.part('wire_bat_to_alt')
-    w.tube([(-4.65, 7.55, 2.7), (-3.8, 7.8, 2.4), (-2.5, 8.0, 1.6)], r_w * 1.3, m['red'], segs=8)
+    w.tube([(-4.65, 7.55, 2.7), (-4.0, 8.0, 2.6), (-3.0, 8.1, 1.8), (-2.5, 8.0, 1.6)], 0.044, m['red'], segs=8)
 
     w = sc.part('wire_alt_to_jb')
-    w.tube([(-2.5, 8.0, 1.6), (-3.2, 8.6, -4.6), (3.5, 8.8, -5.0), (6.5, 8.5, -3.5)], r_w * 1.3, m['blue'], segs=8)
+    w.tube([(-2.5, 8.0, 1.6), (-3.4, 8.4, -4.5), (-3.8, 8.98, -5.45), (5.8, 8.98, -5.45), (6.45, 8.92, -5.45), (6.5, 8.5, -3.5)], 0.040, m['blue'], segs=8)
 
     w = sc.part('wire_bat_to_starter')
-    w.tube([(-4.65, 7.55, 2.7), (-4.0, 6.6, 1.4), (-2.9, 5.0, -1.6), (-2.45, 4.9, -2.1)], r_w * 1.6, w_blk, segs=8)
+    w.tube([(-4.65, 7.55, 2.7), (-4.2, 6.8, 1.8), (-3.2, 5.1, -1.2), (-2.45, 4.9, -2.1)], 0.055, w_blk, segs=8)
 
     w = sc.part('wire_jb_to_fuse')
-    w.tube([(6.5, 8.5, -3.5), (5.8, 8.6, -5.5), (6.8, 8.5, -7.2), (7.2, 8.4, -8.5)], r_w * 1.2, m['red'], segs=8)
+    w.tube([(6.5, 8.5, -3.5), (6.4, 8.92, -5.5), (5.8, 8.70, -5.5), (5.8, 8.52, -7.45), (7.1, 8.48, -7.48), (7.2, 8.4, -8.5)], 0.036, m['red'], segs=8)
 
     w = sc.part('wire_jb_to_ign')
-    w.tube([(6.5, 8.4, -3.5), (5.8, 8.5, -5.5), (4.2, 8.3, -7.2), (3.7, 7.9, -8.4)], r_w * 1.1, m['red'], segs=8)
+    w.tube([(6.5, 8.44, -3.5), (6.36, 8.86, -5.5), (5.76, 8.64, -5.5), (5.76, 8.42, -7.52), (3.7, 8.42, -7.52), (3.7, 7.9, -8.4)], 0.034, m['red'], segs=8)
 
-    # Starting & charging (Figs. 54-55)
+    # 2. Starting & charging (Figs. 54-55)
     w = sc.part('wire_start_pnp')
-    w.tube([(3.7, 7.9, -8.4), (3.4, 7.2, -5.8), (1.6, 5.2, -6.8)], r_w, m['yellow'], segs=8)
-    w.tube([(1.6, 5.2, -6.8), (0.0, 4.6, -5.0), (-2.45, 4.9, -2.5)], r_w, w_ppl, segs=8)
+    w.tube([(3.7, 7.9, -8.4), (3.7, 8.40, -7.55), (5.75, 8.40, -7.55), (5.75, 8.60, -5.5), (-3.5, 8.42, -4.5), (-2.2, 5.6, -5.2), (-1.45, 5.0, -7.0)], r_w, m['yellow'], segs=6)
+    w.tube([(-1.45, 5.0, -7.0), (-2.2, 5.55, -5.2), (-2.45, 4.9, -2.5)], r_w, w_ppl, segs=6)
 
     w = sc.part('wire_charge_lamp')
-    w.tube([(7.2, 8.6, -8.5), (4.6, 9.4, -9.2), (3.5, 9.2, -6.8), (5.6, 8.7, -5.5)], r_w, w_pnk, segs=8)
-    w.tube([(5.6, 8.7, -5.5), (2.0, 8.9, -5.0), (-2.5, 8.3, 1.6)], r_w, w_brn, segs=8)
+    w.tube([(7.1, 8.52, -7.5), (3.7, 8.52, -7.5), (3.7, 9.4, -9.2)], r_w, w_pnk, segs=6)
+    w.tube([(3.7, 9.35, -9.2), (3.7, 8.54, -7.46), (5.8, 8.54, -7.46), (5.8, 8.95, -5.45), (-3.5, 8.95, -5.45), (-3.5, 8.4, -4.5), (-2.5, 8.2, 1.6)], r_w, w_brn, segs=6)
 
-    # Horn circuit (Fig. 38)
+    # 3. Horn circuit (Fig. 38)
     w = sc.part('wire_horn_feed')
-    w.tube([(7.2, 8.5, -8.5), (4.5, 8.3, -7.6), (0.0, 8.3, -7.6), (-4.8, 8.3, -7.8)], r_w, w_org, segs=8)
+    w.tube(offset_pts(spine_dash, 0.0, 0.04, 0.04)[:-1] + [(-4.8, 8.3, -7.8)], r_w, w_org, segs=6)
 
     w = sc.part('wire_horn_trigger')
-    w.tube([(-4.8, 8.2, -7.9), (-6.1, 8.2, -8.2), (0.0, 8.0, -8.2), (3.7, 7.8, -8.4), (3.7, 9.5, -11.5)], r_w, w_blk, segs=8)
+    w.tube([(-4.8, 8.25, -7.9), (-6.1, 8.25, -8.2), (-6.1, 8.38, -7.54), (3.7, 8.38, -7.54), (3.7, 7.8, -8.4), (3.7, 9.5, -11.5)], r_w, w_blk, segs=6)
 
     w = sc.part('wire_horn_out')
-    w.tube([(-4.8, 8.4, -7.9), (-6.1, 8.4, -8.2), (1.0, 8.5, -6.4), (5.8, 8.7, -5.5), (6.0, 8.0, 2.5), (5.5, 7.4, 6.2)], r_w, w_grn, segs=8)
-    w.tube([(5.5, 7.4, 6.2), (0.0, 7.4, 6.0), (-5.5, 7.4, 6.2)], r_w, w_grn, segs=8)
+    w.tube([(-4.8, 8.4, -7.9), (-6.1, 8.4, -8.2), (-6.1, 8.48, -7.46), (5.8, 8.48, -7.46), (5.8, 8.75, -5.5)]
+           + offset_pts(spine_fend_l[1:], -0.04, -0.02, 0.0)
+           + [(5.5, 8.73, 5.85), (5.5, 7.4, 6.2)], r_w, w_grn, segs=6)
+    w.tube([(5.5, 8.73, 5.85), (-5.5, 8.73, 5.85), (-5.5, 7.4, 6.2)], r_w, w_grn, segs=6)
 
-    # Turn signals (Fig. 30) & Wipers (Fig. 64)
+    # 4. Headlights & DRL (Figs. 35-37)
+    w = sc.part('wire_headlights')
+    w.tube([(6.1, 9.2, -9.2), (6.0, 8.54, -7.5), (5.8, 8.78, -5.5)]
+           + offset_pts(spine_fend_l[1:], 0.04, 0.03, 0.0)
+           + [(6.55, 8.0, 6.4)], r_w, w_tan, segs=6)
+    w.tube([(6.55, 8.78, 5.85), (-6.55, 8.78, 5.85), (-6.55, 8.0, 6.4)], r_w, w_lgn, segs=6)
+
+    # 5. Turn signals (Fig. 30) & Wipers (Fig. 64)
     w = sc.part('wire_turn_flash')
-    w.tube([(7.2, 8.3, -8.6), (4.0, 7.6, -8.1), (0.3, 7.6, -7.9)], r_w, w_pnk, segs=8)
-    w.tube([(0.3, 7.6, -7.9), (2.2, 7.8, -8.2), (3.7, 7.8, -8.4), (4.1, 9.4, -11.0)], r_w, w_ppl, segs=8)
+    w.tube([(7.1, 8.38, -7.55), (0.3, 8.38, -7.55), (0.3, 7.6, -7.9)], r_w, w_pnk, segs=6)
+    w.tube([(0.3, 7.6, -7.9), (0.3, 8.36, -7.46), (3.7, 8.36, -7.46), (3.7, 7.8, -8.4), (4.1, 9.4, -11.0)], r_w, w_ppl, segs=6)
 
     w = sc.part('wire_wiper_feed')
-    w.tube([(7.2, 8.2, -8.6), (4.2, 9.3, -10.9), (3.4, 9.1, -6.5), (1.3, 9.2, -5.4)], r_w, m['yellow'], segs=8)
+    w.tube([(7.1, 8.35, -7.52), (3.7, 8.35, -7.52), (4.1, 9.3, -10.9)], r_w, m['yellow'], segs=6)
+    w.tube([(3.7, 8.50, -7.45), (5.8, 8.50, -7.45), (5.8, 9.0, -5.5), (1.3, 9.0, -5.5), (1.3, 9.2, -5.3)], r_w, w_ppl, segs=6)
 
-    # Courtesy / Dome (Fig. 41)
+    # 6. Courtesy / Dome (Fig. 41 — strictly up left A-pillar & roof rail!)
     w = sc.part('wire_dome_power')
-    w.tube([(7.2, 8.7, -8.4), (7.3, 10.1, -7.0), (7.4, 12.6, -8.6), (6.9, 14.9, -10.8), (3.5, 14.95, -14.8), (0.0, 14.9, -14.8)], r_w, w_org, segs=8)
-    w.tube([(0.0, 14.85, -14.8), (3.5, 14.85, -14.8), (7.2, 10.1, -7.1)], r_w * 0.85, w_wht, segs=8)
+    w.tube(offset_pts(spine_apillar_l, 0.02, 0.02, 0.0), r_w, w_org, segs=6)
+    w.tube(offset_pts(spine_apillar_l, -0.02, -0.02, 0.0), r_w, w_wht, segs=6)
 
-    # Red BRAKE warning lamp (Fig. 39)
+    # 7. Red BRAKE warning lamp (Fig. 39) & 4WAL ABS (Fig. 11)
     w = sc.part('wire_brake_warn')
-    w.tube([(3.7, 9.4, -9.3), (6.6, 9.4, -8.4), (6.5, 6.5, -8.1)], r_w, w_tan, segs=8)
-    w.tube([(6.6, 9.4, -8.4), (5.8, 8.8, -5.5), (5.2, 7.5, -2.4), (3.5, 8.1, -3.7)], r_w, w_tan, segs=8)
+    w.tube([(3.7, 9.4, -9.3), (3.7, 8.50, -7.52), (6.6, 8.50, -7.52), (6.6, 9.4, -8.4)], r_w, w_tan, segs=6)
+    w.tube([(6.6, 9.4, -8.4), (7.1, 8.45, -7.52), (6.5, 6.5, -8.1)], r_w, w_tan, segs=6)
+    w.tube([(6.6, 9.4, -8.4), (5.8, 8.8, -5.5), (5.25, 7.8, -2.4), (3.5, 8.1, -3.7)], r_w, w_tan, segs=6)
 
-    # 4.3L VIN Z TBI Fuel, Spark & PCM (Figs. 26-27)
+    w = sc.part('wire_abs_sensors')
+    w.tube([(5.25, 7.8, -2.4), (6.5, 8.6, -2.4), (6.5, 8.6, 0.35), (5.65, 3.8, 0.35)], r_w, w_brn, segs=6)
+    w.tube([(5.25, 7.8, -2.4), (5.8, 8.92, -5.45), (-6.0, 8.6, -5.45), (-6.5, 8.4, 0.35), (-5.65, 3.8, 0.35)], r_w, w_lgn, segs=6)
+
+    # 8. HVAC Blower Motor, Resistor & A/C Clutch (Figs. 5 & 7)
+    w = sc.part('wire_hvac_blower')
+    w.tube([(7.1, 8.42, -7.45), (0.0, 8.42, -7.45), (-5.8, 8.42, -7.45), (-5.9, 8.5, -5.5), (-5.6, 7.6, -4.9)], r_w, w_org, segs=6)
+    w.tube([(-5.6, 7.6, -4.9), (-4.0, 8.5, -5.2), (-3.5, 8.4, -4.5), (-2.5, 7.8, 1.5)], r_w, w_lgn, segs=6)
+
+    # 9. SIR Driver Airbag & DERM Yellow Conduit (Fig. 56)
+    w = sc.part('wire_sir_airbag')
+    w.tube([(0.0, 4.9, -12.7), (0.0, 4.8, -8.0), (3.7, 7.25, -7.45), (3.7, 7.9, -8.4), (3.7, 9.4, -11.4)], 0.042, m['yellow'], segs=8)
+
+    # 10. Instrument Cluster & Dash Illumination (Figs. 40 & 42)
+    w = sc.part('wire_cluster_illum')
+    w.tube([(6.1, 9.2, -9.2), (6.1, 8.56, -7.52), (3.7, 8.56, -7.52), (3.7, 9.45, -9.3)], r_w, w_gry, segs=6)
+    w.tube([(3.7, 8.56, -7.52), (0.0, 8.56, -7.52), (0.0, 8.75, -8.5)], r_w, w_gry, segs=6)
+
+    # 11. 4.3L VIN Z TBI Fuel, Spark & PCM (Figs. 26-27)
     w = sc.part('wire_fuel_pump')
-    w.tube([(7.2, 8.1, -8.5), (0.0, 8.8, -7.5), (-4.2, 9.1, -7.9)], r_w, w_org, segs=8)
-    w.tube([(-4.2, 9.1, -7.9), (-5.8, 7.6, -7.2)], r_w, w_grn, segs=8)
-    w.tube([(-4.2, 9.0, -7.9), (3.8, 8.4, -5.5), (3.8, 3.6, -5.5), (3.6, 3.6, rear_z + 10.0), (2.0, 5.2, rear_z + 9.0)], r_w, w_gry, segs=8)
+    w.tube([(7.1, 8.38, -7.48), (-4.4, 8.38, -7.48), (-4.2, 9.1, -7.9)], r_w, w_org, segs=6)
+    w.tube([(-4.2, 9.1, -7.9), (-6.0, 8.3, -7.5), (-5.8, 7.6, -7.2)], r_w, w_grn, segs=6)
+    w.tube([(-4.2, 9.0, -7.9), (-4.2, 8.46, -7.5), (5.8, 8.46, -7.5)]
+           + offset_pts(spine_frame_l[:-2], 0.04, 0.02, 0.0)
+           + [(4.16, 3.47, rear_z + 9.0), (2.2, 5.2, rear_z + 9.0)], r_w, w_gry, segs=6)
 
     w = sc.part('wire_tbi_pcm')
-    w.tube([(-5.8, 7.4, -7.2), (-4.2, 7.8, -5.6), (-0.5, 8.3, -3.7), (0.0, 8.5, -0.5)], r_w, m['red'], segs=8)
-    w.tube([(-5.8, 7.5, -7.2), (-4.0, 7.9, -5.6), (0.0, 8.6, -3.65)], r_w, w_ppl, segs=8)
+    w.tube([(-5.8, 7.4, -7.2), (-5.9, 8.45, -5.5), (-3.5, 8.42, -4.5), (-0.8, 8.42, -3.7), (0.0, 8.45, -0.5)], r_w, m['red'], segs=6)
+    w.tube([(-5.8, 7.5, -7.2), (-5.9, 8.50, -5.5), (-3.5, 8.48, -4.5), (0.0, 8.52, -3.65)], r_w, w_ppl, segs=6)
 
-    # 4L60-E Transmission (Fig. 61)
+    # 12. 4L60-E Transmission (Fig. 61)
     w = sc.part('wire_trans_4l60e')
-    w.tube([(7.2, 7.9, -8.5), (-5.8, 7.2, -7.2), (-2.2, 5.6, -6.2), (-1.4, 5.0, -7.5)], r_w, w_pnk, segs=8)
+    w.tube([(7.1, 8.36, -7.48), (-6.0, 8.36, -7.48), (-5.8, 7.3, -7.2), (-5.9, 8.40, -5.5), (-3.5, 8.36, -4.5), (-2.2, 5.6, -5.2), (-1.45, 5.0, -7.5)], r_w, w_pnk, segs=6)
 
-    # ALDL 16-pin DLC (A217)
+    # 13. ALDL 16-pin DLC (A217)
     w = sc.part('wire_aldl_data')
-    w.tube([(7.2, 8.0, -8.6), (5.3, 6.7, -9.2)], r_w, w_org, segs=8)
-    w.tube([(5.3, 6.7, -9.2), (0.0, 7.1, -8.0), (-5.8, 7.3, -7.2)], r_w, w_tan, segs=8)
+    w.tube([(7.1, 8.34, -7.54), (5.3, 8.34, -7.54), (5.3, 6.7, -9.2)], r_w, w_org, segs=6)
+    w.tube([(5.3, 6.7, -9.2), (5.3, 8.34, -7.50), (-6.0, 8.34, -7.50), (-5.8, 7.3, -7.2)], r_w, w_tan, segs=6)
 
-    # Radio & Front/Rear Speaker Audio (Fig. 53 + Kenwood)
+    # 14. Radio & 6-Speaker Audio (Fig. 53 + Kenwood)
     w = sc.part('wire_radio_power')
-    w.tube([(7.2, 8.4, -8.7), (3.5, 8.6, -8.5), (0.0, 8.7, -8.5)], r_w, m['yellow'], segs=8)
+    w.tube([(7.1, 8.46, -7.56), (0.0, 8.46, -7.56), (0.0, 8.7, -8.4)], r_w, m['yellow'], segs=6)
 
     w = sc.part('wire_audio_front')
-    w.tube([(0.0, 8.6, -8.4), (5.5, 7.6, -7.4), (7.6, 6.7, -6.5), (7.7, 6.2, -10.2)], r_w, w_wht, segs=8)
-    w.tube([(0.0, 8.6, -8.4), (-5.5, 7.6, -7.4), (-7.6, 6.7, -6.5), (-7.7, 6.2, -10.2)], r_w, w_gry, segs=8)
-    w.tube([(0.0, 8.8, -8.2), (6.1, 10.3, -7.6)], r_w * 0.85, w_wht, segs=6)
-    w.tube([(0.0, 8.8, -8.2), (-6.1, 10.3, -7.6)], r_w * 0.85, w_gry, segs=6)
+    w.tube([(0.0, 8.65, -8.4), (0.0, 8.40, -7.58), (7.2, 8.40, -7.58), (7.25, 6.7, -7.3), (7.9, 6.7, -6.5), (7.9, 6.2, -10.2)], r_w, w_wht, segs=6)
+    w.tube([(0.0, 8.65, -8.4), (0.0, 8.40, -7.58), (-6.2, 8.40, -7.58), (-7.25, 6.7, -7.3), (-7.9, 6.7, -6.5), (-7.9, 6.2, -10.2)], r_w, w_gry, segs=6)
+    w.tube([(0.0, 8.52, -7.55), (6.1, 8.52, -7.55), (6.1, 10.3, -7.6)], r_w, w_wht, segs=6)
+    w.tube([(0.0, 8.52, -7.55), (-6.1, 8.52, -7.55), (-6.1, 10.3, -7.6)], r_w, w_gry, segs=6)
+    if variant == 'ext':
+        w.tube([(0.0, 8.40, -7.58), (7.2, 8.40, -7.58)] + offset_pts(spine_sill_l[1:], -0.02, 0.02, 0.0) + [(7.15, 8.6, cab_r + 1.4)], r_w, w_grn, segs=6)
+        w.tube([(0.0, 8.40, -7.58), (-6.2, 8.40, -7.58)] + offset_pts(spine_sill_r[1:], 0.02, 0.02, 0.0) + [(-7.15, 8.6, cab_r + 1.4)], r_w, w_ppl, segs=6)
 
-    # Master Ground Bus (G117, G114, G119, G108/G109)
+    # 15. Master Ground Bus (G117, G114, G119, G108/G109)
     w = sc.part('wire_ground_bus')
-    w.tube([(7.0, 7.5, -8.4), (1.3, 9.1, -5.4), (-2.0, 7.3, -3.9)], r_w * 1.1, w_blk, segs=8)
-    w.tube([(-5.8, 7.1, -7.2), (-2.0, 7.3, -3.9)], r_w, w_blk, segs=8)
-    w.tube([(-5.8, 7.1, -7.2), (2.0, 7.3, -3.9)], r_w, w_blk, segs=8)
+    w.tube([(7.1, 8.32, -7.50), (5.8, 8.32, -7.50), (5.8, 8.90, -5.5), (-2.0, 8.90, -5.5), (-2.0, 7.3, -3.9)], r_w * 1.15, w_blk, segs=6)
+    w.tube([(-5.8, 7.2, -7.2), (-5.9, 8.55, -5.5), (-2.0, 8.90, -5.5)], r_w, w_blk, segs=6)
+    w.tube([(2.0, 8.90, -5.5), (2.0, 7.3, -3.9)], r_w, w_blk, segs=6)
     w.tube([(5.5, 7.4, 6.2), (6.1, 8.2, 6.0)], r_w, w_blk, segs=6)
     w.tube([(-5.5, 7.4, 6.2), (-6.1, 8.2, 6.0)], r_w, w_blk, segs=6)
 
-    # Rear Frame Rail Lighting & G402 Harness
+    # 16. Rear Frame Rail Lighting & G402 Harness (orthogonal inside frame + rear crossmember!)
     w = sc.part('wire_rear_frame')
-    w.tube([(5.8, 8.4, -5.5), (4.1, 3.5, -5.5), (4.1, 3.5, rear_z + 3.0), (4.1, 3.7, bed_r + 1.2), (7.9, 7.2, bed_r + 0.2)], r_w, w_brn, segs=8)
-    w.tube([(4.1, 3.7, bed_r + 1.2), (-7.9, 7.2, bed_r + 0.2)], r_w, w_grn, segs=8)
+    w.tube(offset_pts(spine_frame_l, -0.03, -0.02, 0.0) + offset_pts(spine_rear_x[1:], 0.0, 0.02, 0.0), r_w, w_brn, segs=6)
+    w.tube(offset_pts(spine_rear_xr, 0.0, -0.02, 0.0), r_w, w_grn, segs=6)
 
     sc.export_glb(out_path)
 

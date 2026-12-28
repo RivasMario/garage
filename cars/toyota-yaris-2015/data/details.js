@@ -258,6 +258,110 @@ export default {
   },
   wireAtotoAudio: {
     does: 'ATOTO power feed from the dash fuse block plus front (Eclipse doors + Kicker A-pillar tweeters) and rear (Pioneer doors) speaker runs.',
-    find: 'Behind the center dash branching into both A-pillars and all four door jamb boots.',
+    find: 'Behind the center dash branching cleanly inside the dash and floor sill looms into both A-pillars and all four doors.',
+  },
+  absActuator: {
+    does: 'Skid Control ECU and hydraulic ABS/VSC brake actuator modulating brake pressure across all four wheels.',
+    find: 'Passenger-side rear corner of the engine bay near the firewall.',
+  },
+  epsEcu: {
+    does: 'Electric Power Steering computer controlling the column-mounted steering assist motor (50A EPS supply).',
+    find: 'Mounted behind the dashboard above the steering column.',
+  },
+  alternatorYaris: {
+    does: 'Belt-driven 1NZ-FE generator charging the battery through the 120A ALT fusible link.',
+    find: 'Front passenger side of the 1NZ-FE engine block.',
+  },
+  starterYaris: {
+    does: '12 V starter motor and solenoid energized via the 30A ST relay when in Park/Neutral (or clutch depressed).',
+    find: 'Lower front side of the 1NZ-FE engine/transaxle bellhousing.',
+  },
+  coolingFan: {
+    does: 'Electric radiator fan driven via the 30A RDI fuse and fan relay.',
+    find: 'Mounted behind the radiator core.',
+  },
+  wiperMotorYaris: {
+    does: 'Front windshield wiper drive motor tucked beneath the cowl.',
+    find: 'Center firewall cowl directly under the windshield base.',
+  },
+  hvacBlowerYaris: {
+    does: 'Cabin heater and A/C blower fan motor and resistor pack.',
+    find: 'Under the passenger side of the dashboard beneath the cabin air filter.',
+  },
+  srsFrontSensor: {
+    does: 'Front left and right SRS crash-acceleration sensors wired in yellow conduit to the Center SRS Sensor.',
+    find: 'Front radiator core support left and right side members.',
+  },
+  fuelPumpModule: {
+    does: 'In-tank electric fuel pump and fuel-level sender assembly accessible under the rear seat cushion.',
+    find: 'Center floor under the rear bench seat.',
+  },
+  domeLampYaris: {
+    does: 'Overhead cabin dome light fed by the 15A DOME fuse up the driver A-pillar loom.',
+    find: 'Center of the cabin headliner.',
+  },
+  wheelSpeedSensorF: {
+    does: 'Front ABS/VSC wheel speed sensor reading the front hub tone ring.',
+    find: 'Mounted on each front steering knuckle behind the rotor.',
+  },
+  wheelSpeedSensorR: {
+    does: 'Rear ABS/VSC wheel speed sensor integrated at the rear hub bearing behind the drum.',
+    find: 'Inner face of each rear hub carrier on the torsion-beam axle.',
+  },
+  wireLoomEngineRoom: {
+    does: 'Corrugated black engine-room main harness loom hugging the firewall, both inner fenders, and core support with twin rubber firewall grommets.',
+    find: 'Perimeter of the engine compartment.',
+  },
+  wireLoom1nzfe: {
+    does: 'Heat-resistant engine harness loom bundling 1NZ-FE coil, injector, sensor, alternator, and U340E transaxle wiring.',
+    find: 'Top and front of the 1NZ-FE engine and transaxle.',
+  },
+  wireLoomDash: {
+    does: 'Main instrument panel crossbar harness loom bundling dash fuse box, EPS, column, OBD2, HVAC, and audio wiring.',
+    find: 'Horizontally behind the dashboard.',
+  },
+  wireLoomFloorBody: {
+    does: 'Cabin body loom running along both rocker sills, all four door boots, driver A-pillar, under rear seat to fuel pump, and up into the rear liftgate.',
+    find: 'Along both floor sills, A-pillar, and rear quarter to hatch.',
+  },
+  wireStartCharge: {
+    does: 'Heavy battery-to-starter cranking cable and white alternator charging lead to the 120A ALT fusible link.',
+    find: 'Front engine bay inside the engine-room loom.',
+  },
+  wireU340eTrans: {
+    does: 'Transaxle shift solenoid, turbine speed sensor, and Park/Neutral switch leads.',
+    find: 'Inside the 1NZ-FE engine loom over to the U340E case.',
+  },
+  wireObd2Can: {
+    does: 'Twisted CAN bus diagnostic pair and power/ground leads between the ECM, dash junction block, and 16-pin DLC3.',
+    find: 'Through the firewall grommet and dash loom to the under-dash OBD2 port.',
+  },
+  wireAbsVsc: {
+    does: 'Four wheel-speed sensor wire pairs routed from the ABS/VSC actuator to both front knuckles and along both floor sills to the rear hubs.',
+    find: 'Engine firewall, inner fenders, and left/right floor sill looms.',
+  },
+  wireEpsPower: {
+    does: 'High-current 50A EPS supply wires feeding the Electric Power Steering ECU and column assist motor.',
+    find: 'From engine fuse box through the driver firewall grommet to the EPS ECU.',
+  },
+  wireExteriorLamps: {
+    does: 'Front headlamp/turn feeds along the radiator core support and rear taillight/brake/reverse runs inside the left floor sill loom.',
+    find: 'Front core support and left floor sill to rear quarters.',
+  },
+  wireCoolingHvac: {
+    does: '30A RDI radiator fan power along the front core support and 40A HTR cabin blower feed across the dash loom.',
+    find: 'Front core support and passenger under-dash.',
+  },
+  wireWipersYaris: {
+    does: 'Front cowl wiper motor wiring and rear liftgate wiper harness routed through the left sill and hatch hinge boot.',
+    find: 'Cowl firewall and left floor sill up into the rear liftgate.',
+  },
+  wireFuelPumpYaris: {
+    does: 'Fuel pump power and level sender wires running down the driver floor sill and across under the rear seat cushion.',
+    find: 'Left floor sill to center rear floor pan.',
+  },
+  wireDoorsDome: {
+    does: 'Overhead dome light run up the driver A-pillar and power lock/window feeds through all four door jamb boots.',
+    find: 'Driver A-pillar headliner rail and all four door jambs.',
   },
 };

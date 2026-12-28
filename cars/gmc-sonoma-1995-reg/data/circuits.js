@@ -235,4 +235,87 @@ export default {
       },
     ],
   },
+
+  headlightsDrl: {
+    name: 'Headlights low/high beam & DRL (Figs. 35–37)',
+    system: 'Lights',
+    look: [0.7, 0.9, 0.8],
+    does: 'Headlamp switch and column dimmer feed TAN (low beam) and LT GRN (high beam) through C100 along the left inner fender and across the upper radiator core support to both headlamps and grounds G108/G109.',
+    legs: [
+      {
+        name: 'Headlamp switch & DRL -> C100 -> Left & right headlamps -> G108/G109',
+        path: ['fuse_block', 'headlamp_switch', 'drl_module', 'conn_c100', 'wire_headlights', 'headlight', 'wire_ground_bus', 'ground_g108', 'ground_g109'],
+      },
+    ],
+  },
+
+  exteriorTailStop: {
+    name: 'Park, tail, stop & backup lamps (Fig. 30)',
+    system: 'Lights',
+    look: [0.8, 0.7, -0.9],
+    does: 'Rear lighting feeds drop out of firewall connector C100 into the corrugated loom inside the left boxed frame rail, branching across the rear crossmember to both taillights and ground G402.',
+    legs: [
+      {
+        name: 'Headlamp switch -> C100 -> Left frame rail -> Taillights -> G402',
+        path: ['headlamp_switch', 'conn_c100', 'wire_rear_frame', 'taillight', 'ground_g402'],
+      },
+    ],
+  },
+
+  hvacBlowerAc: {
+    name: 'HVAC blower motor, resistor & A/C clutch (Figs. 5 & 7)',
+    system: 'HVAC',
+    look: [-0.8, 0.9, 0.6],
+    does: 'Dash blower switch routes power through the passenger firewall grommet to the cowl resistor pack, blower motor, and A/C compressor clutch.',
+    legs: [
+      {
+        name: 'Fuse block -> Dash trunk -> Right firewall -> Blower & resistor',
+        path: ['fuse_block', 'wire_hvac_blower', 'hvac_blower', 'wire_ground_bus', 'ground_g117'],
+      },
+    ],
+  },
+
+  abs4wal: {
+    name: '4WAL ABS BPMV & wheel speed sensors (Fig. 11)',
+    system: 'Brakes & safety',
+    look: [0.8, 0.85, 0.7],
+    does: 'The 4-wheel ABS Brake Pressure Modulator Valve on the left inner fender reads both front magnetic wheel speed sensors (inspect left front lead carefully after Queenie front-left impact!) and feeds the cluster BRAKE lamp on pin H.',
+    legs: [
+      {
+        name: 'ABS BPMV -> Left & right front wheel speed sensors',
+        path: ['abs_bpmv', 'wire_abs_sensors', 'abs_wheel_sensor'],
+      },
+      {
+        name: 'ABS BPMV pin H -> Diode module -> Cluster BRAKE lamp',
+        branch: true,
+        path: ['abs_bpmv', 'wire_brake_warn', 'diode_module', 'instrument_cluster'],
+      },
+    ],
+  },
+
+  sirAirbag: {
+    name: 'SIR driver airbag & DERM yellow conduit (Fig. 56)',
+    system: 'Brakes & safety',
+    look: [0.8, 0.8, -0.8],
+    does: 'Fuse 22 (AIR BAG 10 A) powers the floor-mounted SIR DERM, which connects through dedicated yellow safety conduit and the yellow CPA plug at the base of the steering column to the driver airbag coil. Pull Fuse 22 and wait 10 min before unplugging.',
+    legs: [
+      {
+        name: 'SIR DERM -> Yellow conduit -> Column CPA -> Driver airbag',
+        path: ['fuse_block', 'sir_derm', 'wire_sir_airbag', 'airbag_cpa_connector', 'steering_column', 'steering_wheel'],
+      },
+    ],
+  },
+
+  clusterIllum: {
+    name: 'Instrument cluster & dash illumination (Figs. 40 & 42)',
+    system: 'Interior',
+    look: [0.6, 0.85, -1.0],
+    does: 'Fuse 4 (GAUGES 20 A) feeds cluster gauges and warning lamps while the headlamp dimmer outputs dimmed gray illumination to the cluster and center dash.',
+    legs: [
+      {
+        name: 'Headlamp dimmer & Fuse 4 -> Cluster & center dash -> G117',
+        path: ['fuse_block', 'headlamp_switch', 'wire_cluster_illum', 'instrument_cluster', 'radio_unit', 'wire_ground_bus', 'ground_g117'],
+      },
+    ],
+  },
 };

@@ -394,11 +394,27 @@ def build_body(out_path):
 
 
 def build_wiring(out_path):
-    """3D routed 2015 Toyota Yaris electrical harnesses (SRS airbag, ECU/OBD2, ATOTO 6-speaker audio, power)."""
+    """Build realistic bundled 3D Toyota Yaris harnesses, black split-loom trunks, modules & sensors.
+
+    Loom jacket nodes include `_loom_` so garage's viewer auto-fades the black corrugated tape
+    in Wiring mode, exposing slim parallel-routed color-coded wires inside every corridor.
+    """
     sc = GlbScene()
     m = _mats(sc)
-    rw = 0.07
+    rz = -WB  # -25.1
 
+    m_loom = sc.mat('y_loom', (0.08, 0.085, 0.095, 1.0), metal=0.05, rough=0.82)
+    m_clip = sc.mat('y_clip', (0.18, 0.19, 0.21, 1.0), metal=0.0, rough=0.65)
+    w_pnk = sc.mat('y_pnk', (0.92, 0.48, 0.64, 1.0), metal=0.0, rough=0.45)
+    w_ppl = sc.mat('y_ppl', (0.48, 0.24, 0.68, 1.0), metal=0.0, rough=0.45)
+    w_brn = sc.mat('y_brn', (0.46, 0.28, 0.14, 1.0), metal=0.0, rough=0.45)
+    w_gry = sc.mat('y_gry', (0.58, 0.60, 0.63, 1.0), metal=0.0, rough=0.45)
+    w_blk = sc.mat('y_blk', (0.12, 0.12, 0.13, 1.0), metal=0.0, rough=0.55)
+
+    def off(pts, dx=0.0, dy=0.0, dz=0.0):
+        return [(x + dx, y + dy, z + dz) for (x, y, z) in pts]
+
+    # ---- Modules, fuse blocks, actuators & sensors (per Yaris EWD Section G) ----
     eng_fb = sc.part('engine_fuse_box')
     eng_fb.bevel_box(4.8, 6.5, -1.5, 6.4, 7.9, 0.8, 0.08, m['trim'])
 
@@ -408,32 +424,177 @@ def build_wiring(out_path):
     ecu = sc.part('ecm_module')
     ecu.bevel_box(-6.3, 6.6, -2.5, -4.9, 8.2, -0.8, 0.08, m['alum'])
 
+    abs_act = sc.part('abs_actuator')
+    abs_act.bevel_box(-5.6, 6.4, -3.9, -4.2, 7.8, -2.7, 0.08, m['alum'])
+    abs_act.cyl((-4.9, 7.8, -3.3), (-4.9, 8.15, -3.3), 0.30, 0.30, m['trim'], segs=12)
+
+    eps_ecu = sc.part('eps_ecu')
+    eps_ecu.bevel_box(2.5, 7.2, -7.4, 4.3, 8.0, -6.3, 0.06, m['alum'])
+
+    alt = sc.part('alternator_yaris')
+    alt.cyl((-3.5, 5.4, 1.4), (-3.5, 5.4, 2.3), 0.55, 0.55, m['alum'], segs=16)
+
+    starter = sc.part('starter_yaris')
+    starter.cyl((0.2, 4.4, 1.3), (1.3, 4.4, 1.3), 0.38, 0.38, m['iron'], segs=14)
+
+    fan = sc.part('cooling_fan')
+    fan.cyl((0.0, 5.4, 4.0), (0.0, 5.4, 4.45), 1.35, 1.35, m['trim'], segs=20)
+
+    wiper_m = sc.part('wiper_motor_yaris')
+    wiper_m.bevel_box(-1.6, 8.6, -4.2, 0.2, 9.3, -3.5, 0.08, m['trim'])
+
+    hvac_b = sc.part('hvac_blower_yaris')
+    hvac_b.cyl((-4.6, 5.8, -6.2), (-4.6, 6.8, -6.2), 0.72, 0.72, m['trim'], segs=16)
+
     srs_ecu = sc.part('srs_center_sensor')
     srs_ecu.bevel_box(-0.9, 2.8, -10.8, 0.9, 3.6, -9.2, 0.08, m['yellow'])
+
+    srs_fr = sc.part('srs_front_sensor')
+    srs_fr.bevel_box(5.0, 6.2, 4.8, 5.6, 6.7, 5.3, 0.04, m['yellow'])
+    sc.mirror(srs_fr)
 
     obd2 = sc.part('obd2_dlc')
     obd2.bevel_box(4.6, 5.8, -8.8, 5.4, 6.2, -8.3, 0.05, m['white'])
 
-    # Yellow SRS Airbag harness (center sensor -> spiral cable -> driver airbag)
-    w = sc.part('wire_srs_airbag')
-    w.tube([(0.0, 3.3, -10.0), (1.8, 5.8, -8.6), (3.5, 8.4, -9.9), (3.5, 8.8, -10.6)], rw, m['yellow'], segs=8)
+    fpump = sc.part('fuel_pump_module')
+    fpump.cyl((0.0, 2.5, -21.2), (0.0, 3.1, -21.2), 0.65, 0.65, m['white'], segs=14)
 
-    # Main battery power -> engine fuse box -> dash fuse box
+    dome_y = sc.part('dome_lamp_yaris')
+    dome_y.bevel_box(-0.8, 14.35, -16.8, 0.8, 14.65, -15.6, 0.08, m['white'])
+
+    wss_f = sc.part('wheel_speed_sensor_f')
+    wss_f.cyl((5.85, 3.4, -0.35), (6.05, 3.4, -0.35), 0.09, 0.09, m['trim'], segs=8)
+    sc.mirror(wss_f)
+
+    wss_r = sc.part('wheel_speed_sensor_r')
+    wss_r.cyl((5.95, 3.3, rz + 0.35), (6.15, 3.3, rz + 0.35), 0.09, 0.09, m['trim'], segs=8)
+    sc.mirror(wss_r)
+
+    # ---- Orthogonal hatchback chassis loom corridors ----
+    sp_fw = [(6.2, 7.6, -3.7), (0.0, 7.7, -3.7), (-5.8, 7.6, -3.7)]
+    sp_fend_l = [(6.2, 7.6, -3.7), (6.2, 7.4, 0.2), (6.2, 7.2, 5.0)]
+    sp_fend_r = [(-5.8, 7.6, -3.7), (-5.8, 7.4, -1.6), (-5.8, 7.2, 5.0)]
+    sp_core = [(6.2, 7.2, 5.0), (0.0, 7.2, 5.0), (-5.8, 7.2, 5.0)]
+    sp_dash = [(6.4, 7.6, -6.9), (3.5, 7.6, -6.9), (0.0, 7.6, -6.9), (-4.6, 7.6, -6.9), (-6.3, 7.6, -6.9)]
+    sp_sill_l = [(6.4, 7.4, -6.9), (6.95, 2.9, -6.9), (6.95, 2.9, -14.5), (6.95, 2.9, -22.5), (6.95, 7.8, REAR + 1.5)]
+    sp_sill_r = [(-6.3, 7.4, -6.9), (-6.95, 2.9, -6.9), (-6.95, 2.9, -14.5), (-6.95, 2.9, -22.5), (-6.95, 7.8, REAR + 1.5)]
+    sp_apillar = [(6.4, 7.7, -6.9), (6.85, 10.6, -7.6), (6.25, 14.3, -10.8), (6.25, 14.4, -16.2), (0.0, 14.45, -16.2)]
+
+    # ---- Black corrugated automotive split-loom trunks (`_loom_` auto-fades in Wiring mode!) ----
+    lf = sc.part('wire_loom_engine_room')
+    lf.tube(sp_fw, 0.10, m_loom, segs=10)
+    lf.tube(sp_fend_l, 0.095, m_loom, segs=10)
+    lf.tube(sp_fend_r, 0.095, m_loom, segs=10)
+    lf.tube(sp_core, 0.085, m_loom, segs=10)
+    lf.cyl((6.2, 7.4, -4.15), (6.2, 7.4, -3.7), 0.26, 0.24, m['tire'], segs=12)   # LH firewall grommet
+    lf.cyl((-5.8, 7.4, -4.15), (-5.8, 7.4, -3.7), 0.24, 0.22, m['tire'], segs=12)  # RH firewall grommet
+    for cx in (-4.0, -1.5, 1.5, 4.0):
+        lf.cyl((cx, 7.65, -3.75), (cx, 7.65, -3.65), 0.13, 0.13, m_clip, segs=8)
+
+    leng = sc.part('wire_loom_1nzfe')
+    leng.tube([(-5.6, 7.4, -1.6), (-3.6, 7.9, -0.3), (0.2, 7.9, -0.3)], 0.085, m_loom, segs=8)
+    leng.tube([(-3.6, 7.9, -0.3), (-3.5, 5.6, 1.4)], 0.07, m_loom, segs=8)
+    leng.tube([(0.2, 7.9, -0.3), (1.8, 6.2, 0.2), (2.2, 5.2, -0.3)], 0.08, m_loom, segs=8)
+
+    ldash = sc.part('wire_loom_dash')
+    ldash.tube(sp_dash, 0.115, m_loom, segs=10)
+    ldash.tube([(3.5, 7.6, -6.9), (3.5, 8.5, -9.8)], 0.075, m_loom, segs=8)
+    ldash.tube([(0.0, 7.6, -6.9), (0.0, 8.1, -8.3)], 0.085, m_loom, segs=8)
+    for cx in (-4.8, -2.0, 1.2, 4.5):
+        ldash.cyl((cx, 7.6, -6.95), (cx, 7.6, -6.85), 0.14, 0.14, m_clip, segs=8)
+
+    lbody = sc.part('wire_loom_floor_body')
+    lbody.tube(sp_sill_l, 0.09, m_loom, segs=10)
+    lbody.tube(sp_sill_r, 0.085, m_loom, segs=10)
+    lbody.tube(sp_apillar, 0.065, m_loom, segs=8)
+    lbody.tube([(6.95, 2.9, -21.2), (0.0, 2.8, -21.2)], 0.065, m_loom, segs=8)
+    lbody.tube([(6.95, 7.8, REAR + 1.5), (6.2, 13.8, -28.6), (0.0, 13.8, -28.6), (0.0, 8.5, REAR + 1.0)], 0.065, m_loom, segs=8)
+    # 4 door jamb rubber looms
+    for sx in (1, -1):
+        lbody.tube([(sx * 6.95, 4.8, -6.9), (sx * 7.55, 4.8, -7.2), (sx * 7.55, 4.8, -11.5)], 0.065, m_loom, segs=8)
+        lbody.tube([(sx * 6.95, 4.9, -14.5), (sx * 7.55, 4.9, -14.8), (sx * 7.55, 4.9, -19.0)], 0.06, m_loom, segs=8)
+
+    # ---- Slim parallel-routed factory wire circuits INSIDE the looms (r = 0.025!) ----
+    rw = 0.025
+
+    # 1. Main battery power & Fusible Link Block (120A ALT, 60A MAIN, 50A EPS, 50A ABS)
     w = sc.part('wire_main_power')
-    w.tube([(4.4, 7.7, 2.2), (5.5, 7.4, 0.6), (6.0, 7.2, -4.0), (6.3, 7.2, -7.0)], rw * 1.3, m['red'], segs=8)
+    w.tube([(4.4, 7.7, 2.2), (5.5, 7.4, 0.6), (6.2, 7.45, -1.0), (6.2, 7.45, -3.7), (6.35, 7.55, -6.9)], 0.040, m['red'], segs=8)
 
-    # 1NZ-FE Ignition coil & ECM harness
+    # 2. Starting & Charging (Alternator 120A ALT + Starter 30A ST)
+    w = sc.part('wire_start_charge')
+    w.tube([(4.4, 7.7, 2.2), (3.4, 6.4, 2.0), (0.9, 4.5, 1.3)], 0.044, w_blk, segs=8)
+    w.tube([(5.5, 7.3, 0.2), (6.15, 7.22, 5.0), (-3.5, 7.22, 5.0), (-3.5, 5.5, 1.8)], 0.036, m['white'], segs=6)
+
+    # 3. 1NZ-FE Ignition Coils, Injectors & ECM Harness
     w = sc.part('wire_1nzfe_ecm')
-    w.tube([(-5.5, 7.4, -1.6), (-3.0, 8.1, 0.0), (0.0, 8.1, 0.0)], rw, m['green'], segs=8)
-    w.tube([(-5.5, 7.3, -1.6), (0.0, 7.2, -4.5), (5.0, 6.0, -8.5)], rw, m['orange'], segs=8)
+    w.tube([(-5.6, 7.4, -1.6), (-3.6, 7.92, -0.3), (-3.0, 8.1, 0.0), (0.0, 8.1, 0.0)], rw, m['green'], segs=6)
+    w.tube([(-5.6, 7.35, -1.6), (-3.6, 7.85, -0.3), (-3.0, 7.3, 1.4), (0.0, 7.3, 1.4)], rw, m['orange'], segs=6)
 
-    # ATOTO 6-speaker audio harness (front doors Eclipse, A-pillar Kicker tweeters, rear doors Pioneer)
+    # 4. U340E Automatic Transaxle Solenoid & P/N Switch Harness
+    w = sc.part('wire_u340e_trans')
+    w.tube([(-5.6, 7.3, -1.6), (-3.6, 7.82, -0.3), (0.2, 7.82, -0.3), (1.8, 6.2, 0.2), (2.2, 5.2, -0.3)], rw, w_ppl, segs=6)
+
+    # 5. OBD2 DLC3 & CAN Bus Twisted Pair
+    w = sc.part('wire_obd2_can')
+    w.tube([(-5.6, 7.45, -1.6), (-5.8, 7.62, -3.7), (6.2, 7.62, -3.7), (6.3, 7.62, -6.9), (5.0, 7.62, -6.9), (5.0, 6.0, -8.5)], rw, m['blue'], segs=6)
+
+    # 6. Yellow SRS Airbags (Center Sensor -> Front Impact Sensors, Spiral Cable/Driver, Seat Side Airbags)
+    w = sc.part('wire_srs_airbag')
+    w.tube([(0.0, 3.3, -10.0), (0.0, 3.3, -7.2), (3.5, 7.55, -6.9), (3.5, 8.6, -9.9), (3.5, 8.8, -10.6)], 0.036, m['yellow'], segs=8)
+    w.tube([(0.0, 3.3, -10.0), (3.3, 4.4, -12.5)], rw, m['yellow'], segs=6)
+    w.tube([(0.0, 3.3, -10.0), (-3.3, 4.4, -12.5)], rw, m['yellow'], segs=6)
+    w.tube([(0.0, 3.3, -7.2), (6.15, 7.55, -6.9), (6.15, 7.35, -3.7), (6.15, 7.15, 5.0), (5.3, 6.5, 5.0)], rw, m['yellow'], segs=6)
+    w.tube([(5.3, 7.15, 5.0), (-5.3, 7.15, 5.0), (-5.3, 6.5, 5.0)], rw, m['yellow'], segs=6)
+
+    # 7. ABS / VSC Skid Control & All 4 Wheel Speed Sensors
+    w = sc.part('wire_abs_vsc')
+    w.tube([(-4.9, 7.4, -3.3), (-5.75, 7.35, -0.35), (-5.95, 3.4, -0.35)], rw, w_brn, segs=6)
+    w.tube([(-4.9, 7.45, -3.3), (6.15, 7.55, -3.7), (6.15, 7.35, -0.35), (5.95, 3.4, -0.35)], rw, w_pnk, segs=6)
+    w.tube([(-4.9, 7.42, -3.3), (6.2, 7.52, -3.7)] + off(sp_sill_l[:-1], 0.03, 0.02, 0.0) + [(6.05, 3.3, rz + 0.35)], rw, m['green'], segs=6)
+    w.tube([(-4.9, 7.38, -3.3), (-5.8, 7.52, -3.7)] + off(sp_sill_r[:-1], -0.03, 0.02, 0.0) + [(-6.05, 3.3, rz + 0.35)], rw, w_gry, segs=6)
+
+    # 8. Electric Power Steering (50A EPS -> EPS ECU -> Column Motor)
+    w = sc.part('wire_eps_power')
+    w.tube([(5.5, 7.35, -0.8), (6.22, 7.52, -3.7), (6.35, 7.52, -6.9), (3.5, 7.58, -6.9)], 0.038, m['blue'], segs=6)
+
+    # 9. Headlights, Turn Signals & Rear Tail/Stop Lamps
+    w = sc.part('wire_exterior_lamps')
+    w.tube([(6.3, 7.64, -6.9), (6.22, 7.45, -3.7), (6.22, 7.22, 5.0), (6.2, 7.0, 6.2)], rw, m['red'], segs=6)
+    w.tube([(6.22, 7.24, 5.0), (-6.2, 7.24, 5.0), (-6.2, 7.0, 6.2)], rw, m['orange'], segs=6)
+    w.tube(off(sp_sill_l, -0.02, 0.02, 0.0) + [(7.4, 8.6, REAR + 1.4)], rw, w_brn, segs=6)
+    w.tube([(6.95, 7.8, REAR + 1.5), (-6.95, 7.8, REAR + 1.5), (-7.4, 8.6, REAR + 1.4)], rw, m['green'], segs=6)
+
+    # 10. Cooling Fan & HVAC Blower (30A RDI / 40A HTR)
+    w = sc.part('wire_cooling_hvac')
+    w.tube([(5.6, 7.3, 0.2), (6.18, 7.18, 5.0), (0.0, 7.18, 5.0), (0.0, 5.4, 4.2)], rw, m['green'], segs=6)
+    w.tube([(6.35, 7.58, -6.9), (-4.6, 7.58, -6.9), (-4.6, 6.4, -6.2)], rw, m['orange'], segs=6)
+
+    # 11. Front & Rear Hatch Wipers
+    w = sc.part('wire_wipers_yaris')
+    w.tube([(6.35, 7.66, -6.9), (3.5, 7.66, -6.9), (6.15, 7.66, -3.7), (-0.7, 7.72, -3.7), (-0.7, 8.9, -3.8)], rw, m['blue'], segs=6)
+    w.tube(off(sp_sill_l, 0.02, -0.02, 0.0) + [(6.2, 13.8, -28.6), (0.0, 13.8, -28.6), (0.0, 8.5, REAR + 1.0)], rw, w_pnk, segs=6)
+
+    # 12. Fuel Pump & Sender (Under Rear Seat)
+    w = sc.part('wire_fuel_pump_yaris')
+    w.tube([(6.35, 7.48, -6.9), (6.92, 2.92, -6.9), (6.92, 2.92, -21.2), (0.0, 2.85, -21.2)], rw, w_ppl, segs=6)
+
+    # 13. Power Doors, Locks & Overhead Dome Lamp (15A DOME)
+    w = sc.part('wire_doors_dome')
+    w.tube(off(sp_apillar, 0.0, 0.02, 0.0), rw, m['white'], segs=6)
+    for sx in (1, -1):
+        w.tube([(sx * 6.95, 4.82, -6.9), (sx * 7.55, 4.82, -7.2), (sx * 7.55, 4.82, -11.5)], rw, m['red'], segs=6)
+        w.tube([(sx * 6.95, 4.92, -14.5), (sx * 7.55, 4.92, -14.8), (sx * 7.55, 4.92, -19.0)], rw, m['red'], segs=6)
+
+    # 14. ATOTO Android Head Unit & 6-Speaker Audio (Eclipse doors, Kicker A-pillars, Pioneer rear doors)
     w = sc.part('wire_atoto_audio')
-    w.tube([(6.3, 7.1, -7.2), (0.0, 8.1, -8.2)], rw, m['red'], segs=8)
-    w.tube([(0.0, 8.1, -8.2), (6.9, 10.5, -7.6)], rw * 0.8, m['blue'], segs=6)
-    w.tube([(0.0, 8.1, -8.2), (-6.9, 10.5, -7.6)], rw * 0.8, m['blue'], segs=6)
-    w.tube([(0.0, 8.0, -8.2), (7.2, 4.8, -9.2), (7.2, 4.9, -18.5)], rw * 0.85, m['white'], segs=6)
-    w.tube([(0.0, 8.0, -8.2), (-7.2, 4.8, -9.2), (-7.2, 4.9, -18.5)], rw * 0.85, m['white'], segs=6)
+    w.tube([(6.35, 7.54, -6.9), (0.0, 7.54, -6.9), (0.0, 8.1, -8.3)], rw, m['red'], segs=6)
+    w.tube([(0.0, 7.64, -6.9), (6.4, 7.64, -6.9), (6.85, 10.6, -7.6)], rw, m['blue'], segs=6)
+    w.tube([(0.0, 7.64, -6.9), (-6.3, 7.64, -6.9), (-6.85, 10.6, -7.6)], rw, m['blue'], segs=6)
+    w.tube([(0.0, 7.50, -6.9), (6.95, 7.45, -6.9), (6.95, 4.8, -6.9), (7.3, 4.8, -9.2)], rw, m['white'], segs=6)
+    w.tube([(0.0, 7.50, -6.9), (-6.95, 7.45, -6.9), (-6.95, 4.8, -6.9), (-7.3, 4.8, -9.2)], rw, m['white'], segs=6)
+    w.tube([(6.95, 2.94, -6.9), (6.95, 2.94, -14.5), (7.3, 4.9, -18.5)], rw, w_gry, segs=6)
+    w.tube([(-6.95, 2.94, -6.9), (-6.95, 2.94, -14.5), (-7.3, 4.9, -18.5)], rw, w_gry, segs=6)
 
     sc.export_glb(out_path)
 
