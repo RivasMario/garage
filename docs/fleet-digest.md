@@ -1,0 +1,392 @@
+# Garage Fleet Sync Digest
+
+Auto-generated on 2026-12-28 from live validated 3D repair-guide data in `cars/`.
+Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home paths, zero copyrighted manual files).
+
+## Vehicles
+
+1. **1995 GMC Sonoma SLS Ext Cab (Kinger)** (`gmc-sonoma-1995-ext`)
+2. **1995 GMC Sonoma SL Reg Cab (Queenie)** (`gmc-sonoma-1995-reg`)
+3. **2015 Toyota Yaris L 5-Door** (`toyota-yaris-2015`)
+
+---
+
+## 1995 GMC Sonoma SLS Ext Cab (Kinger) (`gmc-sonoma-1995-ext`)
+
+- **Parts modeled:** 156
+- **Jobs / diagnostic trees:** 18 (4 interactive fault-finders)
+- **Routed 3D wiring circuits:** 19
+
+### Jobs & Diagnostics
+
+**Kinger priority repairs**
+- 1. Brake warning light and parking brake check
+- 2. Rear window & right cab seam water leak
+- 3. Pull rear cab trim around stuck belt bolt & swap rusty screws
+- 4. Steering column & multifunction switch (1995–97 tilt)
+- 5. Kenwood DPX502BT 6-speaker wiring (Metra 70-1858)
+
+**Electrical fault-finders**
+- Wet-cab electrical triage (C200, C208, PCM, door boots & G117)
+- Horn not working (diagnosis) *(interactive fault-finder)*
+- Turn signals not working (diagnosis) *(interactive fault-finder)*
+- Windshield wipers not working (diagnosis) *(interactive fault-finder)*
+- Dome & interior lights out (diagnosis) *(interactive fault-finder)*
+- Read OBD1 trouble codes (ALDL / A217)
+- Battery test and replacement (side-terminal)
+
+**Fluids, tune-up & suspension**
+- Engine oil and filter (4.3L V6)
+- 4L60-E transmission fluid and filter
+- Tune-up: spark plugs, distributor and air filter
+- Front shock absorbers (2WD) *(left/right)*
+- Rear squat check, rear shocks & sway bar prep
+- A/C compressor pull, line cap & 1994–95 bracket swap
+
+### Verified Specs, Torques & Rules
+
+- **Composite headlamp and park lamp:** Low beam: 9006 *(verify on vehicle)* | High beam: 9005 *(verify on vehicle)* | Park / turn: 3157NA
+- **Rear cab corner seam (under back glass):** Sealer: Paintable automotive urethane seam sealer (never silicone)
+- **Tail / stop / backup lamp:** Tail / stop / backup: 3057
+- **Boxed ladder frame rails:** Wheelbase: 122.9 in (312 cm)
+- **Front wheel and tire:** Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m) | Standard tire: P205/75R15 *(verify on vehicle)*
+- **Rear wheel and tire:** Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
+- **Front disc brake caliper:** Guide pin torque (single-piston): 37 ft-lb (50 N·m) | Banjo bolt: 32 ft-lb (43 N·m)
+- **Rear axle (GM 7.5 / 7.625 10-bolt):** Lubricant: 80W-90 GL-5, ~2.0 qt
+- **Front lower control arm (2WD):** Front pivot bolt: 85 ft-lb (115 N·m) | Rear pivot bolt: 72 ft-lb (98 N·m) | Lower ball joint nut: 79 ft-lb (107 N·m)
+- **Front upper control arm (2WD):** Frame nuts: 65 ft-lb (88 N·m) | Shaft nuts: 85 ft-lb (115 N·m) | Upper ball joint nut: 61 ft-lb (83 N·m)
+- **Front shock absorber:** Upper stem nut: 132 in-lb (14.9 N·m) | Lower bolts: 20 ft-lb (27 N·m)
+- **Front stabilizer bar:** Frame clamp bolts: 26 ft-lb (35 N·m)
+- **Front stabilizer end link:** Link nut: 150 in-lb (17.0 N·m)
+- **Steering gear box:** Frame bolts: 55 ft-lb (75 N·m) | Intermediate shaft pinch bolt: 26 ft-lb (35 N·m)
+- **Pitman arm:** Gear shaft nut: 185 ft-lb (251 N·m) | Relay rod nut: 35 ft-lb (47 N·m)
+- **Steering tie rod and relay rod:** Knuckle nut: 39 ft-lb (53 N·m) *(verify on vehicle)* | Relay rod nut: 35 ft-lb (47 N·m)
+- **Fuel tank:** Capacity: 20 gal (76 L)
+- **4.3L V6 engine block (VIN Z):** Firing order: 1-6-5-4-3-2 | Oil capacity: 4.5 qt with filter
+- **Valve cover:** Bolt torque: 90 in-lb (10.2 N·m)
+- **Engine oil pan:** Pan bolts: 100 in-lb (11.3 N·m) | Pan nuts: 204 in-lb (23.0 N·m)
+- **Engine oil drain plug:** Torque: 15–20 ft-lb (20–27 N·m)
+- **Engine oil filter:** Install: 3/4 turn after gasket contacts base
+- **Ignition distributor:** Note: 1995 transition year: check vertical vs horizontal cap before buying *(verify on vehicle)*
+- **Spark plugs (set of 6):** Torque: 11 ft-lb (15 N·m) | Gap: 0.035–0.045 in (verify underhood VECI label) *(verify on vehicle)*
+- **A/C compressor & clutch (rusted / missing bracket):** Donor bracket: 1994–1995 4.3L VIN Z S10/Sonoma ONLY (grab bracket + all bolts + rear brace; never 1996+ Vortec) | Rebuild rule: Do not reuse rusty/open compressor — buy new/reman compressor + accumulator + orifice tube + green R-134a O-rings
+- **A/C accumulator / receiver-drier & lines:** Rule: Replace new whenever A/C system has been open to air; cap open lines tightly in the meantime
+- **A/C condenser core (in front of radiator):** Refrigerant: R-134a (1995 factory)
+- **Radiator and hoses:** Coolant capacity: 12.1 qt (50/50 green ethylene glycol)
+- **Radiator pressure cap:** Pressure rating: 15 psi
+- **4L60-E 4-speed automatic transmission:** Fluid: Dexron III (or GM Dexron VI) | Pan service fill: 3.5–5 qt (start at 3.5 qt, check hot in Park)
+- **4L60-E transmission pan bolts:** Quantity: 16 *(verify on vehicle)* | Torque: 8–10 ft-lb (11–14 N·m)
+- **Brake master cylinder:** Fluid: DOT 3
+- **12 V side-terminal battery:** Group: GM side-terminal (Group 75) *(verify on vehicle)* | Good resting voltage: 12.4 V or more
+- **Steering column (1995–97 tilt, column shift):** Airbag coil (1995–97): GM 26034560 *(verify on vehicle)* | Support bracket nuts: 22 ft-lb (30 N·m) | Steering wheel nut: 30 ft-lb (41 N·m) | Multifunction switch screws: 53 in-lb (6.0 N·m)
+- **Yellow airbag CPA connector (base of column):** Rule: Pull airbag fuse, wait 10 min, unplug before column work
+- **Lower steering shaft pinch joint:** Pinch bolt torque: 26 ft-lb (35 N·m)
+- **Turn signal / wiper / cruise multifunction switch:** Connector: C206 (48-pin): A2 turn PPL, A11 horn BLK
+- **Interior fuse block (left side of dash, 1995 S-series):** Fuse 1 / 2 / 3: STOP-HAZ 20 A / HORN-DIM 20 A / T/L-CTSY 20 A | Fuse 4 / 5 / 7: GAUGES 20 A / ENG1 20 A / PWR AUX 25 A (DLC) | Fuse 9 / 10: ECM BATT 15 A (fuel pump) / ECM IGN 10 A (TBI) | Fuse 11 / 13 / 16 / 17: RADIO 20 A / RDO-BATT 15 A / TURN-B/U 15 A / WIPER 25 A | Fuse 18 / 22 / 23 / 24: BRAKE 15 A / AIR BAG 10 A / TRANS 10 A / PRNDL 10 A
+- **Relay center (behind glove box):** Horn relay: GM 12077866 / ACDelco D1780C
+- **Convenience center (behind center dash):** Turn flasher: Pin E (PNK in) -> Pin D (PPL out)
+- **Diagnostic Link Connector (ALDL 16-pin):** Data stream: GM A217 (8192 baud) | Pin 5 / 6 / 9 / 16: GND / Diag enable / Serial data / +12 V (do not connect)
+- **Audio head unit (Kenwood DPX502BT):** Speaker rating: 4–8 ohms (4 channels, 10 A harness fuse) | Adapter harness: Metra 70-1858 (never cut truck plug)
+- **Dash corner speaker (capped, parallel with door):** Inline capacitor: 2.2–10 uF non-polarized (NP/BP) on + lead *(verify on vehicle)*
+- **Front door speaker:** Impedance: 3–4 ohms (check with meter)
+- **Upper seat belt B-pillar anchor bolt:** Bit size: GM T47 impact Torx (verify T47 vs T50) *(verify on vehicle)* | Threadlocker: Factory high-strength threadlocker; heat head before impact
+- **Illuminated sun visor (vanity mirror):** Pin A / Pin B (Fig. 41): ORG (Fuse 2 +12 V) / BLK (ground -> G112)
+- **Inside rearview mirror (map lamps & auto-dim):** Pins C / D (Fig. 41): ORG (Fuse 2 +12 V) / YEL (Fuse 11 ACC/RUN) | Pins A / B (Fig. 41): WHT (courtesy ground trigger) / BLK (shared visor ground)
+- **Extended cab rear pillar speaker:** Impedance: 3–4 ohms
+- **Powertrain Control Module (PCM):** Location: Behind right side of dash (4.3L VIN Z A/T)
+- **Brake warning Diode Module:** Location: On harness above left dash fuse block (Fig. 39)
+- **Daytime Running Lamps (DRL) Module:** Location: Above left dash fuse block
+- **Fuel pump relay:** Location: Behind glove box (Fuse 9 ECM BATT ORG feed -> GRY pump out)
+- **Starter motor and solenoid:** Location: Lower right side of 4.3L V6 engine
+- **4WAL ABS Brake Pressure Modulator Valve:** Location: Left inner fender near master cylinder; pin H feeds BRAKE lamp
+- **HVAC blower motor and firewall resistor pack:** Location: Right engine-bay firewall cowl
+- **Headlamp and panel dimmer switch:** Location: Left dash bezel above fuse block
+- **SIR Airbag DERM (Diagnostic & Energy Reserve Module):** Location: Center floor tunnel under console/seat (Fig. 56)
+- **Overhead cab dome lamp:** Bulb: 212-2
+- **Firewall bulkhead connector C100 / C104:** Pins: 15-pin black, left engine bay above wheelhouse
+- **Right dash harness connector C200:** Pins: 56-pin black, right side of dash (inspect for cab leak corrosion)
+- **Steering column connector C206:** Pins: 48-pin black at column (A2 turn PPL, A11 horn BLK)
+- **Left A-pillar dome connector C208:** Pins: 10-pin white near left A-pillar (check for water corrosion)
+- **Battery-to-alternator cable (fusible link G):** Runs from: Battery + | Runs to: Alternator BAT | Carries: 12 V always on, 12 ga fusible link G
+- **Alternator-to-junction block feed (fusible link F):** Runs from: Alternator BAT | Runs to: Junction block | Carries: 12 V always on, 12 ga blue fusible link F
+- **Battery-to-starter heavy cable:** Runs from: Battery + | Runs to: Starter solenoid B | Carries: Unfused cranking current
+- **Junction block to fuse block supply (links D & E):** Runs from: Junction block | Runs to: Interior fuse block | Carries: 12 V always on
+- **Junction block to ignition switch feed (links B & C):** Runs from: Junction block | Runs to: Ignition switch | Carries: 12 V always on
+- **Starter cranking wire (YEL -> P/N switch -> PPL):** Runs from: Ignition switch START | Runs to: 4L60-E P/N switch -> Starter S | Carries: 12 V in START (Park/Neutral only)
+- **Alternator exciter & charge lamp wire:** Runs from: Fuse 4 GAUGES -> Cluster | Runs to: Alternator L (C102 B) | Carries: Field turn-on & charge light
+- **Horn always-hot supply wire (Fuse 2 -> S210):** Runs from: Fuse 2 HORN-DIM 20 A | Runs to: Relay center C3 & C4 | Carries: 12 V always on
+- **Horn button ground-trigger wire (A3 -> C206 A11):** Runs from: Relay center A3 | Runs to: Steering wheel horn pad | Carries: Switched ground
+- **Horn relay output wire (A4 -> S145 -> horns):** Runs from: Relay center A4 | Runs to: Left & right horns | Carries: 12 V while horn pressed
+- **Headlamp low/high beam & DRL wires (Figs. 35–37):** Runs from: Headlamp & dimmer switch via C100 | Runs to: Left & right headlamps | Carries: TAN low beam / LT GRN high beam
+- **Turn signal flasher feed & output wire:** Runs from: Fuse 16 TURN-B/U -> Convenience center | Runs to: Column C206 A2 | Carries: Flashing 12 V in RUN
+- **Wiper power & control wires (Fuse 17 -> firewall):** Runs from: Fuse 17 WIPER 25 A & column switch | Runs to: Wiper motor module C/E/D | Carries: 12 V in ACC/RUN
+- **Dome lamp power & ground-switched A-pillar harness:** Runs from: Fuse 2 -> C208 left A-pillar | Runs to: Overhead dome lamp (D ORG / C WHT) | Carries: 12 V ORG + ground-switched WHT
+- **Left & right sun visor vanity lamp wires (Fig. 41):** Runs from: C208 left A-pillar across front windshield header | Runs to: Left & right sun visor mounts (Pin A ORG / Pin B BLK) | Carries: Fuse 2 constant 12 V ORG + shared BLK ground
+- **Inside rearview mirror map-lamp & auto-dim wires (Fig. 41):** Runs from: Fuse 2 ORG, Fuse 11 YEL, courtesy WHT & BLK ground via A-pillar header | Runs to: Inside rearview mirror 4-pin plug (C/D/A/B) | Carries: Map lamps, courtesy sync & solid-state auto-dim
+- **Red BRAKE warning lamp harness (Fig. 39):** Runs from: Cluster BRAKE lamp -> Diode module | Runs to: Park brake switch, pressure switch & ABS BPMV H | Carries: TAN/WHT ground-switched indicator
+- **4WAL ABS front wheel speed sensor wires (Fig. 11):** Runs from: 4WAL ABS BPMV | Runs to: Left & right front wheel speed sensors | Carries: AC wheel-speed pulse signal
+- **HVAC blower motor, resistor & A/C clutch wires (Figs. 5 & 7):** Runs from: Dash HVAC switch & relay | Runs to: Firewall blower motor, resistor & A/C clutch | Carries: Blower speeds & A/C clutch 12 V
+- **SIR driver airbag yellow conduit (DERM -> CPA -> coil):** Runs from: Center floor SIR DERM | Runs to: Yellow CPA plug & column clockspring | Carries: Driver airbag deployment circuit — never probe
+- **Instrument cluster & dash illumination wires (Figs. 40 & 42):** Runs from: Headlamp dimmer & Fuse 4 GAUGES | Runs to: Instrument cluster & radio illumination | Carries: Dimmed backlight & gauge power
+- **Fuel pump relay & tank feed harness:** Runs from: Fuse 9 -> Fuel pump relay | Runs to: Tank fuel pump along left frame rail | Carries: 12 V pump power (GRY)
+- **PCM to TBI injectors & distributor harness:** Runs from: PCM behind right dash | Runs to: TBI injectors & rear distributor | Carries: Injector pulses & ignition timing
+- **4L60-E transmission solenoid & sensor harness:** Runs from: Fuse 23 TRANS & PCM | Runs to: 4L60-E case connector | Carries: Shift solenoids, TCC, PCS, TFT
+- **OBD1 ALDL 16-pin DLC power & data harness:** Runs from: Fuse 7 & PCM F9/A14 | Runs to: 16-pin ALDL DLC | Carries: Pin 16 +12 V, Pin 9 TAN 8192-baud data, Pin 6 WHT/BLK diag
+- **Radio constant & switched power wires:** Runs from: Fuses 11 & 13 | Runs to: Radio C1 plug | Carries: 12 V switched YEL + constant ORG
+- **Front door & parallel capped dash tweeter wires (Fig. 53):** Runs from: Radio C2 pins A–D (GRY/TAN LF, DK GRN/LT GRN RF) | Runs to: Front doors (C209/C214) & dash corners via S135–S138 | Carries: Front left & right audio
+- **Extended-cab rear pillar speaker wires (Fig. 53):** Runs from: Radio C2 pins G/H (YEL/BRN LR) & E/F (LT BLU/DK BLU RR) | Runs to: Both door sills & up extended-cab rear pillars | Carries: Rear left & right extended-cab speaker audio
+- **Master dash, PCM & horn ground harness:** Runs from: Dash bus, wiper, PCM & horns | Runs to: G117, G114, G108, G109 | Carries: Chassis ground return
+- **Left rear frame lighting harness to G402:** Runs from: C100 bulkhead along left frame rail | Runs to: Rear taillamps & G402 | Carries: Tail, stop, turn & backup lamps
+
+### 3D Wiring Circuits
+
+- **Power distribution & fusible links (Fig. 43)** (Power & grounds): Battery positive feeds the alternator through fusible link G (12 ga rust) and the engine-bay junction block through fusible link F (12 ga blue). Five 16-ga black fusible links (A–E) at the junction block feed the interior fuse block and ignition switch.
+- **Master ground points G108–G402 (Figs. 31–32)** (Power & grounds): Battery negative grounds at G119 (lower right engine) and G103. G117 (rear of right cylinder head) carries the entire dash ground bus, wiper motor, cluster, and PCM reference. G402 (left rear frame) grounds all rear lamps.
+- **Starting & charging circuits (Figs. 54–55)** (Power & grounds): Heavy battery cable feeds starter B directly. Key START sends 12 V (YEL) through the 4L60-E Park/Neutral switch (PPL) to starter solenoid S. Charging excites alternator L (BRN) via Fuse 4 GAUGES and the cluster BATTERY lamp.
+- **Red BRAKE warning lamp circuit (Fig. 39, W/ PCM)** (Brakes & safety): The cluster BRAKE lamp (TAN/WHT) passes through the Left I/P Diode Module above the fuse block. Three inputs can ground it: the parking brake pedal switch, the hydraulic Brake Pressure Warning Switch (left rear engine bay), or the ABS BPMV (pin H).
+- **Horn power, relay and ground (Fig. 38)** (Horn): Fuse 2 (HORN-DIM 20 A) sends ORG power through S210 to Relay Center pins C3/C4 behind the glove box. Pressing the horn button grounds pin A3 via C206 A11, sending DK GRN power from pin A4 through C200 and C100 to both horns and grounds G108/G109.
+- **Turn signals & backup light feed (Fig. 30)** (Lights): Fuse 16 (TURN-B/U 15 A, hot in RUN) feeds both the backup lights and the turn flasher on the convenience center (pin E PNK -> pin D PPL -> column C206 A2). If backup lights work, Fuse 16 is good.
+- **Windshield wiper motor & module (Fig. 64)** (Wipers): Fuse 17 (WIPER 25 A, hot in ACC/RUN) feeds the column switch and firewall wiper pulse module pin C on yellow. Module pin B grounds directly at G117 on the rear of the right cylinder head.
+- **Dome, sun visors & rearview mirror courtesy circuit (Fig. 41)** (Interior): Fuse 2 (HORN-DIM 20 A) feeds ORG constant 12 V through C208 up the left A-pillar to the dome lamp, both sun visor vanity mirrors, and inside rearview mirror pin C. Both visors share their BLK ground with rearview mirror pin B, while door jamb switches & dimmer ground WHT.
+- **Sun visors & auto-dim rearview mirror harness (Fig. 41)** (Interior): Overhead windshield-header harness: sun visors get ORG (Fuse 2) & BLK ground; the inside rearview mirror gets ORG (pin C, Fuse 2), YEL (pin D, Fuse 11 ACC/RUN for auto-dim), WHT (pin A, courtesy ground trigger), and BLK (pin B, shared ground with visors). If interior lights glow weakly only when bridging the driver visor wires, inspect C208 and the shared BLK ground splice.
+- **4.3L VIN Z TBI fuel, spark & PCM (Figs. 26–27)** (Engine & 4L60-E): PCM behind right dash commands the Fuel Pump Relay (Fuse 9 ORG -> GRY along left frame to tank) and fires dual TBI injectors (Fuse 10) and rear distributor timing.
+- **4L60-E automatic transmission controls (Fig. 61)** (Engine & 4L60-E): Fuse 23 (TRANS 10 A, PNK) supplies 12 V to all 4L60-E shift, TCC, and pressure solenoids while the PCM behind the right dash grounds each solenoid. Fuse 18 BRAKE unlocks TCC on braking.
+- **OBD1 ALDL 16-pin diagnostic connector (A217)** (Diagnostics): Under-dash 16-pin DLC carrying 8192-baud GM ALDL serial data (TAN ckt 800 from PCM F9) on pin 9, flash-code enable (WHT/BLK from PCM A14) on pin 6, ground on pin 5, and always-hot +12 V from Fuse 7 on pin 16.
+- **Kenwood DPX502BT 6-speaker wiring (Fig. 53 + Metra 70-1858)** (Audio): Factory C1 carries Fuse 11 YEL (key ON), Fuse 13 ORG (constant), BLK ground. Metra 70-1858 adapts to Kenwood colors with zero cut truck wires; front channels feed both door boots (C209/C214) and parallel capped dash speakers via staggered T-taps.
+- **Headlights low/high beam & DRL (Figs. 35–37)** (Lights): Headlamp switch and column dimmer feed TAN (low beam) and LT GRN (high beam) through C100 along the left inner fender and across the upper radiator core support to both headlamps and grounds G108/G109.
+- **Park, tail, stop & backup lamps (Fig. 30)** (Lights): Rear lighting feeds drop out of firewall connector C100 into the corrugated loom inside the left boxed frame rail, branching across the rear crossmember to both taillights and ground G402.
+- **HVAC blower motor, resistor & A/C clutch (Figs. 5 & 7)** (HVAC): Dash blower switch routes power through the passenger firewall grommet to the cowl resistor pack, blower motor, accumulator pressure cycling switch, and the 2-wire A/C compressor clutch plug on the driver side of the 4.3L V6.
+- **4WAL ABS BPMV & wheel speed sensors (Fig. 11)** (Brakes & safety): The 4-wheel ABS Brake Pressure Modulator Valve on the left inner fender reads both front magnetic wheel speed sensors and feeds the cluster BRAKE warning lamp on pin H.
+- **SIR driver airbag & DERM yellow conduit (Fig. 56)** (Brakes & safety): Fuse 22 (AIR BAG 10 A) powers the floor-mounted SIR DERM, which connects through dedicated yellow safety conduit and the yellow CPA plug at the base of the steering column to the driver airbag coil. Pull Fuse 22 and wait 10 min before unplugging.
+- **Instrument cluster & dash illumination (Figs. 40 & 42)** (Interior): Fuse 4 (GAUGES 20 A) feeds cluster gauges and warning lamps while the headlamp dimmer outputs dimmed gray illumination to the cluster and center dash.
+
+---
+
+## 1995 GMC Sonoma SL Reg Cab (Queenie) (`gmc-sonoma-1995-reg`)
+
+- **Parts modeled:** 150
+- **Jobs / diagnostic trees:** 13 (3 interactive fault-finders)
+- **Routed 3D wiring circuits:** 18
+
+### Jobs & Diagnostics
+
+**Queenie front-left crash rebuild**
+- 1. Front-left 2WD suspension, spindle & coil spring rebuild *(left/right)*
+- 2. Steering gear box, pitman arm & power steering bleed
+- 3. Left fender, jammed driver door clearance & manual side mirror
+- 4. Front shock absorbers (2WD — Firestone report) *(left/right)*
+
+**Queenie electrical & cold-start checks**
+- Horn dead (check damaged front-left ground G108) *(interactive fault-finder)*
+- Dome light & broken left visor plug bridge (Fig. 41) *(interactive fault-finder)*
+- Long cranking when cold (TBI fuel pressure, CTS & spark check) *(interactive fault-finder)*
+- Steering column & multifunction switch check (1995–97 tilt)
+- Read OBD1 trouble codes (ALDL / A217)
+- Battery test and replacement (side-terminal)
+
+**Leaks, fluids & tune-up**
+- Engine oil, filter & oil pan leak check (4.3L V6)
+- 4L60-E transmission fluid, filter & pan leak check
+- Tune-up: spark plugs, distributor & air filter (cold crank prep)
+
+### Verified Specs, Torques & Rules
+
+- **Composite headlamp and park lamp:** Low beam: 9006 *(verify on vehicle)* | High beam: 9005 *(verify on vehicle)* | Park / turn: 3157NA
+- **Tail / stop / backup lamp:** Tail / stop / backup: 3057
+- **Boxed ladder frame rails:** Wheelbase: 108.3 in (275 cm)
+- **Front wheel and tire:** Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m) | Standard tire: P205/75R15 *(verify on vehicle)*
+- **Rear wheel and tire:** Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
+- **Front disc brake caliper:** Guide pin torque (single-piston): 37 ft-lb (50 N·m) | Guide pin torque (dual-piston donor): 85 ft-lb (115 N·m) | Banjo bolt: 32 ft-lb (43 N·m)
+- **Rear axle (GM 7.5 / 7.625 10-bolt):** Lubricant: 80W-90 GL-5, ~2.0 qt
+- **Front lower control arm (2WD):** Front pivot bolt: 85 ft-lb (115 N·m) | Rear pivot bolt: 72 ft-lb (98 N·m) | Lower ball joint nut: 79 ft-lb (107 N·m)
+- **Front upper control arm (2WD):** Frame nuts: 65 ft-lb (88 N·m) | Shaft nuts: 85 ft-lb (115 N·m) | Upper ball joint nut: 61 ft-lb (83 N·m)
+- **Front shock absorber:** Upper stem nut: 132 in-lb (14.9 N·m) | Lower bolts: 20 ft-lb (27 N·m)
+- **Front stabilizer bar:** Frame clamp bolts: 26 ft-lb (35 N·m)
+- **Front stabilizer end link:** Link nut: 150 in-lb (17.0 N·m)
+- **Steering gear box:** Frame bolts: 55 ft-lb (75 N·m) | Intermediate shaft pinch bolt: 26 ft-lb (35 N·m) | Power steering fittings: 21 ft-lb (28 N·m)
+- **Pitman arm:** Gear shaft nut: 185 ft-lb (251 N·m) | Relay rod nut: 35 ft-lb (47 N·m)
+- **Steering tie rod and relay rod:** Knuckle nut: 39 ft-lb (53 N·m) *(verify on vehicle)* | Relay rod nut: 35 ft-lb (47 N·m)
+- **Fuel tank:** Capacity: 20 gal (76 L)
+- **4.3L V6 engine block (VIN Z):** Firing order: 1-6-5-4-3-2 | Oil capacity: 4.5 qt with filter
+- **Valve cover:** Bolt torque: 90 in-lb (10.2 N·m)
+- **Engine oil pan:** Pan bolts: 100 in-lb (11.3 N·m) | Pan nuts: 204 in-lb (23.0 N·m)
+- **Engine oil drain plug:** Torque: 15–20 ft-lb (20–27 N·m)
+- **Engine oil filter:** Install: 3/4 turn after gasket contacts base
+- **Ignition distributor:** Note: 1995 transition year: check vertical vs horizontal cap before buying *(verify on vehicle)*
+- **Spark plugs (set of 6):** Torque: 11 ft-lb (15 N·m) | Gap: 0.035–0.045 in (verify underhood VECI label) *(verify on vehicle)*
+- **Radiator and hoses:** Coolant capacity: 12.1 qt (50/50 green ethylene glycol)
+- **Radiator pressure cap:** Pressure rating: 15 psi
+- **4L60-E 4-speed automatic transmission:** Fluid: Dexron III (or GM Dexron VI) | Pan service fill: 3.5–5 qt (start at 3.5 qt, check hot in Park)
+- **4L60-E transmission pan bolts:** Quantity: 16 *(verify on vehicle)* | Torque: 8–10 ft-lb (11–14 N·m)
+- **Brake master cylinder:** Fluid: DOT 3
+- **12 V side-terminal battery:** Group: GM side-terminal (Group 75) *(verify on vehicle)* | Good resting voltage: 12.4 V or more
+- **Steering column (tilt, no cruise):** Airbag coil (1995–97): GM 26034560 *(verify on vehicle)* | Support bracket nuts: 22 ft-lb (30 N·m) | Steering wheel nut: 30 ft-lb (41 N·m) | Multifunction switch screws: 53 in-lb (6.0 N·m)
+- **Yellow airbag CPA connector (base of column):** Rule: Pull airbag fuse, wait 10 min, unplug before front-end/column work
+- **Lower steering shaft pinch joint:** Pinch bolt torque: 26 ft-lb (35 N·m)
+- **Interior fuse block (left side of dash, 1995 S-series):** Fuse 1 / 2 / 3: STOP-HAZ 20 A / HORN-DIM 20 A / T/L-CTSY 20 A | Fuse 4 / 5 / 7: GAUGES 20 A / ENG1 20 A / PWR AUX 25 A (DLC) | Fuse 9 / 10: ECM BATT 15 A (fuel pump) / ECM IGN 10 A (TBI) | Fuse 11 / 13 / 16 / 17: RADIO 20 A / RDO-BATT 15 A / TURN-B/U 15 A / WIPER 25 A | Fuse 18 / 22 / 23 / 24: BRAKE 15 A / AIR BAG 10 A / TRANS 10 A / PRNDL 10 A
+- **Relay center (behind glove box):** Horn relay: GM 12077866 / ACDelco D1780C
+- **Diagnostic Link Connector (ALDL 16-pin):** Data stream: GM A217 (8192 baud) | Pin 5 / 6 / 9 / 16: GND / Diag enable / Serial data / +12 V (do not connect)
+- **Audio head unit:** Adapter harness: Metra 70-1858 (never cut truck plug)
+- **Behind-seat rear cab corner speaker:** Impedance: 4 ohms
+- **Upper seat belt B-pillar anchor bolt:** Bit size: GM T47 impact Torx (verify T47 vs T50) *(verify on vehicle)*
+- **Sun visor (check broken left visor plug bridge):** Pin A / Pin B (Fig. 41): ORG (Fuse 2 +12 V) / BLK (ground -> G112)
+- **Inside rearview mirror mount (removed on Queenie):** Pins C / D / A / B (Fig. 41): ORG / YEL / WHT / BLK
+- **Powertrain Control Module (PCM):** Location: Behind right side of dash (4.3L VIN Z A/T)
+- **Brake warning Diode Module:** Location: On harness above left dash fuse block (Fig. 39)
+- **Daytime Running Lamps (DRL) Module:** Location: Above left dash fuse block
+- **Fuel pump relay:** Location: Behind glove box (Fuse 9 ECM BATT ORG feed -> GRY pump out)
+- **Starter motor and solenoid:** Location: Lower right side of 4.3L V6 engine
+- **4WAL ABS Brake Pressure Modulator Valve:** Location: Left inner fender near master cylinder; pin H feeds BRAKE lamp
+- **HVAC blower motor and firewall resistor pack:** Location: Right engine-bay firewall cowl
+- **Headlamp and panel dimmer switch:** Location: Left dash bezel above fuse block
+- **SIR Airbag DERM (Diagnostic & Energy Reserve Module):** Location: Center floor tunnel under console/seat (Fig. 56)
+- **Overhead cab dome lamp:** Bulb: 212-2
+- **Firewall bulkhead connector C100 / C104:** Pins: 15-pin black, left engine bay above wheelhouse
+- **Right dash harness connector C200:** Pins: 56-pin black, right side of dash
+- **Steering column connector C206:** Pins: 48-pin black at column (A2 turn PPL, A11 horn BLK)
+- **Left A-pillar dome connector C208:** Pins: 10-pin white near left A-pillar
+- **Battery-to-alternator cable (fusible link G):** Runs from: Battery + | Runs to: Alternator BAT | Carries: 12 V always on, 12 ga fusible link G
+- **Alternator-to-junction block feed (fusible link F):** Runs from: Alternator BAT | Runs to: Junction block | Carries: 12 V always on, 12 ga blue fusible link F
+- **Battery-to-starter heavy cable:** Runs from: Battery + | Runs to: Starter solenoid B | Carries: Unfused cranking current
+- **Junction block to fuse block supply (links D & E):** Runs from: Junction block | Runs to: Interior fuse block | Carries: 12 V always on
+- **Junction block to ignition switch feed (links B & C):** Runs from: Junction block | Runs to: Ignition switch | Carries: 12 V always on
+- **Starter cranking wire (YEL -> P/N switch -> PPL):** Runs from: Ignition switch START | Runs to: 4L60-E P/N switch -> Starter S | Carries: 12 V in START (Park/Neutral only)
+- **Alternator exciter & charge lamp wire:** Runs from: Fuse 4 GAUGES -> Cluster | Runs to: Alternator L (C102 B) | Carries: Field turn-on & charge light
+- **Horn always-hot supply wire (Fuse 2 -> S210):** Runs from: Fuse 2 HORN-DIM 20 A | Runs to: Relay center C3 & C4 | Carries: 12 V always on
+- **Horn button ground-trigger wire (A3 -> C206 A11):** Runs from: Relay center A3 | Runs to: Steering wheel horn pad | Carries: Switched ground
+- **Horn relay output wire (A4 -> S145 -> horns):** Runs from: Relay center A4 | Runs to: Left & right horns | Carries: 12 V while horn pressed
+- **Headlamp low/high beam & DRL wires (Figs. 35–37):** Runs from: Headlamp & dimmer switch via C100 | Runs to: Left & right headlamps | Carries: TAN low beam / LT GRN high beam
+- **Turn signal flasher feed & output wire:** Runs from: Fuse 16 TURN-B/U -> Convenience center | Runs to: Column C206 A2 | Carries: Flashing 12 V in RUN
+- **Wiper power & control wires (Fuse 17 -> firewall):** Runs from: Fuse 17 WIPER 25 A & column switch | Runs to: Wiper motor module C/E/D | Carries: 12 V in ACC/RUN
+- **Dome lamp power & ground-switched A-pillar harness:** Runs from: Fuse 2 -> C208 left A-pillar | Runs to: Overhead dome lamp | Carries: 12 V ORG + ground-switched WHT
+- **Left & right sun visor vanity lamp wires (Fig. 41):** Runs from: C208 left A-pillar across windshield header | Runs to: Left & right sun visor plugs (Pin A ORG / Pin B BLK) | Carries: Fuse 2 constant 12 V ORG + shared BLK ground
+- **Inside rearview mirror overhead harness (Fig. 41):** Runs from: Fuse 2 ORG, Fuse 11 YEL, courtesy WHT & BLK ground | Runs to: Windshield header rearview mirror plug | Carries: Map lamps & courtesy sync
+- **Red BRAKE warning lamp harness (Fig. 39):** Runs from: Cluster BRAKE lamp -> Diode module | Runs to: Park brake switch, pressure switch & ABS BPMV H | Carries: TAN/WHT ground-switched indicator
+- **4WAL ABS front wheel speed sensor wires (Fig. 11):** Runs from: 4WAL ABS BPMV | Runs to: Left & right front wheel speed sensors | Carries: AC wheel-speed pulse signal
+- **HVAC blower motor, resistor & A/C clutch wires (Figs. 5 & 7):** Runs from: Dash HVAC switch & relay | Runs to: Firewall blower motor, resistor & A/C clutch | Carries: Blower speeds & A/C clutch 12 V
+- **SIR driver airbag yellow conduit (DERM -> CPA -> coil):** Runs from: Center floor SIR DERM | Runs to: Yellow CPA plug & column clockspring | Carries: Driver airbag deployment circuit — never probe
+- **Instrument cluster & dash illumination wires (Figs. 40 & 42):** Runs from: Headlamp dimmer & Fuse 4 GAUGES | Runs to: Instrument cluster & radio illumination | Carries: Dimmed backlight & gauge power
+- **Fuel pump relay & tank feed harness:** Runs from: Fuse 9 -> Fuel pump relay | Runs to: Tank fuel pump along left frame rail | Carries: 12 V pump power (GRY)
+- **PCM to TBI injectors & distributor harness:** Runs from: PCM behind right dash | Runs to: TBI injectors & rear distributor | Carries: Injector pulses & ignition timing
+- **4L60-E transmission solenoid & sensor harness:** Runs from: Fuse 23 TRANS & PCM | Runs to: 4L60-E case connector | Carries: Shift solenoids, TCC, PCS, TFT
+- **OBD1 ALDL 16-pin DLC power & data harness:** Runs from: Fuse 7 & PCM F9/A14 | Runs to: 16-pin ALDL DLC | Carries: Pin 16 +12 V, Pin 9 TAN 8192-baud data, Pin 6 WHT/BLK diag
+- **Radio constant & switched power wires:** Runs from: Fuses 11 & 13 | Runs to: Radio C1 plug | Carries: 12 V switched YEL + constant ORG
+- **Front door speaker wires (Fig. 53 — no dash speakers):** Runs from: Radio C2 pins A–D (GRY/TAN LF, DK GRN/LT GRN RF) | Runs to: Front doors via C209/C214 boots | Carries: Front left & right door speaker audio
+- **Behind-seat rear cab speaker wires (Fig. 53):** Runs from: Radio C2 pins G/H (YEL/BRN LR) & E/F (LT BLU/DK BLU RR) | Runs to: Both door sills & up behind-seat cab corners | Carries: Rear left & right behind-seat speaker audio
+- **Master dash, PCM & horn ground harness:** Runs from: Dash bus, wiper, PCM & horns | Runs to: G117, G114, G108, G109 | Carries: Chassis ground return
+- **Left rear frame lighting harness to G402:** Runs from: C100 bulkhead along left frame rail | Runs to: Rear taillamps & G402 | Carries: Tail, stop, turn & backup lamps
+
+### 3D Wiring Circuits
+
+- **Power distribution & fusible links (Fig. 43)** (Power & grounds): Battery positive feeds the alternator through fusible link G (12 ga rust) and the engine-bay junction block through fusible link F (12 ga blue). Five 16-ga black fusible links (A–E) at the junction block feed the interior fuse block and ignition switch.
+- **Master ground points G108–G402 (Figs. 31–32)** (Power & grounds): Battery negative grounds at G119 (lower right engine) and G103. Check G108 (left radiator support — front-left impact zone) and G402 (left rear frame rail) carefully on Queenie.
+- **Starting & charging circuits (Figs. 54–55)** (Power & grounds): Heavy battery cable feeds starter B directly. Key START sends 12 V (YEL) through the 4L60-E Park/Neutral switch (PPL) to starter solenoid S. Charging excites alternator L (BRN) via Fuse 4 GAUGES and the cluster BATTERY lamp.
+- **Red BRAKE warning lamp circuit (Fig. 39, W/ PCM)** (Brakes & safety): The cluster BRAKE lamp (TAN/WHT) passes through the Left I/P Diode Module above the fuse block to the parking brake switch, Brake Pressure Warning Switch (left rear engine bay), and ABS BPMV (pin H).
+- **Horn power, relay and ground (Fig. 38)** (Horn): Fuse 2 (HORN-DIM 20 A) sends ORG power through S210 to Relay Center pins C3/C4. Pressing the horn button grounds pin A3 via C206 A11, sending DK GRN power from pin A4 through C200 and C100 to both horns and G108/G109 (check G108 impact area!).
+- **Turn signals & backup light feed (Fig. 30)** (Lights): Fuse 16 (TURN-B/U 15 A, hot in RUN) feeds both the backup lights and the turn flasher on the convenience center (pin E PNK -> pin D PPL -> column C206 A2).
+- **Windshield wiper motor & module (Fig. 64)** (Wipers): Fuse 17 (WIPER 25 A, hot in ACC/RUN) feeds the column switch and firewall wiper pulse module pin C on yellow. Module pin B grounds directly at G117 on the rear of the right cylinder head.
+- **Dome, broken left visor bridge & mirror courtesy circuit (Fig. 41)** (Interior): Fuse 2 (HORN-DIM 20 A) feeds ORG constant 12 V through C208 up the left A-pillar to the dome lamp, both sun visors (Pin A ORG / Pin B BLK), and the overhead mirror plug (C ORG, D YEL, A WHT, B BLK). Check Queenie’s broken left visor plug bridge and shared BLK ground.
+- **4.3L VIN Z TBI fuel, spark & PCM (Figs. 26–27)** (Engine & 4L60-E): PCM behind right dash commands the Fuel Pump Relay (Fuse 9 ORG -> GRY along left frame to tank) and fires dual TBI injectors (Fuse 10) and rear distributor timing.
+- **4L60-E automatic transmission controls (Fig. 61)** (Engine & 4L60-E): Fuse 23 (TRANS 10 A, PNK) supplies 12 V to all 4L60-E shift, TCC, and pressure solenoids while the PCM behind the right dash grounds each solenoid. Fuse 18 BRAKE unlocks TCC on braking.
+- **OBD1 ALDL 16-pin diagnostic connector (A217)** (Diagnostics): Under-dash 16-pin DLC carrying 8192-baud GM ALDL serial data (TAN ckt 800 from PCM F9) on pin 9, flash-code enable (WHT/BLK from PCM A14) on pin 6, ground on pin 5, and always-hot +12 V from Fuse 7 on pin 16.
+- **Radio & 4-speaker audio — doors & behind-seat rears (Fig. 53)** (Audio): Factory C1 carries Fuse 11 YEL (key ON), Fuse 13 ORG (constant), BLK ground. Queenie runs 4 speakers (no dash speakers): front doors via C209/C214 (GRY/TAN LF, DK GRN/LT GRN RF) and behind-seat rear cab corners (YEL/BRN LR, LT BLU/DK BLU RR).
+- **Headlights low/high beam & DRL (Figs. 35–37)** (Lights): Headlamp switch and column dimmer feed TAN (low beam) and LT GRN (high beam) through C100 along the left inner fender and across the upper radiator core support to both headlamps and grounds G108/G109.
+- **Park, tail, stop & backup lamps (Fig. 30)** (Lights): Rear lighting feeds drop out of firewall connector C100 into the corrugated loom inside the left boxed frame rail, branching across the rear crossmember to both taillights and ground G402.
+- **HVAC blower motor, resistor & A/C clutch (Figs. 5 & 7)** (HVAC): Dash blower switch routes power through the passenger firewall grommet to the cowl resistor pack, blower motor, and A/C compressor clutch.
+- **4WAL ABS BPMV & wheel speed sensors (Fig. 11)** (Brakes & safety): The 4-wheel ABS Brake Pressure Modulator Valve on the left inner fender reads both front magnetic wheel speed sensors (inspect left front lead carefully after Queenie front-left impact!) and feeds the cluster BRAKE lamp on pin H.
+- **SIR driver airbag & DERM yellow conduit (Fig. 56)** (Brakes & safety): Fuse 22 (AIR BAG 10 A) powers the floor-mounted SIR DERM, which connects through dedicated yellow safety conduit and the yellow CPA plug at the base of the steering column to the driver airbag coil. Pull Fuse 22 and wait 10 min before unplugging.
+- **Instrument cluster & dash illumination (Figs. 40 & 42)** (Interior): Fuse 4 (GAUGES 20 A) feeds cluster gauges and warning lamps while the headlamp dimmer outputs dimmed gray illumination to the cluster and center dash.
+
+---
+
+## 2015 Toyota Yaris L 5-Door (`toyota-yaris-2015`)
+
+- **Parts modeled:** 91
+- **Jobs / diagnostic trees:** 8 (1 interactive fault-finders)
+- **Routed 3D wiring circuits:** 14
+
+### Jobs & Diagnostics
+
+**Urgent safety (do first)**
+- 1. URGENT: Rear drum brake shoes & inspection *(left/right)*
+- 2. Driver SRS airbag (45130-) & spiral cable safe install
+- 3. Brake fluid flush (DOT 3 — overdue since Oct 2023)
+
+**Overdue 120k maintenance**
+- 4. 120k Tune-up: spark plugs (1NZ-FE), engine & cabin filters
+- 5. Engine oil (SAE 0W-20) and filter (1NZ-FE)
+- 6. U340E automatic transaxle drain & fill (Toyota ATF WS)
+
+**Suspension & ATOTO audio**
+- Front struts & rear shocks (future lift prep) *(left/right)*
+- ATOTO Android head unit boot-loop & 6-speaker audio check *(interactive fault-finder)*
+
+### Verified Specs, Torques & Rules
+
+- **Front bumper cover and grille:** Paint code: 1G3 Magnetic Gray Metallic (verify door placard) *(verify on vehicle)*
+- **Rear door (5-door hatchback):** Donor fit: 2012–2018 Yaris 5-door hatchback only (never iA or 2020 Mazda-based)
+- **Rear bumper cover:** Donor fit: 2015–2017 Yaris 5-door hatchback (paint 1G3) *(verify on vehicle)*
+- **Unibody floor pan, subframe and pinch welds:** Wheelbase: 98.8 in (251 cm)
+- **Front wheel and tire:** Tire size: P175/65R15 *(verify on vehicle)* | Bolt pattern: 4 x 100 mm | Lug nut torque: 76 ft-lb (103 N·m)
+- **Rear wheel and tire:** Lug nut torque: 76 ft-lb (103 N·m)
+- **Front ventilated brake rotor:** Standard thickness: 22.0 mm (0.866 in) | Minimum thickness: 19.0 mm (0.748 in)
+- **Front disc brake caliper:** Pad lining std / min: 12.0 mm / 1.0 mm | Bleeder plug torque: 73 in-lb (8.3 N·m)
+- **Front MacPherson strut and coil spring:** Strut-to-knuckle bolts: 121 ft-lb (164 N·m) | Upper mount-to-body nuts: 41 ft-lb (55 N·m) | Sway bar link nut: 55 ft-lb (74 N·m) | Brake hose bracket bolt: 22 ft-lb (29 N·m)
+- **Rear shock absorber and coil spring:** Lower bolt (to axle beam): 36 ft-lb (49 N·m) | Upper stem nut: 18 ft-lb (25 N·m)
+- **Rear brake drum (200 mm):** Standard inside diameter: 200.0 mm (7.874 in) | Maximum inside diameter: 201.0 mm (7.913 in)
+- **Rear drum brake shoes and hardware:** Standard lining thickness: 4.0 mm (0.157 in) | Minimum lining thickness: 1.0 mm (0.039 in)
+- **Rear brake wheel cylinder:** Mounting bolts: 7 ft-lb (9.8 N·m) | Brake tube flare nut: 11 ft-lb (15 N·m) | Bleeder plug torque: 73 in-lb (8.3 N·m)
+- **1.5L 1NZ-FE inline-4 engine:** Engine oil grade: SAE 0W-20 full synthetic only | Oil capacity w/ filter: 3.9 qt (3.7 L) — verify on dipstick
+- **Ignition coils (4x coil-on-plug):** Hold-down bolt torque: 80 in-lb (9.0 N·m)
+- **Iridium spark plugs (set of 4):** Torque: 13 ft-lb (18 N·m) | New gap: 0.039–0.043 in (1.0–1.1 mm) | Max used gap: 0.051 in (1.3 mm) | Interval: 120,000 miles
+- **Engine oil drain plug:** Torque: 27.6 ft-lb (37.5 N·m) | Gasket: Replace crush washer at every change
+- **Spin-on engine oil filter:** Torque: 9.5 ft-lb (13 N·m) or 3/4 turn after gasket contact
+- **U340E 4-speed automatic transaxle:** Fluid: Toyota Genuine ATF WS only *(verify on vehicle)* | Verify: Confirm auto U340E vs manual C50 before buying fluid *(verify on vehicle)*
+- **Transaxle drain plug:** Torque: 36 ft-lb (49 N·m)
+- **Radiator and cooling fan:** Coolant: Toyota Super Long Life Coolant (pink, 50/50)
+- **Brake master cylinder and reservoir:** Fluid: DOT 3 (FMVSS No. 116)
+- **12 V battery:** Good resting voltage: 12.4 V or more
+- **Negative battery terminal clamp:** Terminal nut torque: 48 in-lb (5.4 N·m)
+- **Spiral cable (clockspring):** Rule: Keep wheels straight and center tape/marks aligned before installing wheel
+- **LE multi-button steering wheel:** Center lock nut torque: 37 ft-lb (50 N·m)
+- **Driver SRS airbag (steering pad):** Part family: Used OEM Toyota 45130- matching LE wheel shape and plugs *(verify on vehicle)* | Retaining screws (T30): 78 in-lb (8.8 N·m) | Discharge wait: 90+ seconds after battery negative disconnect
+- **ATOTO Android head unit:** ADB recovery port: 6688 (re-enable disabled packages before factory reset) | High-pass crossovers: Front 60 Hz, Rear 80 Hz
+- **Front bucket seat (with side airbag):** Rule: Keep factory-style Toyota seats so side SRS airbags stay intact
+- **Engine room relay & fusible link block:** Main fusible links: 120A ALT, 60A MAIN, 50A EPS, 50A ABS1, 40A HTR, 30A RDI, 30A ST *(verify on vehicle)*
+- **Electric Power Steering (EPS) ECU:** Main fuse: 50A EPS *(verify on vehicle)*
+- **1NZ-FE alternator (generator):** Main fuse: 120A ALT *(verify on vehicle)*
+- **Starter motor and solenoid:** Relay fuse: 30A ST *(verify on vehicle)*
+- **Electric radiator cooling fan motor:** Fuse: 30A RDI *(verify on vehicle)*
+- **Cabin HVAC blower motor & resistor:** Fuse: 40A HTR *(verify on vehicle)*
+- **Overhead cabin dome lamp:** Fuse: 15A DOME *(verify on vehicle)*
+- **Main battery-to-fuse-box power cable:** Runs from: Battery + -> Engine fuse box | Runs to: Dash junction block | Carries: 12 V main supply
+- **Starter cranking & alternator charging cables:** Runs from: Battery + & 120A ALT fusible link | Runs to: Starter B & Alternator B | Carries: Cranking & charging current
+- **1NZ-FE ignition coils, injectors & ECM harness:** Runs from: 1NZ-FE ECM | Runs to: 4 ignition coils & 4 fuel injectors | Carries: Ignition & injector control
+- **U340E automatic transaxle solenoid & P/N switch wires:** Runs from: ECM | Runs to: U340E shift solenoids & Park/Neutral switch | Carries: Shift & gear-position signals
+- **OBD2 DLC3 & CAN bus diagnostic wires:** Runs from: ECM & Dash junction block | Runs to: Under-dash 16-pin DLC3 | Carries: CAN H/L data, +12 V & ground
+- **Yellow SRS airbag harness (front, column & side seats):** Runs from: Center SRS sensor | Runs to: Front sensors, spiral cable/driver airbag & front seat side airbags | Carries: SRS squib & crash sensor circuits — wait 90+ sec
+- **ABS/VSC actuator & 4-corner wheel speed sensor wires:** Runs from: Skid Control ABS/VSC actuator | Runs to: All 4 wheel speed sensors | Carries: 4-wheel speed signals
+- **Electric Power Steering (EPS) high-current power wires:** Runs from: 50A EPS fusible link | Runs to: EPS ECU & steering column motor | Carries: High-current steering assist power
+- **Headlamps, turn signals & rear combination lamp wires:** Runs from: Dash & engine fuse blocks | Runs to: Front headlamps & rear taillights | Carries: Headlight, park, brake, turn & reverse power
+- **Radiator cooling fan & cabin HVAC blower wires:** Runs from: 30A RDI & 40A HTR fuses | Runs to: Cooling fan motor & cabin blower motor | Carries: Fan & HVAC blower power
+- **Front windshield & rear hatch wiper wires:** Runs from: Column wiper stalk & dash fuse block | Runs to: Front cowl wiper & rear liftgate wiper | Carries: Wiper motor & washer pump power
+- **Fuel pump & level sender floor harness:** Runs from: EFI / C/OPN relay | Runs to: Under-rear-seat fuel pump module | Carries: 12 V fuel pump power & gauge level
+- **4-door lock/window looms & overhead dome lamp wires:** Runs from: Dash junction block (15A DOME & door fuses) | Runs to: All 4 door jamb looms & roof dome lamp | Carries: Cabin lighting & door lock/window feeds
+- **ATOTO power & 6-speaker audio harness:** Runs from: Dash fuse block & ATOTO head unit | Runs to: Eclipse front doors, Kicker A-pillars & Pioneer rear doors | Carries: Power & 6-speaker audio
+
+### 3D Wiring Circuits
+
+- **Battery, fusible link block & dash junction block** (Power & grounds): Battery positive feeds the Engine Room Fusible Link Block (120A ALT, 60A MAIN, 50A EPS, 50A ABS1, 40A HTR, 30A RDI, 30A ST) and routes through the left firewall grommet to the cabin Dash Junction Block.
+- **Starting (30A ST) & charging (120A ALT)** (Power & grounds): Heavy cable feeds the starter directly from battery positive while the 1NZ-FE alternator charges the battery back through the 120A ALT fusible link in the engine fuse block.
+- **SRS airbags: driver, front sensors & seat side airbags (90-sec rule)** (Safety & SRS): The floor-tunnel Center SRS Sensor connects via yellow safety conduit to both front impact sensors, both front seat side airbags, and up the steering column spiral cable to the driver airbag. Disconnect negative battery and wait 90+ seconds before touching any yellow plug.
+- **ABS / VSC Skid Control & 4 wheel speed sensors** (Safety & SRS): Powered by 50A ABS1/30A ABS2 in the engine fuse box, the Skid Control ECU & hydraulic actuator reads all four corner wheel speed sensors along the front fenders and rear floor sills.
+- **Electric Power Steering (50A EPS)** (Safety & SRS): High-current 50A EPS supply runs from the engine fuse block through the left firewall grommet to the under-dash EPS ECU driving the column-mounted electric steering assist motor.
+- **1NZ-FE ECM, 4 ignition coils & fuel injectors** (Engine & transaxle): The passenger-fender 1NZ-FE ECM drives all four coil-on-plug ignition coils and sequential fuel injectors through the heat-resistant engine harness loom.
+- **U340E automatic transaxle solenoids & P/N switch** (Engine & transaxle): The ECM commands U340E shift solenoids and reads turbine speed and Park/Neutral gear position through the engine-to-transaxle loom.
+- **OBD2 Data Link Connector (DLC3) & CAN bus** (Engine & transaxle): Twisted CAN bus lines link the 1NZ-FE ECM, ABS, EPS, and SRS ECUs to the under-dash 16-pin OBD2 DLC3 port.
+- **In-tank fuel pump & level sender** (Engine & transaxle): Runs back inside the driver-side floor sill loom and turns across under the rear seat cushion to the in-tank fuel pump and gauge sender.
+- **Headlights, turn signals & rear taillights** (Lights & wipers): Front headlamp and turn feeds run along the upper radiator core support; rear tail, brake, turn, and reverse feeds run cleanly inside the left floor sill loom to both rear combination lamps.
+- **Front windshield & rear hatch wipers** (Lights & wipers): Column stalk feeds the cowl-mounted front wiper motor across the firewall and runs rear hatch wiper power down the left floor sill and through the upper liftgate boot.
+- **Radiator cooling fan (30A RDI) & HVAC blower (40A HTR)** (HVAC & cooling): 30A RDI drives the electric radiator cooling fan behind the core support while 40A HTR feeds the passenger under-dash HVAC blower motor and resistor.
+- **4-door lock/window looms & overhead dome lamp (15A DOME)** (Interior): 15A DOME routes up the driver A-pillar loom to the overhead dome light, while power lock and window feeds branch off both floor sills through all four door jamb boots.
+- **ATOTO Android head unit & 6-speaker layout** (Audio): Dash fuse box supplies constant +12 V and ACC to the ATOTO Android head unit. Front channels drive Eclipse SE8262 door speakers and Kicker 46KST2504 A-pillar tweeters (HPF 60 Hz); rear channels drive Pioneer TS-A1682R rear door speakers (HPF 80 Hz).
