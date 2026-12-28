@@ -1113,36 +1113,48 @@ def build_body(variant, out_path):
     fend.box(6.25, 6.6, -5.4, 6.65, 9.6, 5.5, m['trim'])
     sc.mirror(fend)
 
-    # ---- Authentic 1994-97 GMC Sonoma Dual-Bar Grille & Red GMC Emblem ----
+    # ---- Authentic 1994-97 GMC Sonoma Grille & Red GMC Emblem ----
     gr = sc.part('grille')
     # Dark recessed radiator opening
     gr.bevel_box(-6.4, 5.65, 6.95, 6.4, 9.25, 7.38, 0.14, m['trim'])
-    # Horizontal black louver slats inside upper & lower openings
-    for gy in (6.15, 6.55, 6.95, 7.95, 8.35, 8.75):
-        gr.box(-4.35, gy, 7.30, 4.35, gy + 0.14, 7.52, m['molding'])
-    # Chrome perimeter surround (curved subtly forward at center)
-    gr.bevel_box(-4.55, 8.95, 7.32, 4.55, 9.32, 7.62, 0.09, m['chrome'])
-    gr.bevel_box(-4.55, 5.58, 7.32, 4.55, 5.92, 7.62, 0.09, m['chrome'])
-    gr.bevel_box(-4.65, 5.65, 7.32, -4.30, 9.25, 7.62, 0.08, m['chrome'])
-    gr.bevel_box(4.30, 5.65, 7.32, 4.65, 9.25, 7.62, 0.08, m['chrome'])
-    # Signature body-colored center crossbar spanning full width
-    gr.bevel_box(-7.85, 7.15, 7.30, 7.85, 7.68, 7.68, 0.10, m['paint'])
-    # Vertical center divider + GMC red emblem
-    gr.bevel_box(-1.35, 7.05, 7.58, 1.35, 7.78, 7.76, 0.06, m['red_badge'])
+    if variant == 'ext':
+        # Kinger SLS (verified from KIRI scan): white body-colored surround + black recessed mesh + centered red GMC emblem
+        for gy in (6.20, 6.65, 7.10, 7.55, 8.00, 8.45):
+            gr.box(-4.35, gy, 7.28, 4.35, gy + 0.14, 7.50, m['molding'])
+        gr.bevel_box(-4.65, 8.88, 7.32, 4.65, 9.32, 7.65, 0.10, m['paint'])
+        gr.bevel_box(-4.65, 5.65, 7.32, 4.65, 6.08, 7.65, 0.10, m['paint'])
+        gr.bevel_box(-4.72, 5.68, 7.32, -4.30, 9.28, 7.64, 0.08, m['paint'])
+        gr.bevel_box(4.30, 5.68, 7.32, 4.72, 9.28, 7.64, 0.08, m['paint'])
+        gr.bevel_box(-1.55, 7.05, 7.46, 1.55, 7.75, 7.68, 0.06, m['red_badge'])
+    else:
+        for gy in (6.15, 6.55, 6.95, 7.95, 8.35, 8.75):
+            gr.box(-4.35, gy, 7.30, 4.35, gy + 0.14, 7.52, m['molding'])
+        gr.bevel_box(-4.55, 8.95, 7.32, 4.55, 9.32, 7.62, 0.09, m['chrome'])
+        gr.bevel_box(-4.55, 5.58, 7.32, 4.55, 5.92, 7.62, 0.09, m['chrome'])
+        gr.bevel_box(-4.65, 5.65, 7.32, -4.30, 9.25, 7.62, 0.08, m['chrome'])
+        gr.bevel_box(4.30, 5.65, 7.32, 4.65, 9.25, 7.62, 0.08, m['chrome'])
+        gr.bevel_box(-7.85, 7.15, 7.30, 7.85, 7.68, 7.68, 0.10, m['paint'])
+        gr.bevel_box(-1.35, 7.05, 7.58, 1.35, 7.78, 7.76, 0.06, m['red_badge'])
 
-    # ---- Flush 1994-97 Composite Headlamps & Wrap-Around Amber Corner Lamps ----
+    # ---- Flush 1994-97 Composite Headlamps & Wrap-Around Amber Corner Markers ----
     hl = sc.part('headlight')
-    # Chrome reflector housing behind clear composite lens
-    hl.bevel_box(4.75, 7.75, 7.22, 7.75, 9.05, 7.52, 0.10, m['reflector'])
-    hl.bevel_box(4.65, 7.68, 7.38, 7.92, 9.12, 7.65, 0.14, m['headlight'])
-    # Lower amber park / turn signal lamp wrapping gently to fender corner
-    hl.bevel_box(4.65, 5.92, 7.32, 8.15, 7.08, 7.64, 0.14, m['amber'])
-    hl.bevel_box(7.85, 5.95, 6.45, 8.32, 7.05, 7.55, 0.12, m['amber'])
+    if variant == 'ext':
+        # Kinger SLS (verified from KIRI scan): wide flush composite lens + wrap-around outer amber corner marker
+        hl.bevel_box(4.78, 6.85, 7.22, 7.45, 8.75, 7.52, 0.10, m['reflector'])
+        hl.bevel_box(4.72, 6.80, 7.38, 7.52, 8.82, 7.65, 0.14, m['headlight'])
+        hl.bevel_box(7.45, 6.80, 6.75, 8.35, 8.78, 7.58, 0.14, m['amber'])
+        hl.bevel_box(4.70, 5.85, 7.32, 8.10, 6.65, 7.62, 0.10, m['paint'])
+    else:
+        hl.bevel_box(4.75, 7.75, 7.22, 7.75, 9.05, 7.52, 0.10, m['reflector'])
+        hl.bevel_box(4.65, 7.68, 7.38, 7.92, 9.12, 7.65, 0.14, m['headlight'])
+        hl.bevel_box(4.65, 5.92, 7.32, 8.15, 7.08, 7.64, 0.14, m['amber'])
+        hl.bevel_box(7.85, 5.95, 6.45, 8.32, 7.05, 7.55, 0.12, m['amber'])
     sc.mirror(hl)
 
-    # ---- Contoured Wrap-Around Chrome Front & Rear Step Bumpers ----
+    # ---- Contoured Front & Rear Step Bumpers (White SLS on Kinger, Chrome on Queenie) ----
+    bumper_mat = m['paint'] if variant == 'ext' else m['chrome']
+    valance_mat = m['paint'] if variant == 'ext' else m['trim']
     fb = sc.part('bumper_front')
-    # Curved front bumper face sweeping back smoothly at outer corners
     bf_grid = []
     for ix in range(15):
         u = -1.0 + 2.0 * ix / 14.0
@@ -1158,15 +1170,16 @@ def build_body(variant, out_path):
             (x, 5.55, z_f - 0.22),
             (x, 5.55, z_b),
         ])
-    fb.smooth_grid(bf_grid, m['chrome'], flip=False)
-    # Black horizontal bumper impact rub-strip + license recess + lower air dam
-    fb.bevel_box(-8.2, 4.62, 8.45, 8.2, 5.02, 8.68, 0.06, m['trim'])
-    fb.bevel_box(-8.35, 3.25, 7.35, 8.35, 4.18, 8.28, 0.16, m['trim'])
+    fb.smooth_grid(bf_grid, bumper_mat, flip=False)
+    fb.bevel_box(-8.2, 4.72, 8.46, 8.2, 5.00, 8.67, 0.05, m['molding'])
+    fb.bevel_box(-8.35, 3.25, 7.35, 8.35, 4.18, 8.28, 0.16, valance_mat)
 
     rb = sc.part('bumper_rear')
-    rb.bevel_box(-8.68, 3.72, rb_z, 8.68, 5.38, bed_r, 0.18, m['chrome'])
-    rb.bevel_box(-8.55, 5.25, rb_z + 0.05, 8.55, 5.45, bed_r, 0.06, m['trim'])  # top step pad
-    rb.bevel_box(-3.5, 3.55, rb_z - 0.12, 3.5, 4.55, bed_r, 0.08, m['trim'])    # center hitch/step recess
+    rb.bevel_box(-8.68, 3.72, rb_z, 8.68, 5.38, bed_r, 0.18, bumper_mat)
+    # Dark gray ribbed rear step pads flanking center plate pocket (verified from cover.jpg)
+    rb.bevel_box(3.35, 5.24, rb_z + 0.10, 7.95, 5.46, bed_r - 0.05, 0.06, m['molding'])
+    rb.bevel_box(-7.95, 5.24, rb_z + 0.10, -3.35, 5.46, bed_r - 0.05, 0.06, m['molding'])
+    rb.bevel_box(-3.2, 3.62, rb_z - 0.06, 3.2, 4.65, bed_r, 0.06, bumper_mat)
 
     # ---- Tapered, Tumblehomed Cab Shell (Realistic 90s GM S-Series Greenhouse) ----
     cab = sc.part('cab_shell')
@@ -1328,46 +1341,84 @@ def build_body(variant, out_path):
     tgate.bevel_box(-7.25, 5.55, bed_r - 0.32, 7.25, 10.60, bed_r + 0.52, 0.12, m['paint'])
     tgate.bevel_box(-7.25, 10.48, bed_r - 0.36, 7.25, 10.72, bed_r + 0.55, 0.06, m['trim'])  # tailgate cap
     tgate.bevel_box(-1.15, 9.10, bed_r - 0.44, 1.15, 9.80, bed_r - 0.24, 0.08, m['trim'])   # latch bezel
+    tgate.bevel_box(-6.2, 6.25, bed_r - 0.40, -3.6, 6.72, bed_r - 0.28, 0.04, m['red_badge'])  # GMC TRUCK tailgate emblem
 
     tl = sc.part('taillight')
     tl.bevel_box(7.35, 6.85, bed_r - 0.30, 8.62, 9.75, bed_r + 0.45, 0.14, m['taillight'])
     tl.bevel_box(7.42, 5.95, bed_r - 0.32, 8.55, 6.85, bed_r + 0.40, 0.10, m['headlight'])  # backup lens
     sc.mirror(tl)
 
-    # ---- Optional Contoured LEER Canopy (Extended Cab / Kinger) ----
+    # ---- Authentic LEER Crown High-Rise Fiberglass Canopy (matched directly to Kinger's KIRI scan!) ----
     if cfg['has_canopy']:
         can = sc.part('leer_canopy')
-        # Smooth tumblehomed canopy roof & sides matching cab height!
-        czs = [bed_f, bed_f - 1.5, bed_r + 2.0, bed_r + 0.25]
+        # Smooth rising high-rise roof profile: starts at cab roof height (15.45) and rises smoothly to 16.75!
+        cz_prof = [bed_f, bed_f - 2.2, bed_f - 5.5, bed_f - 10.5, bed_r + 3.2, bed_r + 1.15]
+        cy_prof = [15.42, 16.05, 16.48, 16.65, 16.75, 16.60]
+        cw_prof = [7.15, 7.05, 6.95, 6.90, 6.85, 6.70]
         c_top = []
-        for cz in czs:
+        for cz, cy, cw in zip(cz_prof, cy_prof, cw_prof):
             row = []
-            for ix in range(11):
-                u = -1.0 + 2.0 * ix / 10.0
-                row.append((u * 7.15, 15.62 + 0.25 * (1.0 - u * u), cz))
+            for ix in range(13):
+                u = -1.0 + 2.0 * ix / 12.0
+                row.append((u * cw, cy + 0.24 * (1.0 - u * u), cz))
             c_top.append(row)
         can.smooth_grid(c_top, m['canopy'], flip=True)
-        can.bevel_box(-8.35, 10.62, bed_f - 0.65, 8.35, 15.45, bed_f, 0.18, m['canopy'])
+        # Front canopy bulkhead behind cab back glass
+        can.bevel_box(-8.30, 10.62, bed_f - 0.65, 8.30, 15.45, bed_f, 0.18, m['canopy'])
+        # Tapered smooth canopy fiberglass side shells + dual framed windows (long forward slider + tall rear quarter!)
+        z_split = bed_r + 5.2   # pillar separating long front slider from upright rear quarter window
         for sx in (1, -1):
-            # Front & rear canopy corner posts (tumblehomed)
-            can.bevel_box(sx * 7.55, 10.62, bed_r, sx * 8.52, 15.35, bed_r + 2.4, 0.18, m['canopy'])
-            can.bevel_box(sx * 7.55, 10.62, bed_f - 2.4, sx * 8.52, 15.35, bed_f, 0.18, m['canopy'])
-            can.bevel_box(sx * 7.70, 10.62, bed_r + 2.4, sx * 8.52, 11.45, bed_f - 2.4, 0.12, m['canopy'])
-            can.bevel_box(sx * 7.15, 14.65, bed_r + 2.4, sx * 7.95, 15.50, bed_f - 2.4, 0.12, m['canopy'])
-            # Tinted LEER side slider window
-            w_pts = [
-                (sx * 8.28, 11.45, bed_r + 2.4),
-                (sx * 8.28, 11.45, bed_f - 2.4),
-                (sx * 7.62, 14.65, bed_f - 2.4),
-                (sx * 7.62, 14.65, bed_r + 2.4),
+            # Lower canopy overhang skirt hugging bed rails
+            can.bevel_box(sx * 7.80, 10.50, bed_r + 0.15, sx * 8.62, 11.45, bed_f, 0.10, m['canopy'])
+            # Front pillar, center mullion pillar between the 2 windows, and slanted rear corner pillar
+            can.bevel_box(sx * 7.55, 11.35, bed_f - 2.0, sx * 8.48, 15.65, bed_f, 0.16, m['canopy'])
+            can.bevel_box(sx * 7.42, 11.35, z_split - 0.45, sx * 8.28, 16.55, z_split + 0.45, 0.12, m['canopy'])
+            # Upper roof fascia above windows following the rising wedge
+            side_top = []
+            for cz, cy, cw in zip(cz_prof, cy_prof, cw_prof):
+                side_top.append([(sx * (cw + 0.55), cy - 1.25, cz), (sx * cw, cy, cz)])
+            can.smooth_grid(side_top, m['canopy'], flip=(sx < 0))
+            # Slanted rear canopy corner post (tilts forward ~14 deg matching scan!)
+            p_rear = [
+                [(sx * 8.45, 10.65, bed_r + 0.15), (sx * 8.45, 10.65, bed_r + 1.85), (sx * 7.45, 10.65, bed_r + 1.85), (sx * 7.45, 10.65, bed_r + 0.15)],
+                [(sx * 7.30, 16.55, bed_r + 1.15), (sx * 7.30, 16.55, bed_r + 2.45), (sx * 6.50, 16.55, bed_r + 2.45), (sx * 6.50, 16.55, bed_r + 1.15)],
             ]
-            if sx > 0:
-                can.quad(w_pts[0], w_pts[1], w_pts[2], w_pts[3], m['tint'])
-            else:
-                can.quad(w_pts[0], w_pts[3], w_pts[2], w_pts[1], m['tint'])
-        # Rear tinted liftglass + frame
-        can.box(-7.25, 10.75, bed_r - 0.12, 7.25, 14.95, bed_r + 0.25, m['tint'])
-        can.bevel_box(-1.2, 10.85, bed_r - 0.25, 1.2, 11.45, bed_r - 0.08, 0.06, m['trim'])
+            can.smooth_grid(p_rear, m['canopy'], closed_v=True, flip=(sx < 0))
+            # Window 1: Long forward dark-tinted slider window + black aluminum frame + center slider bar
+            w1 = [
+                (sx * 8.32, 11.55, z_split + 0.55),
+                (sx * 8.32, 11.55, bed_f - 2.10),
+                (sx * 7.58, 15.10, bed_f - 2.10),
+                (sx * 7.55, 15.35, z_split + 0.55),
+            ]
+            # Window 2: Tall upright rear quarter window
+            w2 = [
+                (sx * 8.32, 11.55, bed_r + 1.95),
+                (sx * 8.32, 11.55, z_split - 0.55),
+                (sx * 7.52, 15.40, z_split - 0.55),
+                (sx * 7.48, 15.55, bed_r + 2.35),
+            ]
+            for w_pts in (w1, w2):
+                if sx > 0:
+                    can.quad(w_pts[0], w_pts[1], w_pts[2], w_pts[3], m['tint'])
+                else:
+                    can.quad(w_pts[0], w_pts[3], w_pts[2], w_pts[1], m['tint'])
+                can.tube(w_pts + [w_pts[0]], 0.11, m['trim'], segs=6)
+            # Center vertical divider inside forward slider window
+            z_mid = 0.5 * (z_split + 0.55 + bed_f - 2.10)
+            can.tube([(sx * 8.34, 11.55, z_mid), (sx * 7.58, 15.22, z_mid)], 0.08, m['trim'], segs=6)
+
+        # Forward-sloping full-width black-framed rear liftglass + lower-right T-handle latch (matches cover.jpg!)
+        rg = [
+            (-7.25, 10.85, bed_r + 0.05),
+            (7.25, 10.85, bed_r + 0.05),
+            (6.55, 16.05, bed_r + 1.05),
+            (-6.55, 16.05, bed_r + 1.05),
+        ]
+        can.quad(rg[0], rg[1], rg[2], rg[3], m['tint'])
+        can.tube(rg + [rg[0]], 0.16, m['trim'], segs=8)
+        can.bevel_box(-7.30, 10.65, bed_r - 0.08, 7.30, 11.15, bed_r + 0.18, 0.06, m['trim'])  # lower black aluminum bar
+        can.bevel_box(-6.6, 10.75, bed_r - 0.20, -5.4, 11.05, bed_r - 0.02, 0.05, m['trim'])   # lower-right T-handle latch
 
     sc.export_glb(out_path)
 

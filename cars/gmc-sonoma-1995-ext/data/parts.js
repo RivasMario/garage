@@ -7,7 +7,7 @@ const parts = {
   hood: { name: 'Hood', file: 'body', nodes: ['hood'] },
   fenderFront: { name: 'Front fender', file: 'body', nodes: ['fender_front'] },
   grille: { name: 'Front grille', file: 'body', nodes: ['grille'] },
-  headlight: { name: 'Composite headlamp and park lamp', file: 'body', nodes: ['headlight'], specs: [['Low beam', '9006', 'check'], ['High beam', '9005', 'check'], ['Park / turn', '3157NA']] },
+  headlight: { name: 'Composite headlamp and wrap-around amber corner lamp', file: 'body', nodes: ['headlight'], specs: [['Low beam', '9006 (confirmed composite on Kinger scan)'], ['High beam', '9005 (confirmed composite on Kinger scan)'], ['Park / turn', '3157NA']] },
   bumperFront: { name: 'Front bumper and air dam', file: 'body', nodes: ['bumper_front'] },
   bumperRear: { name: 'Rear step bumper', file: 'body', area: 'bed', nodes: ['bumper_rear'] },
   cabShell: { name: 'Extended cab shell', file: 'body', area: 'cabin', nodes: ['cab_shell'] },
@@ -20,7 +20,7 @@ const parts = {
   bedOuter: { name: 'Fleetside pickup bed (6 ft)', file: 'body', area: 'bed', nodes: ['bed_outer'] },
   tailgate: { name: 'Tailgate', file: 'body', area: 'bed', nodes: ['tailgate'] },
   taillight: { name: 'Tail / stop / backup lamp', file: 'body', area: 'bed', nodes: ['taillight'], specs: [['Tail / stop / backup', '3057']] },
-  leerCanopy: { name: 'Cab-height bed canopy (LEER)', file: 'body', area: 'bed', nodes: ['leer_canopy'], spare: 'canopy/leer' },
+  leerCanopy: { name: 'LEER Crown high-rise fiberglass canopy', file: 'body', area: 'bed', nodes: ['leer_canopy'], spare: 'canopy/leer' },
 
   // ---- Chassis, frame & driveline (base.glb.txt) ----
   frameRails: { name: 'Boxed ladder frame rails', area: 'under', nodes: ['frame_rails'], specs: [['Wheelbase', '122.9 in (312 cm)']] },

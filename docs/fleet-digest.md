@@ -52,7 +52,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 
 ### Verified Specs, Torques & Rules
 
-- **Composite headlamp and park lamp:** Low beam: 9006 *(verify on vehicle)* | High beam: 9005 *(verify on vehicle)* | Park / turn: 3157NA
+- **Composite headlamp and wrap-around amber corner lamp:** Low beam: 9006 (confirmed composite on Kinger scan) | High beam: 9005 (confirmed composite on Kinger scan) | Park / turn: 3157NA
 - **Rear cab corner seam (under back glass):** Sealer: Paintable automotive urethane seam sealer (never silicone)
 - **Tail / stop / backup lamp:** Tail / stop / backup: 3057
 - **Boxed ladder frame rails:** Wheelbase: 122.9 in (312 cm)
