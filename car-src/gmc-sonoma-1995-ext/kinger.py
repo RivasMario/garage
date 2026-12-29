@@ -555,16 +555,21 @@ def body(sc, m, variant='ext'):
                 shift(p, SHORT)
         return
 
-    # Cap: fiberglass, rises to the rear, two windows a side, slanted glass at the back
+    # Cap: LEER Crown high-rise fiberglass, sloped/curved front contour matching cab & shoulder step, two windows a side
     can = sc.part('leer_canopy')
     white = m['canopy']
     slant = lambda y: BED_BACK + .10 + (y - 10.3) * .266
+    # Front contour follows the sloped cab pillar up to the shoulder (y~13.8), then curves rearward into the high-rise crown
+    can_front = curve((10.30, BED_FRONT + .05), (12.0, BED_FRONT + .30), (13.6, BED_FRONT + .54), (14.2, BED_FRONT + .34), (14.9, BED_FRONT + .12), (15.55, BED_FRONT - .08))
 
     def shell(z, v):                                                          # v: 0 at the rail to 1 at the roof edge
         y = 10.32 + (CANOPY(z) - .50 - 10.32) * v
-        w = max(0.0, min(1.0, (-39.0 - z) / 2.4))
-        z += (slant(y) - BED_BACK) * w
-        return UPPER(y) + PLAN(z) * .8, y, z
+        w_back = max(0.0, min(1.0, (-39.0 - z) / 2.4))
+        w_front = max(0.0, min(1.0, (z - (BED_FRONT - 2.6)) / 2.6))
+        z_out = z + (slant(y) - BED_BACK) * w_back + (can_front(y) - BED_FRONT) * w_front
+        # Subtle sculpted recessed upper window channel & high-rise shoulder step
+        recess = -.10 * math.sin(math.pi * max(0.0, min(1.0, (v - .14) / .68))) if (BED_BACK + 1.2 < z < BED_FRONT - 1.0) else 0.0
+        return UPPER(y) + PLAN(z) * .8 + recess, y, z_out
     part_v = lambda z, y: (y - 10.32) / (CANOPY(z) - .50 - 10.32)
     wins = [(-39.05, -34.95, 11.2, 15.55, .5), (-34.45, -23.65, 11.3, 14.4, .55)]
     for sx in (1, -1):
@@ -589,11 +594,15 @@ def body(sc, m, variant='ext'):
     for sx in (1, -1):
         # Aluminum bed-rail trim strip where the LEER canopy meets the bed rail
         can.tube([(sx * (UPPER(10.32) + .05), 10.34, z) for z in span(BED_BACK + .2, BED_FRONT - .05, 1.5)], .055, m['chrome'], segs=6)
+        # Small brass/gold LEER Crown emblem at lower rear corners of canopy
+        ex = sx * (UPPER(10.75) + PLAN(-40.2) * .8 + .04)
+        can.bevel_box(ex - sx * .02, 10.58, -40.55, ex + sx * .04, 10.95, -39.75, .02, m['copper'])
         # Rear mud flaps behind Kinger's rear tires
         can.bevel_box(sx * 6.0, 1.95, -35.65, sx * 7.85, 3.95, -35.50, .03, m['plastic_w'])
-    windowed(can, -1, 1, 10.32, 15.05, [(-.8, .8, 11.0, 14.4, .06)], lambda q, y: (q * UPPER(y), y, BED_FRONT - .02), m, white, .1, inside, out=lambda p: (0, 0, 1))
+    front_wall = lambda q, y: (q * (UPPER(y) + PLAN(BED_FRONT) * .8), y, can_front(y) - .02)
+    windowed(can, -1, 1, 10.32, 15.05, [(-.8, .8, 11.0, 14.4, .06)], front_wall, m, white, .1, inside, out=lambda p: (0, 0, 1))
     # Close the arched front roof header of the LEER canopy seamlessly up to its roof crown
-    sheet(can, qs, 0, 1, 4, lambda q, t: mix((q * UPPER(15.05), 15.05, BED_FRONT - .02), lid(BED_FRONT, q), t), white, inside, .12, fwd)
+    sheet(can, qs, 0, 1, 4, lambda q, t: mix(front_wall(q, 15.05), lid(BED_FRONT, q), t), white, inside, .12, fwd)
 
 
 def rounded(u0, u1, v0, v1, r):
