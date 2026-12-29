@@ -17,26 +17,35 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'car-src', 'gmc-sonoma-1995-ext'))
 from sonoma_model import GlbScene  # noqa: E402
+import measured  # noqa: E402
+from bay import bay, dash_top, follow, unibody  # noqa: E402
 
 KEY = 'toyota-yaris-2015'
 WB = 25.1       # 251 cm wheelbase
 FRONT = 7.6     # front overhang (76 cm)
 REAR = FRONT - 39.5  # -31.9 (overall length 395 cm)
 TIRE_R = 3.04   # P175/65R15 (~60.9 cm dia -> 30.4 cm radius)
-TIRE_W = 1.75
 
 
 def _mats(sc):
     return {
         'paint': sc.mat('paint', (0.24, 0.26, 0.29, 1.0), metal=0.42, rough=0.26),  # Toyota 1G3 Magnetic Gray Metallic
         'trim': sc.mat('trim', (0.09, 0.10, 0.11, 1.0), metal=0.0, rough=0.72),
+        'lens': sc.mat('lens', (0.85, 0.90, 0.95, 0.22), metal=0.1, rough=0.06, alpha='BLEND'),
+        'well': sc.mat('well', (0.13, 0.135, 0.15, 1.0), metal=0.7, rough=0.3),
+        'bowl': sc.mat('bowl', (0.34, 0.35, 0.37, 1.0), metal=0.6, rough=0.35),
+        'grille': sc.mat('grille', (0.20, 0.21, 0.23, 1.0), metal=0.2, rough=0.55),
+        'cover': sc.mat('cover', (0.13, 0.135, 0.145, 1.0), metal=0.35, rough=0.5),
+        'rim': sc.mat('rim', (0.42, 0.43, 0.45, 1.0), metal=0.6, rough=0.38),
+        'pane': sc.mat('pane', (0.018, 0.022, 0.028, 1.0), metal=0.1, rough=0.12),
         'chrome': sc.mat('chrome', (0.84, 0.86, 0.89, 1.0), metal=0.92, rough=0.16),
         'glass': sc.mat('glass', (0.10, 0.17, 0.22, 0.50), metal=0.15, rough=0.06, alpha='BLEND'),
         'tint': sc.mat('tint', (0.07, 0.11, 0.15, 0.65), metal=0.12, rough=0.08, alpha='BLEND'),
         'headlight': sc.mat('headlight', (0.94, 0.96, 1.0, 0.86), metal=0.20, rough=0.10, alpha='BLEND'),
         'reflector': sc.mat('reflector', (0.86, 0.88, 0.92, 1.0), metal=0.88, rough=0.14),
         'amber': sc.mat('amber', (0.92, 0.48, 0.05, 0.94), metal=0.08, rough=0.20),
-        'taillight': sc.mat('taillight', (0.80, 0.05, 0.05, 0.94), metal=0.08, rough=0.20),
+        'taillight': sc.mat('taillight', (0.36, 0.008, 0.018, 1.0), metal=0.1, rough=0.12),
+        'tail_amber': sc.mat('tail_amber', (0.62, 0.13, 0.015, 1.0), metal=0.1, rough=0.12),
         'frame': sc.mat('frame', (0.13, 0.14, 0.15, 1.0), metal=0.35, rough=0.62),
         'iron': sc.mat('iron', (0.24, 0.25, 0.27, 1.0), metal=0.55, rough=0.52),
         'alum': sc.mat('alum', (0.68, 0.70, 0.73, 1.0), metal=0.78, rough=0.34),
@@ -58,7 +67,7 @@ def _mats(sc):
 
 
 def build_base(out_path):
-    sc = GlbScene()
+    sc = measured.smooth(GlbScene())
     m = _mats(sc)
     rz = -WB  # -25.1
 
@@ -73,16 +82,15 @@ def build_base(out_path):
     # Front engine cradle subframe
     ub.bevel_box(-4.6, 2.1, -3.5, 4.6, 2.85, 2.8, 0.10, m['frame'])
     # Firewall & core support
-    ub.box(-7.2, 2.6, -4.1, 7.2, 8.6, -3.8, m['frame'])
-    ub.box(-6.8, 2.8, 5.2, 6.8, 8.2, 5.5, m['frame'])
+    unibody(ub, m)
 
     # ---- Wheels (P175/65R15, 4-lug 4x100, track 14.8 -> x=±7.4) ----
     wf = sc.part('wheel_front')
-    wf.wheel(7.4, TIRE_R, 0.0, TIRE_R, TIRE_W, m['tire'], m['alum'], m['chrome'], m['trim'])
+    measured.wheel(wf, 0.0, m)
     sc.mirror(wf)
 
     wr = sc.part('wheel_rear')
-    wr.wheel(7.4, TIRE_R, rz, TIRE_R, TIRE_W, m['tire'], m['alum'], m['chrome'], m['trim'])
+    measured.wheel(wr, rz, m)
     sc.mirror(wr)
 
     # ---- Front McPherson struts, lower arms, vented discs & calipers ----
@@ -209,6 +217,8 @@ def build_base(out_path):
     dash = sc.part('dashboard')
     dash.bevel_box(-7.2, 6.2, -8.8, 7.2, 9.6, -4.1, 0.25, m['interior'])
 
+    dash_top(dash, m)
+
     cfilt = sc.part('cabin_air_filter')
     cfilt.bevel_box(-5.6, 6.7, -6.8, -3.4, 7.4, -5.2, 0.06, m['white'])
 
@@ -255,141 +265,13 @@ def build_base(out_path):
     rseat.bevel_box(-6.4, 4.6, -24.2, 6.4, 5.9, -19.6, 0.28, m['seat'])
     rseat.bevel_box(-6.4, 5.8, -25.4, 6.4, 11.2, -23.8, 0.30, m['seat'])
 
+    bay(sc, m)
     sc.export_glb(out_path)
 
 
 def build_body(out_path):
-    sc = GlbScene()
-    m = _mats(sc)
-    rz = -WB  # -25.1
-
-    # ---- Sloped XP130 Aerodynamic Hood ----
-    hood = sc.part('hood')
-    z_steps = [-4.2, -2.0, 1.0, 3.8, 5.6, 6.7]
-    y_base = [9.55, 9.25, 8.75, 8.05, 7.35, 6.75]
-    hw_list = [6.8, 6.75, 6.65, 6.35, 5.85, 5.25]
-    top_g, bot_g = [], []
-    nx = 15
-    for zs, yb, hw in zip(z_steps, y_base, hw_list):
-        rt, rb = [], []
-        for ix in range(nx):
-            u = -1.0 + 2.0 * ix / (nx - 1)
-            cr = 0.35 * (1.0 - u * u)
-            rt.append((u * hw, yb + cr, zs))
-            rb.append((u * hw, yb + cr - 0.18, zs))
-        top_g.append(rt)
-        bot_g.append(rb)
-    hood.smooth_grid(top_g, m['paint'], flip=True)
-    hood.smooth_grid(bot_g, m['trim'], flip=False)
-
-    # ---- Front Fenders with Curved Wheel Arches ----
-    fend = sc.part('fender_front')
-    fend.panel_with_arch(
-        x_inner=6.5, x_outer=8.45, z_back=-4.5, z_front=6.6,
-        y_bot=2.1, y_top_back=9.55, y_top_front=7.3,
-        arch_z=0.0, arch_y=TIRE_R, arch_r=3.45,
-        mat=m['paint'], flare_mat=m['trim'], segs=18, side=1.0,
-    )
-    sc.mirror(fend)
-
-    # ---- 2015 XP130 Signature Trapezoidal Front Bumper, Grille & Swept Headlamps ----
-    fb = sc.part('bumper_front')
-    bf_grid = []
-    for ix in range(15):
-        u = -1.0 + 2.0 * ix / 14.0
-        x = u * 8.35
-        sweep = 1.25 * (u * u) ** 1.7
-        z_f = FRONT - sweep
-        z_b = 5.6 - sweep * 0.5
-        bf_grid.append([
-            (x, 2.0, z_b),
-            (x, 2.1, z_f - 0.15),
-            (x, 3.6, z_f),
-            (x, 6.4, z_f - 0.25),
-            (x, 6.9, z_f - 0.70),
-            (x, 6.9, z_b),
-        ])
-    fb.smooth_grid(bf_grid, m['paint'], flip=False)
-    # Iconic 2015 Yaris large black trapezoidal lower grille + chrome upper bar
-    fb.bevel_box(-4.6, 2.35, 7.15, 4.6, 5.35, 7.62, 0.16, m['trim'])
-    fb.bevel_box(-5.0, 5.55, 6.95, 5.0, 6.15, 7.42, 0.10, m['chrome'])
-    fb.cyl((0.0, 6.1, 7.15), (0.0, 6.1, 7.52), 0.55, 0.50, m['chrome'], segs=16)  # Toyota oval
-
-    hl = sc.part('headlight')
-    hl.bevel_box(4.4, 6.25, 5.6, 7.75, 7.75, 6.85, 0.22, m['headlight'])
-    hl.bevel_box(6.9, 6.35, 5.4, 7.85, 7.35, 6.3, 0.12, m['amber'])
-    sc.mirror(hl)
-
-    # ---- Rear Quarter Panels (with Curved Rear Wheel Arches) & Hatchback Roof ----
-    rq = sc.part('rear_quarter')
-    rq.panel_with_arch(
-        x_inner=6.5, x_outer=8.45, z_back=REAR + 1.0, z_front=-21.0,
-        y_bot=2.2, y_top_back=10.1, y_top_front=9.9,
-        arch_z=rz, arch_y=TIRE_R, arch_r=3.45,
-        mat=m['paint'], flare_mat=m['trim'], segs=18, side=1.0,
-    )
-    sc.mirror(rq)
-
-    roof = sc.part('body_shell')
-    # Rocker sills
-    roof.bevel_box(-8.35, 2.0, -21.5, 8.35, 3.1, -4.4, 0.16, m['paint'])
-    # Crowned 5-door hatchback roof
-    rz_l = [-10.8, -14.0, -20.5, -26.5, -28.6]
-    ry_l = [14.55, 14.88, 14.85, 14.55, 14.15]
-    rw_l = [6.35, 6.55, 6.55, 6.35, 6.05]
-    rtop = [[(u * rw, ry + 0.28 * (1 - u * u), rzp) for u in (-1 + 2 * i / 12.0 for i in range(13))] for rzp, ry, rw in zip(rz_l, ry_l, rw_l)]
-    roof.smooth_grid(rtop, m['paint'], flip=True)
-    for sx in (1, -1):
-        # Sloped A-pillar, B-pillar, C-pillar
-        roof.tube([(sx * 7.8, 9.6, -4.6), (sx * 7.0, 12.1, -7.8), (sx * 6.3, 14.55, -10.8)], 0.30, m['paint'], segs=10)
-        roof.tube([(sx * 8.1, 9.7, -14.0), (sx * 6.55, 14.85, -14.2)], 0.34, m['trim'], segs=8)
-        roof.tube([(sx * 8.1, 10.0, -25.0), (sx * 6.25, 14.50, -27.2)], 0.45, m['paint'], segs=10)
-
-    ws = sc.part('windshield')
-    ws_g = []
-    for f in (0.0, 0.5, 1.0):
-        y = 9.55 + (14.55 - 9.55) * f
-        z = -4.55 + (-10.8 - -4.55) * f
-        hw = 7.6 + (6.25 - 7.6) * f
-        ws_g.append([(u * hw, y, z + 0.45 * (1 - u * u)) for u in (-1 + 2 * i / 10.0 for i in range(11))])
-    ws.smooth_grid(ws_g, m['glass'], flip=True)
-
-    # Front & Rear 5-door Doors + Glass + Mirrors
-    fdoor = sc.part('door_front')
-    fdoor.bevel_box(7.6, 3.0, -13.9, 8.48, 9.75, -4.55, 0.14, m['paint'])
-    fdoor.bevel_box(8.35, 8.1, -13.1, 8.65, 8.55, -11.9, 0.06, m['paint'])
-    sc.mirror(fdoor)
-
-    rdoor = sc.part('door_rear')
-    rdoor.bevel_box(7.6, 3.1, -21.2, 8.48, 9.95, -14.0, 0.14, m['paint'])
-    rdoor.bevel_box(8.35, 8.2, -20.4, 8.65, 8.65, -19.2, 0.06, m['paint'])
-    sc.mirror(rdoor)
-
-    sgl = sc.part('side_glass')
-    sgl.smooth_grid([
-        [(8.15, 9.75, -24.5), (8.15, 9.75, -5.0)],
-        [(7.35, 12.2, -25.5), (7.30, 12.2, -8.0)],
-        [(6.50, 14.5, -26.8), (6.45, 14.5, -10.8)],
-    ], m['tint'], flip=True)
-    sc.mirror(sgl)
-
-    mir = sc.part('mirror')
-    mir.bevel_box(8.1, 9.5, -7.2, 9.8, 10.6, -6.3, 0.20, m['paint'])
-    sc.mirror(mir)
-
-    # Rear Hatch / Liftgate, Rear Bumper & Taillights
-    hatch = sc.part('hatch_liftgate')
-    hatch.bevel_box(-7.2, 5.2, REAR + 0.5, 7.2, 10.1, REAR + 1.4, 0.18, m['paint'])
-    hatch.quad((-6.2, 10.1, REAR + 1.1), (6.2, 10.1, REAR + 1.1), (5.8, 14.1, -28.7), (-5.8, 14.1, -28.7), m['tint'])
-    hatch.bevel_box(-6.0, 13.9, -29.2, 6.0, 14.45, -28.3, 0.12, m['paint'])  # rear roof spoiler
-
-    rb = sc.part('bumper_rear')
-    rb.bevel_box(-8.35, 2.3, REAR, 8.35, 5.4, REAR + 1.6, 0.24, m['paint'])
-
-    tl = sc.part('taillight')
-    tl.bevel_box(6.7, 7.2, REAR + 0.55, 8.35, 10.2, REAR + 2.2, 0.18, m['taillight'])
-    sc.mirror(tl)
-
+    sc = measured.smooth(GlbScene())
+    measured.body(sc, _mats(sc))
     sc.export_glb(out_path)
 
 
@@ -399,7 +281,9 @@ def build_wiring(out_path):
     Loom jacket nodes include `_loom_` so garage's viewer auto-fades the black corrugated tape
     in Wiring mode, exposing slim parallel-routed color-coded wires inside every corridor.
     """
-    sc = GlbScene()
+    sc = measured.smooth(GlbScene())
+    plain = sc.part
+    sc.part = lambda name: follow(plain(name))  # drawn on the first model; `follow` takes it to where things are
     m = _mats(sc)
     rz = -WB  # -25.1
 
@@ -450,7 +334,7 @@ def build_wiring(out_path):
     srs_ecu.bevel_box(-0.9, 2.8, -10.8, 0.9, 3.6, -9.2, 0.08, m['yellow'])
 
     srs_fr = sc.part('srs_front_sensor')
-    srs_fr.bevel_box(5.0, 6.2, 4.8, 5.6, 6.7, 5.3, 0.04, m['yellow'])
+    srs_fr.bevel_box(4.4, 5.4, 4.5, 5.0, 5.9, 5.0, 0.04, m['yellow'])
     sc.mirror(srs_fr)
 
     obd2 = sc.part('obd2_dlc')
@@ -544,8 +428,8 @@ def build_wiring(out_path):
     w.tube([(0.0, 3.3, -10.0), (0.0, 3.3, -7.2), (3.5, 7.55, -6.9), (3.5, 8.6, -9.9), (3.5, 8.8, -10.6)], 0.036, m['yellow'], segs=8)
     w.tube([(0.0, 3.3, -10.0), (3.3, 4.4, -12.5)], rw, m['yellow'], segs=6)
     w.tube([(0.0, 3.3, -10.0), (-3.3, 4.4, -12.5)], rw, m['yellow'], segs=6)
-    w.tube([(0.0, 3.3, -7.2), (6.15, 7.55, -6.9), (6.15, 7.35, -3.7), (6.15, 7.15, 5.0), (5.3, 6.5, 5.0)], rw, m['yellow'], segs=6)
-    w.tube([(5.3, 7.15, 5.0), (-5.3, 7.15, 5.0), (-5.3, 6.5, 5.0)], rw, m['yellow'], segs=6)
+    w.tube([(0.0, 3.3, -7.2), (6.15, 7.55, -6.9), (6.15, 7.35, -3.7), (6.0, 6.4, 3.6), (4.7, 5.65, 4.75)], rw, m['yellow'], segs=6)
+    w.tube([(4.7, 5.65, 4.75), (4.5, 6.2, 4.95), (-4.5, 6.2, 4.95), (-4.7, 5.65, 4.75)], rw, m['yellow'], segs=6)
 
     # 7. ABS / VSC Skid Control & All 4 Wheel Speed Sensors
     w = sc.part('wire_abs_vsc')

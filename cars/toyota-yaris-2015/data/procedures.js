@@ -1,5 +1,5 @@
 // Reusable maintenance and repair procedures for the 2015 Toyota Yaris L 5-Door (XP130, 1NZ-FE, U340E).
-// All torque values and brake/spark specs verified from the 2015 Toyota Yaris Factory Repair Manual.
+// Values first came from a 2007 Yaris manual. See car-src/toyota-yaris-2015/README.md for those checked against 2015 sources.
 export default {
   liftRear: {
     name: 'Lift and support the rear',
@@ -65,7 +65,7 @@ export default {
       {
         part: 'srsCenterSensor',
         area: 'cabin',
-        do: 'Wait at least 90 full seconds (time it on your phone) before touching any yellow SRS connector or airbag screw so the Center SRS Sensor backup capacitor fully discharges.',
+        do: 'Wait at least 90 full seconds (time it on your phone) before touching any yellow SRS connector or airbag so the Center SRS Sensor backup capacitor fully discharges.',
         tools: ['phone'],
       },
     ],
@@ -166,7 +166,7 @@ export default {
 
   driverAirbagInstall: {
     name: 'Verify and install matching OEM Toyota driver airbag (45130-)',
-    safety: ['airbag90s', 'airbagFaceUp'],
+    safety: ['airbagStop', 'airbag90s', 'airbagFaceUp'],
     steps: [
       {
         part: 'driverAirbag',
@@ -177,8 +177,8 @@ export default {
       {
         part: 'steeringWheel',
         area: 'cabin',
-        do: 'Pop the two small side access covers off the back of the steering wheel with a plastic trim tool so the two captive T30 Torx airbag retaining screws are visible.',
-        tools: ['trimTool'],
+        do: 'Look at how the airbag mounts to this steering wheel. The 2015 L hatchback wheel holds it with three spring clips and no screws. If this wheel is different, stop and have a dealer identify it.',
+        tools: ['flashlight'],
       },
       {
         part: 'spiralCable',
@@ -196,10 +196,9 @@ export default {
       {
         part: 'driverAirbag',
         area: 'cabin',
-        motion: { kind: 'turn', dir: 1 },
-        do: 'Seat the driver airbag straight into the LE wheel hub, verify no wires are pinched, torque both captive T30 Torx retaining screws evenly, and snap the side trim covers back in.',
-        tools: ['torx30', 'torqueIn'],
-        specs: [['Torque', '78 in-lb (8.8 N·m)']],
+        do: 'Check that no wires are pinched, line the three pins up with the three spring clips, and press the airbag in by hand until all three lock. Pull on it to confirm that it is held.',
+        tools: [],
+        specs: [['Mounting', 'Three spring clips, no screws', 'check']],
       },
       {
         part: 'dashboard',
@@ -235,9 +234,12 @@ export default {
       {
         part: 'frontCaliper',
         area: 'under',
-        do: 'Torque each front and rear bleeder plug, wipe any spilled brake fluid immediately with damp rags, replace the rubber dust caps, and verify a rock-solid brake pedal before driving.',
+        do: 'Torque the front and rear bleeder plugs to their own values, wipe any spilled brake fluid immediately with damp rags, replace the rubber dust caps, and verify a rock-solid brake pedal before driving.',
         tools: ['bleederWrench', 'torqueIn', 'rags'],
-        specs: [['Torque', '73 in-lb (8.3 N·m)']],
+        specs: [
+          ['Torque', '73 in-lb (8.3 N·m)'],
+          ['Rear drum bleeder torque', '75 in-lb (8.5 N·m)'],
+        ],
       },
     ],
   },
@@ -296,14 +298,14 @@ export default {
   },
 
   oilChange1nzfe: {
-    name: 'Drain and refill 1NZ-FE engine oil (0W-20) and filter',
+    name: 'Drain and refill 1NZ-FE engine oil (5W-30) and filter',
     safety: ['hotOil', 'usedOil', 'running'],
     steps: [
       {
         part: 'oilFillCap',
         area: 'bay',
         motion: { kind: 'turn', dir: -1 },
-        do: 'Open the hood and unscrew the 0W-20 oil filler cap so the crankcase vents smoothly while draining by hand.',
+        do: 'Open the hood and unscrew the oil filler cap so the crankcase vents smoothly while draining by hand.',
         tools: [],
       },
       {
@@ -324,9 +326,9 @@ export default {
         part: 'oilFilter',
         area: 'under',
         motion: { kind: 'turn', dir: 1 },
-        do: 'Wipe the filter boss clean, coat the new filter gasket with fresh 0W-20 oil, spin it on until the gasket seats, then tighten 3/4 turn (or torque with cap wrench).',
+        do: 'Wipe the filter boss clean, coat the new filter gasket with fresh 5W-30 oil, spin it on until the gasket seats, then tighten 3/4 turn (or torque with cap wrench).',
         tools: ['filterWrench', 'torqueFt'],
-        specs: [['Torque', '9.5 ft-lb (13 N·m)']],
+        specs: [['Torque', '10 ft-lb (13 N·m)']],
       },
       {
         part: 'oilDrainPlug',
@@ -334,15 +336,15 @@ export default {
         motion: { kind: 'turn', dir: 1 },
         do: 'Install a new crush washer on the drain plug, thread it in by hand, and torque to factory spec.',
         tools: ['socket14', 'torqueFt', 'rags'],
-        specs: [['Torque', '27.6 ft-lb (37.5 N·m)']],
+        specs: [['Torque', '28 ft-lb (38 N·m)']],
       },
       {
         part: 'oilFillCap',
         area: 'bay',
         motion: { kind: 'turn', dir: 1 },
-        do: 'Pour 3.5 qt of SAE 0W-20 full synthetic oil through a clean funnel, screw the oil filler cap back on by hand, lower the car to level ground, start the engine for 30 seconds while checking underneath for drips, shut off, wait 5 minutes, and top up via the yellow dipstick to the upper dot (~3.9 qt total).',
+        do: 'Pour 3.5 qt of SAE 5W-30 oil through a clean funnel, screw the oil filler cap back on by hand, lower the car to level ground, start the engine for 30 seconds while checking underneath for drips, shut off, wait 5 minutes, and top up via the yellow dipstick to the upper dot (~3.9 qt total).',
         tools: ['funnel', 'key', 'rags'],
-        specs: [['Oil grade & fill', 'SAE 0W-20, ~3.9 qt with filter']],
+        specs: [['Oil grade & fill', 'SAE 5W-30, ~3.9 qt with filter']],
       },
     ],
   },

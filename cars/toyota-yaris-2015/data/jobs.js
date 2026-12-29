@@ -1,5 +1,5 @@
 // Guided maintenance and repair jobs for the 2015 Toyota Yaris L 5-Door (XP130).
-// Ordered by Mario's priority list: urgent rear drum shoes & SRS airbag first, then overdue 120k maintenance.
+// Rear drum shoes and SRS airbag first, then 120k maintenance.
 export default {
   rearBrakeShoes: {
     name: 'Rear drum brake shoes & inspection (200 mm drum)',
@@ -14,7 +14,7 @@ export default {
   },
 
   driverAirbag: {
-    name: 'Driver SRS airbag (45130-) & spiral cable safe install',
+    name: 'DO NOT USE YET: driver SRS airbag (45130-) & spiral cable',
     area: 'cabin',
     files: ['base', 'body', 'wiring'],
     part: 'driverAirbag',
@@ -31,7 +31,7 @@ export default {
     parts: ['brakeMaster', 'frontCaliper', 'rearWheelCylinder'],
     procedures: ['liftRear', 'brakeFluidFlush'],
     related: [['rearBrakeShoes', 'Inspect and replace worn rear drum shoes first so you only bleed once if a wheel cylinder leaks.']],
-    view: { from: [8, 12.5, -1.0], at: [3.2, 7.8, -2.5] },
+    view: { from: [7, 13.5, 6.5], at: [3.4, 7.5, 0.8] },
   },
 
   sparkPlugsFilters: {
@@ -41,17 +41,17 @@ export default {
     part: 'sparkPlugs',
     parts: ['ignitionCoils', 'sparkPlugs', 'engineAirFilter', 'cabinAirFilter'],
     procedures: ['sparkPlugsAndFilters'],
-    view: { from: [-2, 14.5, 7.5], at: [-1.5, 7.6, -0.5] },
+    view: { from: [-2, 14.5, 10], at: [-1.5, 7.2, 2.2] },
   },
 
   oilChange: {
-    name: 'Engine oil (SAE 0W-20) and filter (1NZ-FE)',
+    name: 'Engine oil (SAE 5W-30) and filter (1NZ-FE)',
     area: 'under',
     files: ['base', 'body'],
     part: 'oilDrainPlug',
     parts: ['oilDrainPlug', 'oilFilter', 'oilFillCap', 'oilDipstick'],
     procedures: ['liftFront', 'oilChange1nzfe'],
-    view: { from: [-7, 2.8, 3.5], at: [-1.8, 3.0, 0.5] },
+    view: { from: [-7, 1.2, 7.5], at: [-1.8, 3.0, 2.6] },
   },
 
   transFluid: {
@@ -61,7 +61,7 @@ export default {
     part: 'transDrainPlug',
     parts: ['transU340e', 'transDrainPlug', 'transDipstick'],
     procedures: ['liftFront', 'transFluidDrainFill'],
-    view: { from: [7, 2.8, 2.5], at: [2.1, 3.2, -0.3] },
+    view: { from: [7, 1.2, 6.5], at: [2.1, 3.2, 1.9] },
   },
 
   frontStruts: {

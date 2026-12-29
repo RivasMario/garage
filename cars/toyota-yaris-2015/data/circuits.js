@@ -1,5 +1,5 @@
 // 14 complete 3D-routed electrical circuits for the 2015 Toyota Yaris L 5-Door (XP130, 1NZ-FE, U340E).
-// Built from Yaris Factory Service Manual & EWD routing (items carried over from NCP91 EWD marked check where needed).
+// Routing comes from the 2007 Yaris wiring manual (NCP91) and is not confirmed for 2015. Check wire colors and pins on the car.
 export { colors } from '../../../data/circuits.js';
 
 export default {

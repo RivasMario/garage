@@ -105,7 +105,7 @@ export default {
     find: 'At the top of the rear backing plate between the two brake shoes; check boots for any fluid seepage.',
   },
   engine1nzfe: {
-    does: 'Toyota 1.5L DOHC VVT-i aluminum inline-4 engine (1NZ-FE) running SAE 0W-20 oil.',
+    does: 'Toyota 1.5L DOHC VVT-i aluminum inline-4 engine (1NZ-FE) running SAE 5W-30 oil.',
     find: 'Mounted transversely on the passenger side of the engine bay.',
   },
   ignitionCoils: {
@@ -121,19 +121,19 @@ export default {
     find: 'Top rear of the 1NZ-FE engine bay, unclipped by hand.',
   },
   oilPan: {
-    does: 'Stamped steel lower oil sump holding ~3.9 qt of 0W-20 oil.',
+    does: 'Stamped steel lower oil sump holding ~3.9 qt of 5W-30 oil.',
     find: 'Bottom of the 1NZ-FE engine on the passenger side.',
   },
   oilDrainPlug: {
-    does: '14 mm oil pan drain bolt with crush washer (27.6 ft-lb / 37.5 N·m).',
+    does: '14 mm oil pan drain bolt with crush washer (28 ft-lb / 38 N·m).',
     find: 'Rear/bottom edge of the engine oil pan.',
   },
   oilFilter: {
-    does: 'Spin-on oil filter mounted vertically on the lower front of the 1NZ-FE block (9.5 ft-lb / 13 N·m or 3/4 turn).',
+    does: 'Spin-on oil filter mounted vertically on the lower front of the 1NZ-FE block (10 ft-lb / 13 N·m or 3/4 turn).',
     find: 'Under the front passenger side of the engine.',
   },
   oilFillCap: {
-    does: 'Screw-on SAE 0W-20 engine oil filler cap.',
+    does: 'Screw-on engine oil filler cap.',
     find: 'Top passenger side of the aluminum valve cover.',
   },
   oilDipstick: {
@@ -197,8 +197,8 @@ export default {
     find: 'Driver side of the cabin.',
   },
   driverAirbag: {
-    does: 'Driver steering pad SRS airbag module (needs matching used OEM Toyota 45130- unit that fits the LE wheel and yellow plugs; T30 screws 78 in-lb / 8.8 N·m).',
-    find: 'Center pad of the steering wheel, retained by two captive T30 Torx screws through side access covers.',
+    does: 'Driver steering pad SRS airbag module (needs matching used OEM Toyota 45130- unit that fits the LE wheel and yellow plugs).',
+    find: 'Center pad of the steering wheel, held by three spring clips on the 2015 L hatchback wheel. Confirm on this wheel.',
   },
   atotoHeadUnit: {
     does: 'Aftermarket ATOTO Android touchscreen head unit (ADB port 6688; front HPF 60 Hz, rear HPF 80 Hz).',
