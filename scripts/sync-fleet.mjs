@@ -77,15 +77,28 @@ const repoOut = path.join(ROOT, 'docs', 'fleet-digest.md');
 fs.writeFileSync(repoOut, md, 'utf8');
 console.log('Wrote', repoOut);
 
-// Mirror to Google Drive vehicle folders when mounted locally (for NotebookLM / cross-AI sync)
-const driveTargets = [
-  'G:\\My Drive\\Sonoma-S10-Manuals\\Notes',
-  'G:\\My Drive\\Yaris-Manuals',
+// Mirror to Google Drive vehicle folders when mounted locally (Windows G:\My Drive, or Fedora/Linux GARAGE_DRIVE_ROOT / rclone mounts)
+const home = process.env.HOME || process.env.USERPROFILE || '';
+const driveRoots = [
+  process.env.GARAGE_DRIVE_ROOT,
+  'G:\\My Drive',
+  home && path.join(home, 'gdrive'),
+  home && path.join(home, 'GoogleDrive'),
+  '/mnt/gdrive',
+].filter(Boolean);
+const relTargets = [
+  path.join('Sonoma-S10-Manuals', 'Notes'),
+  'Yaris-Manuals',
 ];
-for (const d of driveTargets) {
-  if (fs.existsSync(d)) {
-    const dest = path.join(d, 'GARAGE_FLEET_SYNC.md');
-    fs.writeFileSync(dest, md, 'utf8');
-    console.log('Synced', dest);
+const seen = new Set();
+for (const root of driveRoots) {
+  for (const rel of relTargets) {
+    const d = path.join(root, rel);
+    if (!seen.has(d) && fs.existsSync(d)) {
+      seen.add(d);
+      const dest = path.join(d, 'GARAGE_FLEET_SYNC.md');
+      fs.writeFileSync(dest, md, 'utf8');
+      console.log('Synced', dest);
+    }
   }
 }

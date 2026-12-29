@@ -11,3 +11,7 @@ data/joins.js linguist-generated
 
 # notes of the checks, one a line: two branches may both add some
 checks/known.json merge=union
+
+# keep shell and Python scripts LF so shebangs work cleanly on Fedora/Linux
+*.sh text eol=lf
+*.py text eol=lf
