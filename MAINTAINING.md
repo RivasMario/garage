@@ -55,7 +55,7 @@ Open it when the work is ready, not at the start, so that the checks don't run o
     git push -u origin job/heater-core
     gh api repos/iprotsiuk/garage/pulls -f base=main -f head=job/heater-core -f title="Heater core job" -f body="..."
 
-In the text: what is new, which other branch has to go in first, and what is not confirmed on the car. If you changed `car-src/mx5-mazdaspeed-2005/`, add the line `Models checked: ...` that `./update.py check` prints: GitHub never downloads the `.blend` files, so it can't check them. Everything else GitHub checks after each push.
+In the text: what is new, which other branch has to go in first, and what is not confirmed on the car. If you changed `car-src/mx5-mazdaspeed-2005/`, add the line `Models checked: ...` that `./update.py check` prints: GitHub never downloads the `.blend` files, so it can't check them. Everything else GitHub checks after each push: every page of the cars that the change can affect, and none for a text no page shows (`cars_to_check()` in `update.py`).
 
 Then ask a thread that didn't write it to read it, and give it the number.
 
