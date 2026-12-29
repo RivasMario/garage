@@ -464,12 +464,17 @@ def body(sc, m, variant='ext'):
     # Center high-mounted red third brake lamp (CHMSL) on top-rear edge of cab roof
     cab.bevel_box(-1.15, 15.36, leave(15.2) - .06, 1.15, 15.56, leave(15.2) + .55, .06, m['taillight'])
     cab.bevel_box(-1.22, 15.34, leave(15.2) - .04, 1.22, 15.46, leave(15.2) + .58, .04, trim)
-    # Kinger extended-cab SLS black-and-red C-pillar badges right behind the quarter windows
+    # Kinger extended-cab SLS black-and-red C-pillar badges; Queenie regular-cab SL black B-pillar badges
     if not short:
         for sx in (1, -1):
             bx = sx * (UPPER(11.15) + .03)
             cab.bevel_box(bx - sx * .02, 10.88, -21.22, bx + sx * .04, 11.42, -20.66, .02, trim)
             cab.bevel_box(bx + sx * .01, 10.96, -21.15, bx + sx * .05, 11.34, -20.73, .01, m['red_badge'])
+    else:
+        for sx in (1, -1):
+            bx = sx * (UPPER(10.85) + .03)
+            cab.bevel_box(bx - sx * .02, 10.58, -17.08, bx + sx * .04, 11.08, -16.62, .02, trim)
+            cab.bevel_box(bx + sx * .01, 10.66, -17.00, bx + sx * .045, 11.00, -16.70, .01, m['alum'])
 
     ws = sc.part('windshield')
 
@@ -489,6 +494,19 @@ def body(sc, m, variant='ext'):
     sheet(door, span(-16.45, -4.83, .4), 3.6, 10.27, 24, side, paint, inside, .55)
     if not short:
         sheet(door, span(-16.40, -4.90, .6), 5.30, 5.55, 1, off(side, .035), stripe)
+    else:
+        # Sun-faded ghosted ex-City fleet decal patch on both regular-cab doors (confirmed on Queenie exterior scans)
+        decal_ghost = sc.mat('decal_ghost', (.76, .75, .72, 1.0), 0.0, .80)
+        decal_ink = sc.mat('decal_ink', (.58, .58, .56, 1.0), 0.0, .85)
+        sheet(door, span(-12.6, -7.4, .65), 7.35, 9.10, 4, off(side, .016), decal_ghost)
+        # Circular faded city emblem on the forward side of the decal + ghosted two-line lettering & lower dept line
+        zc, yc, rr = -8.45, 8.38, .52
+        door.tube([off(side, .024)(zc + rr * math.cos(a), yc + rr * math.sin(a)) for a in span(0, 2 * math.pi, math.pi / 10)], .035, decal_ink, segs=5)
+        for dy_bar in (-.22, 0.0, .22):
+            hw = math.sqrt(max(0.01, rr * rr - dy_bar * dy_bar)) * .82
+            door.tube([off(side, .024)(zc - hw, yc + dy_bar), off(side, .024)(zc + hw, yc + dy_bar)], .030, decal_ink, segs=4)
+        for y_ln, z0_ln, z1_ln, rad in ((8.68, -11.9, -9.25, .042), (8.22, -12.15, -9.25, .046), (7.68, -11.6, -9.55, .028)):
+            door.tube([off(side, .024)(z, y_ln) for z in span(z0_ln, z1_ln, .45)], rad, decal_ink, segs=4)
     sheet(door, [-16.32, -16.2, -15.5, -14.8, -14.68], 8.62, 9.36, 2, off(side, .03), trim)
     sheet(door, span(-16.15, -14.85, .3), 8.80, 9.12, 2, off(side, .12), m['molding'], trim, .06)
     door.tube([side(z, 10.29) for z in span(-15.98, -6.1, .6)], .07, trim, segs=6)
@@ -501,6 +519,10 @@ def body(sc, m, variant='ext'):
     slope = lambda u: min(14.84, 10.40 + (-6.25 - u) * .945)
     us = sorted(set(span(-15.95, -11, .5) + span(-11, -6.3, .3)))
     glazing(dg, us, lambda u: 10.33, slope, lambda z, y: (UPPER(y) - .03, y, z), m, 'glass', r=.10)
+    if short:
+        # Smoked acrylic vent-visor rain guard along upper window edge (confirmed on Queenie exterior scans)
+        visor_mat = sc.mat('rain_visor', (.06, .065, .075, .78), .08, .18, 'BLEND')
+        sheet(dg, us, 0, 1, 3, lambda u, t: (UPPER(slope(u)) + .04 + .22 * t, slope(u) + .04 - .34 * t, u), visor_mat, visor_mat, .03)
     sc.mirror(dg)
 
     mir = sc.part('mirror')

@@ -214,7 +214,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 
 ## 1995 GMC Sonoma SL Reg Cab (Queenie) (`gmc-sonoma-1995-reg`)
 
-- **Parts modeled:** 163
+- **Parts modeled:** 164
 - **Jobs / diagnostic trees:** 14 (3 interactive fault-finders)
 - **Routed 3D wiring circuits:** 18
 

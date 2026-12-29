@@ -59,12 +59,28 @@ def fender(P):
 
 
 def door(P):
-    """The front lip is folded where the fender hit it, worst below the body line."""
+    """The front lip is folded where the fender hit it, and the upper beltline is creased/twisted from the bent top frame."""
     Q, (x, y, z) = P.copy(), P.T
     lip = ramp((z + 5.35) / .45) * ramp((x - 7.4) / .2)
     low = ramp((6.5 - y) / .5)
     Q[:, 0] += lip * (.04 + low * (.10 + .07 * np.sin(y * 6.1 + 1)))
     Q[:, 2] -= lip * low * (.09 + .06 * np.sin(y * 4.7))
+    # Upper door top edge / beltline dent & slight outward twist near top of door skin
+    top_edge = ramp((y - 9.35) / .85) * ramp((x - 7.1) / .3)
+    Q[:, 0] += top_edge * (.08 + .07 * bell(z + 13.8, 1.8) - .09 * bell(z + 15.2, .9))
+    Q[:, 1] -= top_edge * .05 * bell(z + 14.6, 1.4)
+    return Q
+
+
+def door_glass_left_hurt(P):
+    """Top of the driver door window frame & rain guard bent/pried outward away from the cab roof and A-pillar."""
+    Q, (x, y, z) = P.copy(), P.T
+    h = ramp((y - 10.45) / 4.1)
+    rear = ramp((-8.5 - z) / 5.5)
+    # Upper frame pulls noticeably outward (+x) and sags/twists slightly at the top rear corner
+    Q[:, 0] += h * h * (.24 + .30 * rear + .06 * np.sin((z + 11.0) * .9))
+    Q[:, 1] -= h * h * .09 * rear
+    Q[:, 2] -= h * .07 * (1 - .4 * rear)
     return Q
 
 
@@ -179,7 +195,7 @@ def main():
     sm.build_body('reg', None)
     sm.GlbScene.export_glb = keep
     base, body = made
-    skip = {'fender_front', 'fender_front_r', 'door', 'door_r', 'bumper_front'}
+    skip = {'fender_front', 'fender_front_r', 'door', 'door_r', 'door_glass', 'door_glass_r', 'bumper_front'}
     ctx = sm.GlbScene()
     ctx.materials = list(body.materials)
     ctx.parts = [p for p in body.parts if p.name not in skip]
@@ -228,8 +244,10 @@ def main():
     hurt(sc, take(base, 'frame_rails')[0], rail, lambda A: (A[:, 0] > 2.6) & (A[:, 0] < 5.2) & (A[:, 2] > -6.3) & (A[:, 2] < -.4), .09, cracked)
     hurt(sc, take(body, 'fender_front')[0], fender, lambda A: (A[:, 2] > 2.2) | (A[:, 2] < -2.8), .13, scuffed)
     hurt(sc, take(body, 'fender_front_r')[0], None, None, None)
-    hurt(sc, take(body, 'door')[0], door, lambda A: (A[:, 0] > 7.4) & ((A[:, 2] > -5.6) | (np.abs(A[:, 1] - 7.5) < .55) & (A[:, 2] > -12.7)), .10, scratched)
+    hurt(sc, take(body, 'door')[0], door, lambda A: (A[:, 0] > 7.4) & ((A[:, 2] > -5.6) | (A[:, 1] > 9.2) | (np.abs(A[:, 1] - 7.5) < .55) & (A[:, 2] > -12.7)), .10, scratched)
     hurt(sc, take(body, 'door_r')[0], None, None, None)
+    hurt(sc, take(body, 'door_glass')[0], door_glass_left_hurt, lambda A: A[:, 1] > 10.6, .35)
+    hurt(sc, take(body, 'door_glass_r')[0], None, None, None)
     hurt(sc, take(body, 'bumper_front')[0], bumper, lambda A: A[:, 0] > 6.0, .12, scraped)
     none = lambda A: np.zeros(len(A), bool)
     hurt(sc, take(body, 'mirror')[0], mirror_left_broken, none, 1.0)
