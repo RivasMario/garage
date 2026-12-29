@@ -9,6 +9,7 @@ Run from repo root:
 """
 import math
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -45,7 +46,7 @@ def _mats(sc):
         'reflector': sc.mat('reflector', (0.86, 0.88, 0.92, 1.0), metal=0.88, rough=0.14),
         'amber': sc.mat('amber', (0.92, 0.48, 0.05, 0.94), metal=0.08, rough=0.20),
         'taillight': sc.mat('taillight', (0.56, 0.015, 0.020, 1.0), metal=0.1, rough=0.12),
-        'tail_amber': sc.mat('tail_amber', (0.76, 0.78, 0.82, 1.0), metal=0.15, rough=0.12),  # clear reverse/turn band (2015 scan)
+        'tail_amber': sc.mat('tail_amber', (0.86, 0.42, 0.04, 1.0), metal=0.08, rough=0.18),  # amber lower-inner turn/reverse wedge (2015 scan)
         'frame': sc.mat('frame', (0.13, 0.14, 0.15, 1.0), metal=0.35, rough=0.62),
         'iron': sc.mat('iron', (0.24, 0.25, 0.27, 1.0), metal=0.55, rough=0.52),
         'alum': sc.mat('alum', (0.68, 0.70, 0.73, 1.0), metal=0.78, rough=0.34),
@@ -489,6 +490,20 @@ def build_wiring(out_path):
     sc.export_glb(out_path)
 
 
+def optimize_glb(path):
+    npx = shutil.which('npx')
+    if not npx:
+        return
+    opt = path + '.opt.glb'
+    res = subprocess.run([
+        npx, '-y', '@gltf-transform/cli', 'optimize', path, opt,
+        '--compress', 'meshopt', '--texture-compress', 'webp',
+        '--join', 'false', '--flatten', 'false', '--palette', 'false',
+    ])
+    if res.returncode == 0 and os.path.exists(opt):
+        os.replace(opt, path)
+
+
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         b = os.path.join(tmp, 'base.glb')
@@ -499,6 +514,7 @@ def main():
         build_wiring(w)
         for name, path in (('base', b), ('body', d), ('wiring', w)):
             subprocess.run([sys.executable, os.path.join(ROOT, 'car-src', 'tools', 'finish.py'), path, path], check=True)   # shade and grain
+            optimize_glb(path)
             subprocess.run(['node', os.path.join(ROOT, 'scripts', 'put-model.mjs'), KEY, name, path], check=True)
 
 

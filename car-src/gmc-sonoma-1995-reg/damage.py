@@ -71,11 +71,36 @@ def door(P):
 def bumper(P):
     """The left end is pushed in and down, and the top strip has torn off its clips and sticks out."""
     Q, (x, y, z) = P.copy(), P.T
-    end = ramp((x - 6.2) / 1.9)
+    end = ramp((x - 6.0) / 2.0)
     top = ramp((y - 5.85) / .15)
-    Q[:, 0] += end ** 2 * (.42 * top * ramp((5.6 - z) / 1.2) - .16 * (1 - top)) - .10 * bell(x - 7.5, .5) * bell(y - 4.9, .5)
-    Q[:, 2] -= end * .16 + .12 * bell(x - 7.3, .55) * bell(y - 5.0, .6)
-    Q[:, 1] -= end * .12 * (1 - top) - end ** 2 * .1 * top
+    Q[:, 0] += end ** 2 * (.44 * top * ramp((5.6 - z) / 1.2) - .22 * (1 - top)) - .12 * bell(x - 7.5, .5) * bell(y - 4.9, .5)
+    Q[:, 2] -= end * .24 + .16 * bell(x - 7.3, .55) * bell(y - 5.0, .6)
+    Q[:, 1] -= end * .20 * (1 - top) - end ** 2 * .12 * top
+    return Q
+
+
+def wheel_left_hurt(P):
+    """Left front wheel shoved rearward and tilted inward at the top (~6 deg negative camber) from the crash."""
+    Q = P.copy()
+    cy, cz = 3.40, 0.0
+    ang = math.radians(6.0)
+    c, s = math.cos(ang), math.sin(ang)
+    dy = Q[:, 1] - cy
+    dx = Q[:, 0] - 7.0
+    Q[:, 0] = 7.0 + dx * c - dy * s
+    Q[:, 1] = cy + dx * s + dy * c
+    Q[:, 2] -= 0.35
+    return Q
+
+
+def mirror_left_broken(P):
+    """Driver-side manual mirror snapped off at the stalk, leaving only the broken door-corner base mount."""
+    Q = P.copy()
+    # Collapse everything outboard of x=8.25 back onto the broken stalk stub
+    out = Q[:, 0] > 8.25
+    Q[out, 0] = 8.22
+    Q[out, 1] = np.clip(Q[out, 1], 10.50, 11.05)
+    Q[out, 2] = np.clip(Q[out, 2], -7.65, -6.70)
     return Q
 
 
@@ -206,6 +231,11 @@ def main():
     hurt(sc, take(body, 'door')[0], door, lambda A: (A[:, 0] > 7.4) & ((A[:, 2] > -5.6) | (np.abs(A[:, 1] - 7.5) < .55) & (A[:, 2] > -12.7)), .10, scratched)
     hurt(sc, take(body, 'door_r')[0], None, None, None)
     hurt(sc, take(body, 'bumper_front')[0], bumper, lambda A: A[:, 0] > 6.0, .12, scraped)
+    none = lambda A: np.zeros(len(A), bool)
+    hurt(sc, take(body, 'mirror')[0], mirror_left_broken, none, 1.0)
+    hurt(sc, take(body, 'mirror_r')[0], None, None, None)
+    hurt(sc, take(base, 'wheel_front')[0], wheel_left_hurt, none, 1.0)
+    hurt(sc, take(base, 'wheel_front_r')[0], None, None, None)
     used = sorted({k for p in sc.parts for k in p.prims})
     sc.materials = [sc.materials[i] for i in used]
     for p in sc.parts:

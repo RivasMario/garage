@@ -330,8 +330,8 @@ def body(sc, m):
     qs = sorted(set([s * v for s in (1, -1) for v in (1, .985, .96, .93, .89, .84)] + span(-.8, .8, .1)))
     sheet(sh, qs, 0, 1, 30, roof, paint, inside, .16, up)
     sheet(sh, span(-6.9, 6.9, .6), 0, 1, 4, lambda x, t: (x, 9.62 + .25 * t + .003 * x * x, -.35 - 1.15 * (abs(x) / 6.9) ** 2 - 1.1 * t), trim, trim, .10, up)   # cowl
-    for x0, x1 in ((5.9, .2), (-.5, -5.6)):                                       # wipers
-        sh.tube([(x0, 10.12, -1.45), ((x0 + x1) / 2, 10.17, -1.15), (x1, 10.22, -1.30)], .055, trim, segs=6)
+    # Single XP130 mono-wiper sweeping across the windshield (confirmed on Yaris exterior scan)
+    sh.tube([(-5.4, 10.12, -1.42), (-0.8, 10.18, -1.16), (3.9, 10.22, -1.32)], .06, trim, segs=6)
     sh.cyl((0, 14.5, -25.7), (0, 14.95, -26.1), .22, .10, trim, segs=12)          # antenna
     sh.cyl((0, 14.9, -26.05), (0, 16.4, -27.4), .045, .03, trim, segs=6)
 

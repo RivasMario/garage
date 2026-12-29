@@ -185,7 +185,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 
 ## 1995 GMC Sonoma SL Reg Cab (Queenie) (`gmc-sonoma-1995-reg`)
 
-- **Parts modeled:** 161
+- **Parts modeled:** 163
 - **Jobs / diagnostic trees:** 14 (3 interactive fault-finders)
 - **Routed 3D wiring circuits:** 18
 
@@ -221,6 +221,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Boxed ladder frame rails:** Wheelbase: 108.3 in (275 cm) | GVWR / Trim: 4,200 lb (RPO C5T, Z83 Smooth Ride, FLT/VQ2 fleet order)
 - **Frame rails, left one buckled:** Buckle: Left rail, between the front wheel and the cab mount | Bend shown: By eye from photos *(verify on vehicle)* | Wheelbase when straight: 108.3 in (275 cm)
 - **Front wheel and tire:** Wheel / Tire (RPO PH1 / QCE): 15 x 7 in styled steel, P205/75R15 (confirmed on glove box RPO sticker) | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
+- **Front wheel and tire, left one pushed back:** Crash shift: Left front wheel shoved rearward and tilted inward (negative camber) from bent suspension/rail *(verify on vehicle)* | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
 - **Rear wheel and tire:** Wheel / Tire (RPO PH1 / QCE): 15 x 7 in styled steel, P205/75R15 | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
 - **Front disc brake caliper:** Guide pin torque (single-piston): 37 ft-lb (50 N·m) | Guide pin torque (dual-piston donor): 85 ft-lb (115 N·m) | Banjo bolt: 32 ft-lb (43 N·m)
 - **Rear axle (GM 7.5 / 7.625 10-bolt, RPO GU4 3.08):** Ratio (RPO GU4): 3.08:1 open differential (no G80 locker) | Lubricant: 80W-90 GL-5, ~2.0 qt
