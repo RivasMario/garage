@@ -12,7 +12,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 ## Confirmed Fleet Status (2026-12-27)
 
 - **Kinger (1995 Sonoma SLS Ext Cab, model TS10653):** Active priority truck. **Glove box RPO sticker decoded:** `LB4` 4.3L TBI V6, `M30` 4L60-E auto, `GU4` **3.08:1 open rear axle** (no `G80` locker — confirmed!), `YF5`/`NB6`/`YA7` **California Tier 1 emissions** (important for O2/EGR/cat parts), `C60` factory A/C, `C3A` 4,400 lb GVWR, `Z83` Smooth Ride 2WD suspension (`6MR`/`7MR` front coils), `PH1`/`P06`/`QCE` 15x7 steel rally wheels w/ bright trim rings & P205/75R15 tires, `AM6` 60/40 split bench w/ armrest + `A78` dual rear jump seats, `B30`/`B32` full carpet & mats (`13H`/`13I` Medium Gray cloth), `DC4` dual reading-lamp rearview mirror + `DH2` illuminated vanity visors, `D44` manual mirrors, `K34` cruise + `N33` tilt (`ZQ3`), `T61` DRL, `UM7`/`UP8`/`U73` base stereo + `UY7` trailer wiring, `12U` (`WA-U5111`) Summit White w/ `D88`/`41A` black side stripe, `YC3`/`1SC` SLS trim, plus hood-mounted work lamp beside the rear driver-side vacuum ball confirmed on scan. Interior apart for right-rear cab seam water leak & stuck upper seatbelt bolt; red BRAKE light / rusted parking brake, dead horn, dome/visor/mirror wiring (Fig. 41), Kenwood DPX502BT 6-speaker wiring, rusted unbelted A/C (missing 1994–95 4.3L VIN Z bracket), rear squat + Blazer 23 mm sway bar prep.
-- **Queenie (1995 Sonoma SL Reg Cab — ex-City fleet work truck):** Still parked at home — **NOT at Morning Star Auto Body yet** (no quote yet). **Glove box RPO sticker decoded:** `LB4` 4.3L TBI V6, `M30` 4L60-E auto, `GU4` 3.08 open rear axle (no `G80`), `C42` heater-only / no factory A/C, `C5T` 4,200 lb GVWR, `Z83` Smooth Ride 2WD suspension (`6MP`/`7MP` front coil springs), `PH1`/`QCE` 15x7 styled steel wheels w/ P205/75R15 tires, `A52` bench seat, `BG9` vinyl floor, `D34` unpowered visors, `D44` manual mirrors, `UM7`/`UP8` base stereo + `UY7` trailer wiring harness, `FLT`/`VQ2` fleet order, `UA1` HD battery (green-top Interstate on bay scan), composite `9006`/`9005` headlamps confirmed on scan. Front-left V-bent frame rail & suspension/spindle/steering box rebuild, **confirmed leaking front shocks** (10/05/26 Firestone report was on Queenie), jammed driver door, left manual mirror, dead horn (check crash-zone G108), dome light out (mirror removed), long cold cranking, oil pan & 4L60-E leaks, upgraded Kenwood DMX8710S + 4 speakers (**6 1/2" doors + 4 3/4" dash**, no behind-seat rears). Left-side used parts in hand: lower control arm, coil spring + insulator, sway bar end link, tie rod + sleeve, pitman arm; still needed: upper control arm, spindle, lower ball joint, front shocks, fender, inner fender. Donor rules: non-ZR2 1994–2004 front fenders fit; 1994–1997 only for headlights/grille/bumper/core support; 1994–2004 2WD only for suspension.
+- **Queenie (1995 Sonoma SL Reg Cab — ex-City fleet work truck):** Still parked at home — **NOT at Morning Star Auto Body yet** (no quote yet). **Glove box RPO sticker decoded:** `LB4` 4.3L TBI V6, `M30` 4L60-E auto, `FE9`/`NF2` **Federal Tier 1 emissions** (contrast w/ Kinger CA `YF5`), `GU4` 3.08 open rear axle (no `G80`), `C42` heater-only / no factory A/C, `C5T` 4,200 lb GVWR, `Z83` Smooth Ride 2WD suspension (`6MP`/`7MP` front coil springs), `PH1`/`QCE` 15x7 styled steel wheels (no bright trim rings) w/ P205/75R15 tires, `12U`/`ZY1` solid Summit White (no side stripe), `A52` bench seat, `BG9` vinyl floor, `D34` unpowered visors, `D44` manual mirrors, `UM7`/`UP8`/`U73` base stereo + `UY7` trailer wiring harness, `FLT`/`VQ2` fleet order, `UA1` HD battery (green-top Interstate on bay scan), composite `9006`/`9005` headlamps & underhood work lamp beside vacuum ball confirmed on scan. Front-left V-bent frame rail & suspension/spindle/steering box rebuild, **confirmed leaking front shocks** (10/05/26 Firestone report was on Queenie), jammed driver door, left manual mirror, dead horn (check crash-zone G108), dome light out (mirror removed), long cold cranking, oil pan & 4L60-E leaks, upgraded Kenwood DMX8710S + 4 speakers (**6 1/2" doors + 4 3/4" dash**, no behind-seat rears). Left-side used parts in hand: lower control arm, coil spring + insulator, sway bar end link, tie rod + sleeve, pitman arm; still needed: upper control arm, spindle, lower ball joint, front shocks, fender, inner fender. Donor rules: non-ZR2 1994–2004 front fenders fit; 1994–1997 only for headlights/grille/bumper/core support; 1994–2004 2WD only for suspension.
 - **2015 Toyota Yaris L 5-Door:** **Currently good** (daily driver, ATOTO head unit recovered and working). All factory Toyota specs, torques, and circuits kept here for routine maintenance.
 - **Remaining open question:** The stripped steering-column switch holes are most likely on Queenie, not confirmed. Look at the switch screws on both trucks (Conflict #1).
 
@@ -20,7 +20,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 
 ## 1995 GMC Sonoma SLS Ext Cab (Kinger) (`gmc-sonoma-1995-ext`)
 
-- **Parts modeled:** 168
+- **Parts modeled:** 169
 - **Jobs / diagnostic trees:** 20 (4 interactive fault-finders)
 - **Routed 3D wiring circuits:** 19
 
@@ -86,6 +86,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **A/C clutch plug (on the compressor):** Wires: Dark green = feed, black = ground *(verify on vehicle)* | Rule: Feed comes from the factory A/C circuit, never straight from the battery
 - **Added red wire with inline fuse (not factory):** Runs from: Battery positive | Runs to: Over the coolant tank to the passenger fender, end not found yet *(verify on vehicle)*
 - **Belt tensioner and accessory bracket:** Identity: Read from the scan *(verify on vehicle)*
+- **Electronic cruise control servo & cable (RPO K34):** Factory option: RPO K34 cruise control (confirmed on glove box RPO sticker & bay scan) | Location: Left inner fender between brake master cylinder and ABS BPMV
 - **Hood latch:** Grease: White lithium
 - **A/C accumulator / receiver-drier & lines:** Rule: Replace new whenever A/C system has been open to air; cap open lines tightly in the meantime
 - **A/C condenser core (in front of radiator):** Refrigerant: R-134a (1995 factory)
@@ -213,8 +214,9 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 ### Verified Specs, Torques & Rules
 
 - **Underhood vacuum reservoir ball:** Location: Rear driver-side corner on underside of hood | Vacuum hose: 7/32 in rubber vacuum line to firewall check valve *(verify on vehicle)* | Purpose: Stores intake vacuum so heater/defrost doors stay put under throttle
-- **Underhood work lamp (mercury switch, beside vacuum ball):** Location: Rear driver-center underside of hood, just inboard of vacuum ball | Fuse: Fuse 3 (T/L-CTSY 20 A, shared with park/license lamps) | Ground: G117 (rear of right cylinder head) | Bulb: #93 (verify socket) *(verify on vehicle)* | Why it fails: Blown Fuse 3, unplugged firewall connector, corroded metal socket, or stuck mercury tilt switch
+- **Underhood work lamp (mercury switch, beside vacuum ball):** Location: Rear driver-center underside of hood, just inboard of vacuum ball (confirmed on both Sonoma hood scans) | Fuse: Fuse 3 (T/L-CTSY 20 A, shared with park/license lamps) | Ground: G117 (rear of right cylinder head) | Bulb: #93 (verify socket) *(verify on vehicle)* | Why it fails: Blown Fuse 3, unplugged firewall connector, corroded metal socket, or stuck mercury tilt switch
 - **Composite headlamp and park lamp:** Low beam: 9006 (confirmed composite on Queenie scan) | High beam: 9005 (confirmed composite on Queenie scan) | Park / turn: 3157NA
+- **Regular cab shell (RPO 12U Summit White, SL Fleet):** Paint (RPO 12U / ZY1): GM Summit White (WA-U5111, BC/CC), solid paint (no side stripe) | Interior (RPO A52 / BG9): Full bench seat, rubberized vinyl floor, D34 unpowered visors | Order (RPO FLT / VQ2): Ex-City fleet work truck
 - **Tail / stop / backup lamp:** Tail / stop / backup: 3057
 - **Boxed ladder frame rails:** Wheelbase: 108.3 in (275 cm) | GVWR / Trim: 4,200 lb (RPO C5T, Z83 Smooth Ride, FLT/VQ2 fleet order)
 - **Frame rails, left one buckled:** Buckle: Left rail, between the front wheel and the cab mount | Bend shown: By eye from photos *(verify on vehicle)* | Wheelbase when straight: 108.3 in (275 cm)
@@ -232,7 +234,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Pitman arm:** Gear shaft nut: 185 ft-lb (251 N·m) | Relay rod nut: 35 ft-lb (47 N·m)
 - **Steering tie rod and relay rod:** Knuckle nut: 39 ft-lb (53 N·m) *(verify on vehicle)* | Relay rod nut: 35 ft-lb (47 N·m)
 - **Fuel tank:** Capacity: 20 gal (76 L)
-- **4.3L V6 engine block (RPO LB4, VIN Z):** RPO / Engine: LB4 4.3L TBI V6 (C42 heater-only, no factory A/C) | Firing order: 1-6-5-4-3-2 | Oil capacity: 4.5 qt with filter
+- **4.3L V6 engine block (RPO LB4, VIN Z, Federal FE9/NF2):** RPO / Engine: LB4 4.3L TBI V6, Federal Tier 1 emissions (FE9 / NF2), C42 heater-only (no factory A/C) | Firing order: 1-6-5-4-3-2 | Oil capacity: 4.5 qt with filter
 - **Valve cover:** Bolt torque: 90 in-lb (10.2 N·m)
 - **Engine oil pan:** Pan bolts: 100 in-lb (11.3 N·m) | Pan nuts: 204 in-lb (23.0 N·m)
 - **Engine oil drain plug:** Torque: 15–20 ft-lb (20–27 N·m)
@@ -258,6 +260,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Upgraded dash corner speaker (4 3/4 in):** Size: 4 3/4 in (upgraded Oct 2026 alongside head unit)
 - **Upgraded front door speaker (6 1/2 in):** Size: 6 1/2 in (upgraded Oct 2026 alongside head unit)
 - **Upper seat belt B-pillar anchor bolt:** Bit size: GM T47 impact Torx (verify T47 vs T50) *(verify on vehicle)*
+- **Front bench seat (RPO A52):** Trim (RPO A52): Full-width regular cab bench seat (BG9 vinyl floor)
 - **Powertrain Control Module (PCM):** Location: Behind right side of dash (4.3L VIN Z A/T)
 - **Brake warning Diode Module:** Location: On harness above left dash fuse block (Fig. 39)
 - **Daytime Running Lamps (DRL) Module:** Location: Above left dash fuse block

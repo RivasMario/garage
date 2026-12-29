@@ -57,6 +57,7 @@ export default {
   acClutchSocket: { does: 'Two-prong socket of the electromagnetic clutch on the compressor. It looks empty on the scan; if so, its harness plug should be hanging loose nearby.' },
   batteryAddedFuse: { does: 'Red wire someone added at the battery positive. It goes through a black inline fuse holder and on as a thin dark wire. Find what it feeds before removing or reusing it.' },
   beltTensioner: { does: 'Spring housing and ribbed pulley that keep the serpentine belt tight, bolted to the cast bracket in front of the A/C compressor.' },
+  cruiseControl: { does: 'Factory RPO K34 electronic cruise control servo mounted on the left inner fender with a braided throttle cable running to the TBI linkage.' },
   hoodLatch: { does: 'Holds the hood down at the panel behind the grille. Rusty on this truck, which makes it stick.' },
   hoodReleaseCable: { does: 'Runs from the handle at the driver kick panel through the firewall and along the bay to the latch.' },
   parkingBrakeFrontCable: { does: 'Pulled by the pedal. Goes through the floor and back along the driver-side frame rail to the connector.' },
@@ -107,7 +108,7 @@ export default {
   doorSpeaker: { does: 'Lower front door speaker driven by the front radio channels (white FL, gray FR).' },
   seatbeltUpperAnchor: { does: 'B-pillar upper shoulder belt anchor bolt secured with factory threadlocker. Must be properly torqued before anyone rides in the seat.' },
   rearCabPanel: { does: 'Interior rear cab trim panel and carpet/jute padding behind the seats. Pull to trace water trails and dry the cab.' },
-  seatFront: { does: 'Driver or passenger front seat bolted to the cab floor pan.' },
+  seatFront: { does: 'Factory RPO AM6 60/40 split bench front seat in Medium Gray cloth (13H/13I) with a fold-down center armrest and storage console.' },
   jumpSeat: { does: 'Side-facing folding rear jump seat mounted to the extended cab rear quarter wall.' },
   rearSpeaker: { does: 'Speaker in the rear pillar above the jump seat, between the side and back windows, driven by the rear radio channels (green RL, purple RR).' },
 

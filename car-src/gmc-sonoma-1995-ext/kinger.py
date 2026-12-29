@@ -233,7 +233,7 @@ def body(sc, m, variant='ext'):
             hood.cyl((p[0], p[1] + .04, p[2]), (p[0], p[1] - .03, p[2]), .13, .13, trim, segs=10)
     # Iconic GM black plastic spherical vacuum reservoir ball (driver-side rear underside of hood, matched to Kinger scan 9550aa76)
     vb = sc.part('vacuum_reservoir_ball')
-    vc = under(5.10, -1.05, .78)
+    vc = under(5.45, -1.05, .78)
     vr = .62  # ~12.4 cm (~4.9 in) diameter plastic vacuum storage sphere
     def ball(phi, theta):
         return (vc[0] + vr * math.sin(theta) * math.cos(phi),
@@ -250,7 +250,7 @@ def body(sc, m, variant='ext'):
     # GM mercury-switch underhood work lamp (just inboard of vacuum ball on rear driver-center hood underside, matched to scan 9550aa76)
     ul = sc.part('underhood_lamp')
     bulb_mat = sc.mat('underhood_bulb', (0.98, 0.95, 0.84, 1.0), metal=0.06, rough=0.12)
-    lp = under(2.10, -1.15, .30)
+    lp = under(2.45, -1.15, .30)
     # Stamped steel arched bracket/shroud open downward & forward (exact U-arch profile seen on scan 9550aa76)
     ul.bevel_box(lp[0] - .52, lp[1] - .06, lp[2] - .36, lp[0] + .52, lp[1] + .06, lp[2] + .36, .03, m['steel'])
     for bx in (lp[0] - .38, lp[0] + .38):
@@ -306,7 +306,8 @@ def body(sc, m, variant='ext'):
     sheet(fend, zs, 0, 4, 40, fender, paint, trim, .10)
     liner(fend, ARCH_F, m, 5.9)
     sheet(fend, span(-3.5, 5.3, .8), 5.4, lambda z: HOOD_E(z) - .30, 4, lambda z, y: (6.88, y, z), trim, trim, .08, lambda p: (-1, 0, 0))
-    sheet(fend, span(-4.75, -4.1, .3), 5.30, 5.55, 1, off(side, .035), stripe)
+    if not short:
+        sheet(fend, span(-4.75, -4.1, .3), 5.30, 5.55, 1, off(side, .035), stripe)
     sc.mirror(fend)
     # Fixed mast radio antenna on passenger front fender ahead of cowl (RPO U73, confirmed on Kinger photos & Queenie RPO)
     rfend = sc.parts[-1]
@@ -428,7 +429,8 @@ def body(sc, m, variant='ext'):
         sheet(cab, span(cab_back, -16.53, .4), 3.6, 10.3, 24, way(side), paint, inside, .5)
         rearward = lambda u, v: (lambda w: (UPPER(v), v, w))(u + (max(0, v - 10.3) * .16 * max(0, (cab_back + 1.26 - u) / 1.26)))
         windowed(cab, cab_back, -16.02, 10.3, edge, [] if short else [(-20.45, -16.62, 10.42, 14.72, .38)], way(rearward), m, paint, inner=inside)
-        sheet(cab, span(cab_back + .1, -16.6, .5), 5.30, 5.55, 1, way(off(side, .035)), stripe)
+        if not short:
+            sheet(cab, span(cab_back + .1, -16.6, .5), 5.30, 5.55, 1, way(off(side, .035)), stripe)
         sheet(cab, span(-16.02, -10.9, .4), 14.86, edge, 1, way(lambda z, y: (UPPER(y), y, z)), paint, inside)
 
         def pillar(t, w, sx=sx):                                                # windshield post, from the cowl to the roof
@@ -485,13 +487,15 @@ def body(sc, m, variant='ext'):
 
     door = sc.part('door')
     sheet(door, span(-16.45, -4.83, .4), 3.6, 10.27, 24, side, paint, inside, .55)
-    sheet(door, span(-16.40, -4.90, .6), 5.30, 5.55, 1, off(side, .035), stripe)
+    if not short:
+        sheet(door, span(-16.40, -4.90, .6), 5.30, 5.55, 1, off(side, .035), stripe)
     sheet(door, [-16.32, -16.2, -15.5, -14.8, -14.68], 8.62, 9.36, 2, off(side, .03), trim)
     sheet(door, span(-16.15, -14.85, .3), 8.80, 9.12, 2, off(side, .12), m['molding'], trim, .06)
     door.tube([side(z, 10.29) for z in span(-15.98, -6.1, .6)], .07, trim, segs=6)
     sc.mirror(door)
-    letters(door, 'SONOMA', -5.8, 5.33, .34, .19, .022, 0, -1, m['plastic_w'], lambda u, y, _: off(side, .05)(u, y))
-    letters(sc.parts[-1], 'SONOMA', -8.4, 5.33, .34, .19, .022, 0, 1, m['plastic_w'], lambda u, y, _: flip(off(side, .05))(u, y))
+    badge_mat = trim if short else m['plastic_w']
+    letters(door, 'SONOMA', -5.8, 5.33, .34, .19, .022, 0, -1, badge_mat, lambda u, y, _: off(side, .05)(u, y))
+    letters(sc.parts[-1], 'SONOMA', -8.4, 5.33, .34, .19, .022, 0, 1, badge_mat, lambda u, y, _: flip(off(side, .05))(u, y))
 
     dg = sc.part('door_glass')
     slope = lambda u: min(14.84, 10.40 + (-6.25 - u) * .945)
@@ -520,8 +524,9 @@ def body(sc, m, variant='ext'):
             return bez(a, (a[0] - .1, 10.27, z), (7.15, 10.28, z), v - 3)
         sheet(bed, zs, 0, 4, 40, way(wall), paint, m['bedliner'], .12)
         bed.box(sx * 7.0, 6.2, BED_BACK + .1, sx * 7.2, 10.25, BED_FRONT - .05, m['bedliner'])
-        for a, b in ((BED_BACK + .05, ARCH_R[0] - 4.45), (ARCH_R[0] + 4.45, BED_FRONT - .05)):
-            sheet(bed, span(a, b, .5), 5.30, 5.55, 1, way(off(side, .035)), stripe)
+        if not short:
+            for a, b in ((BED_BACK + .05, ARCH_R[0] - 4.45), (ARCH_R[0] + 4.45, BED_FRONT - .05)):
+                sheet(bed, span(a, b, .5), 5.30, 5.55, 1, way(off(side, .035)), stripe)
         liner(bed, ARCH_R, m, 5.6, sx)
         w = side(BED_BACK, 7)[0]
         sheet(bed, [sx * 6.98, sx * 7.4, sx * (w - .02)], 5.7, 10.2, 6, lambda x, y: (x, y, BED_BACK - .04), paint, trim, out=aft)
@@ -706,14 +711,14 @@ def liner(part, a, m, x0, sx=1):
 
 # ---- Wheels ----
 
-def wheel(w, z, m):
+def wheel(w, z, m, trim_ring=True):
     """15 in steel rally wheel with a dark center cap, as on the truck; P205/75R15."""
     y, n = 3.40, 48
     ring = lambda prof, mat, k=n: w.smooth_grid([[(x, y + r * math.cos(2 * math.pi * i / k), z + r * math.sin(2 * math.pi * i / k)) for i in range(k)] for x, r in prof], mat, closed_v=True, flip=True)
     ring([(6.05, 1.95), (6.0, 2.2), (5.98, 2.75), (6.15, 3.2), (6.4, 3.37), (7.0, 3.42), (7.6, 3.37), (7.86, 3.2), (8.04, 2.75), (8.02, 2.25), (7.9, 1.98)], m['tire'])
     for x in (6.55, 6.85, 7.15, 7.45):
         ring([(x - .04, 3.43), (x, 3.40), (x + .04, 3.43)], m['trim'], 36)
-    ring([(6.2, 1.9), (7.86, 1.9), (7.92, 2.03), (7.94, 1.98), (7.86, 1.84), (7.62, 1.74), (7.45, 1.66)], m['alum'])
+    ring([(6.2, 1.9), (7.86, 1.9), (7.92, 2.03), (7.94, 1.98), (7.86, 1.84), (7.62, 1.74), (7.45, 1.66)], m['alum'] if trim_ring else m['steel_wheel'])
     ring([(7.45, 1.66), (7.40, 1.55), (7.50, 1.30), (7.52, 1.05), (7.46, .86), (7.44, 0.01)], m['steel_wheel'])
     for i in range(8):                                                          # hand holes, wider than high
         a = 2 * math.pi * (i + .5) / 8
@@ -775,7 +780,7 @@ def bay(sc, m, variant='ext'):
         p.prims = parts[name].mirrored_copy(name + '_r').prims
 
     for name, z in (('wheel_front', 0.0), ('wheel_rear', -31.2 + (SHORT if variant == 'reg' else 0))):
-        wheel(new(name), z, m)
+        wheel(new(name), z, m, trim_ring=(variant != 'reg'))
         both(name)
 
     # Core support, latch panel, firewall and cowl join the frame
@@ -809,6 +814,28 @@ def bay(sc, m, variant='ext'):
     sc.part('belt_tensioner')
     parts['belt_tensioner'] = sc.parts[-1]
     engine.fit(sc, m, new, variant)
+
+    # Scan-aligned serpentine belt wrapping crank, P/S pump, alternator, water pump & tensioner/idler (bypassing Kinger's unbelted A/C compressor)
+    sbelt = new('serpentine_belt')
+    idler = (-2.28, 8.38, 2.40) if variant == 'reg' else (-2.02, 8.05, 2.48)
+    sbelt.tube([
+        (0.0, 4.45, 2.55),
+        (2.55, 5.95, 2.55),
+        (3.05, 6.50, 2.55),
+        (2.38, 9.05, 2.75),
+        (1.70, 9.25, 2.75),
+        (0.0, 7.38, 2.58),
+        (idler[0] - .55, idler[1] + .35, idler[2]),
+        (idler[0] - .65, idler[1] - .25, idler[2]),
+        (0.0, 4.45, 2.55),
+    ], .085, m['tire'], segs=8)
+
+    if variant == 'ext':
+        # Electronic cruise control servo module (RPO K34 confirmed on Kinger RPO sticker & bay scan) + throttle cable to TBI
+        cc = sc.part('cruise_control')
+        cc.bevel_box(5.15, 8.85, -2.05, 6.25, 9.65, -1.05, .10, m['trim'])
+        cc.cyl((5.70, 9.25, -1.05), (5.70, 9.25, -.72), .22, .16, m['steel'], segs=12)
+        cc.tube([(5.70, 9.25, -.72), (5.10, 9.30, -.15), (3.40, 9.15, -.35), (1.75, 8.85, -.55), (.68, 8.50, -.60)], .045, m['trim'], segs=8)
 
     if 'ac_compressor' in parts:                                                # two-prong socket of the clutch coil, nothing plugged in on the scan
         plug = sc.part('ac_clutch_socket')

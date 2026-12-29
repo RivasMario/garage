@@ -68,6 +68,7 @@ const parts = {
   acClutchSocket: { name: 'A/C clutch plug (on the compressor)', nodes: ['ac_clutch_socket'], specs: [['Wires', 'Dark green = feed, black = ground', 'check'], ['Rule', 'Feed comes from the factory A/C circuit, never straight from the battery']] },
   batteryAddedFuse: { name: 'Added red wire with inline fuse (not factory)', nodes: ['battery_added_fuse'], specs: [['Runs from', 'Battery positive'], ['Runs to', 'Over the coolant tank to the passenger fender, end not found yet', 'check']] },
   beltTensioner: { name: 'Belt tensioner and accessory bracket', nodes: ['belt_tensioner'], specs: [['Identity', 'Read from the scan', 'check']] },
+  cruiseControl: { name: 'Electronic cruise control servo & cable (RPO K34)', nodes: ['cruise_control'], specs: [['Factory option', 'RPO K34 cruise control (confirmed on glove box RPO sticker & bay scan)'], ['Location', 'Left inner fender between brake master cylinder and ABS BPMV']] },
   hoodLatch: { name: 'Hood latch', nodes: ['hood_latch'], specs: [['Grease', 'White lithium']] },
   hoodReleaseCable: { name: 'Hood release handle and cable', nodes: ['hood_release_cable'] },
   acAccumulator: { name: 'A/C accumulator / receiver-drier & lines', nodes: ['ac_accumulator'], specs: [['Rule', 'Replace new whenever A/C system has been open to air; cap open lines tightly in the meantime']] },

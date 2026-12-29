@@ -160,11 +160,8 @@ def air_cleaner(air, m, k, variant='ext'):
     ribs = lambda t: .56 - .06 * t + (.045 * math.sin(t * 74) if .42 < t < .90 else 0)
     hose(air, [(2.60, 9.58, .35), (3.05, 9.50, .52), (3.45, 9.28, .98), (3.85, 9.02, 1.62), (4.12, 8.92, 2.15)], ribs, k['rubber'], 28, 130)
     lean = lambda x, y, z: (x + (z - 1.85) * .20, y - .05 * max(0, z - 2.6) ** 2, z)
-    if variant == 'reg':                                                        # sleeker lower intake duct beside radiator/ABS (Queenie bay scan)
-        hose(air, [(4.05, 8.90, 2.05), (4.35, 8.65, 2.95), (4.55, 8.30, 3.95)], lambda t: .52 - .08 * t, k['rubber'], 22, 40)
-    else:
-        soft(air, (3.72, 8.15, 1.80), (4.86, 9.78, 2.75), .24, k['black'], lean, 4)
-        soft(air, (3.78, 7.9, 2.45), (4.92, 9.70, 4.05), .30, k['black'], lean, 4)
+    soft(air, (3.72, 8.15, 1.80), (4.86, 9.78, 2.75), .24, k['black'], lean, 4)
+    soft(air, (3.78, 7.9, 2.45), (4.92, 9.70, 4.05), .30, k['black'], lean, 4)
 
 
 def throttle_body(tbi, m, k):

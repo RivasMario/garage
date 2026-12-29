@@ -886,19 +886,26 @@ def build_base(variant, out_path):
     rcp = sc.part('rear_cab_panel')
     rcp.bevel_box(-7.4, 4.7, cfg['cab_rear'] + 0.85, 7.4, 10.6, cfg['cab_rear'] + 1.35, 0.14, m['interior'])
 
-    # Front seats: RPO A52 full bench seat on Queenie (reg), bolstered 60/40 buckets on Kinger (ext)
+    # Front seats: RPO A52 full bench seat on Queenie (reg), RPO AM6 60/40 split bench w/ center armrest on Kinger (ext)
     seat = sc.part('seat_front')
     if variant == 'reg':
         seat.bevel_box(0.0, 5.1, -16.1, 6.20, 6.60, -11.75, 0.28, m['seat'])     # full bench cushion half
         seat.bevel_box(0.0, 6.45, -17.15, 6.15, 11.80, -15.55, 0.30, m['seat'])  # full bench backrest half
         seat.bevel_box(2.35, 11.85, -17.0, 4.65, 13.40, -15.95, 0.28, m['seat']) # headrest
+        sc.mirror(seat)
     else:
-        seat.bevel_box(0.85, 5.1, -16.1, 6.15, 6.55, -11.8, 0.32, m['seat'])     # cushion
-        seat.bevel_box(0.80, 6.3, -15.9, 1.55, 6.85, -12.0, 0.22, m['seat'])     # inner bolster
-        seat.bevel_box(5.45, 6.3, -15.9, 6.20, 6.85, -12.0, 0.22, m['seat'])     # outer bolster
-        seat.bevel_box(0.95, 6.4, -17.15, 6.05, 11.75, -15.55, 0.34, m['seat'])  # backrest
-        seat.bevel_box(2.35, 11.85, -17.0, 4.65, 13.45, -15.95, 0.30, m['seat']) # headrest
-    sc.mirror(seat)
+        # Driver 60% side (extends across center) + Passenger 40% side + fold-down center armrest/console (RPO AM6)
+        seat.bevel_box(-0.70, 5.1, -16.1, 6.15, 6.55, -11.8, 0.30, m['seat'])    # driver 60% cushion
+        seat.bevel_box(5.45, 6.3, -15.9, 6.20, 6.85, -12.0, 0.20, m['seat'])     # driver outer bolster
+        seat.bevel_box(0.95, 6.4, -17.15, 6.05, 11.75, -15.55, 0.32, m['seat'])  # driver backrest
+        seat.bevel_box(2.35, 11.85, -17.0, 4.65, 13.45, -15.95, 0.28, m['seat']) # driver headrest
+        # Fold-down center armrest / storage console
+        seat.bevel_box(-0.75, 6.60, -16.55, 0.85, 8.20, -12.55, 0.22, m['seat'])
+        # Passenger 40% side
+        seat.bevel_box(-6.15, 5.1, -16.1, -0.95, 6.55, -11.8, 0.30, m['seat'])   # passenger 40% cushion
+        seat.bevel_box(-6.20, 6.3, -15.9, -5.45, 6.85, -12.0, 0.20, m['seat'])   # passenger outer bolster
+        seat.bevel_box(-6.05, 6.4, -17.15, -0.95, 11.75, -15.55, 0.32, m['seat']) # passenger backrest
+        seat.bevel_box(-4.65, 11.85, -17.0, -2.35, 13.45, -15.95, 0.28, m['seat']) # passenger headrest
 
     # Overhead sun visors (illuminated vanity mirrors) & center rearview mirror
     sv = sc.part('sun_visor')

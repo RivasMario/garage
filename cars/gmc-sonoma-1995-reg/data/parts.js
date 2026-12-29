@@ -6,7 +6,7 @@ const parts = {
   // ---- Outer body (body.glb.txt, shell: true) ----
   hood: { name: 'Hood', file: 'body', nodes: ['hood'] },
   vacuumReservoirBall: { name: 'Underhood vacuum reservoir ball', file: 'body', nodes: ['vacuum_reservoir_ball'], specs: [['Location', 'Rear driver-side corner on underside of hood'], ['Vacuum hose', '7/32 in rubber vacuum line to firewall check valve', 'check'], ['Purpose', 'Stores intake vacuum so heater/defrost doors stay put under throttle']] },
-  underhoodLamp: { name: 'Underhood work lamp (mercury switch, beside vacuum ball)', file: 'body', nodes: ['underhood_lamp'], specs: [['Location', 'Rear driver-center underside of hood, just inboard of vacuum ball'], ['Fuse', 'Fuse 3 (T/L-CTSY 20 A, shared with park/license lamps)'], ['Ground', 'G117 (rear of right cylinder head)'], ['Bulb', '#93 (verify socket)', 'check'], ['Why it fails', 'Blown Fuse 3, unplugged firewall connector, corroded metal socket, or stuck mercury tilt switch']] },
+  underhoodLamp: { name: 'Underhood work lamp (mercury switch, beside vacuum ball)', file: 'body', nodes: ['underhood_lamp'], specs: [['Location', 'Rear driver-center underside of hood, just inboard of vacuum ball (confirmed on both Sonoma hood scans)'], ['Fuse', 'Fuse 3 (T/L-CTSY 20 A, shared with park/license lamps)'], ['Ground', 'G117 (rear of right cylinder head)'], ['Bulb', '#93 (verify socket)', 'check'], ['Why it fails', 'Blown Fuse 3, unplugged firewall connector, corroded metal socket, or stuck mercury tilt switch']] },
   fenderFront: { name: 'Front fender', file: 'body', nodes: ['fender_front'], spare: 'frontLeft/straight' },
   fenderFrontHurt: { name: 'Front fender, damaged on the left', file: 'damage', shell: true, nodes: ['fender_front_hurt'], until: 'frontLeft/straight', replaces: ['fenderFront'] },
   grille: { name: 'Front grille', file: 'body', nodes: ['grille'] },
@@ -14,7 +14,7 @@ const parts = {
   bumperFront: { name: 'Front bumper and air dam', file: 'body', nodes: ['bumper_front'], spare: 'frontLeft/straight' },
   bumperFrontHurt: { name: 'Front bumper, damaged on the left', file: 'damage', shell: true, nodes: ['bumper_front_hurt'], until: 'frontLeft/straight', replaces: ['bumperFront'] },
   bumperRear: { name: 'Rear step bumper', file: 'body', area: 'bed', nodes: ['bumper_rear'] },
-  cabShell: { name: 'Regular cab shell', file: 'body', area: 'cabin', shell: true, nodes: ['cab_shell'] },
+  cabShell: { name: 'Regular cab shell (RPO 12U Summit White, SL Fleet)', file: 'body', area: 'cabin', shell: true, nodes: ['cab_shell'], specs: [['Paint (RPO 12U / ZY1)', 'GM Summit White (WA-U5111, BC/CC), solid paint (no side stripe)'], ['Interior (RPO A52 / BG9)', 'Full bench seat, rubberized vinyl floor, D34 unpowered visors'], ['Order (RPO FLT / VQ2)', 'Ex-City fleet work truck']] },
   windshield: { name: 'Windshield', file: 'body', area: 'cabin', shell: true, nodes: ['windshield'] },
   rearWindow: { name: 'Rear cab window', file: 'body', area: 'cabin', shell: true, nodes: ['rear_window'] },
   rearCabSeam: { name: 'Rear cab corner seam (under back glass)', file: 'body', area: 'cabin', shell: true, nodes: ['rear_cab_seam'] },
@@ -53,7 +53,7 @@ const parts = {
   exhaustSystem: { name: 'Exhaust system', area: 'under', nodes: ['exhaust_system'] },
 
   // ---- 4.3L VIN Z TBI V6 Engine & 4L60-E Transmission ----
-  engineBlock: { name: '4.3L V6 engine block (RPO LB4, VIN Z)', nodes: ['engine_block'], specs: [['RPO / Engine', 'LB4 4.3L TBI V6 (C42 heater-only, no factory A/C)'], ['Firing order', '1-6-5-4-3-2'], ['Oil capacity', '4.5 qt with filter']] },
+  engineBlock: { name: '4.3L V6 engine block (RPO LB4, VIN Z, Federal FE9/NF2)', nodes: ['engine_block'], specs: [['RPO / Engine', 'LB4 4.3L TBI V6, Federal Tier 1 emissions (FE9 / NF2), C42 heater-only (no factory A/C)'], ['Firing order', '1-6-5-4-3-2'], ['Oil capacity', '4.5 qt with filter']] },
   valveCover: { name: 'Valve cover', nodes: ['valve_cover'], specs: [['Bolt torque', '90 in-lb (10.2 N·m)']] },
   intakeManifold: { name: 'Intake manifold', nodes: ['intake_manifold'] },
   tbiUnit: { name: 'Throttle Body Injection (TBI) unit', nodes: ['tbi_unit'] },
@@ -116,7 +116,7 @@ const parts = {
   doorSpeaker: { name: 'Upgraded front door speaker (6 1/2 in)', area: 'cabin', nodes: ['door_speaker'], specs: [['Size', '6 1/2 in (upgraded Oct 2026 alongside head unit)']] },
   seatbeltUpperAnchor: { name: 'Upper seat belt B-pillar anchor bolt', area: 'cabin', nodes: ['seatbelt_upper_anchor'], axis: [-1, 0, 0], specs: [['Bit size', 'GM T47 impact Torx (verify T47 vs T50)', 'check']] },
   rearCabPanel: { name: 'Regular cab rear trim panel', area: 'cabin', nodes: ['rear_cab_panel'] },
-  seatFront: { name: 'Front seat', area: 'cabin', nodes: ['seat_front'] },
+  seatFront: { name: 'Front bench seat (RPO A52)', area: 'cabin', nodes: ['seat_front'], specs: [['Trim (RPO A52)', 'Full-width regular cab bench seat (BG9 vinyl floor)']] },
   sunVisor: { name: 'Unpowered sun visor (SL fleet trim)', area: 'cabin', nodes: ['sun_visor'] },
   rearviewMirror: { name: 'Manual inside rearview mirror mount (unpowered SL fleet trim)', area: 'cabin', nodes: ['rearview_mirror'] },
 
