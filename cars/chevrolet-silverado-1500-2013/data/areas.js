@@ -8,6 +8,8 @@ export const areas = {
 // key: { name, area, model }. `base` has to be there: parts without a `file` are in it. `shell: true` marks the body around the car, which Hide body takes off.
 export const files = {
   base: { name: 'car', area: 'bay', model: 'model/base.glb.txt' },
+  face: { name: 'lights, grille and bumpers', area: 'car', model: 'model/face.glb.txt' },
+  under: { name: 'frame and running gear', area: 'car', model: 'model/under.glb.txt' },
 };
 // what loads first
-export const first = ['base'];
+export const first = ['base', 'face', 'under'];

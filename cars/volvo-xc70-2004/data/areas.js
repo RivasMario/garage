@@ -11,6 +11,7 @@ export const files = {
   body: { name: 'outer body', area: 'car', model: 'model/body.glb.txt', shell: true },
   bay: { name: 'engine bay', area: 'bay', model: 'model/bay.glb.txt' },
   under: { name: 'rear axle and tow bar', area: 'car', model: 'model/under.glb.txt' },
+  chassis: { name: 'floor and running gear', area: 'car', model: 'model/chassis.glb.txt' },
 };
 // what loads first
 export const first = ['body', 'base'];

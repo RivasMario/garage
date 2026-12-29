@@ -18,10 +18,10 @@ export default {
     name: 'Raise the front', safety: ['wheels', 'onlyStands', 'jackPoints'],
     steps: [
       { part: 'rearWheels', do: 'Block both rear wheels, in front and behind.', tools: ['chocks'], stuck: ['Push each chock tight against the tire.'], view: chockView, label: [8.6, 4, -36.45] },
-      { part: 'underbody', do: 'Put the jack under the front frame rail pad on one side.', tools: ['jackTruck'], specs: [['Jack at', 'Front frame rail pad']], stuck: ['Keep the jack off the rocker panel, the side step and the floor.'], view: jackView, label: [4.2, 3, -6] },
-      { part: 'underbody', do: 'Raise that side. Set a stand under the frame and lower the truck onto it.', tools: ['jackTruck', 'standsTruck'], specs: [['Stand at', 'Under the frame'], ['Height', 'Only as high as the job needs']], stuck: ['Reach in from the side. Stay out from under the truck while the jack holds it.'], view: jackView, label: [4.2, 3, -6] },
-      { part: 'underbody', do: 'Do the same on the other side, with the stand at the same height.', tools: ['jackTruck', 'standsTruck'], specs: [['Stand at', 'Under the frame']], stuck: ['Watch the first stand. Stop if it leans or lifts.'], view: jackView, label: [4.2, 3, -6] },
-      { part: 'underbody', do: 'Push the truck hard from the side. It must not move on the stands.', tools: [], stuck: ['If it moves, raise it on the jack and set the stands again.'], view: jackView, label: [4.2, 3, -6] },
+      { part: 'frame', do: 'Put the jack under the front frame rail pad on one side.', tools: ['jackTruck'], specs: [['Jack at', 'Front frame rail pad']], stuck: ['Keep the jack off the rocker panel, the side step and the floor.'], view: jackView, label: [4.2, 3, -6] },
+      { part: 'frame', do: 'Raise that side. Set a stand under the frame and lower the truck onto it.', tools: ['jackTruck', 'standsTruck'], specs: [['Stand at', 'Under the frame'], ['Height', 'Only as high as the job needs']], stuck: ['Reach in from the side. Stay out from under the truck while the jack holds it.'], view: jackView, label: [4.2, 3, -6] },
+      { part: 'frame', do: 'Do the same on the other side, with the stand at the same height.', tools: ['jackTruck', 'standsTruck'], specs: [['Stand at', 'Under the frame']], stuck: ['Watch the first stand. Stop if it leans or lifts.'], view: jackView, label: [4.2, 3, -6] },
+      { part: 'frame', do: 'Push the truck hard from the side. It must not move on the stands.', tools: [], stuck: ['If it moves, raise it on the jack and set the stands again.'], view: jackView, label: [4.2, 3, -6] },
     ],
   },
   drainOil: {
@@ -51,9 +51,9 @@ export default {
   lowerFront: {
     name: 'Lower the front', safety: ['onlyStands', 'jackPoints'],
     steps: [
-      { part: 'underbody', do: 'Take the drain pan, tools and rags out from under the truck.', tools: [], specs: [['Check', 'Nobody and nothing under the truck']], view: jackView, label: [4.2, 3, -6] },
-      { part: 'underbody', do: 'Raise one side at the frame rail pad, take the stand out and lower that side.', tools: ['jackTruck'], specs: [['Jack at', 'Front frame rail pad']], stuck: ['Open the jack valve a little at a time.'], view: jackView, label: [4.2, 3, -6] },
-      { part: 'underbody', do: 'Do the same on the other side.', tools: ['jackTruck'], specs: [['Jack at', 'Front frame rail pad']], view: jackView, label: [4.2, 3, -6] },
+      { part: 'frame', do: 'Take the drain pan, tools and rags out from under the truck.', tools: [], specs: [['Check', 'Nobody and nothing under the truck']], view: jackView, label: [4.2, 3, -6] },
+      { part: 'frame', do: 'Raise one side at the frame rail pad, take the stand out and lower that side.', tools: ['jackTruck'], specs: [['Jack at', 'Front frame rail pad']], stuck: ['Open the jack valve a little at a time.'], view: jackView, label: [4.2, 3, -6] },
+      { part: 'frame', do: 'Do the same on the other side.', tools: ['jackTruck'], specs: [['Jack at', 'Front frame rail pad']], view: jackView, label: [4.2, 3, -6] },
       { part: 'rearWheels', do: 'Take the chocks away from the rear wheels.', tools: [], specs: [['Parking brake', 'Leave it on']], view: chockView, label: [8.6, 4, -36.45] },
     ],
   },

@@ -213,8 +213,7 @@ rear = [(-x, z) for x, z in REAR] + REAR[-2::-1]
 join('rear_bumper', [sweep('r', rear, [(-1.1, 5.7), (-.15, 5.6), (0, 6), (0, 7.4), (-.12, 7.7), (-1.1, 7.7)], chrome), sweep('r', [p for p in rear if abs(p[0]) < 9], [(-1.6, 7.68), (-.2, 7.68), (-.2, 7.8), (-1.6, 7.8)], dark),
                      box('r', (-1.6, 1.6), (6.1, 7.3), (-48.44, -48.2), dark), box('r', (-.35, .35), (4.5, 5.2), (-48, -45), dark), box('r', (-6, 6), (5.2, 5.7), (-47.6, -45), dark)])
 
-# ---- under the truck: only a dark block, an estimate, so that nobody looks through it
-join('underbody', [box('u', (-6.8, 6.8), (3.6, 8), (-46, -4.6), dark), box('u', (-7.6, 7.6), (3.5, 4.1), (-4.8, -4.15), dark)] + [box('u', (s * 4.2 - .4, s * 4.2 + .4), (3, 4.4), (-46.5, 7), dark) for s in (1, -1)] + [box('u', (-8, 8), (3.6, 4.3), (z - .35, z + .35), dark) for z in (0, -36.45)])
+# ---- under the truck: see under.py
 
 # ---- engine bay. Places of what is seen from above: the owner's scan of the bay. Oil pan, filter and drain plug: the drawings in the manual, their exact places are estimates
 alloy, black, steel = m.material('alloy', (.42, .43, .45), .6, .45), m.material('plastic', (.035, .037, .042), 0, .55), m.material('steel', (.5, .5, .52), .9, .3)

@@ -55,7 +55,13 @@ Positions on the outside come from a photo scan and photos of the car. Nothing w
 ## Never tried or not done
 
 - Nothing was tried on the car: no job, no fastener size, no torque.
-- Not modelled: angle gear, exhaust forward of the rear silencer, front suspension, rear arms, springs, dampers, anti-roll bars, brake pipes, wheel hubs, battery, interior.
+- Not modelled: battery, interior, engine undertray.
 - The bonnet is fixed open. The app has no open and close button for it yet.
 - Known faults: stray tabs on top of the tail lamps, a wavy top edge of the tailgate glass, the tailgate about 2 cm too far forward, the rear drive shafts pass through the wheel wells, 1 to 3 % of the body's faces point the wrong way, and some edges of the tyres and the subframe are open.
 - The front windscreen wipers are named `_left` and `_right`, not with `_r`.
+
+## Added in this fork
+
+- The four 3D files went through `car-src/tools/finish.py`, which adds shade in corners and gaps.
+- `running.py` builds a fifth file, `chassis`: floor, front subframe, struts, arms, steering, angle gear, drive shafts, exhaust, tank, rear links, springs, dampers, anti-roll bars and pipes. The original author's other parts are untouched. Only the plain sheet `underbody` was taken out of `body`, because the new floor replaces it.
+- Strut front, multi-link rear with an aluminium subframe and the 70 l tank come from Volvo's technical sheet of September 2004 and carsales.com.au. **Every shape, size and place in `chassis` is an estimate**, not measured on a car. The engine undertray is left out so that the parts can be seen.

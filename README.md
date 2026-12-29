@@ -12,8 +12,9 @@ Also here, built by others and merged from the original project:
 
 | Vehicle | Key | What's there | Built by |
 |---|---|---|---|
-| 2013 Chevrolet Silverado 1500 LT Crew Cab | `chevrolet-silverado-1500-2013` | Body, wheels, engine bay and the oil change | [TwistedTransistors](https://github.com/TwistedTransistors) |
-| 2004 Volvo XC70 D5 AWD | `volvo-xc70-2004` | Body, wheels, engine bay and rear axle, no jobs yet | [wkumik](https://github.com/wkumik) |
+| 2005 Mazda MX-5 Mazdaspeed | the first car, in `data/` and `model/` | The whole car, wiring and 24 jobs | [iprotsiuk](https://github.com/iprotsiuk) |
+| 2013 Chevrolet Silverado 1500 LT Crew Cab | `chevrolet-silverado-1500-2013` | Body, wheels, engine bay and the oil change. Frame, running gear and a detailed face added here | [TwistedTransistors](https://github.com/TwistedTransistors) |
+| 2004 Volvo XC70 D5 AWD | `volvo-xc70-2004` | Body, wheels, engine bay and rear axle, no jobs yet. Floor and running gear added here | [wkumik](https://github.com/wkumik) |
 
 Pick a vehicle, turn it in 3D, hide the body, open the hood, inspect realistic bundled split-loom wiring harnesses in color, or walk through step-by-step repair jobs with factory torque specs and tool lists.
 
