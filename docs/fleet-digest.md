@@ -181,7 +181,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 
 ## 1995 GMC Sonoma SL Reg Cab (Queenie) (`gmc-sonoma-1995-reg`)
 
-- **Parts modeled:** 160
+- **Parts modeled:** 161
 - **Jobs / diagnostic trees:** 14 (3 interactive fault-finders)
 - **Routed 3D wiring circuits:** 18
 
@@ -236,6 +236,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Ignition distributor:** Note: 1995 transition year: check vertical vs horizontal cap before buying *(verify on vehicle)*
 - **Spark plugs (set of 6):** Torque: 11 ft-lb (15 N·m) | Gap: 0.035–0.045 in (verify underhood VECI label) *(verify on vehicle)*
 - **Belt tensioner & factory A/C-delete idler bracket:** Configuration: Heat-only A/C-delete idler pulley bracket (confirmed on Queenie engine bay scan — no A/C compressor)
+- **Underhood retractable reel work lamp (passenger firewall corner):** Location: Passenger-rear engine bay corner beside heater blower / hood hinge | Fuse: Fuse 3 (T/L-CTSY 20 A, shared with park/license lamps) | Ground: G117 (rear of right cylinder head) | Bulb: #93 (verify socket) *(verify on vehicle)* | Why it fails: Blown Fuse 3, unplugged firewall feed, corroded reel slip-ring or bulb socket, or dead bulb
 - **Hood latch:** Grease: White lithium
 - **Radiator and hoses:** Coolant capacity: 12.1 qt (50/50 green ethylene glycol)
 - **Radiator pressure cap:** Pressure rating: 15 psi

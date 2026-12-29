@@ -68,6 +68,7 @@ const parts = {
   powerSteeringPump: { name: 'Power steering pump', nodes: ['power_steering_pump'] },
   serpentineBelt: { name: 'Serpentine drive belt', nodes: ['serpentine_belt'] },
   beltTensioner: { name: 'Belt tensioner & factory A/C-delete idler bracket', nodes: ['belt_tensioner'], specs: [['Configuration', 'Heat-only A/C-delete idler pulley bracket (confirmed on Queenie engine bay scan — no A/C compressor)']] },
+  underhoodLamp: { name: 'Underhood retractable reel work lamp (passenger firewall corner)', nodes: ['underhood_lamp'], specs: [['Location', 'Passenger-rear engine bay corner beside heater blower / hood hinge'], ['Fuse', 'Fuse 3 (T/L-CTSY 20 A, shared with park/license lamps)'], ['Ground', 'G117 (rear of right cylinder head)'], ['Bulb', '#93 (verify socket)', 'check'], ['Why it fails', 'Blown Fuse 3, unplugged firewall feed, corroded reel slip-ring or bulb socket, or dead bulb']] },
   hoodLatch: { name: 'Hood latch', nodes: ['hood_latch'], specs: [['Grease', 'White lithium']] },
   hoodReleaseCable: { name: 'Hood release handle and cable', nodes: ['hood_release_cable'] },
   radiator: { name: 'Radiator and hoses', nodes: ['radiator'], specs: [['Coolant capacity', '12.1 qt (50/50 green ethylene glycol)']] },

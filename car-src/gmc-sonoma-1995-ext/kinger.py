@@ -793,35 +793,35 @@ def bay(sc, m, variant='ext'):
         fuse.cyl((-5.0, 9.28, 2.30), (-5.72, 9.12, 2.0), .15, .15, m['trim'], segs=14)
         fuse.tube([(-5.72, 9.12, 2.0), (-6.25, 8.85, 2.0), (-6.72, 8.3, 2.1), (-6.78, 7.5, 2.2)], .035, m['trim'], segs=8)
 
-        # GM retractable reel-out underhood work lamp (passenger-rear firewall / inner-fender corner, confirmed on Kinger scan 9550aa76)
-        ul = sc.part('underhood_lamp')
-        bulb_mat = sc.mat('underhood_bulb', (0.98, 0.95, 0.84, 1.0), metal=0.06, rough=0.12)
-        teal_lbl = sc.mat('reel_label_teal', (0.12, 0.66, 0.72, 1.0), metal=0.0, rough=0.45)
-        # Mounting bracket bolted to passenger firewall / inner fender corner
-        ul.bevel_box(-6.72, 8.55, -3.48, -5.85, 9.35, -3.32, .04, m['trim'])
-        ul.bevel_box(-6.72, 8.55, -3.45, -6.54, 9.35, -2.42, .04, m['trim'])
-        for bz in (-3.25, -2.62):
-            ul.cyl((-6.74, 9.18, bz), (-6.50, 9.18, bz), .06, .06, m['steel'], segs=6)
-        # Round black retractable cord reel drum housing (faces up/inward right at the passenger corner)
-        ul.bevel_box(-6.58, 8.55, -3.36, -5.72, 9.36, -2.52, .16, m['trim'])
-        ul.cyl((-6.16, 8.94, -2.96), (-6.16, 9.40, -2.96), .42, .40, m['trim'], segs=24)
-        # Yellow + white/cyan GM caution & rewind instruction sticker on top of the reel housing (clearly seen on scan)
-        ul.box(-6.52, 9.37, -3.28, -6.02, 9.415, -2.84, m['yellow'])
-        ul.box(-6.02, 9.37, -3.28, -5.80, 9.415, -2.84, m['plastic_w'])
-        ul.box(-5.80, 9.37, -3.28, -5.74, 9.415, -2.84, teal_lbl)
-        # Clip-in trouble lamp head jutting forward from the front of the reel housing: reflector + brass socket + clear #93 bulb + release lever
-        ul.cyl((-6.16, 9.06, -2.56), (-6.16, 9.10, -2.14), .24, .30, m['chrome'], segs=20)
-        ul.cyl((-6.16, 9.06, -2.54), (-6.16, 9.08, -2.30), .13, .13, m['copper'], segs=12)
-        bc = (-6.16, 9.09, -2.20)
-        br = .19
-        def reel_bulb(phi, theta):
-            return (bc[0] + br * math.sin(theta) * math.cos(phi),
-                    bc[1] + br * math.sin(theta) * math.sin(phi),
-                    bc[2] + br * 1.18 * math.cos(theta))
-        sheet(ul, span(0, 2 * math.pi, math.pi / 10), .08, math.pi - .08, 10, reel_bulb, bulb_mat, out=lambda p: (p[0] - bc[0], p[1] - bc[1], p[2] - bc[2]))
-        # Black pull-out release lever & magnet foot along the side + short power lead to firewall harness
-        ul.bevel_box(-5.82, 8.95, -2.72, -5.66, 9.26, -2.28, .03, m['trim'])
-        ul.tube([(-6.05, 8.70, -3.30), (-5.85, 8.65, -3.48), (-5.35, 8.75, -3.50)], .045, m['trim'], segs=6)
+    # GM retractable reel-out underhood work lamp (passenger-rear firewall / inner-fender corner, confirmed on both Kinger and Queenie)
+    ul = sc.part('underhood_lamp')
+    bulb_mat = sc.mat('underhood_bulb', (0.98, 0.95, 0.84, 1.0), metal=0.06, rough=0.12)
+    teal_lbl = sc.mat('reel_label_teal', (0.12, 0.66, 0.72, 1.0), metal=0.0, rough=0.45)
+    # Mounting bracket bolted to passenger firewall / inner fender corner
+    ul.bevel_box(-6.72, 8.55, -3.48, -5.85, 9.35, -3.32, .04, m['trim'])
+    ul.bevel_box(-6.72, 8.55, -3.45, -6.54, 9.35, -2.42, .04, m['trim'])
+    for bz in (-3.25, -2.62):
+        ul.cyl((-6.74, 9.18, bz), (-6.50, 9.18, bz), .06, .06, m['steel'], segs=6)
+    # Round black retractable cord reel drum housing (faces up/inward right at the passenger corner)
+    ul.bevel_box(-6.58, 8.55, -3.36, -5.72, 9.36, -2.52, .16, m['trim'])
+    ul.cyl((-6.16, 8.94, -2.96), (-6.16, 9.40, -2.96), .42, .40, m['trim'], segs=24)
+    # Yellow + white/cyan GM caution & rewind instruction sticker on top of the reel housing (clearly seen on scan)
+    ul.box(-6.52, 9.37, -3.28, -6.02, 9.415, -2.84, m['yellow'])
+    ul.box(-6.02, 9.37, -3.28, -5.80, 9.415, -2.84, m['plastic_w'])
+    ul.box(-5.80, 9.37, -3.28, -5.74, 9.415, -2.84, teal_lbl)
+    # Clip-in trouble lamp head jutting forward from the front of the reel housing: reflector + brass socket + clear #93 bulb + release lever
+    ul.cyl((-6.16, 9.06, -2.56), (-6.16, 9.10, -2.14), .24, .30, m['chrome'], segs=20)
+    ul.cyl((-6.16, 9.06, -2.54), (-6.16, 9.08, -2.30), .13, .13, m['copper'], segs=12)
+    bc = (-6.16, 9.09, -2.20)
+    br = .19
+    def reel_bulb(phi, theta):
+        return (bc[0] + br * math.sin(theta) * math.cos(phi),
+                bc[1] + br * math.sin(theta) * math.sin(phi),
+                bc[2] + br * 1.18 * math.cos(theta))
+    sheet(ul, span(0, 2 * math.pi, math.pi / 10), .08, math.pi - .08, 10, reel_bulb, bulb_mat, out=lambda p: (p[0] - bc[0], p[1] - bc[1], p[2] - bc[2]))
+    # Black pull-out release lever & magnet foot along the side + short power lead to firewall harness
+    ul.bevel_box(-5.82, 8.95, -2.72, -5.66, 9.26, -2.28, .03, m['trim'])
+    ul.tube([(-6.05, 8.70, -3.30), (-5.85, 8.65, -3.48), (-5.35, 8.75, -3.50)], .045, m['trim'], segs=6)
 
     # Hood latch on the panel behind the grille; its cable route is an estimate
     latch = sc.part('hood_latch')
