@@ -51,13 +51,13 @@ def kinds():
 def app_poses():
     """data/spare/poses.js: the jack under the sill, one entry for each moving part"""
     P=json.load(open(HERE+'/model/poses.json'));part=lambda n,E:'sillJack'+E+''.join(q.capitalize() for q in n.split('_')[3:] if q!='base')
-    n=lambda v:'['+', '.join(f'{round(q,4)+0:g}' for q in v)+']';o=['// The car\'s own jack under the sill: slides in, touches, car raised. Written by model-src/jobs/spare/model/joints.py from the model\'s poses.json: change the places there.','export default {']
+    n=lambda v:'['+', '.join(f'{round(q,4)+0:g}' for q in v)+']';o=['// The car\'s own jack under the sill: slides in, touches, car raised. Written by car-src/mx5-mazdaspeed-2005/jobs/spare/model/joints.py from the model\'s poses.json: change the places there.','export default {']
     for e in('front','rear'):
         E=e.capitalize();o.append(f'  {E}: {{')
         for k in('low','home','up'):o.append(f'    {k}: ['+', '.join("{ parts: ['"+part(q['parts'][0],E)+"'], pivot: "+n(q['pivot'])+", axis: "+n(q['axis'])+f", deg: {round(q['deg'],3)+0:g}, move: "+n(q['move'])+' }' for q in P[e][k])+'],')
         o.append('  },')
     return '\n'.join(o+['};',''])
 if __name__=='__main__':
-    d=os.path.dirname(os.path.dirname(os.path.dirname(HERE)))+'/data/spare';os.makedirs(d,exist_ok=True);open(d+'/poses.js','w').write(app_poses())
+    MS=os.path.dirname(os.path.dirname(HERE));d=f'{MS}/../../cars/{os.path.basename(MS)}/data/spare';os.makedirs(d,exist_ok=True);open(d+'/poses.js','w').write(app_poses())
     for n,d in(('anchors',J),('kinds',kinds())):open(f'{HERE}/{n}.json','w').write(json.dumps(d,indent=1)+'\n')
     print(len(J),'joints',{k:len(v) for k,v in kinds().items()})

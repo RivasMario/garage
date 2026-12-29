@@ -2,7 +2,7 @@
 // APP=app node scripts/test-cars.mjs [picture folder]   Works in a copy, about 20 seconds. The first car's 3D files are left out: only its lists are looked at.
 import fs from 'fs';import os from 'os';import path from 'path';import {execFileSync} from 'child_process';
 const A=path.resolve(process.env.APP),pics=process.argv[2],T=fs.mkdtempSync(path.join(os.tmpdir(),'cars-'));
-for(const d of ['index.html','app.css','js','data','cars','lib'])fs.cpSync(`${A}/${d}`,`${T}/${d}`,{recursive:true});fs.mkdirSync(T+'/scripts');fs.mkdirSync(T+'/model');fs.copyFileSync(A+'/model/paths.json',T+'/model/paths.json');for(const f of ['new-car.mjs','put-model.mjs','check-layout.mjs'])fs.copyFileSync(`${A}/scripts/${f}`,`${T}/scripts/${f}`);
+for(const d of ['index.html','app.css','js','cars','lib'])fs.cpSync(`${A}/${d}`,`${T}/${d}`,{recursive:true,filter:f=>!/mx5-mazdaspeed-2005\/model\/.*\.glb\.txt$/.test(f)});fs.mkdirSync(T+'/scripts');for(const f of ['new-car.mjs','put-model.mjs','check-layout.mjs'])fs.copyFileSync(`${A}/scripts/${f}`,`${T}/scripts/${f}`);
 const run=(...a)=>execFileSync('node',a,{cwd:T,encoding:'utf8'});run('scripts/new-car.mjs','test-car','2000 Test’s Car','--length','400','--width','170','--height','125','--wheelbase','233');
 // a part and a job, as a contributor would add them
 const put=(f,s)=>fs.writeFileSync(`${T}/cars/test-car/data/${f}.js`,s);

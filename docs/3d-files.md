@@ -4,7 +4,7 @@ How to get them, use them and send in a new or changed one. The other guides lin
 
 | 3D files | Where they are |
 |---|---|
-| The first car: `model/*.glb.txt` (what the app loads), `.blend` and `.xz` in `model-src/` (their sources) | In the release [3d-files](https://github.com/iprotsiuk/garage/releases/tag/3d-files), one download per version of a file, named by its SHA-256 checksum |
+| The first car: `cars/mx5-mazdaspeed-2005/model/*.glb.txt` (what the app loads), `.blend` and `.xz` in `car-src/mx5-mazdaspeed-2005/` (their sources) | In the release [3d-files](https://github.com/iprotsiuk/garage/releases/tag/3d-files), one download per version of a file, named by its SHA-256 checksum |
 | Every other car: `cars/KEY/model/` | In the repo itself, as ordinary files. A clone already has them |
 
 At the place of a file from the release, a clone holds a pointer: a small text with the checksum. `./update.py models` reads the pointers, downloads the right versions and compares their checksums.
@@ -13,14 +13,14 @@ At the place of a file from the release, a clone holds a pointer: a small text w
 
 You need Python 3.11 or newer, curl, and git with Git LFS, which keeps git from taking the real files for changes.
 
-    ./update.py models                          # what the app loads, about 90 MB
-    ./update.py models model-src/jobs/pedals    # the sources of one job
-    ./update.py models model-src                # all sources, about 280 MB
+    ./update.py models                                            # what the app loads, about 90 MB
+    ./update.py models car-src/mx5-mazdaspeed-2005/jobs/pedals    # the sources of one job
+    ./update.py models car-src/mx5-mazdaspeed-2005                # all sources, about 280 MB
 
 - Downloads from the release are free and have no monthly limit. Files you already have aren't downloaded again.
 - After you switch branches or merge, changed files are pointers again. Run the command once more.
 - The app shows no car, or a page check times out? Usually its files are still pointers.
-- `.glb.txt` is a GLB file as base64 text: `base64 -d < model/door.glb.txt > /tmp/door.glb` (on a Mac `base64 -D`) opens in Blender.
+- `.glb.txt` is a GLB file as base64 text: `base64 -d < cars/mx5-mazdaspeed-2005/model/door.glb.txt > /tmp/door.glb` (on a Mac `base64 -D`) opens in Blender.
 - Don't use `git lfs pull`. It takes the files from Git LFS, where everyone together has 10 GB a month, and we need that to add new ones.
 
 ## Send in a new or changed one

@@ -129,9 +129,8 @@ Plain JavaScript and [three.js](https://threejs.org), with no framework. Jobs, p
 | Folder | What |
 |---|---|
 | `index.html`, `app.css`, `js/`, `lib/` | The app |
-| `cars/` | The list of cars, and a folder for each added car with its jobs, parts and 3D files |
-| `car-src/` | Guide and tools for adding a car, and the scripts that build each car's 3D files |
-| `data/`, `model/`, `model-src/` | The same for the Miata, which was here first: jobs and parts, 3D files, Blender sources |
+| `cars/` | The list of cars, and a folder for each car with its jobs, parts and 3D files |
+| `car-src/` | Guide and tools for adding a car, and the scripts and Blender files that each car's 3D files come from |
 | `scripts/`, `update.py`, `checks/` | Tests and tools |
 | `docs/` | Rules for jobs, checks and 3D parts |
 
@@ -143,7 +142,7 @@ Two licenses, split by folder:
 
 | What | Folders | License |
 |---|---|---|
-| **The library**: 3D models with the files that build them, jobs, parts and values, pictures | `data/`, `cars/`, `model/`, `model-src/`, `docs/images/`, and each car's folder in `car-src/` | [CC BY-SA 4.0](LICENSE-CC-BY-SA) |
+| **The library**: 3D models with the files that build them, jobs, parts and values, pictures | `cars/`, `docs/images/`, and each car's folder in `car-src/` | [CC BY-SA 4.0](LICENSE-CC-BY-SA) |
 | **The code**: the app, tools and guides | Everything else | [MIT](LICENSE) |
 
 Use the library for anything, also in something you sell. Name the project, link to it and to the license, say what you changed, and share your version under the same license. That way an improved car can come back to everyone. For example: "Garage by iprotsiuk and contributors, https://github.com/iprotsiuk/garage, CC BY-SA 4.0, changed".

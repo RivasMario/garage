@@ -1,11 +1,11 @@
 // Stamps every step, job, cause and part label with the place of its part, so that views, labels and turning points move with the part.
-//   node follow.mjs APP [BASE] [--dry]
-// APP   the app folder to write to.  BASE  the last app folder whose views fitted its parts.
-// What is the same in both is measured in BASE, so it follows the parts to where they are in APP. What was changed or added in APP is measured in APP.
+//   node scripts/follow.mjs CAR [BASE] [--dry]
+// CAR   the folder of the car to write to, cars/KEY.  BASE  the same folder from the last version whose views fitted its parts.
+// What is the same in both is measured in BASE, so it follows the parts to where they are in CAR. What was changed or added in CAR is measured in CAR.
 // What already has a `was` is left alone. After changing a view by hand, delete the `was` beside it and run this again.
 import fs from 'fs'; import os from 'os'; import path from 'path'; import { pathToFileURL } from 'url'; import { parse } from 'acorn'; import { ancestor } from 'acorn-walk';
-const args = process.argv.slice(2), dry = args.includes('--dry'), [APP, BASE] = args.filter(a => a !== '--dry').map(a => path.resolve(a));
-const { FIELDS, pointsIn } = await import(pathToFileURL(APP + '/js/places.js')); // from the app itself, so both know the same fields
+const args = process.argv.slice(2), dry = args.includes('--dry'), [CAR, BASE] = args.filter(a => a !== '--dry').map(a => path.resolve(a));
+const { FIELDS, pointsIn } = await import(new URL('../js/places.js', import.meta.url)); // from the app itself, so both know the same fields
 const key = p => p.key?.name ?? p.key?.value, js = A => fs.readdirSync(A + '/data', { recursive: true }).filter(f => f.endsWith('.js'));
 
 // ---- where the parts are: the same boxes the viewer makes, from the model files
@@ -23,7 +23,7 @@ function boxes(file) {
 // puts a property last in an object that starts and ends here
 const last = (t, start, end, what) => { let e = end; while (/\s/.test(t[e - 1])) e--; const none = t[e - 1] === ',' || e === start; return t.slice(0, e) + (none ? ' ' : ', ') + what + (t[e - 1] === ',' ? ',' : '') + t.slice(e); };
 
-// ---- the data of an app, with a mark in every object that may need a stamp, so that values can be traced to their place in the file
+// ---- the data of a car, with a mark in every object that may need a stamp, so that values can be traced to their place in the file
 async function read(A) {
   const T = fs.mkdtempSync(path.join(os.tmpdir(), 'follow-')), spots = {};
   fs.cpSync(A + '/data', T + '/data', { recursive: true }); fs.writeFileSync(T + '/package.json', '{"type":"module"}');
@@ -49,11 +49,11 @@ async function read(A) {
 const fixed = o => Object.fromEntries(Object.keys(FIELDS).map(k => [k, pointsIn(o, k)]));
 const has = v => JSON.stringify(v).match(/\d/), str = v => JSON.stringify(v ?? null);
 
-const now = await read(APP), old = BASE && await read(BASE), was = old && Object.fromEntries(old.all.map(([n, o]) => [n, o]));
-const stamp = {}, look = [], count = { 'measured in BASE': 0, 'measured in APP': 0, 'left alone': 0, 'no part, stays fixed': 0 };
+const now = await read(CAR), old = BASE && await read(BASE), was = old && Object.fromEntries(old.all.map(([n, o]) => [n, o]));
+const stamp = {}, look = [], count = { 'measured in BASE': 0, 'measured in CAR': 0, 'left alone': 0, 'no part, stays fixed': 0 };
 for (const [name, o, part] of now.all) {
   const f = fixed(o); if (!has(Object.values(f))) continue; if (o.was?.[part] || o.was && !o.was[part] && !name.startsWith('part ')) { count['left alone']++; continue; } if (!part || !now.stand[part]) { count['no part, stays fixed']++; if (part) look.push([name, 'its part has no model']); continue; }
-  const b = was?.[name], g = b && fixed(b), used = Object.keys(f).filter(k => f[k] && has(f[k])), same = g ? used.filter(k => str(f[k]) === str(g[k])) : [], from = same.length === used.length && old.stand[part] ? old : now; count[from === old ? 'measured in BASE' : 'measured in APP']++;
+  const b = was?.[name], g = b && fixed(b), used = Object.keys(f).filter(k => f[k] && has(f[k])), same = g ? used.filter(k => str(f[k]) === str(g[k])) : [], from = same.length === used.length && old.stand[part] ? old : now; count[from === old ? 'measured in BASE' : 'measured in CAR']++;
   const d = old?.stand[part] && Math.hypot(...now.stand[part].map((v, i) => v - old.stand[part][i])), grew = old?.size[part] && Math.max(...now.size[part].map((v, i) => Math.abs(v - old.size[part][i])));
   if (from === old && grew > .3) look.push([name, `new shape: ${(grew * 10).toFixed(0)} cm bigger or smaller, middle moved ${(d * 10).toFixed(1)} cm`]);
   if (g && from === now && f.view[1] && g.view[1] && d != null) { const e = Math.hypot(...f.view[1].map((v, i) => v - g.view[1][i] - (now.stand[part][i] - old.stand[part][i]))); if (e > .15) look.push([name, `view and part moved apart by ${(e * 10).toFixed(1)} cm`]); }
@@ -63,8 +63,8 @@ for (const [name, o, part] of now.all) {
 }
 const edits = {}; for (const id in stamp) { const s = now.spots[id]; (edits[s.f] ||= []).push([s.start, s.end, stamp[id]]); }
 if (!dry) for (const f in edits) {
-  let t = fs.readFileSync(`${APP}/data/${f}`, 'utf8');
+  let t = fs.readFileSync(`${CAR}/data/${f}`, 'utf8');
   for (const [start, end, w] of edits[f].sort((a, b) => b[1] - a[1])) t = last(t, start, end, `was: { ${Object.entries(w).map(([k, v]) => `${k}: [${v.join(', ')}]`).join(', ')} }`);
-  fs.writeFileSync(`${APP}/data/${f}`, t);
+  fs.writeFileSync(`${CAR}/data/${f}`, t);
 }
 console.log(count); if (look.length) console.log(`\n${look.length} to look at:`); for (const [n, w] of look) console.log(`- ${n.slice(0, 110)}: ${w}`);

@@ -26,7 +26,7 @@ jobs:
         with:
           node-version: 22
       - id: models
-        run: echo "key=$(git ls-files -s model | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+        run: echo "key=$(git ls-files -s cars/mx5-mazdaspeed-2005/model | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
       - id: kept
         uses: actions/cache/restore@v6
         with:

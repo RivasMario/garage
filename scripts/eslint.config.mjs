@@ -4,7 +4,7 @@ import js from '@eslint/js';
 import globals from 'globals';
 
 export default [
-  { ignores: ['lib/', 'data/joins.js', 'cars/*/data/joins.js', 'model-src/', 'dist/', '**/node_modules/'] },
+  { ignores: ['lib/', 'cars/*/data/joins.js', 'dist/', '**/node_modules/'] },
   { files: ['**/*.js', '**/*.mjs'],
     languageOptions: { ecmaVersion: 'latest', sourceType: 'module' },
     linterOptions: { reportUnusedDisableDirectives: 'error' },

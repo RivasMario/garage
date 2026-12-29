@@ -1,12 +1,12 @@
 # How 3D parts join
 
-For the first car's sources in `model-src/`. Parts are the nodes of a graph, joints are the links, and the checks find what floats, pokes through or hangs on nothing. Other cars don't have these checks yet, but the rules in "What counts as attached" hold for them too.
+For the first car's sources in `car-src/mx5-mazdaspeed-2005/`. Parts are the nodes of a graph, joints are the links, and the checks find what floats, pokes through or hangs on nothing. Other cars don't have these checks yet, but the rules in "What counts as attached" hold for them too.
 
-Run the commands in `model-src/`. Units there are cm: x to the driver's side, y to the rear, z up.
+Run the commands in `car-src/mx5-mazdaspeed-2005/`. Units there are cm: x to the driver's side, y to the rear, z up.
 
 ## A joint
 
-In `model-src/spec/anchors.json` for the engine bay, in `model-src/jobs/JOB/anchors.json` for everything else:
+In `car-src/mx5-mazdaspeed-2005/spec/anchors.json` for the engine bay, in `car-src/mx5-mazdaspeed-2005/jobs/JOB/anchors.json` for everything else:
 
     "door.hinge.upper": { "a": "body", "b": "door_shell", "type": "face", "at": [x, y, z], "dir": [x, y, z], "size": 3, "src": "manual 4565", "by": ["door_hinge_bolts"] }
 
@@ -31,7 +31,7 @@ In `model-src/spec/anchors.json` for the engine bay, in `model-src/jobs/JOB/anch
 ## Everything hangs on a part
 
 - A script reads positions from the joints (`import anchors`, then `anchors.at('joint.id')` and `anchors.axis('joint.id')`) and never writes the same number again.
-- Look in `model-src/model/base.py` and `model-src/model/lib.py` for screws, clamps, hoses and shapes before you make one. Import them, don't copy the file. What a second job needs goes there.
+- Look in `car-src/mx5-mazdaspeed-2005/model/base.py` and `car-src/mx5-mazdaspeed-2005/model/lib.py` for screws, clamps, hoses and shapes before you make one. Import them, don't copy the file. What a second job needs goes there.
 - What comes off, turns or is adjusted is its own object, down to each fastener. What never does is one object.
 - No cuts in `body`, and nothing may stick through it.
 - Parts that come off before others carry `o['late'] = 1, 2, ...`, the highest first. Otherwise what sits under them is baked black.
@@ -49,4 +49,4 @@ In `model-src/spec/anchors.json` for the engine bay, in `model-src/jobs/JOB/anch
 | Check a remodeled part | `./check_all.sh --no-build --with FILE.blend` |
 | Check everything | `./check_all.sh` |
 
-A better model of the same part keeps its object name, its origin and its joints. Another version that fits the same place, such as a second undertray, uses the same points with its own names. It has to end without NEW lines about your parts. Known faults are in `model-src/spec/known_failures.json` and may not get worse.
+A better model of the same part keeps its object name, its origin and its joints. Another version that fits the same place, such as a second undertray, uses the same points with its own names. It has to end without NEW lines about your parts. Known faults are in `car-src/mx5-mazdaspeed-2005/spec/known_failures.json` and may not get worse.

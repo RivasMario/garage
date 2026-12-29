@@ -2,7 +2,7 @@
 import {start} from './serve.mjs';
 const {g,end}=await start(1280,720,false);await g.evaluate(()=>garage.debug.stop());await g.waitForFunction('garage.ready()',{timeout:90000});
 for(const id of process.argv.slice(2)){await g.evaluate(i=>garage.openCircuit(i),id);await g.waitForFunction('garage.ready()',{timeout:90000});
- console.log(await g.evaluate(async id=>{const D=garage.debug,C=(await import('/data/circuits.js')).default,P=(await import('/data/parts.js')).default,c=D.renderer.domElement,V=new D.camera.position.constructor(),set=()=>{D.set(2.6);D.draw(1000,true)};set();
+ console.log(await g.evaluate(async id=>{const D=garage.debug,C=(await import('/'+garage.at+'data/circuits.js')).default,P=(await import('/'+garage.at+'data/parts.js')).default,c=D.renderer.domElement,V=new D.camera.position.constructor(),set=()=>{D.set(2.6);D.draw(1000,true)};set();
   const owner={};for(const k in P)if(!P[k].hidden)for(const n of P[k].nodes)owner[n]=k;const own=n=>P[owner[n]||owner[n.replace(/_r$/,'')]];
   let n=document.querySelectorAll('.circuit button').length,ok=0;const wrong=[];
   for(let i=0;i<n;i++){const b=document.querySelectorAll('.circuit button')[i];b.click();const h=document.querySelector('#part h2')?.textContent;h?ok++:wrong.push(b.textContent);garage.closePart()}

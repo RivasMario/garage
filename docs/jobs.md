@@ -1,6 +1,6 @@
 # Parts, jobs and steps
 
-Every field of the data files. They are the same for every car: the first one has them in `data/`, others in `cars/KEY/data/`. A job is only data. If a job seems to need code in `js/`, look for the way the app already has: every job uses the same one. If there is none, add it for all jobs, in a pull request of its own.
+Every field of the data files. They are the same for every car, in `cars/KEY/data/`. The examples are the first car's, `cars/mx5-mazdaspeed-2005/`. A job is only data. If a job seems to need code in `js/`, look for the way the app already has: every job uses the same one. If there is none, add it for all jobs, in a pull request of its own.
 
 Coordinates are app units: 1 = 10 cm, `[to the car's left, up, forward]`.
 
@@ -67,7 +67,7 @@ A procedure is a block of steps with a `name`. It can have `safety` (keys of `sa
 
 **Views follow their part.** Write `view`, `label`, `motion` and the like as coordinates, then run this. It adds `was`, the place of the part, and the view moves along when the part does:
 
-    node scripts/follow.mjs .
+    node scripts/follow.mjs cars/KEY
 
 After changing a view by hand, delete its `was` and run it again. After moving or reshaping a part, look at its steps again: something else may be in the way now. A new field with coordinates goes into `FIELDS` in `js/places.js` first.
 

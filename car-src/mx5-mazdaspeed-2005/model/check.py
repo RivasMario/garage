@@ -341,7 +341,7 @@ def test_d(parts,J,E,sets,want):
     return fail,info
 def removable(parts):
     """sets from the app: every part on its own, and every 'removes' list"""
-    APP=next((d for d in(os.environ.get('APP'),ROOT+'/app',ROOT+'/..') if d and os.path.exists(d+'/data/parts.js')),None)     # the app: APP=folder, or this folder lies in it
+    APP=next((d for d in(os.environ.get('APP'),ROOT+'/app',ROOT+'/../../cars/'+os.path.basename(ROOT)) if d and os.path.exists(d+'/data/parts.js')),None)     # the car's folder in the app: APP=folder, or the one in this repo
     if not APP:print('WARN no app found, hidden sets not checked');return {},[],[]
     import subprocess,tempfile
     f=tempfile.mkdtemp();js=lambda x,o:(subprocess.run(['node',ROOT+'/model/'+x,os.path.abspath(APP),f+o],check=True),json.load(open(f+o)))[1]
