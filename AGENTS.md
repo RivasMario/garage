@@ -32,7 +32,7 @@ A clone holds small pointer files instead of 3D files. `./update.py models` down
 
 ## Check your work
 
-    node scripts/check-data.mjs .                 # seconds: ids, tools, torque units, dead ends
+    node scripts/check-data.mjs cars/KEY          # seconds: ids, tools, torque units, dead ends
     node scripts/check-layout.mjs                    # a second: everything in its place, links, imports
     ./update.py check                                # about 2 minutes: the same, plus every page in Chrome
     APP=$PWD node scripts/steps-once.mjs JOB /tmp/pictures   # a picture of every step of one job (run check once before)
