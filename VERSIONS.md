@@ -45,3 +45,4 @@ Live: v39, page 1798511597-d18a
 | v37 | 2026-12-29 01:48 | Description for search names all three cars |
 | v38 | 2026-12-29 02:13 | The Miata has its own folder, like the other cars |
 | v39 | 2026-12-29 02:31 | Just send a scan: a link on the Cars screen |
+| v40 | 2026-12-29 04:08 | Layout and touch controls for phones and tablets |
