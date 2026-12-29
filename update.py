@@ -659,6 +659,8 @@ def publish_list(v):
             size = 0
         calls[-1].append(f)
         size += n
+    if len(calls[-1]) + len(gone) > 250:                             # publish_files counts what it removes too
+        calls.append([])
     print(f'\nTO PUBLISH {v} (live now: {now}). ' + ('' if page_id() else 'Get base_version from list_files. ') + 'Call publish_files' + (f' {len(calls)} times, in this order' if len(calls) > 1 else '') + ':')
     for i, c in enumerate(calls):
         last = i == len(calls) - 1
