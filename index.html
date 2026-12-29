@@ -2,20 +2,21 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>garage</title>
-<meta name="claude:search" content="3D car repair guide for 1995 GMC Sonoma (Extended & Regular Cab) and 2015 Toyota Yaris L 5-Door. Turn the vehicle in 3D, open the hood, trace routed wiring circuits, click parts for torque specs, or follow step-by-step repair jobs.">
+<meta name="claude:search" content="3D repair guides for any car, free and open source. The 2005 Mazdaspeed MX-5 Miata has 24 jobs and its wiring, the 2023 Ram 1500 28 jobs, the 1995 GMC Sonoma 20 jobs and its wiring, the 2013 Chevrolet Silverado 1500 an oil change, the 2014 Jeep Wrangler Unlimited its wiring, and the 2004 Volvo XC70 a 3D model without jobs yet. Turn the whole car with the mouse or a finger, open the hood, pick a part for its name and what is known about it, or pick a job and follow it step by step beside the 3D view. Styled like a factory service manual, in the spirit of a car mechanic simulator. Works on a computer and in the browser of a phone.">
 <link rel="artifact-thumbnail" href="cars/cover.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="app.css">
 </head><body data-mode="home">
 <div id="bar"><button id="brand"></button><div id="sections" role="navigation" aria-label="Sections"><button data-section="jobs">Jobs</button><button data-section="car">My car</button><button data-section="wiring">Wiring</button><button data-section="cars">Cars</button></div>
-<a id="join" href="https://github.com/RivasMario/garage" target="_blank" rel="noopener">Fork<span> on GitHub</span></a>
+<a id="join" href="https://github.com/iprotsiuk/garage" target="_blank" rel="noopener">Contribute<span> on GitHub</span></a>
 <label id="find"><input id="search" type="search" placeholder="Find a job or part" aria-label="Find a job or part" autocomplete="off"><kbd>/</kbd></label></div>
 <div id="side" hidden><header><button id="up" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg><span id="upText"></span></button><h1 id="title"></h1><p id="sub"><span id="stage"></span><span id="count" aria-live="polite"></span></p><i id="far"></i></header>
 <section id="sheet" aria-label="Jobs and steps"></section></div>
 <main id="view"><canvas id="gl" aria-label="3D view of the car. Drag to turn, scroll to zoom, click a part to see its details."></canvas>
 <svg id="leader" aria-hidden="true"><line id="l1"/><line id="l2"/><circle id="dot" r="5"/></svg><b id="tag"></b><span id="tip" hidden></span>
 <section id="resume" aria-label="Under way" hidden></section>
+<div id="named" hidden><b></b><button id="hideNamed">Hide</button><button id="more">Details</button><button id="unname" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="3"/></svg></button></div>
 <button id="swap" title="S" hidden></button>
 <div id="tools"><button id="body" title="B" hidden>Hide body</button><button id="wheels" title="W" hidden>Hide tires</button><button id="hood" title="O" hidden>Open hood</button><button id="reset" title="R" hidden>Reset view</button><span id="peel" hidden><button id="undo" title="U">Undo</button><button id="showAll" title="A">Show all</button></span></div>
 <button id="keys" aria-expanded="false" aria-controls="keyList">Controls</button>
@@ -28,6 +29,8 @@
 <link rel="modulepreload" href="js/car.js">
 <link rel="modulepreload" href="js/viewer.js">
 <link rel="modulepreload" href="js/scene.js">
+<link rel="modulepreload" href="js/join.js">
+<link rel="modulepreload" href="js/coarse.js">
 <link rel="modulepreload" href="js/fade.js">
 <link rel="modulepreload" href="js/places.js">
 <link rel="modulepreload" href="lib/OrbitControls.js">

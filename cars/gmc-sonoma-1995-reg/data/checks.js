@@ -6,6 +6,8 @@ export default {
     steps: {
       fuse2: {
         part: 'fuseBlock',
+        view: { from: [11, 9.0, -12], at: [7.2, 8.4, -8.5] },
+        seeThrough: ['door'],
         area: 'cabin',
         do: 'Check interior Fuse 2 (HORN-DIM 20 A) on the left end of the dash. Since Queenie’s dome light still lights when the broken visor plug is bridged, Fuse 2 and fusible link D are likely alive.',
         tools: ['testLight', 'flashlight'],
@@ -17,6 +19,8 @@ export default {
       },
       relayFeed: {
         part: 'relayCenter',
+        view: { from: [-4, 10.5, -13.5], at: [-4.8, 8.2, -7.8] },
+        seeThrough: ['dashboard'],
         area: 'cabin',
         do: 'Open the access panel behind the glove box, listen for the horn relay (GM 12077866) clicking, and probe socket pins C3 and C4 to body ground.',
         tools: ['testLight', 'flashlight'],
@@ -28,6 +32,8 @@ export default {
       },
       columnGround: {
         part: 'relayCenter',
+        view: { from: [-4, 10.5, -13.5], at: [-4.8, 8.2, -7.8] },
+        seeThrough: ['dashboard'],
         area: 'cabin',
         do: 'Clip the test light to +12 V and probe relay socket pin A3 while a helper presses the steering wheel horn pad.',
         tools: ['testLight', 'helper'],
@@ -39,6 +45,8 @@ export default {
       },
       hornPower: {
         part: 'horn',
+        view: { from: [8, 11, 12], at: [5.6, 7.2, 5.75] },
+        seeThrough: ['hood', 'headlight', 'grille'],
         area: 'bay',
         do: 'Reinstall (or swap) the horn relay and probe the dark green wire at the horn plug — inspect closely for front-left crash damage to ground G108 and splice S145 at the left radiator support.',
         tools: ['testLight', 'helper'],
@@ -86,6 +94,8 @@ export default {
     steps: {
       domeFuse: {
         part: 'fuseBlock',
+        view: { from: [11, 9.0, -12], at: [7.2, 8.4, -8.5] },
+        seeThrough: ['door'],
         area: 'cabin',
         do: 'Check Fuse 2 (HORN-DIM 20 A) on the left dash fuse block — it feeds constant 12 V ORG up the left A-pillar through C208 to the overhead dome lamp (Queenie is a base SL fleet truck with unpowered visors and a plain manual rearview mirror).',
         tools: ['testLight', 'flashlight'],
@@ -97,6 +107,7 @@ export default {
       },
       visorCheck: {
         part: 'domeLamp',
+        view: { from: [2, 12.5, -18], at: [0, 14.5, -14.8] },
         area: 'cabin',
         do: 'Probe constant 12 V on ORG and switched ground on WHT at the overhead dome lamp and at white 10-pin connector C208 near the left A-pillar.',
         tools: ['testLight', 'flashlight'],

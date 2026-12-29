@@ -4,6 +4,7 @@ Run from the repo root:
     python3 car-src/gmc-sonoma-1995-ext/build.py
 """
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -16,11 +17,26 @@ from sonoma_model import build_truck  # noqa: E402
 KEY = 'gmc-sonoma-1995-ext'
 
 
+def optimize_glb(path):
+    npx = shutil.which('npx')
+    if not npx:
+        return
+    opt = path + '.opt.glb'
+    res = subprocess.run([
+        npx, '-y', '@gltf-transform/cli', 'optimize', path, opt,
+        '--compress', 'meshopt', '--texture-compress', 'webp',
+        '--join', 'false', '--flatten', 'false', '--palette', 'false',
+    ])
+    if res.returncode == 0 and os.path.exists(opt):
+        os.replace(opt, path)
+
+
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         base_glb, body_glb, wiring_glb = build_truck('ext', tmp)
         for name, path in (('base', base_glb), ('body', body_glb), ('wiring', wiring_glb)):
             subprocess.run([sys.executable, os.path.join(ROOT, 'car-src', 'tools', 'finish.py'), path, path], check=True)   # shade and grain
+            optimize_glb(path)
             subprocess.run(['node', os.path.join(ROOT, 'scripts', 'put-model.mjs'), KEY, name, path], check=True)
 
 

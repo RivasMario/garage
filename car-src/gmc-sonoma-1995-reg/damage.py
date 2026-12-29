@@ -214,6 +214,17 @@ def main():
         path = os.path.join(tmp, 'damage.glb')
         sc.export_glb(path)
         subprocess.run([sys.executable, os.path.join(ROOT, 'car-src', 'tools', 'finish.py'), path, path, '--with', ctx_path], check=True)
+        import shutil
+        npx = shutil.which('npx')
+        if npx:
+            opt = path + '.opt.glb'
+            res = subprocess.run([
+                npx, '-y', '@gltf-transform/cli', 'optimize', path, opt,
+                '--compress', 'meshopt', '--texture-compress', 'webp',
+                '--join', 'false', '--flatten', 'false', '--palette', 'false',
+            ])
+            if res.returncode == 0 and os.path.exists(opt):
+                os.replace(opt, path)
         subprocess.run(['node', os.path.join(ROOT, 'scripts', 'put-model.mjs'), KEY, 'damage', path], check=True)
 
 
