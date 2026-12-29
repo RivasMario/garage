@@ -66,7 +66,7 @@ Read the one that fits before you start:
 - A job that finds the cause first, or has versions: `docs/checks.md`
 - Get, change or send in 3D files: `docs/3d-files.md`
 - 3D models and how parts join: `model-src/README.md` and `docs/joints.md`
-- Cross-AI sync (GitHub fork, Claude Project & Google Drive / NotebookLM): `docs/cross-ai-sync.md` (always run `node scripts/sync-fleet.mjs` after changes)
+- Cross-AI sync & vehicle intake: `docs/cross-ai-sync.md` (`node scripts/sync-fleet.mjs`) and `docs/intake-vehicle.md`
 
 ## Add a car
 
