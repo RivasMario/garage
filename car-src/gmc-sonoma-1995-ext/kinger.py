@@ -237,14 +237,13 @@ def body(sc, m):
         return x * (1 + (LOWER(y) / 8.48 - 1) * s), y, HEAD_Z(abs(x)) + lean(y) - back
     fwd = lambda p: (p[0] * .15, 0, 1)
     ends = [8.0 - q for q in (0, .1, .25, .45)]
-    sheet(gr, sorted(span(-7.6, 7.6, .35) + ends[:3] + [-q for q in ends[:3]]), 8.46, 8.95, 3, face, paint, trim, out=fwd)
-    sheet(gr, sorted(span(-7.6, 7.6, .35) + ends[:3] + [-q for q in ends[:3]]), 6.55, 6.72, 2, face, paint, trim, out=fwd)
+    GRILLE, LAMP = (-3.95, 3.95, 6.76, 8.42, .40), (4.46, 7.44, 7.00, 8.36, .24)
+    sheet(gr, sorted(span(-7.6, 7.6, .35) + ends[:3] + [-q for q in ends[:3]]), 8.60, 8.95, 3, face, paint, trim, out=fwd)
+    framed(gr, (-4.2, 4.2, 6.32, 8.60), GRILLE, face, paint, trim, .62, fwd)
     for sx in (1, -1):
-        sheet(gr, span(sx * 4.18, sx * 8.0, .3), 6.72, 7.02, 2, face, paint, trim, out=fwd)
-        sheet(gr, [sx * 4.18, sx * 4.4, sx * 4.62], 7.02, 8.46, 4, face, paint, trim, out=fwd)
-        sheet(gr, [sx * q for q in reversed(ends[:3] + [7.66])], 7.02, 8.46, 4, face, paint, trim, out=fwd)
-        gr.quad(*[p if sx > 0 else p for p in ([(sx * 3.45, 6.72, 7.40), (sx * 4.18, 6.72, 7.18), (sx * 4.18, 8.46, 7.24), (sx * 4.14, 8.46, 7.25)] if sx > 0 else
-                                               [(-4.14, 8.46, 7.25), (-4.18, 8.46, 7.24), (-4.18, 6.72, 7.18), (-3.45, 6.72, 7.40)])], paint)
+        way = (lambda u, v, b=0.0: face(-u, v, b)) if sx < 0 else face
+        framed(gr, (4.2, 7.66, 6.55, 8.60), LAMP, way, paint, trim, .10, fwd)
+        sheet(gr, [sx * q for q in reversed(ends[:3] + [7.66])], 6.55, 8.60, 6, face, paint, trim, out=fwd)
 
         def corner(t, v, sx=sx):                                               # round top corner between lamp panel, hood and fender
             x = 7.0 + t
@@ -253,18 +252,31 @@ def body(sc, m):
             p = bez(a, (a[0] - .15, e[1] - .04, a[2] - (a[2] - z) * .3), e, v)
             return sx * p[0], p[1], p[2]
         sheet(gr, span(0, 1, .125), 0, 1, 6, corner, paint, trim, .08, up)
-    sheet(gr, span(-4.2, 4.2, .4), 6.6, 8.5, 2, lambda x, y: face(x, y, .55), trim, out=fwd)
-    for k in range(9):
-        gr.tube([face(x, 6.86 + k * .19, .30) for x in span(-4.12 + max(0, 4 - k) * .12, 4.12 - max(0, 4 - k) * .12, .8)], .035, m['molding'], segs=6)
-    for x in span(-3.9, 3.9, .39):
-        gr.tube([face(x, 6.75, .38), face(x, 8.45, .38)], .025, m['molding'], segs=4)
-    letters(gr, 'GMC', -1.40, 7.46, .78, .54, .085, 7.62, 1, m['red_badge'])
+    filled(gr, GRILLE, face, trim, .62, .02, fwd)
+    lip, angles = rounded(*GRILLE)
+    gr.tube([face(*lip(a), .03) for a in angles], .07, trim, segs=8)            # dark edge of the deep opening
+    for k in range(6):                                                          # louvres
+        y = 6.98 + k * .245
+        w = 3.92 - .40 * (1 - (1 - max(0, abs(y - 7.59) - .43) ** 2 / .16) ** .5)
+        sheet(gr, span(-w, w, .4), 0, 1, 2, lambda x, t, y=y: (lambda p: (p[0], p[1], p[2]))(face(x, y - .05 + .10 * t, .30 + .16 * t)), trim, trim, .03, fwd)
+    letters(gr, 'GMC', -1.40, 7.36, .78, .54, .065, 7.72, 1, m['red_badge'])
 
+    lens = sc.mat('lens', (.86, .90, .94, .20), .1, .05, 'BLEND')
+    bowl = sc.mat('bowl', (.50, .51, .52, 1.0), .75, .28)
     lamp = sc.part('headlight')
-    sheet(lamp, span(4.62, 6.86, .28), 7.02, 8.46, 6, lambda x, y: face(x, y, .30), m['reflector'], out=fwd)
-    lamp.cyl(face(5.75, 7.74, .28), face(5.75, 7.74, .12), .30, .22, m['chrome'], segs=16)
-    sheet(lamp, span(4.64, 6.86, .28), 7.04, 8.44, 6, lambda x, y: face(x, y, .02), m['headlight'], out=fwd)
-    sheet(lamp, span(6.88, 7.66, .13), 7.04, 8.44, 6, lambda x, y: face(x, y, .02), m['amber'], trim, .10, fwd)
+    split = lambda y: 6.84 + .16 * (y - 7.0) / 1.36                             # slanted border of the turn signal
+    edge, angles = rounded(*LAMP)
+    right = lambda y: LAMP[1] - (LAMP[4] - math.sqrt(max(0, LAMP[4] ** 2 - max(0, abs(y - 7.68) - .68 + LAMP[4]) ** 2)))
+    left = lambda y: LAMP[0] + LAMP[1] - right(y)
+    sheet(lamp, span(0, 1, .1), 7.01, 8.35, 14, lambda q, y: face(left(y) + (split(y) - left(y)) * q, y, .20 + .34 * (1 - (2 * q - 1) ** 2) * (1 - ((y - 7.68) / .72) ** 2)), bowl, out=fwd)
+    lamp.cyl(face(5.68, 7.68, .52), face(5.68, 7.68, .22), .20, .24, m['chrome'], segs=20)
+    lamp.cyl(face(5.68, 7.68, .21), face(5.68, 7.68, .16), .25, .20, m['headlight'], segs=20)
+    for x in span(4.75, 6.6, .23):                                              # flutes in the lens
+        lamp.tube([face(x, 7.08, .06), face(x, 8.28, .06)], .014, m['headlight'], segs=5)
+    sheet(lamp, span(0, 1, .2), 7.01, 8.35, 14, lambda q, y: face(split(y) + .02 + (right(y) - split(y) - .02) * q, y, .03), m['amber'], trim, .10, fwd)
+    lamp.tube([face(split(y), y, .02) for y in (7.02, 7.68, 8.34)], .03, trim, segs=6)
+    filled(lamp, LAMP, face, lens, 0, 0, fwd)
+    lamp.tube([face(*edge(a), -.005) for a in angles], .045, trim, segs=6)       # rubber around it
     sc.mirror(lamp)
 
     # Front bumper
@@ -272,19 +284,25 @@ def body(sc, m):
     bx, bz = curve(*[(i, p[0]) for i, p in enumerate(BUMP)]), curve(*[(i, p[1]) for i, p in enumerate(BUMP)])
     prof = curve((3.5, -1.0), (3.9, -.50), (4.5, -.14), (5.2, 0), (5.60, .02), (5.64, -.10), (5.94, -.10), (5.98, .02), (6.25, -.02), (6.42, -.10), (6.5, -.28))
 
+    crest = curve((0, 6.40), (3.45, 6.41), (3.95, 6.67), (8.3, 6.67))
+
     def bump(q, y, push=0.0):
         s = 1 if q >= 0 else -1
         a, d = abs(q), prof(y) + push
         w = min(1.0, max(0.0, (a - 3) / 3.5))
+        if y > 6.2:                                                             # the top edge steps down below the grille
+            y = 6.2 + (y - 6.2) * (crest(bx(a)) - 6.2) / .3
         return s * (bx(a) + d * w * .55), y, bz(a) + d * (1 - w) ** .5
     sheet(fb, span(-7, 7, .25), 3.5, 6.5, 30, bump, paint, trim, out=lambda p: (p[0] * .25, 0, 1.2))
-    for a, b in ((-6.6, -3.05), (3.05, 6.6), (-2.9, 2.9)):
-        sheet(fb, span(a, b, .25), 5.66, 5.92, 1, lambda q, y: bump(q, y, .02), stripe, out=lambda p: (p[0] * .25, 0, 1.2))
-    for s in (1, -1):
-        sheet(fb, span(s * 2.05, s * 2.95, .3), 5.60, 5.98, 1, lambda q, y: bump(q, y, .05), trim, out=fwd)
+    at = lambda x: min((abs(bx(k / 40) - abs(x)), k / 40) for k in range(281))[1] * (1 if x >= 0 else -1)   # noqa: E731
+    for s in (1, -1):                                                           # one long opening and three short ones on each side
+        for a, b in ((4.72, 6.45), (3.92, 4.36), (3.36, 3.80), (2.80, 3.24)):
+            slot = (*sorted((at(s * a), at(s * b))), 5.60, 5.92, .07)
+            put = lambda q, y, back=0.0: bump(q, y, .07 - back)                 # noqa: E731
+            filled(fb, slot, put, trim, 0, 0, fwd)
     fb.bevel_box(-2.1, 4.2, 8.55, 2.1, 6.0, 8.98, .10, trim)                    # empty license plate holder
     sheet(fb, span(-7.2, 7.2, .6), 2.95, 3.75, 2, lambda x, y: (x, y, HEAD_Z(abs(x)) - .35), trim, trim, out=fwd)
-    sheet(fb, span(-7.6, 7.6, .4), 0, 1, 2, lambda x, t: (x, 6.46 + .06 * t, HEAD_Z(abs(x)) + .35 - .75 * t), trim, out=up)
+    sheet(fb, span(-7.6, 7.6, .2), 0, 1, 2, lambda x, t: (x, crest(abs(x)) - .05 - .04 * t, HEAD_Z(abs(x)) + .75 - 1.15 * t), trim, out=up)
 
     # Cab: rocker, extended cab quarter with its window, pillars, roof, back wall
     cab = sc.part('cab_shell')
@@ -452,6 +470,48 @@ def body(sc, m):
     can.tube([behind(q, 10.72) for q in (-.9, 0, .9)], .16, trim, segs=8)       # bottom bar of the glass, with its latch
     can.bevel_box(-6.5, 10.6, slant(10.7) - .32, -5.9, 11.1, slant(10.7) - .1, .05, m['chrome'])
     windowed(can, -1, 1, 10.32, 15.05, [(-.8, .8, 11.0, 14.4, .06)], lambda q, y: (q * UPPER(y), y, BED_FRONT - .02), m, white, .1, inside, out=lambda p: (0, 0, 1))
+
+
+def rounded(u0, u1, v0, v1, r):
+    """Outline of a rectangle with round corners: a -> (u, v), once around for a from 0 to 2 pi. Also the angles worth a corner."""
+    cu, cv, hu, hv = (u0 + u1) / 2, (v0 + v1) / 2, (u1 - u0) / 2, (v1 - v0) / 2
+
+    def f(a):
+        c, s = math.cos(a), math.sin(a)
+        k = min(hu / max(1e-9, abs(c)), hv / max(1e-9, abs(s)))                 # ray from the middle to the edge
+        x, y = abs(c * k), abs(s * k)
+        dx, dy = x - (hu - r), y - (hv - r)
+        if dx > 0 and dy > 0:
+            d = math.hypot(dx, dy)
+            x, y = hu - r + r * dx / d, hv - r + r * dy / d
+        return cu + math.copysign(x, c), cv + math.copysign(y, s)
+    t = math.atan2(hv, hu)
+    fine = [q * math.pi + s * t + d for q, s in ((0, 1), (1, -1), (1, 1), (2, -1)) for d in span(-.22, .22, .02)]
+    return f, sorted(set(span(0, 2 * math.pi, .06) + fine))
+
+
+def framed(part, outer, hole, f, mat, wall=None, depth=0.0, out=None):
+    """The panel on f(u, v) between the rectangle `outer` (u0, u1, v0, v1) and the round-cornered `hole` (u0, u1, v0, v1, r). f(u, v, back) for its walls."""
+    edge, angles = rounded(*hole)
+    rim = rounded(*outer, 1e-6)[0]
+    hu, hv = (hole[0] + hole[1]) / 2, (hole[2] + hole[3]) / 2
+    ou, ov = (outer[0] + outer[1]) / 2, (outer[2] + outer[3]) / 2
+    sq = lambda a: math.atan2(math.sin(a) * (hole[1] - hole[0]) and math.sin(a) * (outer[3] - outer[2]) / (hole[3] - hole[2]), math.cos(a) * (outer[1] - outer[0]) / (hole[1] - hole[0]))
+
+    def ring(a, w):
+        p, q = edge(a), rim(sq(a))
+        return f(p[0] + (q[0] - p[0]) * w, p[1] + (q[1] - p[1]) * w, 0)
+    sheet(part, angles, 0, 1, 3, ring, mat, out=out)
+    if wall is not None:
+        middle = f(hu, hv, depth / 2)
+        sheet(part, angles, 0, 1, 3, lambda a, w: f(*edge(a), depth * w), wall, out=lambda p: tuple(middle[i] - p[i] for i in range(3)))
+
+
+def filled(part, hole, f, mat, back=0.0, grow=0.0, out=None):
+    """The same round-cornered shape as a closed face."""
+    edge, angles = rounded(hole[0] - grow, hole[1] + grow, hole[2] - grow, hole[3] + grow, hole[4] + grow)
+    cu, cv = (hole[0] + hole[1]) / 2, (hole[2] + hole[3]) / 2
+    sheet(part, angles, .01, 1, 6, lambda a, w: f(cu + (edge(a)[0] - cu) * w, cv + (edge(a)[1] - cv) * w, back), mat, out=out)
 
 
 def off(f, d):
