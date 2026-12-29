@@ -1,6 +1,8 @@
 // Plain-English descriptions for every part on the 1995 GMC Sonoma Extended Cab.
 export default {
-  hood: { does: 'Covers the engine bay and swings open on two cowl hinges.' },
+  hood: { does: 'Covers the engine bay and swings open on two cowl hinges; carries the insulation pad, striker loop, VECI/belt decals, vacuum ball, and underhood lamp.' },
+  vacuumReservoirBall: { does: 'Round black plastic vacuum storage sphere bolted under the driver-side hood. Stores engine vacuum through a one-way check valve so the HVAC vent/defrost doors and cruise control keep working under acceleration. Cracked hoses here cause a vacuum leak and make the heater stick on defrost.' },
+  underhoodLamp: { does: 'Factory GM mercury-switch work light mounted under the hood to illuminate the engine bay at night. Almost always dead on 1990s S-trucks from a blown CTSY #2 fuse, an unplugged single-pin connector at the firewall (people unplug it so it will not drain the battery), corroded socket contacts, or a stuck mercury tilt switch.' },
   fenderFront: { does: 'Shapes the front wheel arch and supports the headlamp and inner splash apron.' },
   grille: { does: 'Directs cooling air through the radiator and carries the front GMC emblem.' },
   headlight: { does: 'Houses the composite low/high beams and the lower amber park and turn signal lamp.' },

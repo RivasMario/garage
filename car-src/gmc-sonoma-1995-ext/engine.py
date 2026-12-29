@@ -160,8 +160,11 @@ def air_cleaner(air, m, k, variant='ext'):
     ribs = lambda t: .56 - .06 * t + (.045 * math.sin(t * 74) if .42 < t < .90 else 0)
     hose(air, [(2.60, 9.58, .35), (3.05, 9.50, .52), (3.45, 9.28, .98), (3.85, 9.02, 1.62), (4.12, 8.92, 2.15)], ribs, k['rubber'], 28, 130)
     lean = lambda x, y, z: (x + (z - 1.85) * .20, y - .05 * max(0, z - 2.6) ** 2, z)
-    soft(air, (3.72, 8.15, 1.80), (4.86, 9.78, 2.75), .24, k['black'], lean, 4)
-    soft(air, (3.78, 7.9, 2.45), (4.92, 9.70, 4.05), .30, k['black'], lean, 4)
+    if variant == 'reg':                                                        # sleeker lower intake duct beside radiator/ABS (Queenie bay scan)
+        hose(air, [(4.05, 8.90, 2.05), (4.35, 8.65, 2.95), (4.55, 8.30, 3.95)], lambda t: .52 - .08 * t, k['rubber'], 22, 40)
+    else:
+        soft(air, (3.72, 8.15, 1.80), (4.86, 9.78, 2.75), .24, k['black'], lean, 4)
+        soft(air, (3.78, 7.9, 2.45), (4.92, 9.70, 4.05), .30, k['black'], lean, 4)
 
 
 def throttle_body(tbi, m, k):
@@ -252,6 +255,15 @@ def tensioner(ten, m, k, variant='ext'):
         a = TAU * i / 5 + .3
         p = around((-.46, 9.08, 0), 'z')[0](.45, 0, a)
         soft(ten, (p[0] - .05, p[1] - .05, 1.98), (p[0] + .05, p[1] + .05, 2.62), .05, k['cast'])
+    if variant == 'reg':                                                        # open-bridged cast aluminum A/C-delete bracket + single idler (Queenie scan)
+        soft(ten, (-3.05, 8.58, 1.50), (-1.28, 9.02, 1.98), .10, k['cast'], None, 3)
+        for x in (-2.95, -1.55):
+            soft(ten, (x - .14, 8.05, 1.62), (x + .14, 9.02, 2.12), .08, k['cast'], None, 2)
+            bolt(ten, (x, 8.88, 2.12), 'z', .065, m)
+        c = (-2.28, 8.38, 0)
+        lathe(ten, c, 'z', [(.12, 2.14), (.68, 2.20), (.72, 2.24), (.72, 2.58), (.64, 2.62), (.60, 2.40), (.20, 2.38), (0, 2.54)], k['black'], 48)
+        bolt(ten, (-2.28, 8.38, 2.54), 'z', .075, m)
+        return
     soft(ten, (-1.42, 8.35, 1.72), (-.75, 9.42, 2.12), .14, k['cast'], None, 3)
     soft(ten, (-2.78, 7.70, 1.66), (-1.05, 8.42, 2.18), .16, k['cast'], None, 3)
     for x, y in ((-1.18, 9.22), (-1.18, 8.6), (-2.55, 8.05)):
@@ -261,13 +273,6 @@ def tensioner(ten, m, k, variant='ext'):
     bolt(ten, (-2.02, 8.05, 2.6), 'z', .08, m)
     for i in range(6):
         band(ten, c, 'z', (.54, .30), 2.446, 2.420, TAU * i / 6, TAU * i / 6 + .55, k['hole'], 4)
-    if variant == 'reg':                                                        # heat-only A/C-delete cast bracket & idler pulley (Queenie bay scan)
-        soft(ten, (-2.95, 8.40, 1.40), (-1.45, 9.42, 2.02), .14, m['alum'], None, 3)
-        for x, y in ((-2.72, 9.18), (-1.75, 9.18)):
-            bolt(ten, (x, y, 2.02), 'z', .065, m)
-        id_c = (-2.30, 9.08, 0)
-        lathe(ten, id_c, 'z', [(0, 1.98), (.52, 2.02), (.56, 2.08), (.56, 2.52), (.50, 2.56), (.18, 2.48), (0, 2.48)], k['black'], 40)
-        bolt(ten, (-2.30, 9.08, 2.50), 'z', .075, m)
 
 
 def radiator(rad, m, k):
@@ -310,6 +315,9 @@ def radiator(rad, m, k):
     for i in (5, 96):
         hose(rad, [way[i - 1], way[i], way[i + 1]], .285, m['steel'], 26, 4)
     hose(rad, [(-.8, 5.4, 2.1), (-1.6, 4.95, 2.9), (-2.6, 4.65, 3.8), (-3.4, 4.6, 4.75)], .24, k['rubber'], 20, 40)
+    # Passenger-side heater core supply/return hoses sweeping around right valve cover to firewall
+    hose(rad, [(-1.55, 8.45, .85), (-2.45, 8.65, .35), (-3.25, 8.70, -.65), (-3.85, 8.65, -2.05), (-4.35, 8.45, -3.35)], .17, k['rubber'], 18, 50)
+    hose(rad, [(-1.85, 8.05, 1.05), (-2.80, 8.15, .45), (-3.55, 8.20, -.85), (-4.10, 8.10, -2.20), (-4.60, 8.05, -3.35)], .15, k['rubber'], 16, 45)
 
 
 def radiator_cap(cap, m, k, variant='ext'):
@@ -351,13 +359,14 @@ def booster(bst, m, k):
     lathe(bst, (3.02, 9.14, -2.50), (-.25, .3, 1), [(.12, 0), (.12, .14), (.08, .16), (.08, .34), (0, .34)], k['plastic'], 14)
 
 
-def master(mc, m, k):
+def master(mc, m, k, variant='ext'):
     lathe(mc, (3.82, 8.42, 0), 'z', [(0, -2.3), (.52, -2.3), (.52, -2.18), (.32, -2.14), (.31, -1.2), (.34, -1.1), (.34, .10), (.30, .22), (.20, .26), (.19, .36), (0, .36)], k['cast'], 30)
     for z in (-1.45, -.35):
         lathe(mc, (3.82, 0, z), 'y', [(.26, 8.55), (.24, 8.92), (0, 8.92)], k['cast'], 22)
         lathe(mc, (4.10, 8.42, z), 'x', [(.13, 0), (.13, .16), (.09, .17), (.09, .30), (0, .30)], k['brass'], 6)
     taper = lambda x, y, z: (3.88 + (x - 3.88) * (.80 + .20 * (y - 8.85) / .7), y, -.88 + (z + .88) * (.86 + .14 * (y - 8.85) / .7))
-    soft(mc, (3.38, 8.85, -1.68), (4.38, 9.56, -.06), .14, k['amber'], taper, 3)
+    res_mat = k['tank'] if variant == 'reg' else k['amber']
+    soft(mc, (3.38, 8.85, -1.68), (4.38, 9.56, -.06), .14, res_mat, taper, 3)
     soft(mc, (3.30, 9.52, -1.76), (4.46, 9.64, .02), .06, k['plastic'], None, 3)
     soft(mc, (3.36, 9.58, -1.70), (4.40, 9.80, -.04), .12, k['plastic'], None, 3)
     soft(mc, (3.56, 9.79, -1.20), (4.20, 9.835, -.30), .02, k['plastic'], None, 1)
@@ -365,7 +374,7 @@ def master(mc, m, k):
         soft(mc, (4.40, 9.36, z - .08), (4.50, 9.74, z + .08), .03, k['plastic'], None, 1)
 
 
-def coolant_tank(tank, m, k):
+def coolant_tank(tank, m, k, variant='ext'):
     sag = lambda x, y, z: (x, y - .10 * max(0, -.35 + (x + 6.75) * .5) - (.06 * math.sin(3 * x) * math.sin(2.6 * z) if y > 8.3 else 0), z)
     soft(tank, (-6.80, 6.7, -.35), (-4.72, 8.72, 1.05), .22, k['tank'], sag, 4)
     soft(tank, (-6.80, 6.7, .60), (-5.02, 8.72, 2.45), .22, k['tank'], sag, 4)
@@ -374,7 +383,8 @@ def coolant_tank(tank, m, k):
     c = (-5.40, 0, 2.78)
     lathe(tank, c, 'y', [(.36, 8.5), (.34, 8.78), (.30, 8.80)], k['tank'], 28)
     lathe(tank, c, 'y', [(.36, 8.78), (.37, 8.98), (.33, 9.02), (0, 9.02)], k['plastic'], 32, lambda a: 1 + .02 * math.cos(16 * a))
-    lathe(tank, c, 'y', [(.28, 9.021), (.28, 9.028), (.22, 9.028), (.22, 9.021)], k['green'], 28)
+    if variant != 'reg':
+        lathe(tank, c, 'y', [(.28, 9.021), (.28, 9.028), (.22, 9.028), (.22, 9.021)], k['green'], 28)
     hose(tank, [(-5.10, 8.75, 2.72), (-4.72, 8.80, 2.45), (-4.68, 8.70, 1.6), (-4.62, 8.3, 1.2)], .10, k['rubber'], 14, 24)
 
 
@@ -460,9 +470,10 @@ def intake(im, m, k):
             bolt(im, (sx * 1.45, 7.62, z + .46), (sx * .35, 1, 0), .07, m)
 
 
-def oil_cap(oil, m, k):
-    lathe(oil, (-2.70, 0, -1.4), 'y', [(.25, 7.9), (.25, 9.0), (.36, 9.02), (.37, 9.18), (.33, 9.25), (.24, 9.24), (0, 9.24)], k['plastic'], 32, None)
-    lathe(oil, (-2.70, 0, -1.4), 'y', [(.21, 9.241), (.21, 9.249), (0, 9.249)], m['yellow'], 28)
+def oil_cap(oil, m, k, variant='ext'):
+    lathe(oil, (-2.65, 0, -1.65), 'y', [(.24, 7.9), (.24, 8.88), (.34, 8.90), (.35, 9.06), (.31, 9.12), (.22, 9.11), (0, 9.11)], k['plastic'], 32, None)
+    r_dot = .14 if variant == 'reg' else .20
+    lathe(oil, (-2.65, 0, -1.65), 'y', [(r_dot, 9.112), (r_dot, 9.120), (0, 9.120)], m['yellow'], 24)
 
 
 def fit(sc, m, new, variant='ext'):
@@ -471,9 +482,11 @@ def fit(sc, m, new, variant='ext'):
     names = {p.name for p in sc.parts}
     for name, make in (('air_cleaner', lambda p, m, k: air_cleaner(p, m, k, variant)), ('tbi_unit', throttle_body), ('alternator', alternator), ('radiator', radiator),
                        ('radiator_cap', lambda p, m, k: radiator_cap(p, m, k, variant)), ('battery', lambda p, m, k: battery(p, m, k, variant)),
-                       ('brake_booster', booster), ('master_cylinder', master), ('coolant_reservoir', coolant_tank),
+                       ('brake_booster', booster), ('master_cylinder', lambda p, m, k: master(p, m, k, variant)),
+                       ('coolant_reservoir', lambda p, m, k: coolant_tank(p, m, k, variant)),
                        ('washer_reservoir', lambda p, m, k: washer(p, m, k, variant)), ('intake_manifold', intake),
-                       ('oil_fill_cap', oil_cap), ('belt_tensioner', lambda p, m, k: tensioner(p, m, k, variant)), ('ac_compressor', compressor), ('ac_accumulator', drier)):
+                       ('oil_fill_cap', lambda p, m, k: oil_cap(p, m, k, variant)), ('belt_tensioner', lambda p, m, k: tensioner(p, m, k, variant)),
+                       ('ac_compressor', compressor), ('ac_accumulator', drier)):
         if name in names:
             make(new(name), m, k)
     fan(next(p for p in sc.parts if p.name == 'engine_block'), m, k)

@@ -231,11 +231,28 @@ def body(sc, m, variant='ext'):
         for cz in (-1.3, 1.5, 4.3):
             p = under(cx, cz, .29)
             hood.cyl((p[0], p[1] + .04, p[2]), (p[0], p[1] - .03, p[2]), .13, .13, trim, segs=10)
-    # GM mercury-switch underhood courtesy work lamp + wire routed to passenger rear hinge
+    # GM mercury-switch underhood courtesy work lamp (own clickable part, swings with hood)
+    ul = sc.part('underhood_lamp')
     lp = under(-1.75, 2.75, .36)
-    hood.bevel_box(lp[0] - .36, lp[1] - .14, lp[2] - .24, lp[0] + .36, lp[1] + .12, lp[2] + .24, .05, trim)
-    hood.bevel_box(lp[0] - .26, lp[1] - .17, lp[2] - .16, lp[0] + .26, lp[1] - .12, lp[2] + .16, .02, m['plastic_w'])
-    hood.tube([under(x, z, .30) for x, z in ((-1.75, 2.55), (-2.6, 1.9), (-4.4, 1.35), (-5.85, .2), (-5.95, -2.1))], .04, trim, segs=6)
+    ul.bevel_box(lp[0] - .42, lp[1] - .16, lp[2] - .26, lp[0] + .42, lp[1] + .12, lp[2] + .26, .05, trim)
+    ul.bevel_box(lp[0] - .30, lp[1] - .20, lp[2] - .17, lp[0] + .30, lp[1] - .12, lp[2] + .17, .02, m['plastic_w'])
+    ul.tube([under(x, z, .30) for x, z in ((-1.75, 2.55), (-2.6, 1.9), (-4.4, 1.35), (-5.85, .2), (-5.95, -2.1))], .04, trim, segs=6)
+    # Iconic GM black plastic spherical vacuum reservoir ball bolted to underside of driver-side hood
+    vb = sc.part('vacuum_reservoir_ball')
+    vc = under(3.75, 2.05, .80)
+    vr = .62  # ~12.4 cm (~4.9 in) diameter plastic vacuum storage sphere
+    def ball(phi, theta):
+        return (vc[0] + vr * math.sin(theta) * math.cos(phi),
+                vc[1] + vr * math.cos(theta),
+                vc[2] + vr * math.sin(theta) * math.sin(phi))
+    sheet(vb, span(0, 2 * math.pi, math.pi / 12), .08, math.pi - .08, 14, ball, trim, out=lambda p: (p[0] - vc[0], p[1] - vc[1], p[2] - vc[2]))
+    # Molded mounting flange + two bolts securing the vacuum ball to the inner hood rib
+    vb.bevel_box(vc[0] - .78, vc[1] + .42, vc[2] - .28, vc[0] + .78, vc[1] + .58, vc[2] + .28, .06, trim)
+    for bx in (vc[0] - .62, vc[0] + .62):
+        vb.cyl((bx, vc[1] + .36, vc[2]), (bx, vc[1] + .60, vc[2]), .07, .07, m['steel'], segs=6)
+    # Vacuum hose nipple + 7/32" black rubber vacuum line routing back toward the firewall check valve
+    vb.cyl((vc[0], vc[1] - .10, vc[2] - vr + .05), (vc[0], vc[1] - .10, vc[2] - vr - .22), .07, .06, trim, segs=10)
+    vb.tube([(vc[0], vc[1] - .10, vc[2] - vr - .18), under(4.1, .6, .55), under(4.6, -1.2, .42), under(4.9, -2.35, .36)], .045, m['tire'], segs=8)
     # Steel hood striker loop & secondary safety latch catch (lines up with hood_latch on core support)
     hood.tube([under(.55, 6.45, .18), under(.55, 6.55, .52), under(.95, 6.55, .52), under(.95, 6.45, .18)], .055, m['steel'], segs=8)
     hood.tube([under(-.15, 6.40, .18), under(-.15, 6.50, .44), under(.12, 6.50, .44)], .05, m['steel'], segs=6)
@@ -704,14 +721,24 @@ def bay(sc, m, variant='ext'):
     fr.bevel_box(4.3, 6.2, 5.25, 6.75, 8.8, 5.45, .05, m['frame'])
     sheet(fr, span(-4.1, 4.1, .5), 0, 1, 2, lambda x, t: (x, 8.62 - .12 * t, 5.75 + (HEAD_Z(abs(x)) - .75 - 5.75) * t), grey, out=lambda p: (0, 1, 0))
     fr.bevel_box(-6.6, 6.2, 3.2, -3.5, 7.2, 5.2, .06, m['frame'])                # battery tray
+    # Molded black inner wheelhouse domes on both sides of the engine bay (visible behind coolant tank & under ABS)
+    for sx in (-1, 1):
+        def dome(t, w, sx=sx):
+            a = -.15 + math.pi * 1.12 * t
+            z = -.1 + 3.2 * math.cos(a)
+            y = 5.3 + 3.15 * math.sin(a) * (1.0 - .18 * w)
+            x = sx * (4.15 + 2.55 * w)
+            return x, y, z
+        sheet(fr, span(0, 1, .08), 0, 1, 6, dome, grey, grey, .06, lambda p, sx=sx: (-sx * .4, 1, 0))
 
     if 'ac_condenser' in parts:
         cond = new('ac_condenser')
         cond.box(-4.0, 4.3, 5.78, 4.0, 8.4, 5.98, m['alum'])
 
+    # Oil dipstick dives deep down beside passenger exhaust manifold at a dramatic outward diagonal angle
     stick = new('oil_dipstick')
-    stick.tube([(-2.6, 5.2, .3), (-2.95, 7.2, 1.5), (-3.05, 8.75, 1.95)], .07, m['frame'], segs=8)
-    stick.tube([(-3.05 + .17 * math.sin(a * math.pi / 8), 8.93 - .19 * math.cos(a * math.pi / 8), 1.95) for a in range(17)], .055, m['yellow'], segs=8)
+    stick.tube([(-2.05, 4.4, -.45), (-2.90, 5.95, .85), (-3.80, 7.45, 2.02)], .065, m['frame'], segs=8)
+    stick.tube([(-3.88 - .14 * math.cos(a * math.pi / 8), 7.60 + .16 * math.sin(a * math.pi / 8), 2.10 + .12 * math.cos(a * math.pi / 8)) for a in range(17)], .05, m['yellow'], segs=8)
 
     sc.part('belt_tensioner')
     parts['belt_tensioner'] = sc.parts[-1]

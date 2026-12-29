@@ -5,6 +5,8 @@ import joins from './joins.js';
 const parts = {
   // ---- Outer body (body.glb.txt, shell: true) ----
   hood: { name: 'Hood', file: 'body', nodes: ['hood'] },
+  vacuumReservoirBall: { name: 'Underhood vacuum reservoir ball', file: 'body', nodes: ['vacuum_reservoir_ball'], specs: [['Vacuum hose', '7/32 in rubber vacuum line to firewall check valve', 'check'], ['Purpose', 'Stores intake vacuum so heater/defrost doors stay put under throttle']] },
+  underhoodLamp: { name: 'Underhood courtesy work lamp (mercury switch)', file: 'body', nodes: ['underhood_lamp'], specs: [['Fuse', 'CTSY Fuse #2 (20 A, shared with dome light)', 'check'], ['Bulb', '#561 or #912 (verify socket)', 'check'], ['Why it fails', 'Blown CTSY fuse, unplugged firewall connector, corroded bulb socket, or dead mercury tilt switch']] },
   fenderFront: { name: 'Front fender', file: 'body', nodes: ['fender_front'], spare: 'frontLeft/straight' },
   fenderFrontHurt: { name: 'Front fender, damaged on the left', file: 'damage', shell: true, nodes: ['fender_front_hurt'], until: 'frontLeft/straight', replaces: ['fenderFront'] },
   grille: { name: 'Front grille', file: 'body', nodes: ['grille'] },
@@ -25,14 +27,14 @@ const parts = {
   taillight: { name: 'Tail / stop / backup lamp', file: 'body', area: 'bed', nodes: ['taillight'], specs: [['Tail / stop / backup', '3057']] },
 
   // ---- Chassis, frame & driveline (base.glb.txt) ----
-  frameRails: { name: 'Boxed ladder frame rails', area: 'under', nodes: ['frame_rails'], specs: [['Wheelbase', '108.3 in (275 cm)']], spare: 'frontLeft/straight' },
+  frameRails: { name: 'Boxed ladder frame rails', area: 'under', nodes: ['frame_rails'], specs: [['Wheelbase', '108.3 in (275 cm)'], ['GVWR / Trim', '4,200 lb (RPO C5T, Z83 Smooth Ride, FLT/VQ2 fleet order)']], spare: 'frontLeft/straight' },
   frameRailsHurt: { name: 'Frame rails, left one buckled', file: 'damage', area: 'under', nodes: ['frame_rails_hurt'], until: 'frontLeft/straight', replaces: ['frameRails'], specs: [['Buckle', 'Left rail, between the front wheel and the cab mount'], ['Bend shown', 'By eye from photos', 'check'], ['Wheelbase when straight', '108.3 in (275 cm)']] },
   frontCrossmember: { name: 'Front suspension crossmember', area: 'under', nodes: ['front_crossmember'] },
-  wheelFront: { name: 'Front wheel and tire', nodes: ['wheel_front'], axis: [1, 0, 0], specs: [['Bolt pattern', '5 x 4.75 in'], ['Lug nut torque', '95 ft-lb (129 N·m)'], ['Standard tire', 'P205/75R15', 'check']] },
-  wheelRear: { name: 'Rear wheel and tire', area: 'bed', nodes: ['wheel_rear'], axis: [1, 0, 0], specs: [['Bolt pattern', '5 x 4.75 in'], ['Lug nut torque', '95 ft-lb (129 N·m)']] },
+  wheelFront: { name: 'Front wheel and tire', nodes: ['wheel_front'], axis: [1, 0, 0], specs: [['Wheel / Tire (RPO PH1 / QCE)', '15 x 7 in styled steel, P205/75R15 (confirmed on glove box RPO sticker)'], ['Bolt pattern', '5 x 4.75 in'], ['Lug nut torque', '95 ft-lb (129 N·m)']] },
+  wheelRear: { name: 'Rear wheel and tire', area: 'bed', nodes: ['wheel_rear'], axis: [1, 0, 0], specs: [['Wheel / Tire (RPO PH1 / QCE)', '15 x 7 in styled steel, P205/75R15'], ['Bolt pattern', '5 x 4.75 in'], ['Lug nut torque', '95 ft-lb (129 N·m)']] },
   frontRotor: { name: 'Front brake rotor', area: 'under', nodes: ['front_rotor'] },
   frontCaliper: { name: 'Front disc brake caliper', area: 'under', nodes: ['front_caliper'], specs: [['Guide pin torque (single-piston)', '37 ft-lb (50 N·m)'], ['Guide pin torque (dual-piston donor)', '85 ft-lb (115 N·m)'], ['Banjo bolt', '32 ft-lb (43 N·m)']] },
-  rearAxle: { name: 'Rear axle (GM 7.5 / 7.625 10-bolt)', area: 'bed', nodes: ['rear_axle'], specs: [['Lubricant', '80W-90 GL-5, ~2.0 qt']] },
+  rearAxle: { name: 'Rear axle (GM 7.5 / 7.625 10-bolt, RPO GU4 3.08)', area: 'bed', nodes: ['rear_axle'], specs: [['Ratio (RPO GU4)', '3.08:1 open differential (no G80 locker)'], ['Lubricant', '80W-90 GL-5, ~2.0 qt']] },
   rearDrum: { name: 'Rear brake drum', area: 'bed', nodes: ['rear_drum'] },
   leafSpring: { name: 'Rear leaf spring pack', area: 'bed', nodes: ['leaf_spring'] },
   rearShock: { name: 'Rear shock absorber', area: 'bed', nodes: ['rear_shock'] },
@@ -40,7 +42,7 @@ const parts = {
   lowerControlArm: { name: 'Front lower control arm (2WD)', area: 'under', nodes: ['lower_control_arm'], specs: [['Front pivot bolt', '85 ft-lb (115 N·m)'], ['Rear pivot bolt', '72 ft-lb (98 N·m)'], ['Lower ball joint nut', '79 ft-lb (107 N·m)']] },
   upperControlArm: { name: 'Front upper control arm (2WD)', area: 'under', nodes: ['upper_control_arm'], specs: [['Frame nuts', '65 ft-lb (88 N·m)'], ['Shaft nuts', '85 ft-lb (115 N·m)'], ['Upper ball joint nut', '61 ft-lb (83 N·m)']] },
   frontSpindle: { name: 'Front steering knuckle / spindle', area: 'under', nodes: ['front_spindle'] },
-  coilSpring: { name: 'Front coil spring (2WD)', area: 'under', nodes: ['coil_spring'] },
+  coilSpring: { name: 'Front coil spring (2WD, RPO Z83 / 6MP / 7MP)', area: 'under', nodes: ['coil_spring'], specs: [['Factory spring codes', 'Z83 Smooth Ride, 6MP (L) / 7MP (R) on glove box RPO sticker']] },
   frontShock: { name: 'Front shock absorber', area: 'under', nodes: ['front_shock'], axis: [0, 1, 0], specs: [['Upper stem nut', '132 in-lb (14.9 N·m)'], ['Lower bolts', '20 ft-lb (27 N·m)']] },
   frontSwayBar: { name: 'Front stabilizer bar', area: 'under', nodes: ['front_sway_bar'], specs: [['Frame clamp bolts', '26 ft-lb (35 N·m)']] },
   frontSwayLink: { name: 'Front stabilizer end link', area: 'under', nodes: ['front_sway_link'], specs: [['Link nut', '150 in-lb (17.0 N·m)']] },
@@ -51,7 +53,7 @@ const parts = {
   exhaustSystem: { name: 'Exhaust system', area: 'under', nodes: ['exhaust_system'] },
 
   // ---- 4.3L VIN Z TBI V6 Engine & 4L60-E Transmission ----
-  engineBlock: { name: '4.3L V6 engine block (VIN Z)', nodes: ['engine_block'], specs: [['Firing order', '1-6-5-4-3-2'], ['Oil capacity', '4.5 qt with filter']] },
+  engineBlock: { name: '4.3L V6 engine block (RPO LB4, VIN Z)', nodes: ['engine_block'], specs: [['RPO / Engine', 'LB4 4.3L TBI V6 (C42 heater-only, no factory A/C)'], ['Firing order', '1-6-5-4-3-2'], ['Oil capacity', '4.5 qt with filter']] },
   valveCover: { name: 'Valve cover', nodes: ['valve_cover'], specs: [['Bolt torque', '90 in-lb (10.2 N·m)']] },
   intakeManifold: { name: 'Intake manifold', nodes: ['intake_manifold'] },
   tbiUnit: { name: 'Throttle Body Injection (TBI) unit', nodes: ['tbi_unit'] },
@@ -73,7 +75,7 @@ const parts = {
   radiatorCap: { name: 'Radiator pressure cap', nodes: ['radiator_cap'], axis: [0, 1, 0], specs: [['Pressure rating', '15 psi']] },
   coolantReservoir: { name: 'Coolant recovery reservoir', nodes: ['coolant_reservoir'] },
   washerReservoir: { name: 'Windshield washer reservoir', nodes: ['washer_reservoir'] },
-  trans4l60e: { name: '4L60-E 4-speed automatic transmission', area: 'under', nodes: ['trans_4l60e'], specs: [['Fluid', 'Dexron III (or GM Dexron VI)'], ['Pan service fill', '3.5–5 qt (start at 3.5 qt, check hot in Park)']] },
+  trans4l60e: { name: '4L60-E 4-speed automatic transmission (RPO M30)', area: 'under', nodes: ['trans_4l60e'], specs: [['RPO', 'M30 (4-speed auto w/ overdrive)'], ['Fluid', 'Dexron III (or GM Dexron VI)'], ['Pan service fill', '3.5–5 qt (start at 3.5 qt, check hot in Park)']] },
   transPan: { name: '4L60-E transmission fluid pan', area: 'under', nodes: ['trans_pan'] },
   transPanBolts: { name: '4L60-E transmission pan bolts', area: 'under', nodes: ['trans_pan_bolts'], axis: [0, -1, 0], specs: [['Quantity', '16', 'check'], ['Torque', '8–10 ft-lb (11–14 N·m)']] },
   transDipstick: { name: 'Automatic transmission dipstick', nodes: ['trans_dipstick'] },
