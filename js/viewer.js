@@ -113,8 +113,8 @@ export async function createViewer(canvas, { paths, parts, areas, files, onFrame
   const sits = {}; for (const id in parts) for (const k of kit(id)) if (k !== id) sits[k] ??= id;
   const withIt = (set, n) => { const k = lot(n), r = k.endsWith('_r') ? '_r' : ''; if (set.has(k)) return true; for (let id = sits[owner[n]], i = 0; id && i < 4; id = sits[id], i++) if (set.has(id + r) || set.has(id)) return true; return false; };
   const faint = n => !mine(n) && (withIt(veil, n) || !need.has(n) && (lone() ? !stay.has(n) : withIt(auto, n)));
-  // the body around the car: what the files marked `shell` hold, and whatever is held only by that. A part of such a file with `area: 'cabin'` sits inside, like the mirror switch.
-  const outside = id => !!files[parts[id]?.file]?.shell && parts[id].area !== 'cabin';
+  // the body around the car: parts marked `shell`, what files marked `shell` hold (except interior `area: 'cabin'` parts), and whatever is held only by that.
+  const outside = id => !!parts[id]?.shell || !!files[parts[id]?.file]?.shell && parts[id].area !== 'cabin';
   const onShell = (id, seen = []) => { const by = [sits[id], ...parts[id]?.on || []].filter(k => k && !seen.includes(k)); return outside(id) || by.length > 0 && by.every(k => onShell(k, [...seen, id])); };
   const shells = () => { const known = {}; shell.clear(); for (const n in nodes) if (owner[n] && (known[owner[n]] ??= onShell(owner[n]))) shell.add(n); }; shells();
   // a job on the body itself keeps it on
