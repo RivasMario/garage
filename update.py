@@ -375,24 +375,32 @@ def borrowed(car):
     return {f for p in seen if not (f := os.path.relpath(p, ROOT)).startswith(f'cars/{car}/')}
 
 
-def last_checked():
-    """The newest commit on main that GitHub's check has passed, itself or as the pull request it brought in."""
-    for l in git('log', '--first-parent', '-20', '--format=%H %P', 'HEAD').strip().split('\n'):
+def last_checked(start):
+    """The newest commit on main, from `start` back, that GitHub's check has passed, itself or as the pull request it brought in."""
+    for l in git('log', '--first-parent', '-20', '--format=%H %P', start).strip().split('\n'):
         sha, *parents = l.split()
         if checked(sha) == 'success' or any(content(p) == content(sha) and checked(p) == 'success' for p in parents[1:]):
             return sha
 
 
+def only_adds(old, new):
+    """The list of cars got new lines at its end, and is otherwise the same."""
+    end = old.rindex('];')
+    return new.startswith(old[:end]) and new.endswith(old[end:]) and len(new) >= len(old)
+
+
 def cars_to_check():
     """The cars whose pages can look different after what has changed: often one, or none for a text. All of them for a change to the app itself, or if nothing has changed."""
-    everyone, on_main = [c['id'] for c in cars()], os.environ.get('GITHUB_REF') == 'refs/heads/main'
+    everyone, on_github = [c['id'] for c in cars()], 'GITHUB_ACTIONS' in os.environ
     fork = git('merge-base', 'origin/main', 'HEAD', ok=True)
-    base = last_checked() if on_main else fork.returncode == 0 and fork.stdout.strip()
+    base = fork.returncode == 0 and fork.stdout.strip()
+    if base and on_github:                                   # its result counts as proof for everything, so it covers all that hasn't passed yet, also what main got from others
+        base = last_checked(base)
     if not base:
         return everyone
     git('add', '-A')
     changed = [f for f in git('diff', '--cached', '--name-only', '--no-renames', '-z', base).split('\0') if f]
-    if not changed and not on_main:
+    if not changed and not on_github:
         return everyone
     which, uses = set(), {k: borrowed(k) for k in everyone}
     for f in changed:
@@ -403,7 +411,7 @@ def cars_to_check():
         own = re.match(r'(?:cars|car-src)/([^/]+)/', f)
         if own:
             which |= {own[1]} | {k for k in everyone if f in uses[k]}
-        elif f != 'cars/index.js' or not any(re.match(r'cars/[^/]+/', g) for g in changed):      # a new car adds its line there
+        elif f != 'cars/index.js' or not only_adds(git('show', f'{base}:{f}'), open(f'{ROOT}/{f}').read()):
             return everyone
     return [k for k in everyone if k in which]
 
