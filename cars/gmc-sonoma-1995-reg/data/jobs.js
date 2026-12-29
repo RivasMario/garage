@@ -34,8 +34,8 @@ export default {
     area: 'car',
     files: ['base', 'body'],
     part: 'fenderFront',
-    parts: ['fenderFront', 'grille', 'mirror'],
-    procedures: ['openHood', 'disarmAirbag', 'swapFenderAndMirror', 'rearmAirbag', 'closeHood'],
+    parts: ['fenderFront', 'grille', 'bumperFront', 'hood', 'mirror'],
+    procedures: ['openHood', 'disarmAirbag', 'raiseFront', 'removeFrontWheel', 'swapFenderAndMirror', 'fitFrontWheel', 'lowerFront', 'rearmAirbag', 'closeHood'],
     view: { from: [19, 9.5, 8], at: [6.0, 7.8, 1.0] },
   },
   frontShocks: {

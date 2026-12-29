@@ -20,8 +20,14 @@ export default {
       {
         part: 'unibodyFloor',
         area: 'rear',
-        do: 'Lift the rear at the center rear jack point (or rear beam pad) and place jack stands under both reinforced rear pinch-weld jacking notches. Give the car a firm shove to verify it is solid.',
-        tools: ['jack', 'stands'],
+        do: 'Place the floor jack under the rear jack point: the raised spot at the lower rear edge of the body, just off center. Lift slowly. Never place the jack under the rear axle beam, neither its middle nor its ends.',
+        tools: ['jack'],
+      },
+      {
+        part: 'unibodyFloor',
+        area: 'rear',
+        do: 'Place jack stands under both rear pinch-weld support points, just ahead of the rear wheels, and lower the car onto them. Give it a firm shove to verify that it is solid.',
+        tools: ['stands'],
       },
     ],
   },
@@ -416,7 +422,7 @@ export default {
         part: 'rearShock',
         area: 'rear',
         motion: { kind: 'turn', dir: 1 },
-        do: 'At the rear, support the torsion beam lightly with the floor jack so the shock is not loaded, remove the upper stem nut (inside trunk side trim) and 17 mm lower axle bolt, install the new rear shock, and torque lower and upper fasteners. Book a front-end alignment after strut replacement.',
+        do: 'At the rear, with the car resting on its stands, hold the torsion beam up lightly with the floor jack so the shock is not loaded. Never lift the car by the beam. Then remove the upper stem nut (inside trunk side trim) and 17 mm lower axle bolt, install the new rear shock, and torque lower and upper fasteners. Book a front-end alignment after strut replacement.',
         tools: ['jack', 'socket14', 'socket17', 'torqueFt'],
         specs: [
           ['Torque', '36 ft-lb (49 N·m)'],

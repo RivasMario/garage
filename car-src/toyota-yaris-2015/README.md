@@ -25,7 +25,7 @@ Generates `base.glb.txt`, `body.glb.txt` (`shell: true`), and `wiring.glb.txt` (
   - 1NZ-FE oil & ignition: `5W-30` oil, 3.9 qt with filter, drain plug `28 ft-lb (38 N·m)`, filter `10 ft-lb (13 N·m)`; spark plugs DENSO `SK16R11` / NGK `IFR5A11` at `13 ft-lb (18 N·m)`, coil bolts `80 in-lb (9.0 N·m)`
   - U340E automatic transaxle: Toyota ATF WS, drain plug `36 ft-lb (49 N·m)`
   - Suspension: front strut-to-knuckle `121 ft-lb (164 N·m)`, strut top `41 ft-lb (55 N·m)`, sway link `55 ft-lb (74 N·m)`, rear shock lower `36 ft-lb (49 N·m)`, rear shock top `18 ft-lb (25 N·m)`.
-- **Read in the 2015 Yaris L hatchback manual** (https://lemon-manuals.la/): rear brake torques, front suspension torques, airbag mounting, battery cable torque, oil grade and capacity, oil drain plug and filter.
+- **Read in the 2015 Yaris L hatchback manual** (https://lemon-manuals.la/): jack and stand points (the drawing crosses out the rear axle beam), rear brake torques, front suspension torques, airbag mounting, battery cable torque, oil grade and capacity, oil drain plug and filter.
 - **Reported to match 2015 sources, not read again here:** front rotor and rear drum sizes, front bleeder, spark plugs, coil bolts, ATF WS and its drain plug, rear shocks, steering wheel nut, 90-second wait.
 
 ## Not yet verified on the car

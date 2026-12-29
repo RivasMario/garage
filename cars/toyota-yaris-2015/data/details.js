@@ -58,7 +58,7 @@ export default {
   },
   unibodyFloor: {
     does: 'Welded unibody floor pan, front engine subframe, and notched pinch-weld jacking rails.',
-    find: 'Under the full length of the car; use the reinforced pinch-weld notches for jack stands.',
+    find: 'Under the full length of the car; use the reinforced pinch-weld notches for jack stands. Never lift the car by the rear axle beam.',
   },
   wheelFront: {
     does: 'Front 15-inch wheel and P175/65R15 tire (4 x 100 mm bolt pattern, 76 ft-lb lug torque).',
@@ -85,7 +85,7 @@ export default {
     find: 'Under the front corners, running out to the bottom of each knuckle.',
   },
   rearAxleBeam: {
-    does: 'Twist-beam rear axle linking both rear hubs, coil springs, and shocks.',
+    does: 'Twist-beam rear axle linking both rear hubs, coil springs, and shocks. Not a jack point: never lift the car by it.',
     find: 'Under the rear floor between both rear wheels.',
   },
   rearShock: {
