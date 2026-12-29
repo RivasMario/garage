@@ -483,6 +483,6 @@ export async function createViewer(canvas, { paths, parts, areas, files, onFrame
     hold() { moved = true; }, // no more fitting the car into the picture while the rest of it loads
     largest, inSight,
     recentre() { if (last) go(last); },
-    debug: { of, draw, pick, sweep, at: hitNode, cloudsOf, solid, faint, auto, veil, state: () => ({ pre, sel, fly, body, lit, plain, moving: moving.size }), ray, middle, size, camera, controls, renderer, nodes, stop() { running = false; }, start() { running = true; requestAnimationFrame(frame); }, set(t) { if (fly) { camera.position.copy(fly.p1); controls.target.copy(fly.a1); fly = null; } t0 = 1000 - t; draw(1000, true); } },
+    debug: { of, draw, animate, pick, sweep, at: hitNode, cloudsOf, solid, faint, auto, veil, state: () => ({ pre, sel, fly, body, lit, plain, moving: moving.size }), ray, middle, size, camera, controls, renderer, nodes, stop() { running = false; }, start() { running = true; requestAnimationFrame(frame); }, set(t) { if (fly) { camera.position.copy(fly.p1); controls.target.copy(fly.a1); fly = null; } t0 = 1000 - t; draw(1000, true); } },
   };
 }
