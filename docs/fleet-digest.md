@@ -12,7 +12,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 ## Confirmed Fleet Status (2026-12-27)
 
 - **Kinger (1995 Sonoma SLS Ext Cab):** Active priority truck. Interior apart for right-rear cab seam water leak & stuck upper seatbelt bolt; red BRAKE light / rusted parking brake, dead horn, dome/visor/mirror wiring (Fig. 41), Kenwood DPX502BT 6-speaker wiring, rusted unbelted A/C (missing 1994–95 4.3L VIN Z bracket), rear squat + Blazer 23 mm sway bar prep.
-- **Queenie (1995 Sonoma SL Reg Cab):** Still parked at home — **NOT at Morning Star Auto Body yet** (no quote yet). Front-left V-bent frame rail & suspension/spindle/steering box rebuild, **confirmed leaking front shocks** (10/05/26 Firestone report was on Queenie), jammed driver door, left manual mirror, dead horn (check crash-zone G108), broken left visor plug dome bridge + mirror removed, long cold cranking, oil pan & 4L60-E leaks, 4 speakers only (doors + behind-seat rears, no dash speakers). Left-side used parts in hand: lower control arm, coil spring + insulator, sway bar end link, tie rod + sleeve, pitman arm; still needed: upper control arm, spindle, lower ball joint, front shocks, fender, inner fender. Donor rules: non-ZR2 1994–2004 front fenders fit; 1994–1997 only for headlights/grille/bumper/core support; 1994–2004 2WD only for suspension.
+- **Queenie (1995 Sonoma SL Reg Cab):** Still parked at home — **NOT at Morning Star Auto Body yet** (no quote yet). Front-left V-bent frame rail & suspension/spindle/steering box rebuild, **confirmed leaking front shocks** (10/05/26 Firestone report was on Queenie), jammed driver door, left manual mirror, dead horn (check crash-zone G108), broken left visor plug dome bridge + mirror removed, long cold cranking, oil pan & 4L60-E leaks, upgraded Kenwood DMX8710S + 4 speakers (**doors + dash**, no behind-seat rears). Left-side used parts in hand: lower control arm, coil spring + insulator, sway bar end link, tie rod + sleeve, pitman arm; still needed: upper control arm, spindle, lower ball joint, front shocks, fender, inner fender. Donor rules: non-ZR2 1994–2004 front fenders fit; 1994–1997 only for headlights/grille/bumper/core support; 1994–2004 2WD only for suspension.
 - **2015 Toyota Yaris L 5-Door:** **Currently good** (daily driver, ATOTO head unit recovered and working). All factory Toyota specs, torques, and circuits kept here for routine maintenance.
 - **Remaining open question:** The stripped steering-column switch holes are most likely on Queenie, not confirmed. Look at the switch screws on both trucks (Conflict #1).
 
@@ -246,8 +246,9 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Relay center (behind glove box):** Horn relay: GM 12077866 / ACDelco D1780C
 - **Diagnostic Link Connector (ALDL 16-pin):** Data stream: GM A217 (8192 baud) | Pin 5 / 6 / 9 / 16: GND / Diag enable / Serial data / +12 V (do not connect)
 - **Parking brake connector, equalizer and adjuster:** Pedal travel: 9–13 clicks
-- **Audio head unit:** Adapter harness: Metra 70-1858 (never cut truck plug)
-- **Behind-seat rear cab corner speaker:** Impedance: 4 ohms
+- **Upgraded head unit (Kenwood DMX8710S):** Adapter harness: Metra 70-1858 (never cut truck plug) | Audio build: Upgraded Oct 2026 with 6 1/2 in door + 4 3/4 in dash speakers & remote start *(verify on vehicle)*
+- **Upgraded dash corner speaker (4 3/4 in):** Size: 4 3/4 in (upgraded Oct 2026 alongside head unit)
+- **Upgraded front door speaker (6 1/2 in):** Size: 6 1/2 in (upgraded Oct 2026 alongside head unit)
 - **Upper seat belt B-pillar anchor bolt:** Bit size: GM T47 impact Torx (verify T47 vs T50) *(verify on vehicle)*
 - **Sun visor (check broken left visor plug bridge):** Pin A / Pin B (Fig. 41): ORG (Fuse 2 +12 V) / BLK (ground -> G112)
 - **Inside rearview mirror mount (removed on Queenie):** Pins C / D / A / B (Fig. 41): ORG / YEL / WHT / BLK
@@ -291,8 +292,8 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **4L60-E transmission solenoid & sensor harness:** Runs from: Fuse 23 TRANS & PCM | Runs to: 4L60-E case connector | Carries: Shift solenoids, TCC, PCS, TFT
 - **OBD1 ALDL 16-pin DLC power & data harness:** Runs from: Fuse 7 & PCM F9/A14 | Runs to: 16-pin ALDL DLC | Carries: Pin 16 +12 V, Pin 9 TAN 8192-baud data, Pin 6 WHT/BLK diag
 - **Radio constant & switched power wires:** Runs from: Fuses 11 & 13 | Runs to: Radio C1 plug | Carries: 12 V switched YEL + constant ORG
-- **Front door speaker wires (Fig. 53 — no dash speakers):** Runs from: Radio C2 pins A–D (GRY/TAN LF, DK GRN/LT GRN RF) | Runs to: Front doors via C209/C214 boots | Carries: Front left & right door speaker audio
-- **Behind-seat rear cab speaker wires (Fig. 53):** Runs from: Radio C2 pins G/H (YEL/BRN LR) & E/F (LT BLU/DK BLU RR) | Runs to: Both door sills & up behind-seat cab corners | Carries: Rear left & right behind-seat speaker audio
+- **Front door speaker wires (Fig. 53 — 6 1/2 in door pair):** Runs from: Radio harness (GRY/TAN LF, DK GRN/LT GRN RF) | Runs to: Upgraded 6 1/2 in door speakers via C209/C214 boots | Carries: Front left & right door speaker audio
+- **Dash corner speaker wires (Fig. 53 — 4 3/4 in dash pair):** Runs from: Kenwood DMX8710S harness | Runs to: Upgraded 4 3/4 in dash corner speakers | Carries: Dash corner speaker audio
 - **Master dash, PCM & horn ground harness:** Runs from: Dash bus, wiper, PCM & horns | Runs to: G117, G114, G108, G109 | Carries: Chassis ground return
 - **Left rear frame lighting harness to G402:** Runs from: C100 bulkhead along left frame rail | Runs to: Rear taillamps & G402 | Carries: Tail, stop, turn & backup lamps
 
@@ -309,7 +310,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **4.3L VIN Z TBI fuel, spark & PCM (Figs. 26–27)** (Engine & 4L60-E): PCM behind right dash commands the Fuel Pump Relay (Fuse 9 ORG -> GRY along left frame to tank) and fires dual TBI injectors (Fuse 10) and rear distributor timing.
 - **4L60-E automatic transmission controls (Fig. 61)** (Engine & 4L60-E): Fuse 23 (TRANS 10 A, PNK) supplies 12 V to all 4L60-E shift, TCC, and pressure solenoids while the PCM behind the right dash grounds each solenoid. Fuse 18 BRAKE unlocks TCC on braking.
 - **OBD1 ALDL 16-pin diagnostic connector (A217)** (Diagnostics): Under-dash 16-pin DLC carrying 8192-baud GM ALDL serial data (TAN ckt 800 from PCM F9) on pin 9, flash-code enable (WHT/BLK from PCM A14) on pin 6, ground on pin 5, and always-hot +12 V from Fuse 7 on pin 16.
-- **Radio & 4-speaker audio — doors & behind-seat rears (Fig. 53)** (Audio): Factory C1 carries Fuse 11 YEL (key ON), Fuse 13 ORG (constant), BLK ground. Queenie runs 4 speakers (no dash speakers): front doors via C209/C214 (GRY/TAN LF, DK GRN/LT GRN RF) and behind-seat rear cab corners (YEL/BRN LR, LT BLU/DK BLU RR).
+- **Kenwood DMX8710S & 4-speaker audio — doors & dash (Fig. 53)** (Audio): Factory C1 carries Fuse 11 YEL (key ON), Fuse 13 ORG (constant), BLK ground. Queenie has an upgraded Kenwood DMX8710S head unit with 4 upgraded speakers (two 6 1/2 in door speakers via C209/C214 + two 4 3/4 in dash corner speakers; no behind-seat rear speakers in the regular cab).
 - **Headlights low/high beam & DRL (Figs. 35–37)** (Lights): Headlamp switch and column dimmer feed TAN (low beam) and LT GRN (high beam) through C100 along the left inner fender and across the upper radiator core support to both headlamps and grounds G108/G109.
 - **Park, tail, stop & backup lamps (Fig. 30)** (Lights): Rear lighting feeds drop out of firewall connector C100 into the corrugated loom inside the left boxed frame rail, branching across the rear crossmember to both taillights and ground G402.
 - **HVAC blower motor, resistor & A/C clutch (Figs. 5 & 7)** (HVAC): Dash blower switch routes power through the passenger firewall grommet to the cowl resistor pack, blower motor, and A/C compressor clutch.
