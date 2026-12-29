@@ -214,7 +214,43 @@ def body(sc, m, variant='ext'):
         z = rear(x) + (front(x) - rear(x)) * t
         return x, hood_y(x, z), z
     up = lambda p: (0, 1, 0)
-    sheet(hood, span(-7.0, 7.0, .35), 0, 1, 34, skin, paint, trim, .16, up)
+    down = lambda p: (0, -1, 0)
+    # Outer white skin + body-color stamped steel underside frame
+    sheet(hood, span(-7.0, 7.0, .35), 0, 1, 34, skin, paint, paint, .16, up)
+    # Stamped inner hood perimeter & cross-brace ribs (body-color steel)
+    def under(x, z, dy=.22):
+        return x, hood_y(x, z) - dy, z
+    for z_rib in (-2.05, 1.35, 5.15):
+        hood.tube([under(x, z_rib, .24) for x in span(-6.1, 6.1, 1.2)], .16, paint, segs=6)
+    for x_rib in (-5.9, -2.5, 2.5, 5.9):
+        hood.tube([under(x_rib, z, .24) for z in span(-2.0, 5.2, 1.2)], .15, paint, segs=6)
+    # Molded charcoal fiberglass underhood insulation blanket + 9 plastic retainer clips
+    insul = sc.mat('hood_insul', (.085, .088, .092, 1.0), 0.0, .92)
+    sheet(hood, span(-5.5, 5.5, .55), .07, .82, 14, lambda x, t: (skin(x, t)[0], skin(x, t)[1] - .26, skin(x, t)[2]), insul, out=down)
+    for cx in (-4.4, 0.0, 4.4):
+        for cz in (-1.3, 1.5, 4.3):
+            p = under(cx, cz, .29)
+            hood.cyl((p[0], p[1] + .04, p[2]), (p[0], p[1] - .03, p[2]), .13, .13, trim, segs=10)
+    # GM mercury-switch underhood courtesy work lamp + wire routed to passenger rear hinge
+    lp = under(-1.75, 2.75, .36)
+    hood.bevel_box(lp[0] - .36, lp[1] - .14, lp[2] - .24, lp[0] + .36, lp[1] + .12, lp[2] + .24, .05, trim)
+    hood.bevel_box(lp[0] - .26, lp[1] - .17, lp[2] - .16, lp[0] + .26, lp[1] - .12, lp[2] + .16, .02, m['plastic_w'])
+    hood.tube([under(x, z, .30) for x, z in ((-1.75, 2.55), (-2.6, 1.9), (-4.4, 1.35), (-5.85, .2), (-5.95, -2.1))], .04, trim, segs=6)
+    # Steel hood striker loop & secondary safety latch catch (lines up with hood_latch on core support)
+    hood.tube([under(.55, 6.45, .18), under(.55, 6.55, .52), under(.95, 6.55, .52), under(.95, 6.45, .18)], .055, m['steel'], segs=8)
+    hood.tube([under(-.15, 6.40, .18), under(-.15, 6.50, .44), under(.12, 6.50, .44)], .05, m['steel'], segs=6)
+    # Front rubber hood-to-core-support weatherstrip seal
+    hood.tube([under(x, front(x) - .35, .22) for x in span(-6.4, 6.4, .8)], .08, m['tire'], segs=8)
+    # Underhood decals: VECI emissions label (driver front) & Belt Routing / Caution label (passenger front)
+    sheet(hood, span(2.3, 4.7, .6), .85, .94, 2, lambda x, t: (skin(x, t)[0], skin(x, t)[1] - .24, skin(x, t)[2]), m['plastic_w'], out=down)
+    sheet(hood, span(2.5, 4.5, .5), .87, .92, 1, lambda x, t: (skin(x, t)[0], skin(x, t)[1] - .255, skin(x, t)[2]), trim, out=down)
+    sheet(hood, span(-4.7, -2.3, .6), .85, .94, 2, lambda x, t: (skin(x, t)[0], skin(x, t)[1] - .24, skin(x, t)[2]), m['plastic_w'], out=down)
+    sheet(hood, span(-4.5, -2.5, .5), .87, .90, 1, lambda x, t: (skin(x, t)[0], skin(x, t)[1] - .255, skin(x, t)[2]), m['yellow'], out=down)
+    # Windshield washer supply hose + twin underhood nozzles near rear cowl edge
+    hood.tube([under(x, z, .27) for x, z in ((5.85, 1.8), (5.85, -1.9), (2.9, -2.35), (-2.9, -2.35))], .038, trim, segs=6)
+    for nx in (-2.9, 2.9):
+        p = under(nx, -2.35, .24)
+        hood.bevel_box(p[0] - .12, p[1] - .08, p[2] - .10, p[0] + .12, p[1] + .08, p[2] + .10, .03, trim)
 
     # Front fender: side, wheel opening and the round top edge in to the hood
     fend = sc.part('fender_front')
@@ -679,7 +715,7 @@ def bay(sc, m, variant='ext'):
 
     sc.part('belt_tensioner')
     parts['belt_tensioner'] = sc.parts[-1]
-    engine.fit(sc, m, new)
+    engine.fit(sc, m, new, variant)
 
     if 'ac_compressor' in parts:                                                # two-prong socket of the clutch coil, nothing plugged in on the scan
         plug = sc.part('ac_clutch_socket')
@@ -793,7 +829,7 @@ def oval(part, at, ra, rb, m, way):
         part.tube([at(ra * -a, rb * b, .12), at(ra * a, rb * b, .12)], .02, m['steel'], segs=5)
 
 
-def wiring(sc, m):
+def wiring(sc, m, variant='ext'):
     """The electrical parts of the wiring file that sit in the bay."""
     parts = {p.name: p for p in sc.parts}
 
@@ -803,7 +839,7 @@ def wiring(sc, m):
     import engine
     k = engine.paints(sc)
     engine.brake_unit(new('abs_bpmv'), m, k)
-    engine.heater_box(new('hvac_blower'), m, k)
+    engine.heater_box(new('hvac_blower'), m, k, variant)
     c = new('conn_c100')
     c.bevel_box(5.4, 8.7, -3.5, 6.2, 9.4, -2.9, .06, m['trim'])
     for name, x in (('ground_g114', 2.0),):

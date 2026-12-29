@@ -207,7 +207,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 
 ### Verified Specs, Torques & Rules
 
-- **Composite headlamp and park lamp:** Low beam: 9006 *(verify on vehicle)* | High beam: 9005 *(verify on vehicle)* | Park / turn: 3157NA
+- **Composite headlamp and park lamp:** Low beam: 9006 (confirmed composite on Queenie scan) | High beam: 9005 (confirmed composite on Queenie scan) | Park / turn: 3157NA
 - **Tail / stop / backup lamp:** Tail / stop / backup: 3057
 - **Boxed ladder frame rails:** Wheelbase: 108.3 in (275 cm)
 - **Frame rails, left one buckled:** Buckle: Left rail, between the front wheel and the cab mount | Bend shown: By eye from photos *(verify on vehicle)* | Wheelbase when straight: 108.3 in (275 cm)
@@ -231,14 +231,14 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Engine oil filter:** Install: 3/4 turn after gasket contacts base
 - **Ignition distributor:** Note: 1995 transition year: check vertical vs horizontal cap before buying *(verify on vehicle)*
 - **Spark plugs (set of 6):** Torque: 11 ft-lb (15 N·m) | Gap: 0.035–0.045 in (verify underhood VECI label) *(verify on vehicle)*
-- **Belt tensioner and accessory bracket:** Identity: As on Kinger, same engine *(verify on vehicle)*
+- **Belt tensioner & factory A/C-delete idler bracket:** Configuration: Heat-only A/C-delete idler pulley bracket (confirmed on Queenie engine bay scan — no A/C compressor)
 - **Hood latch:** Grease: White lithium
 - **Radiator and hoses:** Coolant capacity: 12.1 qt (50/50 green ethylene glycol)
 - **Radiator pressure cap:** Pressure rating: 15 psi
 - **4L60-E 4-speed automatic transmission:** Fluid: Dexron III (or GM Dexron VI) | Pan service fill: 3.5–5 qt (start at 3.5 qt, check hot in Park)
 - **4L60-E transmission pan bolts:** Quantity: 16 *(verify on vehicle)* | Torque: 8–10 ft-lb (11–14 N·m)
 - **Brake master cylinder:** Fluid: DOT 3
-- **12 V side-terminal battery:** Group: GM side-terminal (Group 75) *(verify on vehicle)* | Good resting voltage: 12.4 V or more
+- **12 V side-terminal battery (green-top Interstate):** Group: GM side-terminal (Group 75, green-top Interstate on Queenie scan) | Good resting voltage: 12.4 V or more
 - **Steering column (tilt, no cruise):** Airbag coil (1995–97): GM 26034560 *(verify on vehicle)* | Support bracket nuts: 22 ft-lb (30 N·m) | Steering wheel nut: 30 ft-lb (41 N·m) | Multifunction switch screws: 53 in-lb (6.0 N·m)
 - **Yellow airbag CPA connector (base of column):** Rule: Pull airbag fuse, wait 10 min, unplug before front-end/column work
 - **Lower steering shaft pinch joint:** Pinch bolt torque: 26 ft-lb (35 N·m)
@@ -340,11 +340,11 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 
 ### Verified Specs, Torques & Rules
 
-- **Front bumper cover and grille:** Paint code: 1G3 Magnetic Gray Metallic (verify door placard) *(verify on vehicle)*
+- **Front bumper cover and grille:** Paint code: 1G3 Magnetic Gray Metallic (confirmed on Yaris exterior scan)
 - **Rear door (5-door hatchback):** Donor fit: 2012–2018 Yaris 5-door hatchback only (never iA or 2020 Mazda-based)
 - **Rear bumper cover:** Donor fit: 2015–2017 Yaris 5-door hatchback (paint 1G3) *(verify on vehicle)*
 - **Unibody floor pan, subframe and pinch welds:** Wheelbase: 98.8 in (251 cm)
-- **Front wheel and tire:** Tire size: P175/65R15 *(verify on vehicle)* | Bolt pattern: 4 x 100 mm | Lug nut torque: 76 ft-lb (103 N·m)
+- **Front wheel and tire:** Tire size: P175/65R15 *(verify on vehicle)* | Wheels: 15 in steel wheels with black multi-spoke covers (confirmed on Yaris scan) | Bolt pattern: 4 x 100 mm | Lug nut torque: 76 ft-lb (103 N·m)
 - **Rear wheel and tire:** Lug nut torque: 76 ft-lb (103 N·m)
 - **Front ventilated brake rotor:** Standard thickness: 22.0 mm (0.866 in) | Minimum thickness: 19.0 mm (0.748 in)
 - **Front disc brake caliper:** Pad lining std / min: 12.0 mm / 1.0 mm | Bleeder plug torque: 73 in-lb (8.3 N·m)

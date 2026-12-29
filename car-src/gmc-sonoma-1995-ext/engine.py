@@ -132,17 +132,21 @@ def tag(part, x0, x1, z0, z1, y, mat):
 
 def paints(sc):
     mat = sc.mat
-    return dict(rust=mat('rust', (.17, .065, .038, 1.0), .1, .85), lid=mat('air_lid', (.155, .078, .056, 1.0), .1, .78), cast=mat('cast', (.27, .27, .26, 1.0), .3, .7),
+    return dict(rust=mat('rust', (.17, .065, .038, 1.0), .1, .85), lid=mat('air_lid', (.155, .078, .056, 1.0), .1, .78),
+                lid_reg=mat('air_lid_reg', (.14, .145, .15, 1.0), .18, .68), cast=mat('cast', (.27, .27, .26, 1.0), .3, .7),
                 black=mat('black_steel', (.028, .029, .031, 1.0), .35, .38), plastic=mat('black_plastic', (.030, .031, .033, 1.0), 0, .55), rubber=mat('rubber', (.022, .022, .024, 1.0), 0, .8),
                 hole=mat('hole', (.008, .008, .009, 1.0), 0, .95), tank=mat('tank', (.50, .43, .30, 1.0), 0, .55), amber=mat('fluid_amber', (.62, .46, .16, 1.0), 0, .45),
-                tan=mat('plug_tan', (.45, .33, .16, 1.0), 0, .6), green=mat('label_green', (.05, .38, .12, 1.0), 0, .6), brass=mat('brass', (.55, .40, .14, 1.0), .7, .4))
+                tan=mat('plug_tan', (.45, .33, .16, 1.0), 0, .6), green=mat('label_green', (.05, .38, .12, 1.0), 0, .6),
+                interstate=mat('interstate_green', (.04, .48, .11, 1.0), 0, .46), wash_blue=mat('wash_blue', (.46, .66, .78, 1.0), 0, .44),
+                brass=mat('brass', (.55, .40, .14, 1.0), .7, .4))
 
 
-def air_cleaner(air, m, k):
+def air_cleaner(air, m, k, variant='ext'):
+    lid_mat = k['lid_reg'] if variant == 'reg' else k['lid']
     c = (-.30, 0, -.57)
     lathe(air, c, 'y', [(.95, 9.0), (1.42, 9.08), (1.55, 9.2), (1.57, 9.80)], k['black'], 72)
     lathe(air, c, 'y', [(1.60, 9.80), (1.67, 9.82), (1.68, 9.90), (1.64, 9.97), (1.55, 9.99), (1.50, 9.95), (1.45, 9.95), (1.38, 10.03), (1.30, 10.07), (1.06, 10.09),
-                        (1.02, 10.06), (.60, 10.07), (.55, 10.11), (.45, 10.12), (.41, 10.08), (0, 10.08)], k['lid'], 72)
+                        (1.02, 10.06), (.60, 10.07), (.55, 10.11), (.45, 10.12), (.41, 10.08), (0, 10.08)], lid_mat, 72)
     for x, z, a in ((-.85, -.66, .3), (.25, -.78, -.5)):                        # wing nuts
         lathe(air, (x, 0, z), 'y', [(.16, 10.06), (.13, 10.16), (.08, 10.22), (0, 10.22)], k['black'], 18)
         lathe(air, (x, 0, z), 'y', [(.045, 10.2), (.045, 10.29), (0, 10.30)], m['steel'], 10)
@@ -150,7 +154,7 @@ def air_cleaner(air, m, k):
             f = lambda u, v, w, x=x, z=z, a=a: (x + u * math.cos(a) - w * math.sin(a), v, z + u * math.sin(a) + w * math.cos(a))
             soft(air, (s * .06, 10.09, -.045), (s * .24, 10.26, .045), .045, k['black'], f)
     flare = lambda x, y, z: (x, 9.60 + (y - 9.60) * (.90 + .10 * min(1, max(0, (x - .8) / .8))), .35 + (z - .35) * (1.12 - .10 * min(1, max(0, (x - .6) / 1.2))))
-    soft(air, (.55, 9.20, -.34), (2.58, 9.99, 1.04), .24, k['lid'], flare, 4)
+    soft(air, (.55, 9.20, -.34), (2.58, 9.99, 1.04), .24, lid_mat, flare, 4)
     soft(air, (2.50, 9.16, -.38), (2.62, 10.03, 1.08), .10, k['black'], None, 3)
     soft(air, (2.62, 9.14, -.40), (2.76, 10.05, 1.10), .24, k['rubber'], None, 4)
     ribs = lambda t: .56 - .06 * t + (.045 * math.sin(t * 74) if .42 < t < .90 else 0)
@@ -242,7 +246,7 @@ def drier(dry, m, k):
     lathe(dry, (-3.10, 9.66, .36), 'z', [(.14, -.12), (.14, .10), (0, .10)], m['steel'], 6)
 
 
-def tensioner(ten, m, k):
+def tensioner(ten, m, k, variant='ext'):
     lathe(ten, (-.46, 9.08, 0), 'z', [(0, 1.90), (.40, 1.90), (.44, 1.96), (.45, 2.60), (.42, 2.78), (.36, 2.88), (.18, 2.92), (.16, 2.86), (0, 2.86)], k['cast'], 40)
     for i in range(5):
         a = TAU * i / 5 + .3
@@ -257,6 +261,13 @@ def tensioner(ten, m, k):
     bolt(ten, (-2.02, 8.05, 2.6), 'z', .08, m)
     for i in range(6):
         band(ten, c, 'z', (.54, .30), 2.446, 2.420, TAU * i / 6, TAU * i / 6 + .55, k['hole'], 4)
+    if variant == 'reg':                                                        # heat-only A/C-delete cast bracket & idler pulley (Queenie bay scan)
+        soft(ten, (-2.95, 8.40, 1.40), (-1.45, 9.42, 2.02), .14, m['alum'], None, 3)
+        for x, y in ((-2.72, 9.18), (-1.75, 9.18)):
+            bolt(ten, (x, y, 2.02), 'z', .065, m)
+        id_c = (-2.30, 9.08, 0)
+        lathe(ten, id_c, 'z', [(0, 1.98), (.52, 2.02), (.56, 2.08), (.56, 2.52), (.50, 2.56), (.18, 2.48), (0, 2.48)], k['black'], 40)
+        bolt(ten, (-2.30, 9.08, 2.50), 'z', .075, m)
 
 
 def radiator(rad, m, k):
@@ -301,25 +312,34 @@ def radiator(rad, m, k):
     hose(rad, [(-.8, 5.4, 2.1), (-1.6, 4.95, 2.9), (-2.6, 4.65, 3.8), (-3.4, 4.6, 4.75)], .24, k['rubber'], 20, 40)
 
 
-def radiator_cap(cap, m, k):
+def radiator_cap(cap, m, k, variant='ext'):
     c = (-3.74, 0, 4.86)
-    lathe(cap, c, 'y', [(.19, 8.8), (.19, 9.05), (.29, 9.06), (.30, 9.12), (.28, 9.22), (.22, 9.25), (0, 9.25)], k['plastic'], 36)
-    lathe(cap, c, 'y', [(.20, 9.251), (.20, 9.258), (.16, 9.258), (.16, 9.251)], k['green'], 30)
+    top_mat = m['red'] if variant == 'reg' else k['plastic']
+    lathe(cap, c, 'y', [(.19, 8.8), (.19, 9.05), (.29, 9.06), (.30, 9.12), (.28, 9.22), (.22, 9.25), (0, 9.25)], top_mat, 36)
+    if variant != 'reg':
+        lathe(cap, c, 'y', [(.20, 9.251), (.20, 9.258), (.16, 9.258), (.16, 9.251)], k['green'], 30)
 
 
-def battery(bat, m, k):
+def battery(bat, m, k, variant='ext'):
     soft(bat, (-6.30, 7.2, 3.42), (-3.98, 8.72, 5.22), .07, k['plastic'], None, 2)
-    soft(bat, (-6.34, 8.66, 3.38), (-3.94, 8.98, 5.26), .07, k['plastic'], None, 2)
+    lid_mat = k['interstate'] if variant == 'reg' else k['plastic']
+    soft(bat, (-6.34, 8.66, 3.38), (-3.94, 8.98, 5.26), .07, lid_mat, None, 2)
     for z in span(3.48, 5.16, .12):                                             # ribs of the case
         soft(bat, (-4.0, 7.3, z - .02), (-3.95, 8.6, z + .02), .015, k['plastic'], None, 1)
     y = 8.985
-    tag(bat, -6.02, -5.18, 3.62, 4.06, y, m['plastic_w'])
-    tag(bat, -5.18, -4.78, 3.62, 4.06, y, k['green'])
-    tag(bat, -4.78, -4.56, 3.62, 4.06, y, m['yellow'])
-    tag(bat, -6.02, -4.30, 4.74, 5.04, y, m['yellow'])
-    tag(bat, -5.75, -4.45, 4.46, 4.62, y, m['alum'])
-    for z in (4.18, 4.34):
-        soft(bat, (-6.1, 8.95, z), (-4.2, 9.02, z + .07), .02, k['plastic'], None, 1)
+    if variant == 'reg':                                                        # Interstate green-top battery (Queenie bay scan)
+        tag(bat, -5.98, -4.32, 3.68, 4.35, y, m['plastic_w'])
+        tag(bat, -5.82, -4.48, 4.55, 4.92, y, m['plastic_w'])
+        for z in (4.38, 4.48):
+            soft(bat, (-6.08, 8.95, z), (-4.22, 9.02, z + .05), .02, k['interstate'], None, 1)
+    else:
+        tag(bat, -6.02, -5.18, 3.62, 4.06, y, m['plastic_w'])
+        tag(bat, -5.18, -4.78, 3.62, 4.06, y, k['green'])
+        tag(bat, -4.78, -4.56, 3.62, 4.06, y, m['yellow'])
+        tag(bat, -6.02, -4.30, 4.74, 5.04, y, m['yellow'])
+        tag(bat, -5.75, -4.45, 4.46, 4.62, y, m['alum'])
+        for z in (4.18, 4.34):
+            soft(bat, (-6.1, 8.95, z), (-4.2, 9.02, z + .07), .02, k['plastic'], None, 1)
     lathe(bat, (-6.12, 0, 3.68), 'y', [(.08, 8.98), (.08, 8.99), (0, 8.99)], m['yellow'], 18)
     lathe(bat, (-4.55, 8.35, 3.42), (0, 0, -1), [(.17, 0), (.17, .10), (.13, .12), (0, .12)], m['red'], 18)
     lathe(bat, (-5.75, 8.35, 3.42), (0, 0, -1), [(.17, 0), (.17, .10), (.13, .12), (0, .12)], m['steel'], 18)
@@ -358,8 +378,9 @@ def coolant_tank(tank, m, k):
     hose(tank, [(-5.10, 8.75, 2.72), (-4.72, 8.80, 2.45), (-4.68, 8.70, 1.6), (-4.62, 8.3, 1.2)], .10, k['rubber'], 14, 24)
 
 
-def washer(wash, m, k):
-    soft(wash, (5.95, 6.6, 2.35), (6.80, 8.25, 4.75), .24, m['plastic_w'], None, 4)
+def washer(wash, m, k, variant='ext'):
+    body_mat = k['wash_blue'] if variant == 'reg' else m['plastic_w']
+    soft(wash, (5.95, 6.6, 2.35), (6.80, 8.25, 4.75), .24, body_mat, None, 4)
     hose(wash, [(6.42, 8.05, 3.25), (6.45, 8.6, 2.95), (6.46, 9.0, 2.84)], lambda t: .34 - .08 * t, m['plastic_w'], 24, 20)
     lathe(wash, (6.46, 9.0, 2.84), (0, 1, -.1), [(.33, 0), (.34, .10), (.30, .15), (0, .16)], k['plastic'], 30)
 
@@ -378,8 +399,12 @@ def fan(eng, m, k):
         sheet(eng, span(0, 1, .1), 0, 1, 6, blade, k['plastic'], k['plastic'], .05, lambda p: (0, 0, 1))
 
 
-def heater_box(hv, m, k):
-    """Case of the A/C evaporator at the firewall, in two halves that narrow to the front, and the blower beside it."""
+def heater_box(hv, m, k, variant='ext'):
+    """Firewall HVAC housing: compact heat-only plenum on reg (no A/C), or full A/C evaporator suitcase on ext."""
+    if variant == 'reg':
+        soft(hv, (-5.50, 7.65, -3.45), (-3.85, 9.55, -2.05), .14, k['plastic'], None, 3)
+        lathe(hv, (-5.80, 8.45, -2.55), (1, .4, 0), [(0, -.30), (.50, -.30), (.68, -.20), (.72, .1), (.88, .12), (.88, .2), (.75, .24), (.75, .6)], k['plastic'], 36)
+        return
     for x0, x1, xf in ((-5.62, -4.46, -4.72), (-4.44, -3.42, -4.0)):
         f = lambda x, y, z, xf=xf: (x + (xf - x) * .34 * max(0, (z + 2.2) / 1.8), y - .16 * max(0, (z + 2.2) / 1.8), z)
         soft(hv, (x0, 7.6, -3.45), (x1, 9.92, -.42), .16, k['plastic'], f, 3)
@@ -440,13 +465,15 @@ def oil_cap(oil, m, k):
     lathe(oil, (-2.70, 0, -1.4), 'y', [(.21, 9.241), (.21, 9.249), (0, 9.249)], m['yellow'], 28)
 
 
-def fit(sc, m, new):
+def fit(sc, m, new, variant='ext'):
     """Puts every part above in place of the plainer one."""
     k = paints(sc)
     names = {p.name for p in sc.parts}
-    for name, make in (('air_cleaner', air_cleaner), ('tbi_unit', throttle_body), ('alternator', alternator), ('radiator', radiator), ('radiator_cap', radiator_cap), ('battery', battery),
-                       ('brake_booster', booster), ('master_cylinder', master), ('coolant_reservoir', coolant_tank), ('washer_reservoir', washer), ('intake_manifold', intake),
-                       ('oil_fill_cap', oil_cap), ('belt_tensioner', tensioner), ('ac_compressor', compressor), ('ac_accumulator', drier)):
+    for name, make in (('air_cleaner', lambda p, m, k: air_cleaner(p, m, k, variant)), ('tbi_unit', throttle_body), ('alternator', alternator), ('radiator', radiator),
+                       ('radiator_cap', lambda p, m, k: radiator_cap(p, m, k, variant)), ('battery', lambda p, m, k: battery(p, m, k, variant)),
+                       ('brake_booster', booster), ('master_cylinder', master), ('coolant_reservoir', coolant_tank),
+                       ('washer_reservoir', lambda p, m, k: washer(p, m, k, variant)), ('intake_manifold', intake),
+                       ('oil_fill_cap', oil_cap), ('belt_tensioner', lambda p, m, k: tensioner(p, m, k, variant)), ('ac_compressor', compressor), ('ac_accumulator', drier)):
         if name in names:
             make(new(name), m, k)
     fan(next(p for p in sc.parts if p.name == 'engine_block'), m, k)

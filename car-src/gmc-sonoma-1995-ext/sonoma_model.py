@@ -1263,7 +1263,7 @@ def build_wiring(variant, out_path):
     sc.warp = None
     for p in sc.parts:
         p.warp = None
-    kinger.wiring(sc, m)
+    kinger.wiring(sc, m, variant)
     sc.export_glb(out_path)
 
 

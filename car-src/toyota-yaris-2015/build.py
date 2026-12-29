@@ -29,14 +29,14 @@ TIRE_R = 3.04   # P175/65R15 (~60.9 cm dia -> 30.4 cm radius)
 
 def _mats(sc):
     return {
-        'paint': sc.mat('paint', (0.24, 0.26, 0.29, 1.0), metal=0.42, rough=0.26),  # Toyota 1G3 Magnetic Gray Metallic
-        'trim': sc.mat('trim', (0.09, 0.10, 0.11, 1.0), metal=0.0, rough=0.72),
+        'paint': sc.mat('paint', (0.11, 0.115, 0.125, 1.0), metal=0.45, rough=0.25),  # Toyota 1G3 Magnetic Gray Metallic (matched to exterior scan)
+        'trim': sc.mat('trim', (0.06, 0.065, 0.07, 1.0), metal=0.0, rough=0.72),
         'lens': sc.mat('lens', (0.85, 0.90, 0.95, 0.22), metal=0.1, rough=0.06, alpha='BLEND'),
         'well': sc.mat('well', (0.13, 0.135, 0.15, 1.0), metal=0.7, rough=0.3),
         'bowl': sc.mat('bowl', (0.34, 0.35, 0.37, 1.0), metal=0.6, rough=0.35),
-        'grille': sc.mat('grille', (0.20, 0.21, 0.23, 1.0), metal=0.2, rough=0.55),
-        'cover': sc.mat('cover', (0.13, 0.135, 0.145, 1.0), metal=0.35, rough=0.5),
-        'rim': sc.mat('rim', (0.42, 0.43, 0.45, 1.0), metal=0.6, rough=0.38),
+        'grille': sc.mat('grille', (0.032, 0.034, 0.038, 1.0), metal=0.12, rough=0.46),  # dark black 2015 X-face lower grille
+        'cover': sc.mat('cover', (0.042, 0.045, 0.050, 1.0), metal=0.22, rough=0.44),   # blacked-out multi-spoke wheel covers (scan)
+        'rim': sc.mat('rim', (0.055, 0.058, 0.062, 1.0), metal=0.35, rough=0.42),
         'pane': sc.mat('pane', (0.018, 0.022, 0.028, 1.0), metal=0.1, rough=0.12),
         'chrome': sc.mat('chrome', (0.84, 0.86, 0.89, 1.0), metal=0.92, rough=0.16),
         'glass': sc.mat('glass', (0.10, 0.17, 0.22, 0.50), metal=0.15, rough=0.06, alpha='BLEND'),
@@ -44,8 +44,8 @@ def _mats(sc):
         'headlight': sc.mat('headlight', (0.94, 0.96, 1.0, 0.86), metal=0.20, rough=0.10, alpha='BLEND'),
         'reflector': sc.mat('reflector', (0.86, 0.88, 0.92, 1.0), metal=0.88, rough=0.14),
         'amber': sc.mat('amber', (0.92, 0.48, 0.05, 0.94), metal=0.08, rough=0.20),
-        'taillight': sc.mat('taillight', (0.36, 0.008, 0.018, 1.0), metal=0.1, rough=0.12),
-        'tail_amber': sc.mat('tail_amber', (0.62, 0.13, 0.015, 1.0), metal=0.1, rough=0.12),
+        'taillight': sc.mat('taillight', (0.56, 0.015, 0.020, 1.0), metal=0.1, rough=0.12),
+        'tail_amber': sc.mat('tail_amber', (0.76, 0.78, 0.82, 1.0), metal=0.15, rough=0.12),  # clear reverse/turn band (2015 scan)
         'frame': sc.mat('frame', (0.13, 0.14, 0.15, 1.0), metal=0.35, rough=0.62),
         'iron': sc.mat('iron', (0.24, 0.25, 0.27, 1.0), metal=0.55, rough=0.52),
         'alum': sc.mat('alum', (0.68, 0.70, 0.73, 1.0), metal=0.78, rough=0.34),

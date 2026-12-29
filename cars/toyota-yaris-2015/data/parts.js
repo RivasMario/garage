@@ -7,7 +7,7 @@ const parts = {
   // ---- Outer body (body.glb.txt, shell: true) ----
   hood: { name: 'Hood', file: 'body', nodes: ['hood'] },
   fenderFront: { name: 'Front fender', file: 'body', nodes: ['fender_front'] },
-  bumperFront: { name: 'Front bumper cover and grille', file: 'body', nodes: ['bumper_front'], specs: [['Paint code', '1G3 Magnetic Gray Metallic (verify door placard)', 'check']] },
+  bumperFront: { name: 'Front bumper cover and grille', file: 'body', nodes: ['bumper_front'], specs: [['Paint code', '1G3 Magnetic Gray Metallic (confirmed on Yaris exterior scan)']] },
   headlight: { name: 'Headlamp assembly', file: 'body', nodes: ['headlight'] },
   rearQuarter: { name: 'Rear quarter panel', file: 'body', area: 'rear', nodes: ['rear_quarter'] },
   bodyShell: { name: '5-door hatchback unibody shell', file: 'body', area: 'cabin', shell: true, nodes: ['body_shell'] },
@@ -22,7 +22,7 @@ const parts = {
 
   // ---- Chassis, suspension & brakes (base.glb.txt) ----
   unibodyFloor: { name: 'Unibody floor pan, subframe and pinch welds', area: 'under', nodes: ['unibody_floor'], specs: [['Wheelbase', '98.8 in (251 cm)']] },
-  wheelFront: { name: 'Front wheel and tire', nodes: ['wheel_front'], axis: [1, 0, 0], specs: [['Tire size', 'P175/65R15', 'check'], ['Bolt pattern', '4 x 100 mm'], ['Lug nut torque', '76 ft-lb (103 N·m)']] },
+  wheelFront: { name: 'Front wheel and tire', nodes: ['wheel_front'], axis: [1, 0, 0], specs: [['Tire size', 'P175/65R15', 'check'], ['Wheels', '15 in steel wheels with black multi-spoke covers (confirmed on Yaris scan)'], ['Bolt pattern', '4 x 100 mm'], ['Lug nut torque', '76 ft-lb (103 N·m)']] },
   wheelRear: { name: 'Rear wheel and tire', area: 'rear', nodes: ['wheel_rear'], axis: [1, 0, 0], specs: [['Lug nut torque', '76 ft-lb (103 N·m)']] },
   frontRotor: { name: 'Front ventilated brake rotor', area: 'under', nodes: ['front_rotor'], specs: [['Standard thickness', '22.0 mm (0.866 in)'], ['Minimum thickness', '19.0 mm (0.748 in)']] },
   frontCaliper: { name: 'Front disc brake caliper', area: 'under', nodes: ['front_caliper'], specs: [['Pad lining std / min', '12.0 mm / 1.0 mm'], ['Bleeder plug torque', '73 in-lb (8.3 N·m)']] },
