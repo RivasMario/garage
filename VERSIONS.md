@@ -44,3 +44,4 @@ Live: v38, page 1798510594-b3eb
 | v36 | 2026-12-28 22:51 | 2004 Volvo XC70 with its engine bay and rear axle |
 | v37 | 2026-12-29 01:48 | Description for search names all three cars |
 | v38 | 2026-12-29 02:13 | The Miata has its own folder, like the other cars |
+| v39 | 2026-12-29 02:31 | Just send a scan: a link on the Cars screen |
