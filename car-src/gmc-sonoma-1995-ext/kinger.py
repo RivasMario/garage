@@ -285,6 +285,11 @@ def body(sc, m, variant='ext'):
     sheet(fend, span(-3.5, 5.3, .8), 5.4, lambda z: HOOD_E(z) - .30, 4, lambda z, y: (6.88, y, z), trim, trim, .08, lambda p: (-1, 0, 0))
     sheet(fend, span(-4.75, -4.1, .3), 5.30, 5.55, 1, off(side, .035), stripe)
     sc.mirror(fend)
+    # Fixed mast radio antenna on passenger front fender ahead of cowl (RPO U73, confirmed on Kinger photos & Queenie RPO)
+    rfend = sc.parts[-1]
+    rfend.cyl((-6.92, 10.22, -3.55), (-6.92, 10.52, -3.55), .14, .11, trim, segs=12)
+    rfend.cyl((-6.92, 10.52, -3.55), (-6.96, 15.85, -3.65), .04, .025, m['steel'], segs=8)
+    rfend.cyl((-6.96, 15.85, -3.65), (-6.96, 15.96, -3.65), .06, .06, m['steel'], segs=8)
 
     # Lamp panel: one painted molding round the grille and both lamps
     gr = sc.part('grille')
@@ -423,7 +428,18 @@ def body(sc, m, variant='ext'):
             sheet(cab, [0, 1], -.022, .022, 1, lambda w, d, p=p, q=q: (p[0] + (q[0] - p[0]) * w, p[1] + (q[1] - p[1]) * w, p[2] + (q[2] - p[2]) * w + d), m['tire'], out=up)
     back = lambda q, y: (q * (UPPER(y) if y > 10.3 else LOWER(y) - .1), y, leave(y) + .02)
     aft = lambda p: (0, 0, -1)
-    windowed(cab, -1, 1, 3.6, edge + .1, [(-.86, .86, 10.95, 14.6, .06)], back, m, paint, .1, inside, out=aft, pane_of=sc.part('rear_window'))
+    windowed(cab, -1, 1, 3.6, edge + .02, [(-.86, .86, 10.95, 14.6, .06)], back, m, paint, .1, inside, out=aft, pane_of=sc.part('rear_window'))
+    # Close the curved top-rear cab roof header cleanly between back wall and roof crown (eliminates open gap behind cab)
+    sheet(cab, qs, 0, 1, 4, lambda q, t: mix(back(q, edge), roof(leave(15.2), q), t), paint, inside, .12, aft)
+    # Center high-mounted red third brake lamp (CHMSL) on top-rear edge of cab roof
+    cab.bevel_box(-1.15, 15.36, leave(15.2) - .06, 1.15, 15.56, leave(15.2) + .55, .06, m['taillight'])
+    cab.bevel_box(-1.22, 15.34, leave(15.2) - .04, 1.22, 15.46, leave(15.2) + .58, .04, trim)
+    # Kinger extended-cab SLS black-and-red C-pillar badges right behind the quarter windows
+    if not short:
+        for sx in (1, -1):
+            bx = sx * (UPPER(11.15) + .03)
+            cab.bevel_box(bx - sx * .02, 10.88, -21.22, bx + sx * .04, 11.42, -20.66, .02, trim)
+            cab.bevel_box(bx + sx * .01, 10.96, -21.15, bx + sx * .05, 11.34, -20.73, .01, m['red_badge'])
 
     ws = sc.part('windshield')
 
@@ -570,7 +586,14 @@ def body(sc, m, variant='ext'):
     windowed(can, -1, 1, 10.32, 16.42, [(-.93, .93, 10.45, 16.12, .06)], behind, m, white, .1, inside, out=aft)
     can.tube([behind(q, 10.72) for q in (-.9, 0, .9)], .16, trim, segs=8)       # bottom bar of the glass, with its latch
     can.bevel_box(-6.5, 10.6, slant(10.7) - .32, -5.9, 11.1, slant(10.7) - .1, .05, m['chrome'])
+    for sx in (1, -1):
+        # Aluminum bed-rail trim strip where the LEER canopy meets the bed rail
+        can.tube([(sx * (UPPER(10.32) + .05), 10.34, z) for z in span(BED_BACK + .2, BED_FRONT - .05, 1.5)], .055, m['chrome'], segs=6)
+        # Rear mud flaps behind Kinger's rear tires
+        can.bevel_box(sx * 6.0, 1.95, -35.65, sx * 7.85, 3.95, -35.50, .03, m['plastic_w'])
     windowed(can, -1, 1, 10.32, 15.05, [(-.8, .8, 11.0, 14.4, .06)], lambda q, y: (q * UPPER(y), y, BED_FRONT - .02), m, white, .1, inside, out=lambda p: (0, 0, 1))
+    # Close the arched front roof header of the LEER canopy seamlessly up to its roof crown
+    sheet(can, qs, 0, 1, 4, lambda q, t: mix((q * UPPER(15.05), 15.05, BED_FRONT - .02), lid(BED_FRONT, q), t), white, inside, .12, fwd)
 
 
 def rounded(u0, u1, v0, v1, r):

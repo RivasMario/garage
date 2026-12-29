@@ -886,13 +886,18 @@ def build_base(variant, out_path):
     rcp = sc.part('rear_cab_panel')
     rcp.bevel_box(-7.4, 4.7, cfg['cab_rear'] + 0.85, 7.4, 10.6, cfg['cab_rear'] + 1.35, 0.14, m['interior'])
 
-    # Contoured front seats with bolsters
+    # Front seats: RPO A52 full bench seat on Queenie (reg), bolstered 60/40 buckets on Kinger (ext)
     seat = sc.part('seat_front')
-    seat.bevel_box(0.85, 5.1, -16.1, 6.15, 6.55, -11.8, 0.32, m['seat'])     # cushion
-    seat.bevel_box(0.80, 6.3, -15.9, 1.55, 6.85, -12.0, 0.22, m['seat'])     # inner bolster
-    seat.bevel_box(5.45, 6.3, -15.9, 6.20, 6.85, -12.0, 0.22, m['seat'])     # outer bolster
-    seat.bevel_box(0.95, 6.4, -17.15, 6.05, 11.75, -15.55, 0.34, m['seat'])  # backrest
-    seat.bevel_box(2.35, 11.85, -17.0, 4.65, 13.45, -15.95, 0.30, m['seat']) # headrest
+    if variant == 'reg':
+        seat.bevel_box(0.0, 5.1, -16.1, 6.20, 6.60, -11.75, 0.28, m['seat'])     # full bench cushion half
+        seat.bevel_box(0.0, 6.45, -17.15, 6.15, 11.80, -15.55, 0.30, m['seat'])  # full bench backrest half
+        seat.bevel_box(2.35, 11.85, -17.0, 4.65, 13.40, -15.95, 0.28, m['seat']) # headrest
+    else:
+        seat.bevel_box(0.85, 5.1, -16.1, 6.15, 6.55, -11.8, 0.32, m['seat'])     # cushion
+        seat.bevel_box(0.80, 6.3, -15.9, 1.55, 6.85, -12.0, 0.22, m['seat'])     # inner bolster
+        seat.bevel_box(5.45, 6.3, -15.9, 6.20, 6.85, -12.0, 0.22, m['seat'])     # outer bolster
+        seat.bevel_box(0.95, 6.4, -17.15, 6.05, 11.75, -15.55, 0.34, m['seat'])  # backrest
+        seat.bevel_box(2.35, 11.85, -17.0, 4.65, 13.45, -15.95, 0.30, m['seat']) # headrest
     sc.mirror(seat)
 
     # Overhead sun visors (illuminated vanity mirrors) & center rearview mirror
