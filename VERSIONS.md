@@ -45,4 +45,5 @@ Live: v39, page 1798511597-d18a
 | v37 | 2026-12-29 01:48 | Description for search names all three cars |
 | v38 | 2026-12-29 02:13 | The Miata has its own folder, like the other cars |
 | v39 | 2026-12-29 02:31 | Just send a scan: a link on the Cars screen |
-| v40 | 2026-12-29 04:08 | Layout and touch controls for phones and tablets |
+| v40 | 2026-12-29 04:08 | Layout and touch controls for phones and tablets. Not released: it is being tried on a phone first |
+| v41 | 2026-12-29 04:14 | Torque values and part numbers from the service manual. Made from v39, without v40 |
