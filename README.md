@@ -8,6 +8,13 @@ Personal 3D repair-guide and electrical wiring fork of [iprotsiuk/garage](https:
 | **1995 GMC Sonoma SL Reg Cab (Queenie)** | `gmc-sonoma-1995-reg` | 150 | 13 (3 fault-finders) | 18 (Mitchell 1995) |
 | **2015 Toyota Yaris L 5-Door** | `toyota-yaris-2015` | 91 | 8 (1 fault-finder) | 14 (Toyota FSM/EWD) |
 
+Also here, built by others and merged from the original project:
+
+| Vehicle | Key | What's there | Built by |
+|---|---|---|---|
+| 2013 Chevrolet Silverado 1500 LT Crew Cab | `chevrolet-silverado-1500-2013` | Body, wheels, engine bay and the oil change | [TwistedTransistors](https://github.com/TwistedTransistors) |
+| 2004 Volvo XC70 D5 AWD | `volvo-xc70-2004` | Body, wheels, engine bay and rear axle, no jobs yet | [wkumik](https://github.com/wkumik) |
+
 Pick a vehicle, turn it in 3D, hide the body, open the hood, inspect realistic bundled split-loom wiring harnesses in color, or walk through step-by-step repair jobs with factory torque specs and tool lists.
 
 ## Run locally
