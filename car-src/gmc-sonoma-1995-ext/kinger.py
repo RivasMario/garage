@@ -428,9 +428,14 @@ def body(sc, m, variant='ext'):
             sheet(cab, [0, 1], -.022, .022, 1, lambda w, d, p=p, q=q: (p[0] + (q[0] - p[0]) * w, p[1] + (q[1] - p[1]) * w, p[2] + (q[2] - p[2]) * w + d), m['tire'], out=up)
     back = lambda q, y: (q * (UPPER(y) if y > 10.3 else LOWER(y) - .1), y, leave(y) + .02)
     aft = lambda p: (0, 0, -1)
-    windowed(cab, -1, 1, 3.6, edge + .02, [(-.86, .86, 10.95, 14.6, .06)], back, m, paint, .1, inside, out=aft, pane_of=sc.part('rear_window'))
-    # Close the curved top-rear cab roof header cleanly between back wall and roof crown (eliminates open gap behind cab)
-    sheet(cab, qs, 0, 1, 4, lambda q, t: mix(back(q, edge), roof(leave(15.2), q), t), paint, inside, .12, aft)
+    # Narrower rear window (-0.74..0.74) keeps solid wrap-around white C-pillars visible from the side like Kinger's real cab
+    windowed(cab, -1, 1, 3.6, edge + .02, [(-.74, .74, 10.95, 14.55, .08)], back, m, paint, .1, inside, out=aft, pane_of=sc.part('rear_window'))
+    # Smoothly curved top-rear cab roof header blending up into the roof crown (no dark seam or hole)
+    def cab_hdr(q, t):
+        a, b = back(q, edge), roof(leave(15.2), q)
+        mid = ((a[0] + b[0]) * .5, b[1] - .06 * (1 - t), (a[2] + b[2]) * .5 - .06)
+        return bez(a, mid, b, t)
+    sheet(cab, qs, 0, 1, 6, cab_hdr, paint, inside, .12, lambda p: (0, 1.0, -.55))
     # Center high-mounted red third brake lamp (CHMSL) on top-rear edge of cab roof
     cab.bevel_box(-1.15, 15.36, leave(15.2) - .06, 1.15, 15.56, leave(15.2) + .55, .06, m['taillight'])
     cab.bevel_box(-1.22, 15.34, leave(15.2) - .04, 1.22, 15.46, leave(15.2) + .58, .04, trim)
@@ -555,21 +560,23 @@ def body(sc, m, variant='ext'):
                 shift(p, SHORT)
         return
 
-    # Cap: LEER Crown high-rise fiberglass, sloped/curved front contour matching cab & shoulder step, two windows a side
+    # Cap: LEER Crown high-rise fiberglass, sloped cab-matching front rising to shoulder (y~13.75) then S-curving back into crown
     can = sc.part('leer_canopy')
     white = m['canopy']
     slant = lambda y: BED_BACK + .10 + (y - 10.3) * .266
-    # Front contour follows the sloped cab pillar up to the shoulder (y~13.8), then curves rearward into the high-rise crown
-    can_front = curve((10.30, BED_FRONT + .05), (12.0, BED_FRONT + .30), (13.6, BED_FRONT + .54), (14.2, BED_FRONT + .34), (14.9, BED_FRONT + .12), (15.55, BED_FRONT - .08))
+    # Front contour matches photo_97: leans forward along cab C-pillar up to y=13.75 shoulder, then curves smoothly back into roof brow
+    can_front = curve((10.30, BED_FRONT + .02), (11.6, BED_FRONT + .20), (12.8, BED_FRONT + .38), (13.75, BED_FRONT + .48), (14.25, BED_FRONT + .22), (14.75, BED_FRONT + .06), (15.55, BED_FRONT - .12))
 
     def shell(z, v):                                                          # v: 0 at the rail to 1 at the roof edge
         y = 10.32 + (CANOPY(z) - .50 - 10.32) * v
         w_back = max(0.0, min(1.0, (-39.0 - z) / 2.4))
-        w_front = max(0.0, min(1.0, (z - (BED_FRONT - 2.6)) / 2.6))
+        w_front = max(0.0, min(1.0, (z - (BED_FRONT - 2.8)) / 2.8))
         z_out = z + (slant(y) - BED_BACK) * w_back + (can_front(y) - BED_FRONT) * w_front
         # Subtle sculpted recessed upper window channel & high-rise shoulder step
         recess = -.10 * math.sin(math.pi * max(0.0, min(1.0, (v - .14) / .68))) if (BED_BACK + 1.2 < z < BED_FRONT - 1.0) else 0.0
-        return UPPER(y) + PLAN(z) * .8 + recess, y, z_out
+        # Slight inward shoulder tuck where the upper front notch curves into the roof brow
+        tuck = -.14 * max(0.0, min(1.0, (y - 13.75) / .9)) * (w_front ** 2)
+        return UPPER(y) + PLAN(z) * .8 + recess + tuck, y, z_out
     part_v = lambda z, y: (y - 10.32) / (CANOPY(z) - .50 - 10.32)
     wins = [(-39.05, -34.95, 11.2, 15.55, .5), (-34.45, -23.65, 11.3, 14.4, .55)]
     for sx in (1, -1):
@@ -593,16 +600,20 @@ def body(sc, m, variant='ext'):
     can.bevel_box(-6.5, 10.6, slant(10.7) - .32, -5.9, 11.1, slant(10.7) - .1, .05, m['chrome'])
     for sx in (1, -1):
         # Aluminum bed-rail trim strip where the LEER canopy meets the bed rail
-        can.tube([(sx * (UPPER(10.32) + .05), 10.34, z) for z in span(BED_BACK + .2, BED_FRONT - .05, 1.5)], .055, m['chrome'], segs=6)
+        can.tube([(sx * (UPPER(10.32) + PLAN(z) * .8 + .04), 10.34, z) for z in span(BED_BACK + .3, BED_FRONT - .05, 1.2)], .05, m['chrome'], segs=6)
         # Small brass/gold LEER Crown emblem at lower rear corners of canopy
         ex = sx * (UPPER(10.75) + PLAN(-40.2) * .8 + .04)
         can.bevel_box(ex - sx * .02, 10.58, -40.55, ex + sx * .04, 10.95, -39.75, .02, m['copper'])
         # Rear mud flaps behind Kinger's rear tires
         can.bevel_box(sx * 6.0, 1.95, -35.65, sx * 7.85, 3.95, -35.50, .03, m['plastic_w'])
-    front_wall = lambda q, y: (q * (UPPER(y) + PLAN(BED_FRONT) * .8), y, can_front(y) - .02)
-    windowed(can, -1, 1, 10.32, 15.05, [(-.8, .8, 11.0, 14.4, .06)], front_wall, m, white, .1, inside, out=lambda p: (0, 0, 1))
-    # Close the arched front roof header of the LEER canopy seamlessly up to its roof crown
-    sheet(can, qs, 0, 1, 4, lambda q, t: mix(front_wall(q, 15.05), lid(BED_FRONT, q), t), white, inside, .12, fwd)
+    front_wall = lambda q, y: (q * (UPPER(y) + PLAN(BED_FRONT) * .8 - .14 * max(0.0, min(1.0, (y - 13.75) / .9))), y, can_front(y) - .02)
+    windowed(can, -1, 1, 10.32, 15.05, [(-.76, .76, 11.0, 14.35, .08)], front_wall, m, white, .1, inside, out=lambda p: (0, 0, 1))
+    # Smoothly curved front roof brow of the LEER canopy blending up into the crown
+    def can_hdr(q, t):
+        a, b = front_wall(q, 15.05), lid(BED_FRONT, q)
+        mid = ((a[0] + b[0]) * .5, b[1] - .05 * (1 - t), (a[2] + b[2]) * .5 + .06)
+        return bez(a, mid, b, t)
+    sheet(can, qs, 0, 1, 6, can_hdr, white, inside, .12, lambda p: (0, 1.0, .55))
 
 
 def rounded(u0, u1, v0, v1, r):
