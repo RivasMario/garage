@@ -43,3 +43,4 @@ Live: v37, page 1798508954-2b18
 | v35 | 2026-12-28 19:20 | Oil change job for the 2013 Chevrolet Silverado 1500, with its engine bay |
 | v36 | 2026-12-28 22:51 | 2004 Volvo XC70 with its engine bay and rear axle |
 | v37 | 2026-12-29 01:48 | Description for search names all three cars |
+| v38 | 2026-12-29 02:13 | The Miata has its own folder, like the other cars |
