@@ -55,7 +55,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 ### Verified Specs, Torques & Rules
 
 - **Underhood vacuum reservoir ball:** Vacuum hose: 7/32 in rubber vacuum line to firewall check valve *(verify on vehicle)* | Purpose: Stores intake vacuum for HVAC blend/defrost doors and cruise control
-- **Underhood courtesy work lamp (mercury switch):** Fuse: CTSY Fuse #2 (20 A, shared with dome light) *(verify on vehicle)* | Bulb: #561 or #912 (verify socket) *(verify on vehicle)* | Why it fails: Blown CTSY fuse, unplugged firewall connector, corroded bulb socket, or dead mercury tilt switch
+- **Underhood courtesy work lamp (mercury switch):** Fuse: Fuse 3 (T/L-CTSY 20 A, shared with park/license lamps) | Ground: G117 (rear of right cylinder head) | Bulb: #93 (or #1141 / #561 — verify socket) *(verify on vehicle)* | Why it fails: Blown Fuse 3, unplugged firewall connector, corroded reflector socket, or stuck mercury tilt switch
 - **Composite headlamp and wrap-around amber corner lamp:** Low beam: 9006 (confirmed composite on Kinger scan) | High beam: 9005 (confirmed composite on Kinger scan) | Park / turn: 3157NA
 - **Rear cab corner seam (under back glass):** Sealer: Paintable automotive urethane seam sealer (never silicone)
 - **Tail / stop / backup lamp:** Tail / stop / backup: 3057
@@ -210,7 +210,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 ### Verified Specs, Torques & Rules
 
 - **Underhood vacuum reservoir ball:** Vacuum hose: 7/32 in rubber vacuum line to firewall check valve *(verify on vehicle)* | Purpose: Stores intake vacuum so heater/defrost doors stay put under throttle
-- **Underhood courtesy work lamp (mercury switch):** Fuse: CTSY Fuse #2 (20 A, shared with dome light) *(verify on vehicle)* | Bulb: #561 or #912 (verify socket) *(verify on vehicle)* | Why it fails: Blown CTSY fuse, unplugged firewall connector, corroded bulb socket, or dead mercury tilt switch
+- **Underhood courtesy work lamp (mercury switch):** Fuse: Fuse 3 (T/L-CTSY 20 A, shared with park/license lamps) | Ground: G117 (rear of right cylinder head) | Bulb: #93 (or #1141 / #561 — verify socket) *(verify on vehicle)* | Trim check: RPO U26 not on Queenie fleet sticker — verify if lamp or blank mount on hood *(verify on vehicle)*
 - **Composite headlamp and park lamp:** Low beam: 9006 (confirmed composite on Queenie scan) | High beam: 9005 (confirmed composite on Queenie scan) | Park / turn: 3157NA
 - **Tail / stop / backup lamp:** Tail / stop / backup: 3057
 - **Boxed ladder frame rails:** Wheelbase: 108.3 in (275 cm) | GVWR / Trim: 4,200 lb (RPO C5T, Z83 Smooth Ride, FLT/VQ2 fleet order)

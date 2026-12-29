@@ -2,7 +2,7 @@
 export default {
   hood: { does: 'Covers the engine bay and swings open on two cowl hinges; carries the insulation pad, striker loop, VECI/belt decals, vacuum ball, and underhood lamp.' },
   vacuumReservoirBall: { does: 'Round black plastic vacuum storage sphere bolted under the driver-side hood. Stores engine vacuum through a one-way check valve so the heater/defrost doors keep working under acceleration. Cracked hoses here cause a vacuum leak and make the vents default to defrost.' },
-  underhoodLamp: { does: 'Factory GM mercury-switch work light mounted under the hood to illuminate the engine bay at night. Almost always dead on 1990s S-trucks from a blown CTSY #2 fuse, an unplugged single-pin connector at the firewall, corroded socket contacts, or a stuck mercury tilt switch.' },
+  underhoodLamp: { does: 'Factory GM stamped-metal reflector work light with mercury tilt switch bolted under the hood (fed by Fuse 3 T/L-CTSY 20 A, grounded at G117). Note: RPO U26 is not listed on Queenie’s fleet glove-box sticker, so verify on her hood whether the lamp is fitted or left blank.' },
   fenderFront: { does: 'Shapes the front wheel arch and supports the headlamp and inner splash apron. 1994–2004 non-ZR2 fenders bolt on after frame alignment.' },
   grille: { does: 'Directs cooling air through the radiator and carries the front GMC emblem (1994–97 style).' },
   headlight: { does: 'Houses the composite low/high beams and the lower amber park and turn signal lamp (1994–97 fitment).' },

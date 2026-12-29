@@ -6,7 +6,7 @@ const parts = {
   // ---- Outer body (body.glb.txt, shell: true) ----
   hood: { name: 'Hood', file: 'body', nodes: ['hood'] },
   vacuumReservoirBall: { name: 'Underhood vacuum reservoir ball', file: 'body', nodes: ['vacuum_reservoir_ball'], specs: [['Vacuum hose', '7/32 in rubber vacuum line to firewall check valve', 'check'], ['Purpose', 'Stores intake vacuum for HVAC blend/defrost doors and cruise control']] },
-  underhoodLamp: { name: 'Underhood courtesy work lamp (mercury switch)', file: 'body', nodes: ['underhood_lamp'], specs: [['Fuse', 'CTSY Fuse #2 (20 A, shared with dome light)', 'check'], ['Bulb', '#561 or #912 (verify socket)', 'check'], ['Why it fails', 'Blown CTSY fuse, unplugged firewall connector, corroded bulb socket, or dead mercury tilt switch']] },
+  underhoodLamp: { name: 'Underhood courtesy work lamp (mercury switch)', file: 'body', nodes: ['underhood_lamp'], specs: [['Fuse', 'Fuse 3 (T/L-CTSY 20 A, shared with park/license lamps)'], ['Ground', 'G117 (rear of right cylinder head)'], ['Bulb', '#93 (or #1141 / #561 — verify socket)', 'check'], ['Why it fails', 'Blown Fuse 3, unplugged firewall connector, corroded reflector socket, or stuck mercury tilt switch']] },
   fenderFront: { name: 'Front fender', file: 'body', nodes: ['fender_front'] },
   grille: { name: 'Front grille', file: 'body', nodes: ['grille'] },
   headlight: { name: 'Composite headlamp and wrap-around amber corner lamp', file: 'body', nodes: ['headlight'], specs: [['Low beam', '9006 (confirmed composite on Kinger scan)'], ['High beam', '9005 (confirmed composite on Kinger scan)'], ['Park / turn', '3157NA']] },

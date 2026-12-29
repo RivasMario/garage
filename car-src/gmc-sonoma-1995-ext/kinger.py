@@ -232,11 +232,38 @@ def body(sc, m, variant='ext'):
             p = under(cx, cz, .29)
             hood.cyl((p[0], p[1] + .04, p[2]), (p[0], p[1] - .03, p[2]), .13, .13, trim, segs=10)
     # GM mercury-switch underhood courtesy work lamp (own clickable part, swings with hood)
+    # Stamped metal mounting bracket, curved bright reflector hood, protruding #93 glass bulb, mercury switch & harness
     ul = sc.part('underhood_lamp')
-    lp = under(-1.75, 2.75, .36)
-    ul.bevel_box(lp[0] - .42, lp[1] - .16, lp[2] - .26, lp[0] + .42, lp[1] + .12, lp[2] + .26, .05, trim)
-    ul.bevel_box(lp[0] - .30, lp[1] - .20, lp[2] - .17, lp[0] + .30, lp[1] - .12, lp[2] + .17, .02, m['plastic_w'])
-    ul.tube([under(x, z, .30) for x, z in ((-1.75, 2.55), (-2.6, 1.9), (-4.4, 1.35), (-5.85, .2), (-5.95, -2.1))], .04, trim, segs=6)
+    bulb_mat = sc.mat('underhood_bulb', (0.98, 0.95, 0.84, 1.0), metal=0.06, rough=0.12)
+    lp = under(-1.55, 2.20, .30)
+    # Stamped aluminum mounting plate + two hex bolts against the inner hood
+    ul.bevel_box(lp[0] - .78, lp[1] - .06, lp[2] - .42, lp[0] + .78, lp[1] + .06, lp[2] + .42, .03, m['alum'])
+    for bx in (lp[0] - .62, lp[0] + .62):
+        ul.cyl((bx, lp[1] - .12, lp[2]), (bx, lp[1] + .08, lp[2]), .07, .07, m['steel'], segs=6)
+    # Curved stamped-metal reflector scoop open downward toward the engine bay (bright chrome interior, aluminum shell)
+    rc = (lp[0], lp[1] - .12, lp[2])
+    def scoop(u, a):
+        # Semi-cylindrical reflector dome spanning x in [-.56, .56], opening downward (-y) & slightly forward
+        rx = rc[0] + u * .56
+        rad_z, rad_y = .40, .44
+        ca, sa = math.cos(a), math.sin(a)
+        return (rx, rc[1] - rad_y * (1.0 - ca) * .55 - .04, rc[2] + rad_z * sa)
+    sheet(ul, span(-1.0, 1.0, .25), -math.pi * .48, math.pi * .48, 12, scoop, m['alum'], m['chrome'], .05, lambda p: (0, 1, (p[2] - rc[2]) * 2))
+    # Reflector end-cheeks & bright chrome inner rim so the lamp reads clearly from 3/4 view
+    for sx in (-1, 1):
+        ul.bevel_box(rc[0] + sx * .54 - .03, rc[1] - .46, rc[2] - .38, rc[0] + sx * .54 + .03, rc[1] + .02, rc[2] + .38, .015, m['alum'])
+    # Brass bayonet socket collar + protruding clear/warm-white #93 glass bulb inside the reflector
+    bc = (rc[0] - .05, rc[1] - .36, rc[2] + .04)
+    ul.cyl((bc[0] + .48, bc[1] + .04, bc[2]), (bc[0] + .16, bc[1] + .01, bc[2]), .15, .14, m['copper'], segs=12)
+    br = .25
+    def bulb_surf(phi, theta):
+        return (bc[0] + br * 1.18 * math.cos(theta),
+                bc[1] + br * math.sin(theta) * math.cos(phi),
+                bc[2] + br * math.sin(theta) * math.sin(phi))
+    sheet(ul, span(0, 2 * math.pi, math.pi / 10), .08, math.pi - .08, 12, bulb_surf, bulb_mat, out=lambda p: (p[0] - bc[0], p[1] - bc[1], p[2] - bc[2]))
+    # Black molded mercury tilt-switch body + Weather-Pack connector + hood-rib wire loom back to firewall
+    ul.bevel_box(lp[0] + .34, lp[1] - .34, lp[2] - .22, lp[0] + .72, lp[1] - .04, lp[2] + .22, .04, trim)
+    ul.tube([under(x, z, .30) for x, z in ((-.85, 2.15), (-2.1, 1.55), (-4.2, 1.35), (-5.85, .2), (-5.95, -2.1))], .045, trim, segs=6)
     # Iconic GM black plastic spherical vacuum reservoir ball bolted to underside of driver-side hood
     vb = sc.part('vacuum_reservoir_ball')
     vc = under(3.75, 2.05, .80)
