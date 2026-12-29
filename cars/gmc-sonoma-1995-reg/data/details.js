@@ -1,8 +1,8 @@
 // Plain-English descriptions for every part on the 1995 GMC Sonoma Regular Cab.
 export default {
-  hood: { does: 'Covers the engine bay and swings open on two cowl hinges; carries the insulation pad, striker loop, VECI/belt decals, and driver-side vacuum ball.' },
-  vacuumReservoirBall: { does: 'Round black plastic vacuum storage sphere bolted under the driver-side hood. Stores engine vacuum through a one-way check valve so the heater/defrost doors keep working under acceleration. Cracked hoses here cause a vacuum leak and make the vents default to defrost.' },
-  underhoodLamp: { does: 'Factory GM retractable cord-reel underhood work lamp mounted in the passenger-rear engine-bay corner beside the heater blower and hood hinge. Unclips as a handheld trouble light on a spring-wound cord. Fed by Fuse 3 (T/L-CTSY 20 A) and grounded at G117 — usually dead from a blown Fuse 3, unplugged firewall connector, corroded reel contacts/socket, or burned-out #93 bulb.' },
+  hood: { does: 'Covers the engine bay and swings open on two cowl hinges; carries the insulation pad, striker loop, VECI/belt decals, rear driver-side vacuum ball, and underhood work lamp.' },
+  vacuumReservoirBall: { does: 'Round black plastic vacuum storage sphere bolted under the rear driver-side corner of the hood. Stores engine vacuum through a one-way check valve so the heater/defrost doors keep working under acceleration. Cracked hoses here cause a vacuum leak and make the vents default to defrost.' },
+  underhoodLamp: { does: 'Factory GM arched metal-shroud work lamp with a round #93 bulb and mercury tilt switch bolted on the rear underside of the hood just inboard of the vacuum ball. Fed by Fuse 3 (T/L-CTSY 20 A) and grounded at G117 — usually dead from a blown Fuse 3, unplugged firewall connector, corroded socket contacts, or stuck mercury tilt switch.' },
   fenderFront: { does: 'Shapes the front wheel arch and supports the headlamp and inner splash apron. 1994–2004 non-ZR2 fenders bolt on after frame alignment.' },
   grille: { does: 'Directs cooling air through the radiator and carries the front GMC emblem (1994–97 style).' },
   headlight: { does: 'Houses the composite low/high beams and the lower amber park and turn signal lamp (1994–97 fitment).' },

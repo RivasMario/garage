@@ -5,7 +5,8 @@ import joins from './joins.js';
 const parts = {
   // ---- Outer body (body.glb.txt, shell: true) ----
   hood: { name: 'Hood', file: 'body', nodes: ['hood'] },
-  vacuumReservoirBall: { name: 'Underhood vacuum reservoir ball', file: 'body', nodes: ['vacuum_reservoir_ball'], specs: [['Vacuum hose', '7/32 in rubber vacuum line to firewall check valve', 'check'], ['Purpose', 'Stores intake vacuum so heater/defrost doors stay put under throttle']] },
+  vacuumReservoirBall: { name: 'Underhood vacuum reservoir ball', file: 'body', nodes: ['vacuum_reservoir_ball'], specs: [['Location', 'Rear driver-side corner on underside of hood'], ['Vacuum hose', '7/32 in rubber vacuum line to firewall check valve', 'check'], ['Purpose', 'Stores intake vacuum so heater/defrost doors stay put under throttle']] },
+  underhoodLamp: { name: 'Underhood work lamp (mercury switch, beside vacuum ball)', file: 'body', nodes: ['underhood_lamp'], specs: [['Location', 'Rear driver-center underside of hood, just inboard of vacuum ball'], ['Fuse', 'Fuse 3 (T/L-CTSY 20 A, shared with park/license lamps)'], ['Ground', 'G117 (rear of right cylinder head)'], ['Bulb', '#93 (verify socket)', 'check'], ['Why it fails', 'Blown Fuse 3, unplugged firewall connector, corroded metal socket, or stuck mercury tilt switch']] },
   fenderFront: { name: 'Front fender', file: 'body', nodes: ['fender_front'], spare: 'frontLeft/straight' },
   fenderFrontHurt: { name: 'Front fender, damaged on the left', file: 'damage', shell: true, nodes: ['fender_front_hurt'], until: 'frontLeft/straight', replaces: ['fenderFront'] },
   grille: { name: 'Front grille', file: 'body', nodes: ['grille'] },
@@ -68,7 +69,6 @@ const parts = {
   powerSteeringPump: { name: 'Power steering pump', nodes: ['power_steering_pump'] },
   serpentineBelt: { name: 'Serpentine drive belt', nodes: ['serpentine_belt'] },
   beltTensioner: { name: 'Belt tensioner & factory A/C-delete idler bracket', nodes: ['belt_tensioner'], specs: [['Configuration', 'Heat-only A/C-delete idler pulley bracket (confirmed on Queenie engine bay scan — no A/C compressor)']] },
-  underhoodLamp: { name: 'Underhood retractable reel work lamp (passenger firewall corner)', nodes: ['underhood_lamp'], specs: [['Location', 'Passenger-rear engine bay corner beside heater blower / hood hinge'], ['Fuse', 'Fuse 3 (T/L-CTSY 20 A, shared with park/license lamps)'], ['Ground', 'G117 (rear of right cylinder head)'], ['Bulb', '#93 (verify socket)', 'check'], ['Why it fails', 'Blown Fuse 3, unplugged firewall feed, corroded reel slip-ring or bulb socket, or dead bulb']] },
   hoodLatch: { name: 'Hood latch', nodes: ['hood_latch'], specs: [['Grease', 'White lithium']] },
   hoodReleaseCable: { name: 'Hood release handle and cable', nodes: ['hood_release_cable'] },
   radiator: { name: 'Radiator and hoses', nodes: ['radiator'], specs: [['Coolant capacity', '12.1 qt (50/50 green ethylene glycol)']] },
