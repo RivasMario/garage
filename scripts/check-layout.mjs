@@ -8,17 +8,18 @@ const TOP = {
   'README.md': 'for people who find the repo', 'AGENTS.md': 'how the repo works', 'CLAUDE.md': 'points to AGENTS.md', 'CONTRIBUTING.md': 'how to send a change', 'MAINTAINING.md': 'how the owner’s threads work',
   'GOVERNANCE.md': 'who decides, and what happens if the owner leaves', 'CONTRIBUTORS.md': 'who built what', 'SECURITY.md': 'how to report a security problem', 'CODE_OF_CONDUCT.md': 'how people treat each other', 'LICENSE': 'MIT, for the code', 'LICENSE-CC-BY-SA': 'for models, jobs and parts', 'THIRD-PARTY.md': 'licenses of what others made', 'VERSIONS.md': 'versions of the app, written by update.py',
   'index.html': 'the app’s page', 'app.css': 'the app’s look', 'js': 'the app’s code, the same for every car', 'lib': 'libraries by others',
-  'cars': 'every car but the first: data and 3D files', 'car-src': 'scripts that build their 3D files', 'data': 'the first car’s jobs and parts', 'model': 'the first car’s 3D files', 'model-src': 'the first car’s 3D sources',
+  'cars': 'every car: jobs, parts and 3D files', 'car-src': 'what their 3D files are built from',
   'docs': 'rules and guides, and the README’s pictures', 'scripts': 'checks and tools', 'checks': 'known notes of the checks', 'update.py': 'one command for check, merge and publish',
 };
-const SHARED = ['data/tools.js', 'data/circuits.js', 'data/groups.js'];   // of the first car's data, what others may use: new-car.mjs links to them
+const FIRST = 'cars/mx5-mazdaspeed-2005/';
+const SHARED = ['tools', 'circuits', 'groups'].map(f => `${FIRST}data/${f}.js`);   // of the first car's data, what others may use: new-car.mjs links to them
 const MOST = { code: 700, rules: 120 };                       // lines
 // Copies that were there before this check. Don't add to it: import the first file instead
 const OLD_COPIES = [
-  'model-src/model/fonts/',                                   // packages as they came
-  'model-src/jobs/interior/model/r1/', 'model-src/jobs/brake-fluid/model/brake_master_open.blend', 'model-src/jobs/chassis/src/csg.py', 'model-src/jobs/cluster/model/dash_interface.json',
-  'model-src/jobs/exterior/model/lamps/nose.json', 'model-src/jobs/exterior/model/lamps/nose.py', 'model-src/jobs/exterior/model/panels/door_glass_shape.py',
-  'model-src/jobs/lights/model/zones/back/pic.py', 'model-src/jobs/lights/model/zones/bay/mesh.py', 'model-src/jobs/lights/model/zones/cabin/src/h.py', 'model-src/jobs/rear-body/scripts/rear_if.py', 'model-src/jobs/wiring/tests/circ.mjs',
+  'car-src/mx5-mazdaspeed-2005/model/fonts/',                                   // packages as they came
+  'car-src/mx5-mazdaspeed-2005/jobs/interior/model/r1/', 'car-src/mx5-mazdaspeed-2005/jobs/brake-fluid/model/brake_master_open.blend', 'car-src/mx5-mazdaspeed-2005/jobs/chassis/src/csg.py', 'car-src/mx5-mazdaspeed-2005/jobs/cluster/model/dash_interface.json',
+  'car-src/mx5-mazdaspeed-2005/jobs/exterior/model/lamps/nose.json', 'car-src/mx5-mazdaspeed-2005/jobs/exterior/model/lamps/nose.py', 'car-src/mx5-mazdaspeed-2005/jobs/exterior/model/panels/door_glass_shape.py',
+  'car-src/mx5-mazdaspeed-2005/jobs/lights/model/zones/back/pic.py', 'car-src/mx5-mazdaspeed-2005/jobs/lights/model/zones/bay/mesh.py', 'car-src/mx5-mazdaspeed-2005/jobs/lights/model/zones/cabin/src/h.py', 'car-src/mx5-mazdaspeed-2005/jobs/rear-body/scripts/rear_if.py', 'car-src/mx5-mazdaspeed-2005/jobs/wiring/tests/circ.mjs',
 ];
 
 const git = (...a) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8', maxBuffer: 1e8 }).split('\0').filter(Boolean);
@@ -35,16 +36,15 @@ const staged = new Set();
 for (const l of git('ls-files', '-z', '-s')) { const [info, f] = l.split('\t'); staged.add(f); if (files.includes(f)) (same[info.split(' ')[1]] ??= []).push(f); }
 for (const f of files.filter(f => !staged.has(f))) (same[execFileSync('git', ['hash-object', '--', f], { cwd: ROOT, encoding: 'utf8' }).trim()] ??= []).push(f);
 for (const all of Object.values(same)) {
-  const L = all.filter(f => !OLD_COPIES.some(o => f.startsWith(o)) && !/^cars\/[^/]+\/data\//.test(f)); // two cars may both have a file that new-car.mjs made and nobody filled in
+  const L = all.filter(f => !OLD_COPIES.some(o => f.startsWith(o)) && (f.startsWith(FIRST) || !/^cars\/[^/]+\/data\//.test(f))); // two cars may both have a file that new-car.mjs made and nobody filled in
   if (L.length > 1 && !(fs.statSync(path.join(ROOT, L[0])).size < 200 && !/^version https:\/\/git-lfs/.test(read(L[0])))) no(`${L.slice(1).join(', ')}: the same as ${L[0]}. Keep one and use it from there`);
 }
 
 // 3. Who may import what, looked at by where the import leads
 const at = (f, to) => path.posix.normalize(path.posix.join(path.posix.dirname(f), to));
-for (const f of files.filter(f => /^(js|data|cars)\/.*\.m?js$/.test(f))) for (const [, to] of read(f).matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*)['"`](\.[^'"`]*)['"`]/g)) {
+for (const f of files.filter(f => /^(js|cars)\/.*\.m?js$/.test(f))) for (const [, to] of read(f).matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*)['"`](\.[^'"`]*)['"`]/g)) {
   const goes = at(f, to), car = /^cars\/[^/]+\//.exec(f)?.[0];
-  if (f.startsWith('js/')) { if (/^(data|cars)\//.test(goes) && f !== 'js/car.js') no(`${f} imports ${to}: the app gets a car's data from js/car.js only`); }
-  else if (f.startsWith('data/')) { if (!goes.startsWith('data/')) no(`${f} imports ${to}: data files import data only. Code belongs in js/`); }
+  if (f.startsWith('js/')) { if (goes.startsWith('cars/') && f !== 'js/car.js') no(`${f} imports ${to}: the app gets a car's data from js/car.js only`); }
   else if (!goes.startsWith(car || 'cars/') && !SHARED.includes(goes)) no(`${f} imports ${to}: a car imports its own files only, and the shared ${SHARED.join(', ')}`);
 }
 
@@ -58,14 +58,15 @@ for (const f of files.filter(f => /^js\/.*\.js$/.test(f))) {
 }
 
 // 5. Guides stay short, and what they point to exists. Capitals such as KEY or JOB stand for a name
-const GUIDES = files.filter(f => /^[^/]+\.md$|^docs\/.*\.md$|^(car-src|model-src)\/README\.md$/.test(f) && f !== 'VERSIONS.md');
-const there = (f, p) => [p, at(f, p)].some(q => !q.startsWith('../') && fs.existsSync(path.join(ROOT, q)));
+const GUIDES = files.filter(f => /^[^/]+\.md$|^docs\/.*\.md$|^car-src\/([^/]+\/)?README\.md$/.test(f) && f !== 'VERSIONS.md');
+// data/ and model/ in a guide are in a car's folder, and the examples are the first car's
+const there = (f, p) => [p, at(f, p), ...(/^(data|model)\//.test(p) ? [FIRST + p] : [])].some(q => !q.startsWith('../') && fs.existsSync(path.join(ROOT, q)));
 for (const f of GUIDES) {
   const t = read(f);
   if (/^(AGENTS|CONTRIBUTING|MAINTAINING)\.md$/.test(f) && lines(f) > MOST.rules) no(`${f}: ${lines(f)} lines, ${MOST.rules} is the most. Put details in docs/`);
   for (const [, to] of t.matchAll(/\]\(([^)\s#:]+)(?:#[^)]*)?\)/g)) if (!there(f, to)) no(`${f} links to ${to}, which is not there`);
   for (const [, p] of t.matchAll(/`((?:\.{1,2}\/)*[\w.-]+(?:\/[\w.-]+)*\/?)`/g)) {
-    const s = p.replace(/^(\.{1,2}\/)+/, '').split('/'), file = /\.(md|js|mjs|py|sh|json|html|css|yml|txt)$/.test(p) && s.length > 1, folder = p.endsWith('/') && s[0] in TOP;
+    const s = p.replace(/^(\.{1,2}\/)+/, '').split('/'), file = /\.(md|js|mjs|py|sh|json|html|css|yml|txt)$/.test(p) && s.length > 1, folder = p.endsWith('/') && (s[0] in TOP || s[0] === 'data');
     if ((file || folder) && !s.some(x => /^[A-Z]+(\.(?!md$)|$)/.test(x)) && !there(f, p)) no(`${f} names ${p}, which is not there`);
   }
 }

@@ -21,7 +21,7 @@ await pick('undertray',2);await g.waitForFunction("garage.hasNode('tray_cover')"
 }
 ok('its access door is a step of the hose job',await g.evaluate(()=>garage.plan('bypassHose').list.includes('openTrayDoor')));
 await pick('centerPanel',1);
-ok('steps name the fitted panel',await g.evaluate(async()=>{const R=(await import('/data/procedures.js')).default,J=(await import('/data/jobs.js')).default;R.testPanel={name:'t',steps:[{part:'dash_center_panel_cut',do:'x',removes:['dash_center_panel_cut']}]};J.testJob={name:'t',area:'cabin',files:['dash'],part:'dash_console',parts:[],procedures:['testPanel']};const s=garage.plan('testJob').steps[0];garage.guide('testJob',0);return s.part==='dash_center_panel'&&s.removes[0]==='dash_center_panel'}));await W(300);
+ok('steps name the fitted panel',await g.evaluate(async()=>{const R=(await import('/'+garage.at+'data/procedures.js')).default,J=(await import('/'+garage.at+'data/jobs.js')).default;R.testPanel={name:'t',steps:[{part:'dash_center_panel_cut',do:'x',removes:['dash_center_panel_cut']}]};J.testJob={name:'t',area:'cabin',files:['dash'],part:'dash_console',parts:[],procedures:['testPanel']};const s=garage.plan('testJob').steps[0];garage.guide('testJob',0);return s.part==='dash_center_panel'&&s.removes[0]==='dash_center_panel'}));await W(300);
 ok('the old panel stays away in that step',await seen('dash_center_panel')&&!await seen('dash_center_panel_cut'));
 ok('its own job starts with the old panel',await g.evaluate(()=>garage.plan('centerPanel/factory').steps.some(s=>s.part==='dash_center_panel_cut')));
 await g.evaluate(()=>garage.openJob('centerPanel/factory'));await W(400);ok('and shows it',await seen('dash_center_panel_cut')&&!await seen('dash_center_panel'));
@@ -37,7 +37,7 @@ const kept=await store();await g.evaluate(()=>document.querySelector('[data-try=
 ok('Try it on shows it and saves nothing',await seen('tray_cover')&&await store()===kept&&await g.evaluate(()=>!document.querySelector('[data-pick="undertray/regular"]').checked));
 ok('and names the jobs it changes',/Changes these jobs: .*Timing belt/.test(await text())&&!/Changes these jobs: .*Undertray/.test(await text()),(await text()).match(/Changes these.*/)?.[0]);
 await g.evaluate(()=>garage.home());await W(200);ok('leaving the list takes it off',!await seen('tray_cover'));
-await g.evaluate(async()=>{(await import('/data/fitted.js')).default.gaugeCluster.clashes={now:{'undertray/regular':'Test.'}};garage.openFitted()});await pick('gaugeCluster',0);
+await g.evaluate(async()=>{(await import('/'+garage.at+'data/fitted.js')).default.gaugeCluster.clashes={now:{'undertray/regular':'Test.'}};garage.openFitted()});await pick('gaugeCluster',0);
 ok('no clash while it is not on',!/Doesn’t fit with/.test(await text()));await g.evaluate(()=>document.querySelector('[data-try="undertray/regular"]').click());
 ok('a clash shows on both',((await text()).match(/Doesn’t fit with/g)||[]).length===2);await g.evaluate(()=>garage.openJob('undertray/regular'));ok('and in its job',/Doesn’t fit with Gauge cluster \(Standard\)/.test(await text()));
 await pick('gaugeCluster',1);await g.evaluate(()=>garage.openJob('undertray/regular'));ok('and goes with the other part',!/Doesn’t fit with/.test(await text()));

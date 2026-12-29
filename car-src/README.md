@@ -25,7 +25,7 @@ A car is two folders and one line:
 | `car-src/KEY/` | The scripts that build the 3D files, and a README with your sources |
 | `cars/index.js` | The list of cars. `new-car.mjs` writes the line |
 
-The first car, the 2005 Mazdaspeed MX-5, is older than this layout and sits in `data/`, `model/` and `model-src/`. Use it as the example for jobs and steps. Don't copy its values: a torque from another car is a wrong torque.
+The first car, the 2005 Mazdaspeed MX-5, is in `cars/mx5-mazdaspeed-2005/`. Use it as the example for jobs and steps. Don't copy its values: a torque from another car is a wrong torque.
 
 **Start small.** The outer body and the wheels are enough to put your car in the garage. Open a pull request as soon as there is something to show. Parts and jobs can follow one at a time, from you or from others with the same car.
 

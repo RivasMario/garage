@@ -1,6 +1,6 @@
 // Saving to the account: two browsers that take turns, a cleared browser, an account that doesn't answer. APP=app node scripts/test-account.mjs
 // The page's database is played by a small stand-in here
-import {start} from './serve.mjs';const {files}=await import((await import('path')).resolve(process.env.APP)+'/data/areas.js');
+import {start} from './serve.mjs';const {files}=await import((await import('path')).resolve(process.env.APP)+'/cars/mx5-mazdaspeed-2005/data/areas.js');
 let bad=0;const ok=(n,v,x='')=>{if(!v)bad++;console.log(v?'ok  ':'FAIL',n,x)},W=ms=>new Promise(r=>setTimeout(r,ms));
 const {g,b,end}=await start(1280,720,false),url=g.url(),docs={},pages=new Set;let down=false;
 const push=()=>Promise.all([...pages].map(p=>p.evaluate(d=>window.fakeSnap?.(d),docs).catch(()=>{})));

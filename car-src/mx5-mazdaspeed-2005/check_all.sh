@@ -5,7 +5,7 @@
 # The first lines are the ones to look at: parts beside their seat, largest gap first.
 # Known failures: spec/known_failures.json, {id: [largest value allowed, reason]}. Exit code 1 for anything that isn't on it or has got worse.
 # Full reports in work/: check.txt (line ends, what shows when a part is off), joints.txt (each joint, and parts that cut into each other),
-# attach.txt (does everything hang on the body), graph.txt (is each joint complete), steps.txt (every step of every job, needs the app: APP=folder)
+# attach.txt (does everything hang on the body), graph.txt (is each joint complete), steps.txt (every step of every job, needs the app: APP=folder of the car)
 cd "$(dirname "$0")" || exit 1; mkdir -p work out
 B=1; [ "$1" = --no-build ] && { B=; shift; }
 if [ $B ]; then
@@ -19,7 +19,7 @@ rm -f work/check.txt work/joints.txt work/attach.txt work/graph.txt work/steps.t
 ./b.sh model/joints.py -- --max 9999 "$@" > work/joints.txt 2>&1 &
 ./b.sh model/attach.py -- "$@" > work/attach.txt 2>&1 &
 [ "$1" = --with ] || python3 model/graph.py check "$@" > work/graph.txt 2>&1 &
-A="${APP:-..}"; [ "$1" = --with ] || [ ! -e "$A/data/jobs.js" ] || ./b.sh model/steps.py -- "$A" "$@" > work/steps.txt 2>&1 &
+A="${APP:-../../cars/$(basename "$PWD")}"; [ "$1" = --with ] || [ ! -e "$A/data/jobs.js" ] || ./b.sh model/steps.py -- "$A" "$@" > work/steps.txt 2>&1 &
 wait
 exec python3 - "$@" <<'P'
 import json,os,re,sys

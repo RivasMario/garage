@@ -1,6 +1,6 @@
 # Once a week: is there a new version of the tools that GitHub's checks use? One pull request for the actions, one for the npm packages.
 # Nothing merges by itself, the owner decides. A version has to be a week old first, so that a bad one is found by others.
-# model-src/ is left out: GitHub can't check it.
+# car-src/mx5-mazdaspeed-2005/ is left out: GitHub can't check it.
 version: 2
 updates:
   - package-ecosystem: github-actions

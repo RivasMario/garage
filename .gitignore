@@ -7,9 +7,9 @@ __pycache__/
 
 # made by the build and the checks
 dist/
-model-src/work/
-model-src/out/
-model-src/built/
+car-src/mx5-mazdaspeed-2005/work/
+car-src/mx5-mazdaspeed-2005/out/
+car-src/mx5-mazdaspeed-2005/built/
 
 # not for this repo: car scans, photos, manual pages, check pictures
 /car-scans/

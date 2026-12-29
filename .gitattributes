@@ -5,9 +5,11 @@
 
 # models of the cars in cars/ are ordinary files: GitHub takes no Git LFS files from forks, and these don't count against the 10 GB a month
 cars/**/*.glb.txt -filter -diff -merge -text
+# those of the first car were in Git LFS before that and stay there
+cars/mx5-mazdaspeed-2005/model/*.glb.txt filter=lfs diff=lfs merge=lfs -text
 
 # written by a script
-data/joins.js linguist-generated
+cars/*/data/joins.js linguist-generated
 
 # notes of the checks, one a line: two branches may both add some
 checks/known.json merge=union
