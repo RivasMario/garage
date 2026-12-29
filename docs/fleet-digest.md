@@ -64,75 +64,92 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - Rear squat check, rear shocks & sway bar prep
 - A/C compressor pull, line cap & 1994–95 bracket swap
 
-### Verified Specs, Torques & Rules
+### Verified OEM Part Numbers, Specs, Torques & Rules
 
-- **Underhood vacuum reservoir ball:** Location: Rear driver-side corner on underside of hood (confirmed on Kinger scan) | Vacuum hose: 7/32 in rubber vacuum line to firewall check valve *(verify on vehicle)* | Purpose: Stores intake vacuum for HVAC blend/defrost doors and cruise control
-- **Underhood work lamp (mercury switch, beside vacuum ball):** Location: Rear driver-center underside of hood, just inboard of vacuum ball (confirmed on Kinger scan) | Fuse: Fuse 3 (T/L-CTSY 20 A, shared with park/license lamps) | Ground: G117 (rear of right cylinder head) | Bulb: #93 (verify socket) *(verify on vehicle)* | Why it fails: Blown Fuse 3, unplugged firewall connector, corroded metal socket, or stuck mercury tilt switch
-- **Composite headlamp and wrap-around amber corner lamp (RPO T61 DRL):** Low beam: 9006 (confirmed composite on Kinger scan) | High beam: 9005 (confirmed composite on Kinger scan) | Park / turn: 3157NA | DRL (RPO T61): Factory Daytime Running Lamps
+- **Underhood vacuum reservoir ball:** OEM: `GM 15973049` | Location: Rear driver-side corner on underside of hood (confirmed on Kinger scan) | Vacuum hose: 7/32 in rubber vacuum line to firewall check valve *(verify on vehicle)* | Purpose: Stores intake vacuum for HVAC blend/defrost doors and cruise control
+- **Underhood work lamp (mercury switch, beside vacuum ball):** OEM: `GM 15709365` | Location: Rear driver-center underside of hood, just inboard of vacuum ball (confirmed on Kinger scan) | Connector / Bulb: GM 13586114 (Metri-Pack 150 2-way) / GM 142456 (#93 — verify base) *(verify on vehicle)* | Fuse: Fuse 3 (T/L-CTSY 20 A, shared with park/license lamps) | Ground: G117 (rear of right cylinder head) | Why it fails: Blown Fuse 3, unplugged firewall connector, corroded metal socket, or stuck mercury tilt switch
+- **Front fender:** OEM: `GM 12377871 (LH) / 12472736 (RH)`
+- **Front grille (RPO YC3 paint-to-match):** OEM: `GM 12471816`
+- **Composite headlamp and wrap-around amber corner lamp (RPO T61 DRL):** OEM: `GM 16525157 (LH) / 16525158 (RH)` | Low beam: 9006 (confirmed composite on Kinger scan) | High beam: 9005 (confirmed composite on Kinger scan) | Park / turn: 3157NA | DRL (RPO T61): Factory Daytime Running Lamps
 - **Extended cab shell (RPO 12U Summit White, SLS 1SC/YC3):** Paint (RPO 12U): GM Summit White (WA-U5111, BC/CC) w/ 41A black D88 accent stripe | Interior (RPO 13H/13I): Medium Gray cloth, B30 full carpet & B32 floor mats | Trim (RPO YC3 / 1SC): SLS Extended Cab (model TS10653)
 - **Rear cab corner seam (under back glass):** Sealer: Paintable automotive urethane seam sealer (never silicone)
+- **Manual side mirror (RPO D44):** OEM: `GM 15150849 (LH) / 15150850 (RH)`
 - **Tail / stop / backup lamp:** Tail / stop / backup: 3057
 - **Boxed ladder frame rails:** Wheelbase: 122.9 in (312 cm) | GVWR / Suspension: 4,400 lb (RPO C3A, Z83 Smooth Ride, 6MR/7MR front coils)
-- **Front wheel and tire:** Wheel / Tire (RPO PH1 / P06 / QCE): 15 x 7 in steel rally wheels w/ bright trim rings, P205/75R15 (confirmed on glove box RPO sticker) | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
-- **Rear wheel and tire:** Wheel / Tire (RPO PH1 / P06 / QCE): 15 x 7 in steel rally wheels w/ bright trim rings, P205/75R15 | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
-- **Front disc brake caliper:** Guide pin torque (single-piston): 37 ft-lb (50 N·m) | Banjo bolt: 32 ft-lb (43 N·m)
+- **Front wheel and tire:** OEM: `GM 9591890 (trim ring 15661035)` | Wheel / Tire (RPO PH1 / P06 / QCE): 15 x 7 in steel rally wheels w/ bright trim rings, P205/75R15 (confirmed on glove box RPO sticker) | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
+- **Rear wheel and tire:** OEM: `GM 9591890 (trim ring 15661035)` | Wheel / Tire (RPO PH1 / P06 / QCE): 15 x 7 in steel rally wheels w/ bright trim rings, P205/75R15 | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
+- **Front brake rotor:** OEM: `GM 19202728`
+- **Front disc brake caliper:** OEM: `GM 18060134 (LH) / 18060135 (RH)` | Front pads: GM 19152030 | Guide pin torque (single-piston): 37 ft-lb (50 N·m) | Banjo bolt: 32 ft-lb (43 N·m)
 - **Rear axle (GM 7.5 / 7.625 10-bolt, RPO GU4 3.08):** Ratio (RPO GU4): 3.08:1 open differential (no G80 locker — confirmed on glove box RPO sticker) | Lubricant: 80W-90 GL-5, ~2.0 qt
-- **Front lower control arm (2WD):** Front pivot bolt: 85 ft-lb (115 N·m) | Rear pivot bolt: 72 ft-lb (98 N·m) | Lower ball joint nut: 79 ft-lb (107 N·m)
-- **Front upper control arm (2WD):** Frame nuts: 65 ft-lb (88 N·m) | Shaft nuts: 85 ft-lb (115 N·m) | Upper ball joint nut: 61 ft-lb (83 N·m)
-- **Front coil spring (2WD, RPO Z83 / 6MR & 7MR):** Factory spring codes: 6MR (LH) / 7MR (RH), Z83 Smooth Ride 2WD
-- **Front shock absorber:** Upper stem nut: 132 in-lb (14.9 N·m) | Lower bolts: 20 ft-lb (27 N·m)
-- **Front stabilizer bar:** Frame clamp bolts: 26 ft-lb (35 N·m)
-- **Front stabilizer end link:** Link nut: 150 in-lb (17.0 N·m)
-- **Steering gear box:** Frame bolts: 55 ft-lb (75 N·m) | Intermediate shaft pinch bolt: 26 ft-lb (35 N·m)
-- **Pitman arm:** Gear shaft nut: 185 ft-lb (251 N·m) | Relay rod nut: 35 ft-lb (47 N·m)
-- **Steering tie rod and relay rod:** Knuckle nut: 39 ft-lb (53 N·m) *(verify on vehicle)* | Relay rod nut: 35 ft-lb (47 N·m)
-- **Fuel tank:** Capacity: 20 gal (76 L)
+- **Rear brake drum:** OEM: `GM 19152704 (shoes) / 19213357 (cyl)`
+- **Rear leaf spring pack (RPO Z83):** OEM: `GM 15153863`
+- **Rear shock absorber:** OEM: `GM 22064858`
+- **Front lower control arm (2WD):** OEM: `GM 15777767 / 15777768` | Lower ball joint: GM 88967425 / 19416896 | Front pivot bolt: 85 ft-lb (115 N·m) | Rear pivot bolt: 72 ft-lb (98 N·m) | Lower ball joint nut: 79 ft-lb (107 N·m)
+- **Front upper control arm (2WD):** OEM: `GM 19416902 (LH) / 19416899 (RH)` | Upper ball joint: GM 19133669 | Frame nuts: 65 ft-lb (88 N·m) | Shaft nuts: 85 ft-lb (115 N·m) | Upper ball joint nut: 61 ft-lb (83 N·m)
+- **Front steering knuckle / spindle:** OEM: `GM 18060563 (LH) / 18060564 (RH)`
+- **Front coil spring (2WD, RPO Z83 / 6MR & 7MR):** OEM: `GM 15058961` | Factory spring codes: 6MR (LH) / 7MR (RH), Z83 Smooth Ride 2WD (3,976 lb catalog load — not Queenie 15058960)
+- **Front shock absorber:** OEM: `GM 22064445` | Upper stem nut: 132 in-lb (14.9 N·m) | Lower bolts: 20 ft-lb (27 N·m)
+- **Front stabilizer bar (25 mm, RPO Z83):** OEM: `GM 15677614` | Bushing / Clamp: GM 3927019 / GM 334671 | Frame clamp bolts: 26 ft-lb (35 N·m)
+- **Front stabilizer end link:** OEM: `GM 15991383` | Link nut: 150 in-lb (17.0 N·m)
+- **Steering gear box:** Pitman shaft seal kit: GM 26002516 | Frame bolts: 55 ft-lb (75 N·m) | Intermediate shaft pinch bolt: 26 ft-lb (35 N·m)
+- **Pitman arm:** OEM: `GM 26041014` | Idler arm: GM 26041013 | Gear shaft nut: 185 ft-lb (251 N·m) | Relay rod nut: 35 ft-lb (47 N·m)
+- **Steering tie rod and relay rod:** OEM: `GM 26041018 (outer) / 26041016 (inner)` | Relay rod: GM 12386615 (1994–95 outer tie rod — do not mix with 1996+ 26054936) | Knuckle nut: 39 ft-lb (53 N·m) *(verify on vehicle)* | Relay rod nut: 35 ft-lb (47 N·m)
+- **Fuel tank:** Capacity: 20 gal (76 L) | Rear fuel lines (Ext Cab): GM 15978938 (feed) / 15978937 (return)
+- **Exhaust system:** OEM: `GM 15994357 (Ext Cab muffler)` | O2 sensor (LB4): GM 19178959 (3-way; not L35 19178930) | Manifold pipe (LB4/M30): GM 15964507
 - **4.3L V6 engine block (VIN Z, RPO LB4):** RPO / Emissions: LB4 4.3L TBI V6, California Tier 1 emissions (RPO YF5 / NB6 / YA7 — important when ordering O2/EGR/cat parts) | Firing order: 1-6-5-4-3-2 | Oil capacity: 4.5 qt with filter
 - **Valve cover:** Bolt torque: 90 in-lb (10.2 N·m)
+- **Intake manifold:** OEM: `GM 10172811 (gasket 12518285)` | MAP / ECT (PCM) / PCV: GM 12569240 / GM 15326386 / GM 8995284
+- **Throttle Body Injection (TBI) unit:** OEM: `GM 19110532 (injector) / 17113070 (TPS) / 25527077 (IAC)`
+- **TBI round air cleaner housing:** OEM: `GM 25040929 (19542303 filter)`
 - **Engine oil pan:** Pan bolts: 100 in-lb (11.3 N·m) | Pan nuts: 204 in-lb (23.0 N·m)
 - **Engine oil drain plug:** Torque: 15–20 ft-lb (20–27 N·m)
-- **Engine oil filter:** Install: 3/4 turn after gasket contacts base
-- **Ignition distributor:** Note: 1995 transition year: check vertical vs horizontal cap before buying *(verify on vehicle)*
-- **Spark plugs (set of 6):** Torque: 11 ft-lb (15 N·m) | Gap: 0.035–0.045 in (verify underhood VECI label) *(verify on vehicle)*
-- **A/C compressor & clutch (RPO C60, rusted / missing bracket):** Factory option: RPO C60 factory front A/C (confirmed on glove box RPO sticker) | Donor bracket: 1994–1995 4.3L VIN Z S10/Sonoma ONLY (grab bracket + all bolts + rear brace; never 1996+ Vortec) | Rebuild rule: Do not reuse rusty/open compressor — buy new/reman compressor + accumulator + orifice tube + green R-134a O-rings
+- **Engine oil filter:** OEM: `GM 19210286 / ACDelco PF52E` | Install: 3/4 turn after gasket contacts base
+- **Ignition distributor:** OEM: `GM 12598210 (cap 10452458 / coil 19418995)` | ICM / Pick-up coil: GM 19435461 / GM 10495089 | Note: 1995 transition year: check vertical (10477182) vs side-terminal (10452458) cap before buying *(verify on vehicle)*
+- **Spark plugs (set of 6):** OEM: `GM 19302741 / 19542395 (ACDelco CR43TS)` | Plug wires: GM 19154583 (90-deg LB4) | Torque: 11 ft-lb (15 N·m) | Gap: 0.035–0.045 in (verify underhood VECI label) *(verify on vehicle)*
+- **A/C compressor & clutch (RPO C60, rusted / missing bracket):** OEM: `GM 88964862 (ACDelco 15-20189)` | Factory option: RPO C60 factory front A/C (Harrison R4, confirmed on glove box RPO sticker) | Brackets / Braces: GM 10184901 (main), 10141982 (rear), 10239317 (rear lower brace), 10118761 (tensioner brace) | Donor bracket: 1994–1995 4.3L VIN Z S10/Sonoma ONLY (grab bracket + all bolts + rear brace; never 1996+ Vortec) | Rebuild rule: Do not reuse rusty/open compressor — buy new/reman compressor + accumulator + orifice tube (GM 3033879) + green R-134a O-rings
 - **A/C clutch plug (on the compressor):** Wires: Dark green = feed, black = ground *(verify on vehicle)* | Rule: Feed comes from the factory A/C circuit, never straight from the battery
 - **Added red wire with inline fuse (not factory):** Runs from: Battery positive | Runs to: Over the coolant tank to the passenger fender, end not found yet *(verify on vehicle)*
-- **Belt tensioner and accessory bracket:** Identity: Read from the scan *(verify on vehicle)*
-- **Electronic cruise control servo & cable (RPO K34):** Factory option: RPO K34 cruise control (confirmed on glove box RPO sticker & bay scan) | Location: Left inner fender between brake master cylinder and ABS BPMV
-- **Hood latch:** Grease: White lithium
+- **Belt tensioner and accessory bracket (RPO C60):** OEM: `GM 10229114 (tensioner) / 10129560 (C60 idler)` | Identity: C60 with-A/C idler pulley 10129560 (not Queenie C42 10118713) *(verify on vehicle)*
+- **Electronic cruise control servo & cable (RPO K34):** OEM: `GM 25163349 (module) / 15954045 (cable)` | Factory option: RPO K34 cruise control (confirmed on glove box RPO sticker & bay scan) | Location: Left inner fender between brake master cylinder and ABS BPMV
+- **Hood latch:** OEM: `GM 15732160 (support)` | Grease: White lithium
 - **A/C accumulator / receiver-drier & lines:** Rule: Replace new whenever A/C system has been open to air; cap open lines tightly in the meantime
-- **A/C condenser core (in front of radiator):** Refrigerant: R-134a (1995 factory)
-- **Radiator and hoses:** Coolant capacity: 12.1 qt (50/50 green ethylene glycol)
-- **Radiator pressure cap:** Pressure rating: 15 psi
+- **A/C condenser core (in front of radiator):** OEM: `GM 52474647` | Refrigerant: R-134a (1995 factory)
+- **Radiator and hoses:** OEM: `GM 52462548 (rad) / 15661068 (upper hose)` | Lower hose / Thermostat: GM 15149147 / GM 10190925 (195 °F) | Fan shroud: GM 15133506 (upper) / 15736666 (lower) | Coolant capacity: 12.1 qt (50/50 green ethylene glycol)
+- **Radiator pressure cap:** OEM: `GM 15075565` | Pressure rating: 15 psi
 - **4L60-E 4-speed automatic transmission (RPO M30):** RPO: M30 (4-speed auto w/ overdrive) | Fluid: Dexron III (or GM Dexron VI) | Pan service fill: 3.5–5 qt (start at 3.5 qt, check hot in Park)
 - **4L60-E transmission pan bolts:** Quantity: 16 *(verify on vehicle)* | Torque: 8–10 ft-lb (11–14 N·m)
 - **Brake master cylinder:** Fluid: DOT 3
 - **12 V side-terminal battery:** Group: GM side-terminal (Group 75) *(verify on vehicle)* | Good resting voltage: 12.4 V or more
-- **Steering column (1995–97 tilt & cruise, RPO N33 / K34 / ZQ3):** Factory RPOs: N33 tilt wheel, K34 cruise control, ZQ3 convenience package | Airbag coil (1995–97): GM 26034560 *(verify on vehicle)* | Support bracket nuts: 22 ft-lb (30 N·m) | Steering wheel nut: 30 ft-lb (41 N·m) | Multifunction switch screws: 53 in-lb (6.0 N·m)
+- **Steering column (1995–97 tilt & cruise, RPO N33 / K34 / ZQ3):** OEM: `GM 26050517 (coil 26087273)` | Factory RPOs: N33 tilt wheel, K34 cruise control, ZQ3 convenience package | Airbag coil (1995–97): GM 26087273 (replaces 26034560) | Support bracket nuts: 22 ft-lb (30 N·m) | Steering wheel nut: 30 ft-lb (41 N·m) | Multifunction switch screws: 53 in-lb (6.0 N·m)
 - **Yellow airbag CPA connector (base of column):** Rule: Pull airbag fuse, wait 10 min, unplug before column work
 - **Lower steering shaft pinch joint:** Pinch bolt torque: 26 ft-lb (35 N·m)
-- **Turn signal / wiper / cruise multifunction switch:** Connector: C206 (48-pin): A2 turn PPL, A11 horn BLK
+- **Turn signal / wiper / cruise multifunction switch (RPO K34):** OEM: `GM 26100985` | Connector: C206 (48-pin): A2 turn PPL, A11 horn BLK
 - **Interior fuse block (left side of dash, 1995 S-series):** Fuse 1 / 2 / 3: STOP-HAZ 20 A / HORN-DIM 20 A / T/L-CTSY 20 A | Fuse 4 / 5 / 7: GAUGES 20 A / ENG1 20 A / PWR AUX 25 A (DLC) | Fuse 9 / 10: ECM BATT 15 A (fuel pump) / ECM IGN 10 A (TBI) | Fuse 11 / 13 / 16 / 17: RADIO 20 A / RDO-BATT 15 A / TURN-B/U 15 A / WIPER 25 A | Fuse 18 / 22 / 23 / 24: BRAKE 15 A / AIR BAG 10 A / TRANS 10 A / PRNDL 10 A
-- **Relay center (behind glove box):** Horn relay: GM 12077866 / ACDelco D1780C
-- **Convenience center (behind center dash):** Turn flasher: Pin E (PNK in) -> Pin D (PPL out)
+- **Relay center (behind glove box):** OEM: `GM 13500126 (replaces 12077866)` | Horn / Fuel / DRL relay: GM 13500126 (ACDelco D1780C)
+- **Convenience center (behind center dash):** OEM: `GM 19209674 (flasher)` | Turn / Hazard flasher: GM 19209674 — Pin E (PNK in) -> Pin D (PPL out)
 - **Diagnostic Link Connector (ALDL 16-pin):** Data stream: GM A217 (8192 baud) | Pin 5 / 6 / 9 / 16: GND / Diag enable / Serial data / +12 V (do not connect)
-- **Parking brake connector, equalizer and adjuster:** Pedal travel: 9–13 clicks
+- **Parking brake front cable:** OEM: `GM 15157283 (int. 15052592)`
+- **Parking brake connector, equalizer and adjuster:** OEM: `GM 15714664` | Pedal travel: 9–13 clicks
+- **Parking brake left rear cable:** OEM: `GM 15710047`
+- **Parking brake right rear cable:** OEM: `GM 15710048`
+- **Parking brake pedal and switch:** OEM: `GM 22545055 (switch)`
 - **Audio head unit (Kenwood DPX502BT):** Speaker rating: 4–8 ohms (4 channels, 10 A harness fuse) | Adapter harness: Metra 70-1858 (never cut truck plug)
 - **Dash corner speaker (capped, parallel with door):** Size: 4x6 in *(verify on vehicle)* | Inline capacitor: 2.2–10 uF non-polarized (NP/BP) on + lead *(verify on vehicle)*
 - **Front door speaker:** Impedance: 3–4 ohms (check with meter)
 - **Upper seat belt B-pillar anchor bolt:** Bit size: GM T47 impact Torx (verify T47 vs T50) *(verify on vehicle)* | Threadlocker: Factory high-strength threadlocker; heat head before impact
 - **Front 60/40 split bench seat w/ armrest (RPO AM6):** Trim (RPO AM6 / 13H): 60/40 reclining split bench, Medium Gray cloth
-- **Illuminated sun visor (vanity mirror, RPO DH2):** RPO: DH2 (LH & RH illuminated vanity visors) | Pin A / Pin B (Fig. 41): ORG (Fuse 2 +12 V) / BLK (ground -> G112)
-- **Inside rearview mirror w/ dual reading lamps (RPO DC4):** RPO: DC4 (tilt mirror w/ dual map/reading lamps) | Pins C / D (Fig. 41): ORG (Fuse 2 +12 V) / YEL (Fuse 11 ACC/RUN) | Pins A / B (Fig. 41): WHT (courtesy ground trigger) / BLK (shared visor ground)
+- **Illuminated sun visor (vanity mirror, RPO DH2):** OEM: `GM 15003104 (LH) / 15725268 (RH)` | RPO: DH2 (LH & RH illuminated vanity visors, 13I Med Gray) | Pin A / Pin B (Fig. 41): ORG (Fuse 2 +12 V) / BLK (ground -> G112)
+- **Inside rearview mirror w/ dual reading lamps (RPO DC4):** OEM: `GM 15007600 (replaces 15999704)` | RPO: DC4 (tilt mirror w/ dual map/reading lamps) | Pins C / D (Fig. 41): ORG (Fuse 2 +12 V) / YEL (Fuse 11 ACC/RUN) | Pins A / B (Fig. 41): WHT (courtesy ground trigger) / BLK (shared visor ground)
 - **Extended cab rear pillar speaker:** Size: 4x10 in *(verify on vehicle)* | Impedance: 3–4 ohms
 - **Powertrain Control Module (PCM):** Location: Behind right side of dash (4.3L VIN Z A/T)
 - **Brake warning Diode Module:** Location: On harness above left dash fuse block (Fig. 39)
-- **Daytime Running Lamps (DRL) Module:** Location: Above left dash fuse block
-- **Fuel pump relay:** Location: Behind glove box (Fuse 9 ECM BATT ORG feed -> GRY pump out)
+- **Daytime Running Lamps (DRL) Module (RPO T61):** OEM: `GM 12088547` | Location: Above left dash fuse block
+- **Fuel pump relay:** OEM: `GM 13500126` | Location: Behind glove box (Fuse 9 ECM BATT ORG feed -> GRY pump out)
 - **Starter motor and solenoid:** Location: Lower right side of 4.3L V6 engine
 - **4WAL ABS Brake Pressure Modulator Valve:** Location: Left inner fender near master cylinder; pin H feeds BRAKE lamp
-- **HVAC blower motor and firewall resistor pack:** Location: Right engine-bay firewall cowl
-- **Headlamp and panel dimmer switch:** Location: Left dash bezel above fuse block
+- **Front ABS wheel speed sensor (w/ brake shield):** OEM: `GM 15725355 (LH) / 15725356 (RH)`
+- **HVAC blower motor and firewall resistor pack:** OEM: `GM 15094285 (resistor) / 19118886 (relay)` | Location: Right engine-bay firewall cowl
+- **Headlamp and panel dimmer switch:** OEM: `GM 19245091` | Location: Left dash bezel above fuse block
 - **SIR Airbag DERM (Diagnostic & Energy Reserve Module):** Location: Center floor tunnel under console/seat (Fig. 56)
 - **Overhead cab dome lamp:** Bulb: 212-2
 - **Firewall bulkhead connector C100 / C104:** Pins: 15-pin black, left engine bay above wheelhouse
@@ -223,65 +240,86 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - 4L60-E transmission fluid, filter & pan leak check
 - Tune-up: spark plugs, distributor & air filter (cold crank prep)
 
-### Verified Specs, Torques & Rules
+### Verified OEM Part Numbers, Specs, Torques & Rules
 
-- **Underhood vacuum reservoir ball:** Location: Rear driver-side corner on underside of hood | Vacuum hose: 7/32 in rubber vacuum line to firewall check valve *(verify on vehicle)* | Purpose: Stores intake vacuum so heater/defrost doors stay put under throttle
-- **Underhood work lamp (mercury switch, beside vacuum ball):** Location: Rear driver-center underside of hood, just inboard of vacuum ball (confirmed on both Sonoma hood scans) | Fuse: Fuse 3 (T/L-CTSY 20 A, shared with park/license lamps) | Ground: G117 (rear of right cylinder head) | Bulb: #93 (verify socket) *(verify on vehicle)* | Why it fails: Blown Fuse 3, unplugged firewall connector, corroded metal socket, or stuck mercury tilt switch
-- **Composite headlamp and park lamp:** Low beam: 9006 (confirmed composite on Queenie scan) | High beam: 9005 (confirmed composite on Queenie scan) | Park / turn: 3157NA
+- **Underhood vacuum reservoir ball:** OEM: `GM 15973049` | Location: Rear driver-side corner on underside of hood | Vacuum hose: 7/32 in rubber vacuum line to firewall check valve *(verify on vehicle)* | Purpose: Stores intake vacuum so heater/defrost doors stay put under throttle
+- **Underhood work lamp (mercury switch, beside vacuum ball):** OEM: `GM 15709365` | Location: Rear driver-center underside of hood, just inboard of vacuum ball (confirmed on both Sonoma hood scans) | Connector / Bulb: GM 13586114 (Metri-Pack 150 2-way) / GM 142456 (#93 — verify base) *(verify on vehicle)* | Fuse: Fuse 3 (T/L-CTSY 20 A, shared with park/license lamps) | Ground: G117 (rear of right cylinder head) | Why it fails: Blown Fuse 3, unplugged firewall connector, corroded metal socket, or stuck mercury tilt switch
+- **Front fender:** OEM: `GM 12377871 (LH) / 12472736 (RH)`
+- **Front grille (non-YC3 base):** OEM: `GM 15647631`
+- **Composite headlamp and park lamp:** OEM: `GM 16525157 (LH) / 16525158 (RH)` | Low beam: 9006 (confirmed composite on Queenie scan) | High beam: 9005 (confirmed composite on Queenie scan) | Park / turn: 3157NA
 - **Regular cab shell (RPO 12U Summit White, SL Fleet):** Paint (RPO 12U / ZY1): GM Summit White (WA-U5111, BC/CC), solid paint (no side stripe) | Interior (RPO A52 / BG9): Full bench seat, rubberized vinyl floor, D34 unpowered visors | Order (RPO FLT / VQ2): Ex-City fleet work truck
+- **Manual side mirror (RPO D44):** OEM: `GM 15150849 (LH) / 15150850 (RH)`
 - **Tail / stop / backup lamp:** Tail / stop / backup: 3057
 - **Boxed ladder frame rails:** Wheelbase: 108.3 in (275 cm) | GVWR / Trim: 4,200 lb (RPO C5T, Z83 Smooth Ride, FLT/VQ2 fleet order)
 - **Frame rails, left one buckled:** Buckle: Left rail, between the front wheel and the cab mount | Bend shown: By eye from photos *(verify on vehicle)* | Wheelbase when straight: 108.3 in (275 cm)
-- **Front wheel and tire:** Wheel / Tire (RPO PH1 / QCE): 15 x 7 in styled steel, P205/75R15 (confirmed on glove box RPO sticker) | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
+- **Front wheel and tire:** OEM: `GM 9591890` | Wheel / Tire (RPO PH1 / QCE): 15 x 7 in styled steel, P205/75R15 (confirmed on glove box RPO sticker) | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
 - **Front wheel and tire, left one pushed back:** Crash shift: Left front wheel shoved rearward and tilted inward (negative camber) from bent suspension/rail *(verify on vehicle)* | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
-- **Rear wheel and tire:** Wheel / Tire (RPO PH1 / QCE): 15 x 7 in styled steel, P205/75R15 | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
-- **Front disc brake caliper:** Guide pin torque (single-piston): 37 ft-lb (50 N·m) | Guide pin torque (dual-piston donor): 85 ft-lb (115 N·m) | Banjo bolt: 32 ft-lb (43 N·m)
+- **Rear wheel and tire:** OEM: `GM 9591890` | Wheel / Tire (RPO PH1 / QCE): 15 x 7 in styled steel, P205/75R15 | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
+- **Front brake rotor:** OEM: `GM 19202728`
+- **Front disc brake caliper:** OEM: `GM 18060134 (LH) / 18060135 (RH)` | Front pads: GM 19152030 | Guide pin torque (single-piston): 37 ft-lb (50 N·m) | Guide pin torque (dual-piston donor): 85 ft-lb (115 N·m) | Banjo bolt: 32 ft-lb (43 N·m)
 - **Rear axle (GM 7.5 / 7.625 10-bolt, RPO GU4 3.08):** Ratio (RPO GU4): 3.08:1 open differential (no G80 locker) | Lubricant: 80W-90 GL-5, ~2.0 qt
-- **Front lower control arm (2WD):** Front pivot bolt: 85 ft-lb (115 N·m) | Rear pivot bolt: 72 ft-lb (98 N·m) | Lower ball joint nut: 79 ft-lb (107 N·m)
-- **Front upper control arm (2WD):** Frame nuts: 65 ft-lb (88 N·m) | Shaft nuts: 85 ft-lb (115 N·m) | Upper ball joint nut: 61 ft-lb (83 N·m)
-- **Front coil spring (2WD, RPO Z83 / 6MP / 7MP):** Factory spring codes: Z83 Smooth Ride, 6MP (L) / 7MP (R) on glove box RPO sticker
-- **Front shock absorber:** Upper stem nut: 132 in-lb (14.9 N·m) | Lower bolts: 20 ft-lb (27 N·m)
-- **Front stabilizer bar:** Frame clamp bolts: 26 ft-lb (35 N·m)
-- **Front stabilizer end link:** Link nut: 150 in-lb (17.0 N·m)
-- **Steering gear box:** Frame bolts: 55 ft-lb (75 N·m) | Intermediate shaft pinch bolt: 26 ft-lb (35 N·m) | Power steering fittings: 21 ft-lb (28 N·m)
-- **Pitman arm:** Gear shaft nut: 185 ft-lb (251 N·m) | Relay rod nut: 35 ft-lb (47 N·m)
-- **Steering tie rod and relay rod:** Knuckle nut: 39 ft-lb (53 N·m) *(verify on vehicle)* | Relay rod nut: 35 ft-lb (47 N·m)
-- **Fuel tank:** Capacity: 20 gal (76 L)
+- **Rear brake drum:** OEM: `GM 19152704 (shoes) / 19213357 (cyl)`
+- **Rear leaf spring pack (RPO Z83):** OEM: `GM 15153863`
+- **Rear shock absorber:** OEM: `GM 22064858`
+- **Front lower control arm (2WD):** OEM: `GM 15777767 / 15777768` | Lower ball joint: GM 88967425 / 19416896 | Front pivot bolt: 85 ft-lb (115 N·m) | Rear pivot bolt: 72 ft-lb (98 N·m) | Lower ball joint nut: 79 ft-lb (107 N·m)
+- **Front upper control arm (2WD):** OEM: `GM 19416902 (LH) / 19416899 (RH)` | Upper ball joint: GM 19133669 | Frame nuts: 65 ft-lb (88 N·m) | Shaft nuts: 85 ft-lb (115 N·m) | Upper ball joint nut: 61 ft-lb (83 N·m)
+- **Front steering knuckle / spindle:** OEM: `GM 18060563 (LH) / 18060564 (RH)`
+- **Front coil spring (2WD, RPO Z83 / 6MP / 7MP):** OEM: `GM 15058960` | Factory spring codes: Z83 Smooth Ride, 6MP (L) / 7MP (R) on glove box RPO sticker (3,549 lb catalog load — not Kinger 15058961)
+- **Front shock absorber:** OEM: `GM 22064445` | Upper stem nut: 132 in-lb (14.9 N·m) | Lower bolts: 20 ft-lb (27 N·m)
+- **Front stabilizer bar (25 mm, RPO Z83):** OEM: `GM 15677614` | Bushing / Clamp: GM 3927019 / GM 334671 | Frame clamp bolts: 26 ft-lb (35 N·m)
+- **Front stabilizer end link:** OEM: `GM 15991383` | Link nut: 150 in-lb (17.0 N·m)
+- **Steering gear box:** Pitman shaft seal kit: GM 26002516 | Frame bolts: 55 ft-lb (75 N·m) | Intermediate shaft pinch bolt: 26 ft-lb (35 N·m) | Power steering fittings: 21 ft-lb (28 N·m)
+- **Pitman arm:** OEM: `GM 26041014` | Idler arm: GM 26041013 | Gear shaft nut: 185 ft-lb (251 N·m) | Relay rod nut: 35 ft-lb (47 N·m)
+- **Steering tie rod and relay rod:** OEM: `GM 26041018 (outer) / 26041016 (inner)` | Relay rod: GM 12386615 (1994–95 outer tie rod — do not mix with 1996+ 26054936) | Knuckle nut: 39 ft-lb (53 N·m) *(verify on vehicle)* | Relay rod nut: 35 ft-lb (47 N·m)
+- **Fuel tank:** Capacity: 20 gal (76 L) | Rear return hose (Reg Cab): GM 15978935
+- **Exhaust system:** OEM: `GM 15994355 (Reg Cab muffler)` | O2 sensor (LB4): GM 19178959 (3-way; not L35 19178930) | Manifold pipe (LB4/M30): GM 15964507
 - **4.3L V6 engine block (RPO LB4, VIN Z, Federal FE9/NF2):** RPO / Engine: LB4 4.3L TBI V6, Federal Tier 1 emissions (FE9 / NF2), C42 heater-only (no factory A/C) | Firing order: 1-6-5-4-3-2 | Oil capacity: 4.5 qt with filter
 - **Valve cover:** Bolt torque: 90 in-lb (10.2 N·m)
+- **Intake manifold:** OEM: `GM 10172811 (gasket 12518285)` | MAP / ECT (PCM) / PCV: GM 12569240 / GM 15326386 / GM 8995284
+- **Throttle Body Injection (TBI) unit:** OEM: `GM 19110532 (injector) / 17113070 (TPS) / 25527077 (IAC)`
+- **TBI round air cleaner housing:** OEM: `GM 25040929 (19542303 filter)`
 - **Engine oil pan:** Pan bolts: 100 in-lb (11.3 N·m) | Pan nuts: 204 in-lb (23.0 N·m)
 - **Engine oil drain plug:** Torque: 15–20 ft-lb (20–27 N·m)
-- **Engine oil filter:** Install: 3/4 turn after gasket contacts base
-- **Ignition distributor:** Note: 1995 transition year: check vertical vs horizontal cap before buying *(verify on vehicle)*
-- **Spark plugs (set of 6):** Torque: 11 ft-lb (15 N·m) | Gap: 0.035–0.045 in (verify underhood VECI label) *(verify on vehicle)*
-- **Belt tensioner & factory A/C-delete idler bracket:** Configuration: Heat-only A/C-delete idler pulley bracket (confirmed on Queenie engine bay scan — no A/C compressor)
-- **Hood latch:** Grease: White lithium
-- **Radiator and hoses:** Coolant capacity: 12.1 qt (50/50 green ethylene glycol)
-- **Radiator pressure cap:** Pressure rating: 15 psi
+- **Engine oil filter:** OEM: `GM 19210286 / ACDelco PF52E` | Install: 3/4 turn after gasket contacts base
+- **Ignition distributor:** OEM: `GM 12598210 (cap 10452458 / coil 19418995)` | ICM / Pick-up coil: GM 19435461 / GM 10495089 | Note: 1995 transition year: check vertical (10477182) vs side-terminal (10452458) cap before buying *(verify on vehicle)*
+- **Spark plugs (set of 6):** OEM: `GM 19302741 / 19542395 (ACDelco CR43TS)` | Plug wires: GM 19154583 (90-deg LB4) | Torque: 11 ft-lb (15 N·m) | Gap: 0.035–0.045 in (verify underhood VECI label) *(verify on vehicle)*
+- **Serpentine drive belt (no A/C):** OEM: `GM 10230729 (verify length on truck)`
+- **Belt tensioner & factory A/C-delete idler bracket:** OEM: `GM 10118713 (C42 idler) / 10184901 (main bracket)` | Configuration: Heat-only A/C-delete idler pulley 10118713 (confirmed on Queenie engine bay scan — not Kinger C60 10129560)
+- **Hood latch:** OEM: `GM 15732160 (support)` | Grease: White lithium
+- **Radiator and hoses:** OEM: `GM 52462548 (rad) / 15661068 (upper hose)` | Lower hose / Thermostat: GM 15149147 / GM 10190925 (195 °F) | Fan shroud: GM 15133506 (upper) / 15736666 (lower) | Coolant capacity: 12.1 qt (50/50 green ethylene glycol)
+- **Radiator pressure cap:** OEM: `GM 15075565` | Pressure rating: 15 psi
 - **4L60-E 4-speed automatic transmission (RPO M30):** RPO: M30 (4-speed auto w/ overdrive) | Fluid: Dexron III (or GM Dexron VI) | Pan service fill: 3.5–5 qt (start at 3.5 qt, check hot in Park)
 - **4L60-E transmission pan bolts:** Quantity: 16 *(verify on vehicle)* | Torque: 8–10 ft-lb (11–14 N·m)
 - **Brake master cylinder:** Fluid: DOT 3
 - **12 V side-terminal battery (green-top Interstate):** Group: GM side-terminal (Group 75, green-top Interstate on Queenie scan) | Good resting voltage: 12.4 V or more
-- **Steering column (tilt, no cruise):** Airbag coil (1995–97): GM 26034560 *(verify on vehicle)* | Support bracket nuts: 22 ft-lb (30 N·m) | Steering wheel nut: 30 ft-lb (41 N·m) | Multifunction switch screws: 53 in-lb (6.0 N·m)
+- **Steering column (no cruise — verify tilt vs fixed):** OEM: `GM 26050516 (non-tilt) / coil 26087273` | Tilt check: No N33 on RPO sticker — verify tilt lever on truck *(verify on vehicle)* | Airbag coil (1995–97): GM 26087273 (replaces 26034560) | Support bracket nuts: 22 ft-lb (30 N·m) | Steering wheel nut: 30 ft-lb (41 N·m) | Multifunction switch screws: 53 in-lb (6.0 N·m)
 - **Yellow airbag CPA connector (base of column):** Rule: Pull airbag fuse, wait 10 min, unplug before front-end/column work
 - **Lower steering shaft pinch joint:** Pinch bolt torque: 26 ft-lb (35 N·m)
+- **Turn signal / wiper multifunction switch (no cruise):** OEM: `GM 26100986`
 - **Interior fuse block (left side of dash, 1995 S-series):** Fuse 1 / 2 / 3: STOP-HAZ 20 A / HORN-DIM 20 A / T/L-CTSY 20 A | Fuse 4 / 5 / 7: GAUGES 20 A / ENG1 20 A / PWR AUX 25 A (DLC) | Fuse 9 / 10: ECM BATT 15 A (fuel pump) / ECM IGN 10 A (TBI) | Fuse 11 / 13 / 16 / 17: RADIO 20 A / RDO-BATT 15 A / TURN-B/U 15 A / WIPER 25 A | Fuse 18 / 22 / 23 / 24: BRAKE 15 A / AIR BAG 10 A / TRANS 10 A / PRNDL 10 A
-- **Relay center (behind glove box):** Horn relay: GM 12077866 / ACDelco D1780C
+- **Relay center (behind glove box):** OEM: `GM 13500126 (replaces 12077866)` | Horn / Fuel relay: GM 13500126 (ACDelco D1780C)
+- **Convenience center (behind center dash):** OEM: `GM 19209674 (flasher)`
 - **Diagnostic Link Connector (ALDL 16-pin):** Data stream: GM A217 (8192 baud) | Pin 5 / 6 / 9 / 16: GND / Diag enable / Serial data / +12 V (do not connect)
-- **Parking brake connector, equalizer and adjuster:** Pedal travel: 9–13 clicks
+- **Parking brake front cable:** OEM: `GM 15157283`
+- **Parking brake connector, equalizer and adjuster:** OEM: `GM 15714664` | Pedal travel: 9–13 clicks
+- **Parking brake left rear cable:** OEM: `GM 15710047`
+- **Parking brake right rear cable:** OEM: `GM 15710048`
+- **Parking brake pedal and switch:** OEM: `GM 22545055 (switch)`
 - **Upgraded head unit (Kenwood DMX8710S):** Adapter harness: Metra 70-1858 (never cut truck plug) | Audio build: Upgraded Oct 2026 with 6 1/2 in door + 4 3/4 in dash speakers & remote start *(verify on vehicle)*
 - **Upgraded dash corner speaker (4 3/4 in):** Size: 4 3/4 in (upgraded Oct 2026 alongside head unit)
 - **Upgraded front door speaker (6 1/2 in):** Size: 6 1/2 in (upgraded Oct 2026 alongside head unit)
 - **Upper seat belt B-pillar anchor bolt:** Bit size: GM T47 impact Torx (verify T47 vs T50) *(verify on vehicle)*
 - **Front bench seat (RPO A52):** Trim (RPO A52): Full-width regular cab bench seat (BG9 vinyl floor)
+- **Manual inside rearview mirror mount (unpowered SL fleet trim):** OEM: `GM 13524917`
 - **Powertrain Control Module (PCM):** Location: Behind right side of dash (4.3L VIN Z A/T)
 - **Brake warning Diode Module:** Location: On harness above left dash fuse block (Fig. 39)
-- **Daytime Running Lamps (DRL) Module:** Location: Above left dash fuse block
-- **Fuel pump relay:** Location: Behind glove box (Fuse 9 ECM BATT ORG feed -> GRY pump out)
+- **Daytime Running Lamps (DRL) Module (verify if fitted — no T61 on RPO):** Location: Above left dash fuse block (no T61 on RPO sticker — check on truck) *(verify on vehicle)*
+- **Fuel pump relay:** OEM: `GM 13500126` | Location: Behind glove box (Fuse 9 ECM BATT ORG feed -> GRY pump out)
 - **Starter motor and solenoid:** Location: Lower right side of 4.3L V6 engine
 - **4WAL ABS Brake Pressure Modulator Valve:** Location: Left inner fender near master cylinder; pin H feeds BRAKE lamp
-- **Heater blower motor and firewall resistor pack (heat-only, no A/C):** Location: Right engine-bay firewall cowl (Fig. 7 Heater circuit — no factory A/C)
-- **Headlamp and panel dimmer switch:** Location: Left dash bezel above fuse block
+- **Front ABS wheel speed sensor (w/ brake shield):** OEM: `GM 15725355 (LH) / 15725356 (RH)`
+- **Heater blower motor and firewall resistor pack (heat-only, no A/C):** OEM: `GM 15094285 (resistor) / 19118886 (relay)` | Location: Right engine-bay firewall cowl (Fig. 7 Heater circuit — no factory A/C)
+- **Headlamp and panel dimmer switch:** OEM: `GM 19245091` | Location: Left dash bezel above fuse block
 - **SIR Airbag DERM (Diagnostic & Energy Reserve Module):** Location: Center floor tunnel under console/seat (Fig. 56)
 - **Overhead cab dome lamp:** Bulb: 212-2
 - **Firewall bulkhead connector C100 / C104:** Pins: 15-pin black, left engine bay above wheelhouse
@@ -362,32 +400,37 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - Front struts & rear shocks (future lift prep) *(left/right)*
 - ATOTO Android head unit & 6-speaker audio reference (recovered/working) *(interactive fault-finder)*
 
-### Verified Specs, Torques & Rules
+### Verified OEM Part Numbers, Specs, Torques & Rules
 
 - **Front bumper cover and grille:** Paint code: 1G3 Magnetic Gray Metallic (confirmed on Yaris exterior scan)
+- **Headlamp assembly:** OEM: `Toyota 90084-98033 (halogen bulb)`
 - **Rear door (5-door hatchback):** Donor fit: 2012–2018 Yaris 5-door hatchback only (never iA or 2020 Mazda-based)
 - **Rear bumper cover:** Donor fit: 2015–2017 Yaris 5-door hatchback (paint 1G3) *(verify on vehicle)*
 - **Unibody floor pan, subframe and pinch welds:** Wheelbase: 98.8 in (251 cm)
 - **Front wheel and tire:** Tire size: P175/65R15 *(verify on vehicle)* | Wheels: 15 in steel wheels with black multi-spoke covers (confirmed on Yaris scan) | Bolt pattern: 4 x 100 mm | Lug nut torque: 76 ft-lb (103 N·m)
 - **Rear wheel and tire:** Lug nut torque: 76 ft-lb (103 N·m)
-- **Front ventilated brake rotor:** Standard thickness: 22.0 mm (0.866 in) | Minimum thickness: 19.0 mm (0.748 in)
-- **Front disc brake caliper:** Pad lining std / min: 12.0 mm / 1.0 mm | Bleeder plug torque: 73 in-lb (8.3 N·m)
-- **Front MacPherson strut and coil spring:** Strut-to-knuckle bolts: 121 ft-lb (164 N·m) | Upper mount-to-body nuts: 41 ft-lb (55 N·m) | Sway bar link nut: 55 ft-lb (74 N·m) | Brake hose bracket bolt: 22 ft-lb (29 N·m)
+- **Front ventilated brake rotor:** OEM: `Toyota 43512-52130` | Standard thickness: 22.0 mm (0.866 in) | Minimum thickness: 19.0 mm (0.748 in)
+- **Front disc brake caliper:** OEM: `Toyota 04465-52260 (L front pads)` | Front pads (L w/ rear drums): Toyota 04465-52260 (do not use SE rear-disc 04465-52310) | Pad lining std / min: 12.0 mm / 1.0 mm | Bleeder plug torque: 73 in-lb (8.3 N·m)
+- **Front MacPherson strut and coil spring:** OEM: `Toyota 48609-0D041 (mount) / 48820-52040 (link)` | Strut-to-knuckle bolts: 121 ft-lb (164 N·m) | Upper mount-to-body nuts: 41 ft-lb (55 N·m) | Sway bar link nut: 55 ft-lb (74 N·m) | Brake hose bracket bolt: 22 ft-lb (29 N·m)
 - **Rear shock absorber and coil spring:** Lower bolt (to axle beam): 36 ft-lb (49 N·m) | Upper stem nut: 18 ft-lb (25 N·m)
-- **Rear brake drum (200 mm):** Standard inside diameter: 200.0 mm (7.874 in) | Maximum inside diameter: 201.0 mm (7.913 in)
-- **Rear drum brake shoes and hardware:** Standard lining thickness: 4.0 mm (0.157 in) | Minimum lining thickness: 1.0 mm (0.039 in)
-- **Rear brake wheel cylinder:** Mounting bolts: 7 ft-lb (9.8 N·m) | Brake tube flare nut: 11 ft-lb (15 N·m) | Bleeder plug torque: 75 in-lb (8.5 N·m)
-- **1.5L 1NZ-FE inline-4 engine:** Engine oil grade: SAE 5W-30 | Oil capacity w/ filter: 3.9 qt (3.7 L) — verify on dipstick
-- **Ignition coils (4x coil-on-plug):** Hold-down bolt torque: 80 in-lb (9.0 N·m)
-- **Iridium spark plugs (set of 4):** Torque: 13 ft-lb (18 N·m) | New gap: 0.039–0.043 in (1.0–1.1 mm) | Max used gap: 0.051 in (1.3 mm) | Interval: 120,000 miles
+- **Rear brake drum (200 mm):** OEM: `Toyota 42431-52070` | Standard inside diameter: 200.0 mm (7.874 in) | Maximum inside diameter: 201.0 mm (7.913 in)
+- **Rear drum brake shoes and hardware:** OEM: `Toyota 04495-52170 (springs 04942-52050)` | Standard lining thickness: 4.0 mm (0.157 in) | Minimum lining thickness: 1.0 mm (0.039 in)
+- **Rear brake wheel cylinder:** OEM: `Toyota 47570-02020 (LH) / 47550-20211 (RH)` | Mounting bolts: 7 ft-lb (9.8 N·m) | Brake tube flare nut: 11 ft-lb (15 N·m) | Bleeder plug torque: 75 in-lb (8.5 N·m)
+- **1.5L 1NZ-FE inline-4 engine:** OEM: `Toyota 16100-29158 (water pump) / 90916-03093 (t-stat)` | Valve cover gasket / MAF: Toyota 11213-21011 / Toyota 22204-22010 | Engine oil grade: SAE 5W-30 | Oil capacity w/ filter: 3.9 qt (3.7 L) — verify on dipstick
+- **Ignition coils (4x coil-on-plug):** OEM: `Toyota 90919-02265` | Hold-down bolt torque: 80 in-lb (9.0 N·m)
+- **Iridium spark plugs (set of 4):** OEM: `Toyota 90080-91184 (90919-01240 / SK16R11)` | Torque: 13 ft-lb (18 N·m) | New gap: 0.039–0.043 in (1.0–1.1 mm) | Max used gap: 0.051 in (1.3 mm) | Interval: 120,000 miles
+- **Engine air cleaner box and filter:** OEM: `Toyota 17801-0T030 (17801-21050)`
 - **Engine oil drain plug:** Torque: 28 ft-lb (38 N·m) | Gasket: Replace crush washer at every change
-- **Spin-on engine oil filter:** Torque: 10 ft-lb (13 N·m) or 3/4 turn after gasket contact
-- **U340E 4-speed automatic transaxle:** Fluid: Toyota Genuine ATF WS only *(verify on vehicle)* | Verify: Confirm auto U340E vs manual C50 before buying fluid *(verify on vehicle)*
+- **Spin-on engine oil filter:** OEM: `Toyota 90915-YZZN1 (90915-10003)` | Torque: 10 ft-lb (13 N·m) or 3/4 turn after gasket contact
+- **Engine oil filler cap:** OEM: `Toyota 12180-38030`
+- **Engine oil dipstick:** OEM: `Toyota 15301-21062`
+- **U340E 4-speed automatic transaxle:** OEM: `Toyota 35330-0W021 (strainer) / 35168-52020 (gasket)` | Fluid: Toyota Genuine ATF WS (00289-ATFWS) only *(verify on vehicle)* | Verify: Confirm auto U340E vs manual C50 before buying fluid *(verify on vehicle)*
 - **Transaxle drain plug:** Torque: 36 ft-lb (49 N·m)
 - **Radiator and cooling fan:** Coolant: Toyota Super Long Life Coolant (pink, 50/50)
 - **Brake master cylinder and reservoir:** Fluid: DOT 3 (FMVSS No. 116)
 - **12 V battery:** Good resting voltage: 12.4 V or more
 - **Negative battery terminal clamp:** Terminal nut torque: 48 in-lb (5.4 N·m)
+- **Cabin air filter (behind glove box):** OEM: `Toyota 87139-YZZ82`
 - **Spiral cable (clockspring):** Rule: Keep wheels straight and center tape/marks aligned before installing wheel
 - **LE multi-button steering wheel:** Center lock nut torque: 37 ft-lb (50 N·m)
 - **Driver SRS airbag (steering pad):** Part family: Used OEM Toyota 45130- matching LE wheel shape and plugs *(verify on vehicle)* | Mounting: Three spring clips, no screws *(verify on vehicle)* | Discharge wait: 90+ seconds after battery negative disconnect

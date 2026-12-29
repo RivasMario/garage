@@ -69,11 +69,15 @@ for (const c of cars) {
     out.push('');
   }
 
-  out.push('### Verified Specs, Torques & Rules', '');
+  out.push('### Verified OEM Part Numbers, Specs, Torques & Rules', '');
   for (const p of Object.values(parts)) {
-    if (!p.specs?.length) continue;
-    const items = p.specs.map(([k, v, chk]) => `${k}: ${v}${chk ? ' *(verify on vehicle)*' : ''}`).join(' | ');
-    out.push(`- **${p.name}:** ${items}`);
+    if (!p.number && !p.specs?.length) continue;
+    const chunks = [];
+    if (p.number) chunks.push(`OEM: \`${p.number}\``);
+    if (p.specs?.length) {
+      chunks.push(...p.specs.map(([k, v, chk]) => `${k}: ${v}${chk ? ' *(verify on vehicle)*' : ''}`));
+    }
+    out.push(`- **${p.name}:** ${chunks.join(' | ')}`);
   }
   out.push('');
 
