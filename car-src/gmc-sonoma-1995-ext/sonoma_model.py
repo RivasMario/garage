@@ -1190,13 +1190,13 @@ def build_wiring(variant, out_path):
     w.tube([(5.25, 7.8, -2.4), (6.5, 8.6, -2.4), (6.5, 8.6, 0.35), (5.65, 3.8, 0.35)], r_w, w_brn, segs=6)
     w.tube([(5.25, 7.8, -2.4), (5.8, 8.92, -5.45), (-6.0, 8.6, -5.45), (-6.5, 8.4, 0.35), (-5.65, 3.8, 0.35)], r_w, w_lgn, segs=6)
 
-    # 8. HVAC Blower Motor, Resistor & A/C Clutch (Figs. 5 & 7 — A/C verified on PASSENGER side -X!)
+    # 8. HVAC Blower Motor & Resistor (Fig. 7 Heater-only on Queenie SL; Fig. 5 + A/C clutch on Kinger SLS!)
     w = sc.part('wire_hvac_blower')
     w.tube([(7.1, 8.42, -7.45), (0.0, 8.42, -7.45), (-5.8, 8.42, -7.45), (-5.9, 8.5, -5.5), (-5.6, 7.6, -4.9)], r_w, w_org, segs=6)
     if variant == 'ext':
         w.tube([(-5.6, 7.6, -4.9), (-4.15, 8.85, -4.55), (-3.5, 8.4, -2.5), (-2.45, 8.25, 1.6)], r_w, w_lgn, segs=6)
     else:
-        w.tube([(-5.6, 7.6, -4.9), (-4.0, 8.5, -5.2), (-3.5, 8.4, -4.5), (-2.45, 8.1, 1.5)], r_w, w_lgn, segs=6)
+        w.tube([(-5.6, 7.6, -4.9), (-4.1, 8.5, -5.2)], r_w, w_lgn, segs=6)
 
     # 9. SIR Driver Airbag & DERM Yellow Conduit (Fig. 56)
     w = sc.part('wire_sir_airbag')

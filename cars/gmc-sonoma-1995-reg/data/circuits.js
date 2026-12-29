@@ -273,13 +273,13 @@ export default {
   },
 
   hvacBlowerAc: {
-    name: 'HVAC blower motor, resistor & A/C clutch (Figs. 5 & 7)',
-    system: 'HVAC',
+    name: 'Heater blower motor & resistor — heat-only, no A/C (Fig. 7)',
+    system: 'Heater',
     look: [-0.8, 0.9, 0.6],
-    does: 'Dash blower switch routes power through the passenger firewall grommet to the cowl resistor pack, blower motor, and A/C compressor clutch.',
+    does: 'Base SL fleet truck with heat only (no factory A/C). Dash blower switch routes power through the passenger firewall grommet to the cowl speed-resistor pack and blower motor.',
     legs: [
       {
-        name: 'Fuse block -> Dash trunk -> Right firewall -> Blower & resistor',
+        name: 'Fuse block -> Dash trunk -> Right firewall -> Heater blower & resistor',
         path: ['fuse_block', 'wire_hvac_blower', 'hvac_blower', 'wire_ground_bus', 'ground_g117'],
       },
     ],
