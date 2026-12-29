@@ -28,6 +28,18 @@ const out = [
   '- **2015 Toyota Yaris L 5-Door:** **Currently good** (daily driver, ATOTO head unit recovered and working). All factory Toyota specs, torques, and circuits kept here for routine maintenance.',
   '- **Remaining open question:** The stripped steering-column switch holes are most likely on Queenie, not confirmed. Look at the switch screws on both trucks (Conflict #1).',
   '',
+  '## GMT325 / GMT330 Junkyard Cross-Donor Matrix (S-10 / Sonoma / Blazer / Jimmy / Bravada / Hombre)',
+  '',
+  '| Part | Direct Yard Donors | Traps / Skip |',
+  '|---|---|---|',
+  '| **2WD Front Suspension** (upper/lower arms, spindle, coils, shocks) | `1994–2004` **2WD** S-10, Sonoma; `1995–2005` **2WD** Blazer, Jimmy; `1996–2000` **2WD** Isuzu Hombre | **Skip all 4WD, ZR2, and Bravada** (torsion bars / AWD). On `1998+` check single vs dual-piston calipers, and test-fit `1982–95` tie-rod taper in `1996+` spindles. |',
+  '| **Front Fender & Inner Fender** | `1994–2004` **non-ZR2** S-10, Sonoma; `1995–2005` Blazer, Jimmy; `1996–2001` Bravada | **Skip ZR2** (flared arches) and **Isuzu Hombre** (different outer sheet metal). Watch for lower cladding holes on Bravada/loaded Jimmy. |',
+  '| **Grille, Headlamps, Core Support, Bumper** | **`1994–1997` ONLY**: Sonoma/Jimmy for GMC grille & lamps; S-10/Blazer share `1994–97` core support & bumper brackets | **Skip `1998+`** (different stacked headlamp clip & core support). |',
+  '| **Manual Side Mirror (RPO D44)** | `1994–2004` S-10, Sonoma; `1995–2005` Blazer, Jimmy; `1996–2000` Hombre | Verify manual (3-stud, no wiring harness) vs power. |',
+  '| **4.3L TBI A/C Bracket + Rear Brace** (Kinger) | **`1994–1995` ONLY** 4.3L **VIN Z (TBI)** S-10, Sonoma, `1995` Blazer/Jimmy (Harrison R4) | **Skip `1996+` Vortec** (different accessory drive/compressor); verify VIN Z TBI (not CPI) and grab the rear brace + metal spacer/sleeve. |',
+  '| **Tilt Auto Steering Column** (Kinger) | **`1995–1997` ONLY** tilt + column-shift auto S-10, Sonoma, Blazer, Jimmy, Bravada (clockspring GM 26034560) | **Skip `1994`** (no airbag) and **`1998+`** (different clockspring & switch plugs). |',
+  '| **23 mm Rear Sway Bar** (Kinger) | `1995–2005` **4-door** Blazer, Jimmy, Bravada; `1998–2003` **ZQ8 / Xtreme** S-10/Sonoma | Verify 23 mm diameter (2-door Blazers often have 20–22 mm). Standard pickup frames have no welded nuts — use Grade 10.9 M10x1.5 + fender washers, M12x1.75 axle/links, fresh 23 mm poly bushings (Prothane 7-1175). |',
+  '',
 ];
 
 for (const c of cars) {
