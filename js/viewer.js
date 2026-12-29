@@ -98,11 +98,11 @@ export async function createViewer(canvas, { paths, parts, areas, files, onFrame
   }
 
   // ---- hidden, isolated and faint parts. All kept by part id.
-  const glass = F.glass(), night = matchMedia('(prefers-color-scheme: dark)'); let hidden = [], iso = null, bare = false, past = [], trace = null, web = false; // `trace`: the objects of the circuit on show, or with `web` all the wiring of the car
+  const glass = F.glass(), night = matchMedia('(prefers-color-scheme: dark)'); let hidden = [], iso = null, bare = false, noWheels = false, past = [], trace = null, web = false; // `trace`: the objects of the circuit on show, or with `web` all the wiring of the car
   const lone = () => iso || trace, wiry = n => isWiring(parts[owner[n]]), weave = () => { trace = Object.keys(nodes).filter(n => wiry(n) && !n.includes('_loom_')); }; // the tape around modeled wires (`_loom_`) goes faint, so their colors show
   // with a part isolated the faint car is drawn first and its depth wiped, so nothing crosses the part
   const wipe = new THREE.Mesh(new THREE.PlaneGeometry(.001, .001), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false })); Object.assign(wipe, { renderOrder: -1, frustumCulled: false, visible: false, onBeforeRender: r => r.clearDepth() }); scene.add(wipe);
-  const auto = new Set(), veil = new Set(), need = new Set(), gone = new Set(), stay = new Set(), shell = new Set(), moving = new Set();
+  const auto = new Set(), veil = new Set(), need = new Set(), gone = new Set(), stay = new Set(), shell = new Set(), wheels = new Set(), moving = new Set();
   // a part and what goes with it: the clamps and bolts that hold it first, its cap and its plug
   const kit = id => [id, ...Object.keys(parts).filter(k => parts[k].holds?.[0] === id || parts[k].axis && !parts[k].holds && parts[k].on?.[0] === id)];
   const fill = (set, ids, both) => { set.clear(); for (const id of ids) for (const n of list(id)) { set.add(n); if (both && nodes[pair(n)]) set.add(pair(n)); } };
@@ -119,8 +119,13 @@ export async function createViewer(canvas, { paths, parts, areas, files, onFrame
   const shells = () => { const known = {}; shell.clear(); for (const n in nodes) if (owner[n] && (known[owner[n]] ??= onShell(owner[n]))) shell.add(n); }; shells();
   // a job on the body itself keeps it on
   const onBody = () => { const id = step?.part || focus?.id; return !!id && list(id).some(n => shell.has(n)); }, stripped = () => bare && !onBody();
+  // road wheels and tires: anything in a `wheels` file or named as a wheel/tire (not steering wheel, wheel cylinder, sensors, etc.)
+  const isWheel = id => !!parts[id] && (parts[id].file === 'wheels' || /\b(wheel|tire)\b/i.test(parts[id].name || '') && !/\b(steering|cylinder|sensor|bearing|hub|lug|nut|stud|house|arch|well|liner|fender|spare|wire|wires)\b/i.test(parts[id].name || ''));
+  const onWheel = (id, seen = []) => { const by = [sits[id], ...parts[id]?.on || []].filter(k => k && !seen.includes(k)); return isWheel(id) || by.length > 0 && by.every(k => onWheel(k, [...seen, id])); };
+  const rolling = () => { const known = {}; wheels.clear(); for (const n in nodes) if (owner[n] && (known[owner[n]] ??= onWheel(owner[n]))) wheels.add(n); }; rolling();
+  const atWheel = () => { const id = step?.part || focus?.id; return !!id && list(id).some(n => wheels.has(n)); }, unwheeled = () => noWheels && !atWheel();
   const mine = n => !!sel && list(sel.id).includes(n) || !!pre && list(pre.id).includes(n);
-  const shown = n => mine(n) || need.has(n) && !away?.has(n) || !away?.has(n) && !gone.has(n) && !(lid.has(n) && lidOff()) && !(stripped() && shell.has(n) && !stay.has(n)) && (away || !spare(n)); // a spare part is not on the car until a step fits it
+  const shown = n => mine(n) || need.has(n) && !away?.has(n) || !away?.has(n) && !gone.has(n) && !(lid.has(n) && lidOff()) && !(stripped() && shell.has(n) && !stay.has(n)) && !(unwheeled() && wheels.has(n) && !stay.has(n)) && (away || !spare(n)); // a spare part is not on the car until a step fits it
   // bring every object in line with what is hidden and faint; `now` skips the fade
   function settle(now) {
     fill(need, step ? [step.part, ...(step.with || []), ...(step.fits || []), ...(step.removes || [])] : focus ? [focus.id] : []); fill(gone, hidden.flatMap(kit), true); fill(stay, iso ? kit(iso) : []); if (trace && !iso) for (const n of trace) stay.add(n);
@@ -366,7 +371,7 @@ export async function createViewer(canvas, { paths, parts, areas, files, onFrame
     return loaded[key] ||= fetch(key, onProgress).then(build).then(g => {
       delete bytes[key];
       for (const o of [...g.children]) if (o.name) { root.add(o); adopt(o); if (o.name.endsWith('_r') && owner[pair(o.name)]) owner[o.name] ||= owner[pair(o.name)]; } root.updateMatrixWorld(true);
-      for (const id in parts) if ((parts[id].file || 'base') === key) { locate(id); measure(id); } holdAll(); border(); shells(); wireUp(); settle(true); prepare();
+      for (const id in parts) if ((parts[id].file || 'base') === key) { locate(id); measure(id); } holdAll(); border(); shells(); rolling(); wireUp(); settle(true); prepare();
     }).catch(e => { delete loaded[key]; delete bytes[key]; throw e; });
   }
   let entered = null;
@@ -469,6 +474,7 @@ export async function createViewer(canvas, { paths, parts, areas, files, onFrame
     undo() { if (past.length) [hidden, iso] = past.pop(); undone(); },
     showAll() { if (!hidden.length && !iso) return; hidden = []; iso = null; past = []; undone(); },
     stripBody(on) { bare = on; settle(); look = true; }, hasBody: () => shell.size > 0 && !onBody(), stripped, inBody: id => list(id).some(n => shell.has(n)),
+    stripWheels(on) { noWheels = on; settle(); look = true; }, hasWheels: () => wheels.size > 0 && !atWheel(), unwheeled, inWheels: id => list(id).some(n => wheels.has(n)),
     isHidden: id => parts[id].nodes.every(n => gone.has(n)), isolated: () => iso, needed: id => !sel || sel.id !== id ? false : list(id).some(n => need.has(n)), peeled: () => hidden.length > 0 || !!iso,
     zoomTo: frameUp, inset(px) { cover = canvas.clientWidth ? px / canvas.clientWidth : 0; },
     hasHood: () => [...lid].some(n => nodes[n]) && !lidOff() && !stripped(), raised: () => !!raise.to, raiseHood(on) { raise.to = on ? 1 : 0; look = true; dirty = 3; settle(); },
