@@ -326,7 +326,7 @@ def page_parts():
 
 
 def ci():
-    """On GitHub, for every push: files, data and every page. The 3D sources are checked by "save" and "check", which have the .blend files."""
+    """On GitHub, for every push: files, and data and every page of the cars it can affect. The 3D sources are checked by "save" and "check", which have the .blend files."""
     bad, notes = check_files()
     joins(ROOT)
     b, s = check_app()
@@ -359,18 +359,53 @@ def cars():
     return json.loads(r.stdout)
 
 
+NO_PAGE = re.compile(r'.*\.md$|(docs|checks|\.github/ISSUE_TEMPLATE)/|LICENSE|cars/cover\.png$|scripts/(?!every-page|serve|check-data|package)')      # no page of the app can look different after a change to these
+FOR_SEARCH = re.compile(r'<title>[^<]*</title>|<meta name="(?:description|claude:search)" content="[^"]*">')
+
+
+def borrowed(car):
+    """The files of other cars that this one imports, and what those import."""
+    todo = [f'{d}/{f}' for d, _, fs in os.walk(f'{ROOT}/cars/{car}/data') for f in fs if f.endswith('.js')]
+    seen = set(todo)
+    for p in todo:
+        if os.path.exists(p):
+            new = {os.path.normpath(f'{os.path.dirname(p)}/{m}') for m in re.findall(r"""(?:from|import)\s*\(?\s*['"](\.[^'"]+)['"]""", open(p).read())} - seen
+            seen |= new
+            todo += new
+    return {f for p in seen if not (f := os.path.relpath(p, ROOT)).startswith(f'cars/{car}/')}
+
+
+def last_checked():
+    """The newest commit on main that GitHub's check has passed, itself or as the pull request it brought in."""
+    for l in git('log', '--first-parent', '-20', '--format=%H %P', 'HEAD').strip().split('\n'):
+        sha, *parents = l.split()
+        if checked(sha) == 'success' or any(content(p) == content(sha) and checked(p) == 'success' for p in parents[1:]):
+            return sha
+
+
 def cars_to_check():
-    """All cars, or only those of a branch that changes nothing but other cars than the first, whose lists they share. So nobody downloads the first car's 3D files to add another one."""
-    everyone = [c['id'] for c in cars()]
-    base = git('merge-base', 'origin/main', 'HEAD', ok=True)
-    if base.returncode:
+    """The cars whose pages can look different after what has changed: often one, or none for a text. All of them for a change to the app itself, or if nothing has changed."""
+    everyone, on_main = [c['id'] for c in cars()], os.environ.get('GITHUB_REF') == 'refs/heads/main'
+    fork = git('merge-base', 'origin/main', 'HEAD', ok=True)
+    base = last_checked() if on_main else fork.returncode == 0 and fork.stdout.strip()
+    if not base:
         return everyone
     git('add', '-A')
-    changed = [f for f in git('diff', '--cached', '--name-only', '--no-renames', '-z', base.stdout.strip()).split('\0') if f and not f.endswith('.md')]
-    own = {m[1] for f in changed if (m := re.match(r'(?:cars|car-src)/([^/]+)/', f))}
-    if own and FIRST not in own and all(re.match(r'(cars|car-src)/|checks/known\.json$', f) for f in changed):
-        return [k for k in everyone if k in own]
-    return everyone
+    changed = [f for f in git('diff', '--cached', '--name-only', '--no-renames', '-z', base).split('\0') if f]
+    if not changed and not on_main:
+        return everyone
+    which, uses = set(), {k: borrowed(k) for k in everyone}
+    for f in changed:
+        if f == JOINS or NO_PAGE.match(f):                   # the joins follow from other files, which count themselves
+            continue
+        if f == 'index.html' and os.path.exists(f'{ROOT}/{f}') and FOR_SEARCH.sub('', git('show', f'{base}:{f}')) == FOR_SEARCH.sub('', open(f'{ROOT}/{f}').read()):
+            continue
+        own = re.match(r'(?:cars|car-src)/([^/]+)/', f)
+        if own:
+            which |= {own[1]} | {k for k in everyone if f in uses[k]}
+        elif f != 'cars/index.js' or not any(re.match(r'cars/[^/]+/', g) for g in changed):      # a new car adds its line there
+            return everyone
+    return [k for k in everyone if k in which]
 
 
 def check_cars():
@@ -414,7 +449,7 @@ def check_app():
     if bad:
         return bad, notes
     n, which = page_parts(), cars_to_check()
-    print('cars checked:', ', '.join(which), flush=True)
+    print('cars checked:', ', '.join(which) or 'none, no page can look different', flush=True)
     with cf.ThreadPoolExecutor(n + 1) as ex:
         for j in [ex.submit(check_data, c) for c in which] + [ex.submit(check_pages, k, n, FIRST) for k in range(n) if FIRST in which] + [ex.submit(check_pages, 0, 1, c) for c in which if c != FIRST]:
             b, s = j.result()
