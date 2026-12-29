@@ -12,7 +12,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 ## Confirmed Fleet Status (2026-12-27)
 
 - **Kinger (1995 Sonoma SLS Ext Cab):** Active priority truck. Interior apart for right-rear cab seam water leak & stuck upper seatbelt bolt; red BRAKE light / rusted parking brake, dead horn, dome/visor/mirror wiring (Fig. 41), Kenwood DPX502BT 6-speaker wiring, rusted unbelted A/C (missing 1994–95 4.3L VIN Z bracket), rear squat + Blazer 23 mm sway bar prep.
-- **Queenie (1995 Sonoma SL Reg Cab):** Still parked at home — **NOT at Morning Star Auto Body yet** (no quote yet). Front-left V-bent frame rail & suspension/spindle/steering box rebuild, **confirmed leaking front shocks** (10/05/26 Firestone report was on Queenie), jammed driver door, left manual mirror, dead horn (check crash-zone G108), broken left visor plug dome bridge + mirror removed, long cold cranking, oil pan & 4L60-E leaks, upgraded Kenwood DMX8710S + 4 speakers (**doors + dash**, no behind-seat rears). Left-side used parts in hand: lower control arm, coil spring + insulator, sway bar end link, tie rod + sleeve, pitman arm; still needed: upper control arm, spindle, lower ball joint, front shocks, fender, inner fender. Donor rules: non-ZR2 1994–2004 front fenders fit; 1994–1997 only for headlights/grille/bumper/core support; 1994–2004 2WD only for suspension.
+- **Queenie (1995 Sonoma SL Reg Cab — ex-City fleet work truck):** Still parked at home — **NOT at Morning Star Auto Body yet** (no quote yet). Base SL fleet trim (vinyl floor, manual mirrors, no cruise, **unpowered sun visors & plain manual rearview mirror**). Front-left V-bent frame rail & suspension/spindle/steering box rebuild, **confirmed leaking front shocks** (10/05/26 Firestone report was on Queenie), jammed driver door, left manual mirror, dead horn (check crash-zone G108), dome light out (mirror removed), long cold cranking, oil pan & 4L60-E leaks, upgraded Kenwood DMX8710S + 4 speakers (**6 1/2" doors + 4 3/4" dash**, no behind-seat rears). Left-side used parts in hand: lower control arm, coil spring + insulator, sway bar end link, tie rod + sleeve, pitman arm; still needed: upper control arm, spindle, lower ball joint, front shocks, fender, inner fender. Donor rules: non-ZR2 1994–2004 front fenders fit; 1994–1997 only for headlights/grille/bumper/core support; 1994–2004 2WD only for suspension.
 - **2015 Toyota Yaris L 5-Door:** **Currently good** (daily driver, ATOTO head unit recovered and working). All factory Toyota specs, torques, and circuits kept here for routine maintenance.
 - **Remaining open question:** The stripped steering-column switch holes are most likely on Queenie, not confirmed. Look at the switch screws on both trucks (Conflict #1).
 
@@ -179,7 +179,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 
 ## 1995 GMC Sonoma SL Reg Cab (Queenie) (`gmc-sonoma-1995-reg`)
 
-- **Parts modeled:** 161
+- **Parts modeled:** 159
 - **Jobs / diagnostic trees:** 14 (3 interactive fault-finders)
 - **Routed 3D wiring circuits:** 18
 
@@ -194,7 +194,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 
 **Queenie electrical & cold-start checks**
 - Horn dead (check damaged front-left ground G108) *(interactive fault-finder)*
-- Dome light & broken left visor plug bridge (Fig. 41) *(interactive fault-finder)*
+- Dome & interior light out (Fig. 41 — SL fleet cab) *(interactive fault-finder)*
 - Long cranking when cold (TBI fuel pressure, CTS & spark check) *(interactive fault-finder)*
 - Steering column & multifunction switch check (1995–97 tilt)
 - Read OBD1 trouble codes (ALDL / A217)
@@ -250,8 +250,6 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Upgraded dash corner speaker (4 3/4 in):** Size: 4 3/4 in (upgraded Oct 2026 alongside head unit)
 - **Upgraded front door speaker (6 1/2 in):** Size: 6 1/2 in (upgraded Oct 2026 alongside head unit)
 - **Upper seat belt B-pillar anchor bolt:** Bit size: GM T47 impact Torx (verify T47 vs T50) *(verify on vehicle)*
-- **Sun visor (check broken left visor plug bridge):** Pin A / Pin B (Fig. 41): ORG (Fuse 2 +12 V) / BLK (ground -> G112)
-- **Inside rearview mirror mount (removed on Queenie):** Pins C / D / A / B (Fig. 41): ORG / YEL / WHT / BLK
 - **Powertrain Control Module (PCM):** Location: Behind right side of dash (4.3L VIN Z A/T)
 - **Brake warning Diode Module:** Location: On harness above left dash fuse block (Fig. 39)
 - **Daytime Running Lamps (DRL) Module:** Location: Above left dash fuse block
@@ -280,8 +278,6 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Turn signal flasher feed & output wire:** Runs from: Fuse 16 TURN-B/U -> Convenience center | Runs to: Column C206 A2 | Carries: Flashing 12 V in RUN
 - **Wiper power & control wires (Fuse 17 -> firewall):** Runs from: Fuse 17 WIPER 25 A & column switch | Runs to: Wiper motor module C/E/D | Carries: 12 V in ACC/RUN
 - **Dome lamp power & ground-switched A-pillar harness:** Runs from: Fuse 2 -> C208 left A-pillar | Runs to: Overhead dome lamp | Carries: 12 V ORG + ground-switched WHT
-- **Left & right sun visor vanity lamp wires (Fig. 41):** Runs from: C208 left A-pillar across windshield header | Runs to: Left & right sun visor plugs (Pin A ORG / Pin B BLK) | Carries: Fuse 2 constant 12 V ORG + shared BLK ground
-- **Inside rearview mirror overhead harness (Fig. 41):** Runs from: Fuse 2 ORG, Fuse 11 YEL, courtesy WHT & BLK ground | Runs to: Windshield header rearview mirror plug | Carries: Map lamps & courtesy sync
 - **Red BRAKE warning lamp harness (Fig. 39):** Runs from: Cluster BRAKE lamp -> Diode module | Runs to: Park brake switch, pressure switch & ABS BPMV H | Carries: TAN/WHT ground-switched indicator
 - **4WAL ABS front wheel speed sensor wires (Fig. 11):** Runs from: 4WAL ABS BPMV | Runs to: Left & right front wheel speed sensors | Carries: AC wheel-speed pulse signal
 - **HVAC blower motor, resistor & A/C clutch wires (Figs. 5 & 7):** Runs from: Dash HVAC switch & relay | Runs to: Firewall blower motor, resistor & A/C clutch | Carries: Blower speeds & A/C clutch 12 V
@@ -306,7 +302,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Horn power, relay and ground (Fig. 38)** (Horn): Fuse 2 (HORN-DIM 20 A) sends ORG power through S210 to Relay Center pins C3/C4. Pressing the horn button grounds pin A3 via C206 A11, sending DK GRN power from pin A4 through C200 and C100 to both horns and G108/G109 (check G108 impact area!).
 - **Turn signals & backup light feed (Fig. 30)** (Lights): Fuse 16 (TURN-B/U 15 A, hot in RUN) feeds both the backup lights and the turn flasher on the convenience center (pin E PNK -> pin D PPL -> column C206 A2).
 - **Windshield wiper motor & module (Fig. 64)** (Wipers): Fuse 17 (WIPER 25 A, hot in ACC/RUN) feeds the column switch and firewall wiper pulse module pin C on yellow. Module pin B grounds directly at G117 on the rear of the right cylinder head.
-- **Dome, broken left visor bridge & mirror courtesy circuit (Fig. 41)** (Interior): Fuse 2 (HORN-DIM 20 A) feeds ORG constant 12 V through C208 up the left A-pillar to the dome lamp, both sun visors (Pin A ORG / Pin B BLK), and the overhead mirror plug (C ORG, D YEL, A WHT, B BLK). Check Queenie’s broken left visor plug bridge and shared BLK ground.
+- **Dome & courtesy lamp circuit (Fig. 41 — SL fleet cab)** (Interior): Fuse 2 (HORN-DIM 20 A) feeds ORG constant 12 V through white 10-pin connector C208 up the left A-pillar to the overhead dome lamp (base SL fleet trim has unpowered visors and a manual rearview mirror). Door jamb switches and the dash dimmer ground the WHT wire to G117.
 - **4.3L VIN Z TBI fuel, spark & PCM (Figs. 26–27)** (Engine & 4L60-E): PCM behind right dash commands the Fuel Pump Relay (Fuse 9 ORG -> GRY along left frame to tank) and fires dual TBI injectors (Fuse 10) and rear distributor timing.
 - **4L60-E automatic transmission controls (Fig. 61)** (Engine & 4L60-E): Fuse 23 (TRANS 10 A, PNK) supplies 12 V to all 4L60-E shift, TCC, and pressure solenoids while the PCM behind the right dash grounds each solenoid. Fuse 18 BRAKE unlocks TCC on braking.
 - **OBD1 ALDL 16-pin diagnostic connector (A217)** (Diagnostics): Under-dash 16-pin DLC carrying 8192-baud GM ALDL serial data (TAN ckt 800 from PCM F9) on pin 9, flash-code enable (WHT/BLK from PCM A14) on pin 6, ground on pin 5, and always-hot +12 V from Fuse 7 on pin 16.

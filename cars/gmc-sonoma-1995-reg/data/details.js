@@ -162,8 +162,6 @@ export default {
   wireHvacBlower: { does: 'HVAC blower motor, resistor pack, and A/C compressor clutch feed wires routed through the passenger firewall grommet.' },
   wireSirAirbag: { does: 'Dedicated yellow GM SIR airbag safety conduit running from the floor DERM to the yellow column CPA plug and clockspring.' },
   wireClusterIllum: { does: 'Dimmed gray panel illumination and Fuse 4 gauge power wires feeding the instrument cluster and center dash.' },
-  sunVisor: { does: 'Overhead sun visors and left visor plug (Queenie needs replacement visors; dome lamp currently only works with the broken left visor connector bridged).' },
-  rearviewMirror: { does: 'Windshield-mounted inside rearview mirror location (mirror currently removed on Queenie).' },
-  wireSunVisor: { does: 'Windshield-header visor harness carrying Fuse 2 orange +12 V and shared black ground (Fig. 41).' },
-  wireRearviewMirror: { does: '4-wire overhead mirror harness running across the windshield header (C ORG, D YEL, A WHT, B BLK).' },
+  sunVisor: { does: 'Plain unpowered SL fleet-trim overhead sun visor (no vanity mirror wiring).' },
+  rearviewMirror: { does: 'Plain manual flip inside rearview mirror location (unpowered SL fleet trim — no map lamps or auto-dim; currently removed on Queenie).' },
 };

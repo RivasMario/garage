@@ -1082,7 +1082,9 @@ def build_wiring(variant, out_path):
 
     lcab = sc.part('wire_loom_cab_body')
     lcab.tube(spine_apillar_l, 0.075, m_loom, segs=8)
-    lcab.tube([(6.6, 14.9, -10.55), (5.65, 14.88, -10.45), (0.0, 14.88, -10.35), (-5.65, 14.88, -10.45)], 0.068, m_loom, segs=8)
+    if variant == 'ext':
+        # Kinger SLS has illuminated visors & powered auto-dim/map-lamp rearview mirror across windshield header
+        lcab.tube([(6.6, 14.9, -10.55), (5.65, 14.88, -10.45), (0.0, 14.88, -10.35), (-5.65, 14.88, -10.45)], 0.068, m_loom, segs=8)
     lcab.tube(spine_sill_l, 0.085, m_loom, segs=8)
     lcab.tube(spine_sill_r, 0.085, m_loom, segs=8)
     for sx in (1, -1):
@@ -1156,26 +1158,27 @@ def build_wiring(variant, out_path):
     w.tube([(7.1, 8.35, -7.52), (3.7, 8.35, -7.52), (4.1, 9.3, -10.9)], r_w, m['yellow'], segs=6)
     w.tube([(3.7, 8.50, -7.45), (5.8, 8.50, -7.45), (5.8, 9.0, -5.5), (1.3, 9.0, -5.5), (1.3, 9.2, -5.3)], r_w, w_ppl, segs=6)
 
-    # 6. Courtesy / Dome, Sun Visor Vanity Mirrors & Inside Rearview Mirror (Mitchell Fig. 41!)
+    # 6. Courtesy / Dome (plus illuminated visors & powered rearview mirror on Kinger SLS only — Queenie SL fleet truck has neither!)
     w = sc.part('wire_dome_power')
     w.tube(offset_pts(spine_apillar_l, 0.02, 0.02, 0.0), r_w, w_org, segs=6)
     w.tube(offset_pts(spine_apillar_l, -0.02, -0.02, 0.0), r_w, w_wht, segs=6)
 
-    # Left & Right Sun Visor Vanity Mirror wires (Pin A ORG Fuse 2 + Pin B BLK shared ground -> G112)
-    spine_visor = [(7.2, 8.5, -7.5), (7.25, 10.1, -7.0), (7.05, 12.4, -8.55), (6.6, 14.9, -10.55), (5.65, 14.88, -10.45), (-5.65, 14.88, -10.45)]
-    w = sc.part('wire_sun_visor')
-    w.tube(offset_pts(spine_visor, 0.0, 0.02, 0.02) + [(-5.65, 14.48, -10.45)], r_w, w_org, segs=6)
-    w.tube([(5.65, 14.90, -10.43), (5.65, 14.48, -10.45)], r_w, w_org, segs=6)
-    w.tube(offset_pts(spine_visor, 0.0, -0.02, -0.02) + [(-5.65, 14.48, -10.47)], r_w, w_blk, segs=6)
-    w.tube([(5.65, 14.86, -10.47), (5.65, 14.48, -10.47)], r_w, w_blk, segs=6)
+    if variant == 'ext':
+        # Left & Right Sun Visor Vanity Mirror wires (Pin A ORG Fuse 2 + Pin B BLK shared ground -> G112)
+        spine_visor = [(7.2, 8.5, -7.5), (7.25, 10.1, -7.0), (7.05, 12.4, -8.55), (6.6, 14.9, -10.55), (5.65, 14.88, -10.45), (-5.65, 14.88, -10.45)]
+        w = sc.part('wire_sun_visor')
+        w.tube(offset_pts(spine_visor, 0.0, 0.02, 0.02) + [(-5.65, 14.48, -10.45)], r_w, w_org, segs=6)
+        w.tube([(5.65, 14.90, -10.43), (5.65, 14.48, -10.45)], r_w, w_org, segs=6)
+        w.tube(offset_pts(spine_visor, 0.0, -0.02, -0.02) + [(-5.65, 14.48, -10.47)], r_w, w_blk, segs=6)
+        w.tube([(5.65, 14.86, -10.47), (5.65, 14.48, -10.47)], r_w, w_blk, segs=6)
 
-    # Inside Rearview Mirror wires (Pin C ORG Fuse 2, Pin D YEL Fuse 11 auto-dim, Pin A WHT courtesy, Pin B BLK ground)
-    spine_rvm = [(7.2, 8.5, -7.5), (7.25, 10.1, -7.0), (7.05, 12.4, -8.55), (6.6, 14.9, -10.55), (0.0, 14.88, -10.35), (0.0, 14.0, -10.2)]
-    w = sc.part('wire_rearview_mirror')
-    w.tube(offset_pts(spine_rvm, 0.02, 0.02, 0.0), r_w, m['yellow'], segs=6)
-    w.tube(offset_pts(spine_rvm, -0.02, 0.02, 0.0), r_w, w_org, segs=6)
-    w.tube(offset_pts(spine_rvm, 0.02, -0.02, 0.0), r_w, w_wht, segs=6)
-    w.tube(offset_pts(spine_rvm, -0.02, -0.02, 0.0), r_w, w_blk, segs=6)
+        # Inside Rearview Mirror wires (Pin C ORG Fuse 2, Pin D YEL Fuse 11 auto-dim, Pin A WHT courtesy, Pin B BLK ground)
+        spine_rvm = [(7.2, 8.5, -7.5), (7.25, 10.1, -7.0), (7.05, 12.4, -8.55), (6.6, 14.9, -10.55), (0.0, 14.88, -10.35), (0.0, 14.0, -10.2)]
+        w = sc.part('wire_rearview_mirror')
+        w.tube(offset_pts(spine_rvm, 0.02, 0.02, 0.0), r_w, m['yellow'], segs=6)
+        w.tube(offset_pts(spine_rvm, -0.02, 0.02, 0.0), r_w, w_org, segs=6)
+        w.tube(offset_pts(spine_rvm, 0.02, -0.02, 0.0), r_w, w_wht, segs=6)
+        w.tube(offset_pts(spine_rvm, -0.02, -0.02, 0.0), r_w, w_blk, segs=6)
 
     # 7. Red BRAKE warning lamp (Fig. 39) & 4WAL ABS (Fig. 11)
     w = sc.part('wire_brake_warn')

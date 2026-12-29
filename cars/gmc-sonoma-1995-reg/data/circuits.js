@@ -163,24 +163,14 @@ export default {
   },
 
   courtesyDome: {
-    name: 'Dome, broken left visor bridge & mirror courtesy circuit (Fig. 41)',
+    name: 'Dome & courtesy lamp circuit (Fig. 41 — SL fleet cab)',
     system: 'Interior',
     look: [0.9, 0.9, -0.6],
-    does: 'Fuse 2 (HORN-DIM 20 A) feeds ORG constant 12 V through C208 up the left A-pillar to the dome lamp, both sun visors (Pin A ORG / Pin B BLK), and the overhead mirror plug (C ORG, D YEL, A WHT, B BLK). Check Queenie’s broken left visor plug bridge and shared BLK ground.',
+    does: 'Fuse 2 (HORN-DIM 20 A) feeds ORG constant 12 V through white 10-pin connector C208 up the left A-pillar to the overhead dome lamp (base SL fleet trim has unpowered visors and a manual rearview mirror). Door jamb switches and the dash dimmer ground the WHT wire to G117.',
     legs: [
       {
         name: 'Fuse 2 -> White 10-pin C208 -> Overhead dome lamp -> G117',
         path: ['fuse_block', 'conn_c208', 'wire_dome_power', 'dome_lamp', 'wire_ground_bus', 'ground_g117'],
-      },
-      {
-        name: 'Sun visor plugs (Pin A ORG / Pin B BLK)',
-        branch: true,
-        path: ['conn_c208', 'wire_sun_visor', 'sun_visor'],
-      },
-      {
-        name: 'Overhead rearview mirror plug (ORG/YEL/WHT/BLK)',
-        branch: true,
-        path: ['conn_c208', 'wire_rearview_mirror', 'rearview_mirror'],
       },
     ],
   },

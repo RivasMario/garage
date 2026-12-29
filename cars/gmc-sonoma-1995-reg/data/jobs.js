@@ -58,13 +58,13 @@ export default {
     view: { from: [14, 12, 12], at: [5.0, 7.5, 5.5] },
   },
   domeDiag: {
-    name: 'Dome light & broken left visor plug bridge (Fig. 41)',
+    name: 'Dome & interior light out (Fig. 41 — SL fleet cab)',
     area: 'cabin',
     files: ['base', 'body', 'wiring'],
-    part: 'sunVisor',
-    parts: ['sunVisor', 'rearviewMirror', 'fuseBlock', 'groundG117'],
+    part: 'domeLamp',
+    parts: ['domeLamp', 'fuseBlock', 'groundG117'],
     procedures: [],
-    view: { from: [6, 12.5, -15], at: [2.5, 13.8, -10.5] },
+    view: { from: [6, 12.5, -15], at: [0, 14.5, -14.8] },
   },
   coldCrankDiag: {
     name: 'Long cranking when cold (TBI fuel pressure, CTS & spark check)',

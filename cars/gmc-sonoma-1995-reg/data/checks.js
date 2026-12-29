@@ -87,7 +87,7 @@ export default {
       domeFuse: {
         part: 'fuseBlock',
         area: 'cabin',
-        do: 'Check Fuse 2 (HORN-DIM 20 A) on the left dash fuse block — it feeds constant 12 V ORG to the dome lamp, both sun visors (Pin A), and the overhead mirror plug (Pin C) per Mitchell Fig. 41.',
+        do: 'Check Fuse 2 (HORN-DIM 20 A) on the left dash fuse block — it feeds constant 12 V ORG up the left A-pillar through C208 to the overhead dome lamp (Queenie is a base SL fleet truck with unpowered visors and a plain manual rearview mirror).',
         tools: ['testLight', 'flashlight'],
         ask: 'Does Fuse 2 have 12 V on both sides?',
         answers: [
@@ -96,14 +96,14 @@ export default {
         ],
       },
       visorCheck: {
-        part: 'sunVisor',
+        part: 'domeLamp',
         area: 'cabin',
-        do: 'Inspect Queenie’s broken left sun visor connector (factory Fig. 41 has Pin A ORG +12 V and Pin B BLK shared ground with the rearview mirror) and probe ORG and WHT at the dome lamp and C208.',
+        do: 'Probe constant 12 V on ORG and switched ground on WHT at the overhead dome lamp and at white 10-pin connector C208 near the left A-pillar.',
         tools: ['testLight', 'flashlight'],
-        ask: 'Is constant 12 V present on ORG at the dome lamp WITHOUT bridging the visor plug?',
+        ask: 'Is constant 12 V present on ORG at the dome lamp?',
         answers: [
           ['Yes — check WHT door/dimmer ground & G117 bus', 'badGround'],
-          ['No — broken ORG splice at visor/C208', 'none'],
+          ['No — broken ORG wire or corroded C208', 'none'],
         ],
       },
     },
@@ -114,15 +114,15 @@ export default {
         advice: ['Replace Fuse 2 (20 A) or test fusible link D at the engine-bay junction block.'],
       },
       badGround: {
-        name: 'Clean G117 dash ground bus and repair broken visor splice',
+        name: 'Clean G117 dash ground bus and check door jamb / dimmer switches',
         part: 'groundG117',
         procedures: ['cleanGroundG117'],
-        after: { ask: 'Does the dome lamp operate normally without bridging the left visor plug?', no: 'none' },
+        after: { ask: 'Does the dome lamp operate normally with the doors open or dimmer clicked up?', no: 'none' },
       },
       none: {
-        name: 'Repair broken left visor ORG/BLK splice and inspect C208 at left A-pillar',
-        part: 'sunVisor',
-        advice: ['Check wire colors at Queenie’s broken left visor plug (Fig. 41: ORG Pin A, BLK Pin B shared with the removed rearview mirror plug) and repair any broken crimp or corroded pin in white 10-pin connector C208.'],
+        name: 'Inspect connector C208 at left A-pillar and overhead ORG/WHT dome loom',
+        part: 'domeLamp',
+        advice: ['Inspect white 10-pin connector C208 near the left A-pillar and any prior overhead splice along the left A-pillar roof rail.'],
       },
     },
   },

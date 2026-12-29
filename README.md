@@ -5,7 +5,7 @@ Personal 3D repair-guide and electrical wiring fork of [iprotsiuk/garage](https:
 | Vehicle | Key | Modeled Parts | Jobs & Fault-Finders | 3D Wiring Circuits |
 |---|---|---|---|---|
 | **1995 GMC Sonoma SLS Ext Cab (Kinger)** | `gmc-sonoma-1995-ext` | 166 | 20 (4 fault-finders) | 19 (Mitchell 1995) |
-| **1995 GMC Sonoma SL Reg Cab (Queenie)** | `gmc-sonoma-1995-reg` | 161 | 14 (3 fault-finders) | 18 (Mitchell 1995) |
+| **1995 GMC Sonoma SL Reg Cab (Queenie)** | `gmc-sonoma-1995-reg` | 159 | 14 (3 fault-finders) | 18 (Mitchell 1995) |
 | **2015 Toyota Yaris L 5-Door** | `toyota-yaris-2015` | 91 | 8 (1 fault-finder) | 14 (Toyota FSM/EWD) |
 
 The cars that others built for the original project (a Mazda MX-5, a Chevrolet Silverado and a Volvo XC70) are not on the list here. See them in [iprotsiuk/garage](https://github.com/iprotsiuk/garage). Their files stay in this repo, because the three vehicles use some of the Mazda's shared data, and so that updates from the original still merge.
