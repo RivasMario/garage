@@ -47,14 +47,14 @@ def fender(P):
     """Leans back at the top, so the gap to the door closes unevenly; crumpled at the corner behind the lamp."""
     Q, (x, y, z) = P.copy(), P.T
     on = ramp((x - 5.5) / .4)
-    corner = bell(z - 4.7, 1.0) * bell(y - 7.6, 1.25) * on
-    Q[:, 0] -= corner * (.26 + .15 * noise(P, .75, 5)) + on * .14 * bell(z - 4.9 + .45 * (y - 7.5), .16) * bell(y - 7.6, 1.1)
-    Q[:, 2] -= corner * .30 + on * (.02 + .07 * ramp((6.4 - y) / .5)) * ramp((-2.5 - z) / 1.5)   # shut against the door below the body line
-    Q[:, 1] += on * .13 * ramp((z - 2.2) / 2.5) * ramp((y - 8) / 1.0)           # stands up along the hood
+    corner = bell(z - 4.7, 1.1) * bell(y - 7.6, 1.35) * on
+    Q[:, 0] -= corner * (.48 + .18 * noise(P, .75, 5)) + on * .20 * bell(z - 4.9 + .45 * (y - 7.5), .18) * bell(y - 7.6, 1.15)
+    Q[:, 2] -= corner * .42 + on * (.04 + .10 * ramp((6.4 - y) / .5)) * ramp((-2.5 - z) / 1.5)   # shut against the door below the body line
+    Q[:, 1] += on * .16 * ramp((z - 2.2) / 2.5) * ramp((y - 8) / 1.0)           # stands up along the hood
     top = bell(z + 4.7, .75) * bell(y - 9.7 + .6 * (z + 4.7), .55) * on         # the rear top corner is creased
-    Q[:, 0] -= top * .20
-    Q[:, 0] += on * ramp((-4.3 - z) / .45) * ramp((5.7 - y) / .4) * .07 * np.sin(y * 7.5)
-    Q[:, 0] -= on * .10 * bell(y - 6.7 - .25 * np.sin(z * 1.3), .2) * bell(z - 3.4, 1.1) * ramp((y - 6.2) / .3)
+    Q[:, 0] -= top * .24
+    Q[:, 0] += on * ramp((-4.3 - z) / .45) * ramp((5.7 - y) / .4) * .08 * np.sin(y * 7.5)
+    Q[:, 0] -= on * .14 * bell(y - 6.7 - .25 * np.sin(z * 1.3), .22) * bell(z - 3.4, 1.1) * ramp((y - 6.2) / .3)
     return Q
 
 
@@ -71,11 +71,11 @@ def door(P):
 def bumper(P):
     """The left end is pushed in and down, and the top strip has torn off its clips and sticks out."""
     Q, (x, y, z) = P.copy(), P.T
-    end = ramp((x - 6.0) / 2.0)
+    end = ramp((x - 5.8) / 2.2)
     top = ramp((y - 5.85) / .15)
-    Q[:, 0] += end ** 2 * (.44 * top * ramp((5.6 - z) / 1.2) - .22 * (1 - top)) - .12 * bell(x - 7.5, .5) * bell(y - 4.9, .5)
-    Q[:, 2] -= end * .24 + .16 * bell(x - 7.3, .55) * bell(y - 5.0, .6)
-    Q[:, 1] -= end * .20 * (1 - top) - end ** 2 * .12 * top
+    Q[:, 0] += end ** 2 * (.48 * top * ramp((5.6 - z) / 1.2) - .38 * (1 - top)) - .16 * bell(x - 7.5, .55) * bell(y - 4.9, .55)
+    Q[:, 2] -= end * .38 + .22 * bell(x - 7.3, .55) * bell(y - 5.0, .6)
+    Q[:, 1] -= end * .42 * (1 - top) - end ** 2 * .14 * top
     return Q
 
 
