@@ -1,4 +1,4 @@
-# Garage: 3D car repair guides, starting with the Mazdaspeed Miata
+# Garage: 3D repair guides for any car
 
 **A free, community-built place to get answers and look after your own car.** The goal is one 3D library for every car, open to everyone.
 
@@ -18,7 +18,7 @@ Pick your car and a job, and the app walks you through every step on a 3D model 
 |---|---|---|
 | 2005 Mazda MX-5 Mazdaspeed (Miata, NB) | The whole car, 24 jobs and the wiring | [@iprotsiuk](https://github.com/iprotsiuk) |
 | 2013 Chevrolet Silverado 1500 LT Crew Cab | Body, wheels, engine bay and the oil change | [@TwistedTransistors](https://github.com/TwistedTransistors) |
-| 2004 Volvo XC70 D5 AWD | Body, wheels, engine bay and rear axle, no jobs yet. [Battery job next](https://github.com/iprotsiuk/garage/issues/16) | [@wkumik](https://github.com/wkumik) |
+| 2004 Volvo XC70 D5 AWD | Body, wheels, engine bay and rear axle, no jobs yet | [@wkumik](https://github.com/wkumik) |
 
 Have one of these? You can add the next job.
 
