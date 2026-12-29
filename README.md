@@ -4,17 +4,11 @@ Personal 3D repair-guide and electrical wiring fork of [iprotsiuk/garage](https:
 
 | Vehicle | Key | Modeled Parts | Jobs & Fault-Finders | 3D Wiring Circuits |
 |---|---|---|---|---|
-| **1995 GMC Sonoma SLS Ext Cab (Kinger)** | `gmc-sonoma-1995-ext` | 156 | 18 (4 fault-finders) | 19 (Mitchell 1995) |
-| **1995 GMC Sonoma SL Reg Cab (Queenie)** | `gmc-sonoma-1995-reg` | 150 | 13 (3 fault-finders) | 18 (Mitchell 1995) |
+| **1995 GMC Sonoma SLS Ext Cab (Kinger)** | `gmc-sonoma-1995-ext` | 166 | 20 (4 fault-finders) | 19 (Mitchell 1995) |
+| **1995 GMC Sonoma SL Reg Cab (Queenie)** | `gmc-sonoma-1995-reg` | 161 | 14 (3 fault-finders) | 18 (Mitchell 1995) |
 | **2015 Toyota Yaris L 5-Door** | `toyota-yaris-2015` | 91 | 8 (1 fault-finder) | 14 (Toyota FSM/EWD) |
 
-Also here, built by others and merged from the original project:
-
-| Vehicle | Key | What's there | Built by |
-|---|---|---|---|
-| 2005 Mazda MX-5 Mazdaspeed | the first car, in `data/` and `model/` | The whole car, wiring and 24 jobs | [iprotsiuk](https://github.com/iprotsiuk) |
-| 2013 Chevrolet Silverado 1500 LT Crew Cab | `chevrolet-silverado-1500-2013` | Body, wheels, engine bay and the oil change. Frame, running gear and a detailed face added here | [TwistedTransistors](https://github.com/TwistedTransistors) |
-| 2004 Volvo XC70 D5 AWD | `volvo-xc70-2004` | Body, wheels, engine bay and rear axle, no jobs yet. Floor and running gear added here | [wkumik](https://github.com/wkumik) |
+The cars that others built for the original project (a Mazda MX-5, a Chevrolet Silverado and a Volvo XC70) are not on the list here. See them in [iprotsiuk/garage](https://github.com/iprotsiuk/garage). Their files stay in this repo, because the three vehicles use some of the Mazda's shared data, and so that updates from the original still merge.
 
 Pick a vehicle, turn it in 3D, hide the body, open the hood, inspect realistic bundled split-loom wiring harnesses in color, or walk through step-by-step repair jobs with factory torque specs and tool lists.
 
