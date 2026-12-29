@@ -86,6 +86,7 @@ Model the left part. The right one is the same mesh, mirrored, with `_r` after t
 | `spare: 'place'` or `'place/option'` | part | On the car while that is chosen |
 | `until: 'place/option'` | part | On the car until that is chosen |
 | `replaces: ['oldPart']` | part | Takes the old one's place, also in the steps that name it |
+| `button: ['Show new', 'Show old']` | place | Also a button on the 3D view, one place per car: its text while the car is as it came, and with the first option |
 | `takesOff: { option: ['part'] }` | place | Comes off for good with that option. Steps on it drop out of other jobs |
 | `poses: { option: [{ parts, ... }] }` | place | Stays on the car in another position, such as a seat moved forward |
 | `clashes: { option: { 'place/option': 'why' } }` | place | Can't be on the car together. Write it on one of the two |

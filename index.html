@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>garage</title>
-<meta name="claude:search" content="3D car repair guide for 1995 GMC Sonoma (Extended & Regular Cab) and 2015 Toyota Yaris L 5-Door, plus a 2013 Chevrolet Silverado 1500 and a 2004 Volvo XC70. Turn the vehicle in 3D, open the hood, trace routed wiring circuits, click parts for torque specs, or follow step-by-step repair jobs.">
+<meta name="claude:search" content="3D car repair guide for 1995 GMC Sonoma (Extended & Regular Cab) and 2015 Toyota Yaris L 5-Door, plus a 2005 Mazdaspeed MX-5 Miata, a 2013 Chevrolet Silverado 1500 and a 2004 Volvo XC70. Turn the vehicle in 3D, open the hood, trace routed wiring circuits, click parts for torque specs, or follow step-by-step repair jobs.">
 <link rel="artifact-thumbnail" href="cars/cover.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&display=swap">
@@ -16,6 +16,7 @@
 <main id="view"><canvas id="gl" aria-label="3D view of the car. Drag to turn, scroll to zoom, click a part to see its details."></canvas>
 <svg id="leader" aria-hidden="true"><line id="l1"/><line id="l2"/><circle id="dot" r="5"/></svg><b id="tag"></b><span id="tip" hidden></span>
 <section id="resume" aria-label="Under way" hidden></section>
+<button id="swap" title="S" hidden></button>
 <div id="tools"><button id="body" title="B" hidden>Hide body</button><button id="hood" title="O" hidden>Open hood</button><button id="reset" title="R" hidden>Reset view</button><span id="peel" hidden><button id="undo" title="U">Undo</button><button id="showAll" title="A">Show all</button></span></div>
 <button id="keys" aria-expanded="false" aria-controls="keyList">Controls</button>
 <dl id="keyList" hidden></dl>
