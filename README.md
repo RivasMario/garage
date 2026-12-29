@@ -8,7 +8,7 @@ Pick your car and a job, and the app walks you through every step on a 3D model 
 
 **Got a car? Just send a pull request. Questions or ideas? [Ask in Discussions](https://github.com/iprotsiuk/garage/discussions).**
 
-**[Open the app](https://claude.ai/artifact/7RxhpNPdJeXdHXUJUYG62h)**. Use a computer, it isn't made for phones.
+**[Open the app](https://claude.ai/artifact/7RxhpNPdJeXdHXUJUYG62h)**. It works on a computer and in a phone's browser.
 
 ![The car with its hood open in the app](docs/images/hood-open.webp)
 
