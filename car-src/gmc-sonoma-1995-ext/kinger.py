@@ -231,39 +231,6 @@ def body(sc, m, variant='ext'):
         for cz in (-1.3, 1.5, 4.3):
             p = under(cx, cz, .29)
             hood.cyl((p[0], p[1] + .04, p[2]), (p[0], p[1] - .03, p[2]), .13, .13, trim, segs=10)
-    # GM mercury-switch underhood courtesy work lamp (own clickable part, swings with hood)
-    # Stamped metal mounting bracket, curved bright reflector hood, protruding #93 glass bulb, mercury switch & harness
-    ul = sc.part('underhood_lamp')
-    bulb_mat = sc.mat('underhood_bulb', (0.98, 0.95, 0.84, 1.0), metal=0.06, rough=0.12)
-    lp = under(-1.55, 2.20, .30)
-    # Stamped aluminum mounting plate + two hex bolts against the inner hood
-    ul.bevel_box(lp[0] - .78, lp[1] - .06, lp[2] - .42, lp[0] + .78, lp[1] + .06, lp[2] + .42, .03, m['alum'])
-    for bx in (lp[0] - .62, lp[0] + .62):
-        ul.cyl((bx, lp[1] - .12, lp[2]), (bx, lp[1] + .08, lp[2]), .07, .07, m['steel'], segs=6)
-    # Curved stamped-metal reflector scoop open downward toward the engine bay (bright chrome interior, aluminum shell)
-    rc = (lp[0], lp[1] - .12, lp[2])
-    def scoop(u, a):
-        # Semi-cylindrical reflector dome spanning x in [-.56, .56], opening downward (-y) & slightly forward
-        rx = rc[0] + u * .56
-        rad_z, rad_y = .40, .44
-        ca, sa = math.cos(a), math.sin(a)
-        return (rx, rc[1] - rad_y * (1.0 - ca) * .55 - .04, rc[2] + rad_z * sa)
-    sheet(ul, span(-1.0, 1.0, .25), -math.pi * .48, math.pi * .48, 12, scoop, m['alum'], m['chrome'], .05, lambda p: (0, 1, (p[2] - rc[2]) * 2))
-    # Reflector end-cheeks & bright chrome inner rim so the lamp reads clearly from 3/4 view
-    for sx in (-1, 1):
-        ul.bevel_box(rc[0] + sx * .54 - .03, rc[1] - .46, rc[2] - .38, rc[0] + sx * .54 + .03, rc[1] + .02, rc[2] + .38, .015, m['alum'])
-    # Brass bayonet socket collar + protruding clear/warm-white #93 glass bulb inside the reflector
-    bc = (rc[0] - .05, rc[1] - .36, rc[2] + .04)
-    ul.cyl((bc[0] + .48, bc[1] + .04, bc[2]), (bc[0] + .16, bc[1] + .01, bc[2]), .15, .14, m['copper'], segs=12)
-    br = .25
-    def bulb_surf(phi, theta):
-        return (bc[0] + br * 1.18 * math.cos(theta),
-                bc[1] + br * math.sin(theta) * math.cos(phi),
-                bc[2] + br * math.sin(theta) * math.sin(phi))
-    sheet(ul, span(0, 2 * math.pi, math.pi / 10), .08, math.pi - .08, 12, bulb_surf, bulb_mat, out=lambda p: (p[0] - bc[0], p[1] - bc[1], p[2] - bc[2]))
-    # Black molded mercury tilt-switch body + Weather-Pack connector + hood-rib wire loom back to firewall
-    ul.bevel_box(lp[0] + .34, lp[1] - .34, lp[2] - .22, lp[0] + .72, lp[1] - .04, lp[2] + .22, .04, trim)
-    ul.tube([under(x, z, .30) for x, z in ((-.85, 2.15), (-2.1, 1.55), (-4.2, 1.35), (-5.85, .2), (-5.95, -2.1))], .045, trim, segs=6)
     # Iconic GM black plastic spherical vacuum reservoir ball bolted to underside of driver-side hood
     vb = sc.part('vacuum_reservoir_ball')
     vc = under(3.75, 2.05, .80)
@@ -825,6 +792,36 @@ def bay(sc, m, variant='ext'):
         fuse.tube([(-4.55, 8.42, 3.02), (-4.18, 8.55, 2.86), (-4.25, 8.80, 2.72), (-4.66, 9.20, 2.62), (-5.0, 9.28, 2.30)], .045, m['red'], segs=8)
         fuse.cyl((-5.0, 9.28, 2.30), (-5.72, 9.12, 2.0), .15, .15, m['trim'], segs=14)
         fuse.tube([(-5.72, 9.12, 2.0), (-6.25, 8.85, 2.0), (-6.72, 8.3, 2.1), (-6.78, 7.5, 2.2)], .035, m['trim'], segs=8)
+
+        # GM retractable reel-out underhood work lamp (passenger-rear firewall / inner-fender corner, confirmed on Kinger scan 9550aa76)
+        ul = sc.part('underhood_lamp')
+        bulb_mat = sc.mat('underhood_bulb', (0.98, 0.95, 0.84, 1.0), metal=0.06, rough=0.12)
+        teal_lbl = sc.mat('reel_label_teal', (0.12, 0.66, 0.72, 1.0), metal=0.0, rough=0.45)
+        # Mounting bracket bolted to passenger firewall / inner fender corner
+        ul.bevel_box(-6.72, 8.55, -3.48, -5.85, 9.35, -3.32, .04, m['trim'])
+        ul.bevel_box(-6.72, 8.55, -3.45, -6.54, 9.35, -2.42, .04, m['trim'])
+        for bz in (-3.25, -2.62):
+            ul.cyl((-6.74, 9.18, bz), (-6.50, 9.18, bz), .06, .06, m['steel'], segs=6)
+        # Round black retractable cord reel drum housing (faces up/inward right at the passenger corner)
+        ul.bevel_box(-6.58, 8.55, -3.36, -5.72, 9.36, -2.52, .16, m['trim'])
+        ul.cyl((-6.16, 8.94, -2.96), (-6.16, 9.40, -2.96), .42, .40, m['trim'], segs=24)
+        # Yellow + white/cyan GM caution & rewind instruction sticker on top of the reel housing (clearly seen on scan)
+        ul.box(-6.52, 9.37, -3.28, -6.02, 9.415, -2.84, m['yellow'])
+        ul.box(-6.02, 9.37, -3.28, -5.80, 9.415, -2.84, m['plastic_w'])
+        ul.box(-5.80, 9.37, -3.28, -5.74, 9.415, -2.84, teal_lbl)
+        # Clip-in trouble lamp head jutting forward from the front of the reel housing: reflector + brass socket + clear #93 bulb + release lever
+        ul.cyl((-6.16, 9.06, -2.56), (-6.16, 9.10, -2.14), .24, .30, m['chrome'], segs=20)
+        ul.cyl((-6.16, 9.06, -2.54), (-6.16, 9.08, -2.30), .13, .13, m['copper'], segs=12)
+        bc = (-6.16, 9.09, -2.20)
+        br = .19
+        def reel_bulb(phi, theta):
+            return (bc[0] + br * math.sin(theta) * math.cos(phi),
+                    bc[1] + br * math.sin(theta) * math.sin(phi),
+                    bc[2] + br * 1.18 * math.cos(theta))
+        sheet(ul, span(0, 2 * math.pi, math.pi / 10), .08, math.pi - .08, 10, reel_bulb, bulb_mat, out=lambda p: (p[0] - bc[0], p[1] - bc[1], p[2] - bc[2]))
+        # Black pull-out release lever & magnet foot along the side + short power lead to firewall harness
+        ul.bevel_box(-5.82, 8.95, -2.72, -5.66, 9.26, -2.28, .03, m['trim'])
+        ul.tube([(-6.05, 8.70, -3.30), (-5.85, 8.65, -3.48), (-5.35, 8.75, -3.50)], .045, m['trim'], segs=6)
 
     # Hood latch on the panel behind the grille; its cable route is an estimate
     latch = sc.part('hood_latch')

@@ -55,7 +55,6 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 ### Verified Specs, Torques & Rules
 
 - **Underhood vacuum reservoir ball:** Vacuum hose: 7/32 in rubber vacuum line to firewall check valve *(verify on vehicle)* | Purpose: Stores intake vacuum for HVAC blend/defrost doors and cruise control
-- **Underhood courtesy work lamp (mercury switch):** Fuse: Fuse 3 (T/L-CTSY 20 A, shared with park/license lamps) | Ground: G117 (rear of right cylinder head) | Bulb: #93 (or #1141 / #561 — verify socket) *(verify on vehicle)* | Why it fails: Blown Fuse 3, unplugged firewall connector, corroded reflector socket, or stuck mercury tilt switch
 - **Composite headlamp and wrap-around amber corner lamp:** Low beam: 9006 (confirmed composite on Kinger scan) | High beam: 9005 (confirmed composite on Kinger scan) | Park / turn: 3157NA
 - **Rear cab corner seam (under back glass):** Sealer: Paintable automotive urethane seam sealer (never silicone)
 - **Tail / stop / backup lamp:** Tail / stop / backup: 3057
@@ -83,6 +82,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **A/C compressor & clutch (rusted / missing bracket):** Donor bracket: 1994–1995 4.3L VIN Z S10/Sonoma ONLY (grab bracket + all bolts + rear brace; never 1996+ Vortec) | Rebuild rule: Do not reuse rusty/open compressor — buy new/reman compressor + accumulator + orifice tube + green R-134a O-rings
 - **A/C clutch plug (on the compressor):** Wires: Dark green = feed, black = ground *(verify on vehicle)* | Rule: Feed comes from the factory A/C circuit, never straight from the battery
 - **Added red wire with inline fuse (not factory):** Runs from: Battery positive | Runs to: Over the coolant tank to the passenger fender, end not found yet *(verify on vehicle)*
+- **Underhood retractable reel work lamp (passenger firewall corner):** Location: Passenger-rear engine bay corner beside HVAC blower / hood hinge (confirmed on Kinger scan) | Fuse: Fuse 3 (T/L-CTSY 20 A, shared with park/license lamps) | Ground: G117 (rear of right cylinder head) | Bulb: #93 (verify socket) *(verify on vehicle)* | Why it fails: Blown Fuse 3, unplugged firewall feed, corroded reel slip-ring or bulb socket, or dead bulb
 - **Belt tensioner and accessory bracket:** Identity: Read from the scan *(verify on vehicle)*
 - **Hood latch:** Grease: White lithium
 - **A/C accumulator / receiver-drier & lines:** Rule: Replace new whenever A/C system has been open to air; cap open lines tightly in the meantime
@@ -181,7 +181,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 
 ## 1995 GMC Sonoma SL Reg Cab (Queenie) (`gmc-sonoma-1995-reg`)
 
-- **Parts modeled:** 161
+- **Parts modeled:** 160
 - **Jobs / diagnostic trees:** 14 (3 interactive fault-finders)
 - **Routed 3D wiring circuits:** 18
 
@@ -210,7 +210,6 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 ### Verified Specs, Torques & Rules
 
 - **Underhood vacuum reservoir ball:** Vacuum hose: 7/32 in rubber vacuum line to firewall check valve *(verify on vehicle)* | Purpose: Stores intake vacuum so heater/defrost doors stay put under throttle
-- **Underhood courtesy work lamp (mercury switch):** Fuse: Fuse 3 (T/L-CTSY 20 A, shared with park/license lamps) | Ground: G117 (rear of right cylinder head) | Bulb: #93 (or #1141 / #561 — verify socket) *(verify on vehicle)* | Trim check: RPO U26 not on Queenie fleet sticker — verify if lamp or blank mount on hood *(verify on vehicle)*
 - **Composite headlamp and park lamp:** Low beam: 9006 (confirmed composite on Queenie scan) | High beam: 9005 (confirmed composite on Queenie scan) | Park / turn: 3157NA
 - **Tail / stop / backup lamp:** Tail / stop / backup: 3057
 - **Boxed ladder frame rails:** Wheelbase: 108.3 in (275 cm) | GVWR / Trim: 4,200 lb (RPO C5T, Z83 Smooth Ride, FLT/VQ2 fleet order)
