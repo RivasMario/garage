@@ -2,7 +2,9 @@ import { cars, shown, show as showCar, car, parts, procedures, jobs, menu, check
 import { createViewer } from './viewer.js';
 import { store, savedIn, connect } from './saved.js';
 
-const $ = id => document.getElementById(id), finger = matchMedia('(hover: none)'); // a touch screen: nothing hovers
+const $ = id => document.getElementById(id), finger = matchMedia('(hover: none) and (pointer: coarse)'); // a touch screen: nothing hovers
+// the second press of a double one must not hit what has just opened under the finger
+const settle = box => { if (!finger.matches) return; box.style.pointerEvents = 'none'; setTimeout(() => { box.style.pointerEvents = ''; }, 350); };
 const el = (tag, props, ...kids) => { const { on, ...rest } = props || {}; const e = Object.assign(document.createElement(tag), rest); if (on) e.addEventListener('click', on); e.append(...kids.filter(k => k != null && k !== false)); return e; };
 // everything saved about one job, or about all of them. The chosen side of the car alone doesn't count as progress
 const saved = (job, sides) => store.keys().filter(k => { const m = /^(at|check|done|version|also|side)-([^/@]+)/.exec(k); return m && (!job || m[2] === job) && (sides || m[1] !== 'side'); });
@@ -192,7 +194,7 @@ let rewrite = null;
 function redraw() { const text = draft?.text(); draft = null; (screen || home)(); if (text != null) rewrite?.(text); }
 // `section`: the part of the app this screen belongs to, `far`: how much of the job is behind, from 0 to 1
 function frame({ mode, title = '', up, stage = '', count = '', tag = '', section = 'jobs', far = 0 }) {
-  shutPart(); $('noteOpen')?.remove();
+  shutPart(); settle($('sheet')); $('noteOpen')?.remove();
   document.body.dataset.mode = mode; $('title').textContent = title; $('stage').textContent = stage; $('count').textContent = count; $('sub').hidden = !stage && !count;
   $('up').hidden = !up; if (up) { $('upText').textContent = up[0]; $('up').onclick = up[1]; }
   for (const b of $('sections').children) if (b.dataset.section === section) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
@@ -384,7 +386,7 @@ function openPart(id, point) {
     el('div', { id: 'peelPart' }, withKey('H', { id: 'hide', textContent: 'Hide', on: hidePart }), withKey('I', { id: 'isolate', textContent: 'Isolate', on: isolatePart }), withKey('F', { id: 'zoom', textContent: 'Zoom', on: zoomPart })),
     near.length > 0 && block('Connected parts', ...brief(near.map(n => { const li = row(parts[n.id].name, n.how, () => openPart(n.id), n.unsure); li.firstChild.dataset.peek = n.id; return li; }))),
     runs.length > 0 && block('Wiring', ...brief(runs.map(circuitRow), 4))].filter(Boolean));
-  sheet.hidden = false; sheet.scrollTop = 0; inset(); if (finger.matches) { sheet.style.pointerEvents = 'none'; setTimeout(() => { sheet.style.pointerEvents = ''; }, 350); } // the second tap of a double tap must not press what opens under it
+  sheet.hidden = false; sheet.scrollTop = 0; inset(); settle(sheet);
    view?.select(id, point); peel();
 }
 // ---- a connected part shows itself on the car while its row is under the pointer or has keyboard focus
@@ -411,7 +413,7 @@ function peel() {
 function hidePart() { const id = document.body.dataset.part; if ($('hide').disabled) return; if (view.isHidden(id)) return view.unhide(id); view.hide(id); closePart(); }
 const isolatePart = () => view.isolate(document.body.dataset.part), zoomPart = () => view.zoomTo(document.body.dataset.part);
 function closePart(still) {
-  if (!open) return; const { tag } = open; shutPart(); $('tag').textContent = tag; view?.deselect(still === true);
+  if (!open) return; const { tag } = open; shutPart(); settle($('gl')); $('tag').textContent = tag; view?.deselect(still === true);
 }
 
 // ---- the tools of a job, collected from its steps. Pointing at a tool, clicking it or moving to it with Tab shows the steps that need it
