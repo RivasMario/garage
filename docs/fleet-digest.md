@@ -11,7 +11,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 
 ## Confirmed Fleet Status (2026-12-27)
 
-- **Kinger (1995 Sonoma SLS Ext Cab):** Active priority truck. Interior apart for right-rear cab seam water leak & stuck upper seatbelt bolt; red BRAKE light / rusted parking brake, dead horn, dome/visor/mirror wiring (Fig. 41), Kenwood DPX502BT 6-speaker wiring, rusted unbelted A/C (missing 1994–95 4.3L VIN Z bracket), rear squat + Blazer 23 mm sway bar prep.
+- **Kinger (1995 Sonoma SLS Ext Cab, model TS10653):** Active priority truck. **Glove box RPO sticker decoded:** `LB4` 4.3L TBI V6, `M30` 4L60-E auto, `GU4` **3.08:1 open rear axle** (no `G80` locker — confirmed!), `YF5`/`NB6`/`YA7` **California Tier 1 emissions** (important for O2/EGR/cat parts), `C60` factory A/C, `C3A` 4,400 lb GVWR, `Z83` Smooth Ride 2WD suspension (`6MR`/`7MR` front coils), `PH1`/`P06`/`QCE` 15x7 steel rally wheels w/ bright trim rings & P205/75R15 tires, `AM6` 60/40 split bench w/ armrest + `A78` dual rear jump seats, `B30`/`B32` full carpet & mats (`13H`/`13I` Medium Gray cloth), `DC4` dual reading-lamp rearview mirror + `DH2` illuminated vanity visors, `D44` manual mirrors, `K34` cruise + `N33` tilt (`ZQ3`), `T61` DRL, `UM7`/`UP8`/`U73` base stereo + `UY7` trailer wiring, `12U` (`WA-U5111`) Summit White w/ `D88`/`41A` black side stripe, `YC3`/`1SC` SLS trim, plus passenger-corner retractable reel underhood lamp confirmed on scan. Interior apart for right-rear cab seam water leak & stuck upper seatbelt bolt; red BRAKE light / rusted parking brake, dead horn, dome/visor/mirror wiring (Fig. 41), Kenwood DPX502BT 6-speaker wiring, rusted unbelted A/C (missing 1994–95 4.3L VIN Z bracket), rear squat + Blazer 23 mm sway bar prep.
 - **Queenie (1995 Sonoma SL Reg Cab — ex-City fleet work truck):** Still parked at home — **NOT at Morning Star Auto Body yet** (no quote yet). **Glove box RPO sticker decoded:** `LB4` 4.3L TBI V6, `M30` 4L60-E auto, `GU4` 3.08 open rear axle (no `G80`), `C42` heater-only / no factory A/C, `C5T` 4,200 lb GVWR, `Z83` Smooth Ride 2WD suspension (`6MP`/`7MP` front coil springs), `PH1`/`QCE` 15x7 styled steel wheels w/ P205/75R15 tires, `A52` bench seat, `BG9` vinyl floor, `D34` unpowered visors, `D44` manual mirrors, `UM7`/`UP8` base stereo + `UY7` trailer wiring harness, `FLT`/`VQ2` fleet order, `UA1` HD battery (green-top Interstate on bay scan), composite `9006`/`9005` headlamps confirmed on scan. Front-left V-bent frame rail & suspension/spindle/steering box rebuild, **confirmed leaking front shocks** (10/05/26 Firestone report was on Queenie), jammed driver door, left manual mirror, dead horn (check crash-zone G108), dome light out (mirror removed), long cold cranking, oil pan & 4L60-E leaks, upgraded Kenwood DMX8710S + 4 speakers (**6 1/2" doors + 4 3/4" dash**, no behind-seat rears). Left-side used parts in hand: lower control arm, coil spring + insulator, sway bar end link, tie rod + sleeve, pitman arm; still needed: upper control arm, spindle, lower ball joint, front shocks, fender, inner fender. Donor rules: non-ZR2 1994–2004 front fenders fit; 1994–1997 only for headlights/grille/bumper/core support; 1994–2004 2WD only for suspension.
 - **2015 Toyota Yaris L 5-Door:** **Currently good** (daily driver, ATOTO head unit recovered and working). All factory Toyota specs, torques, and circuits kept here for routine maintenance.
 - **Remaining open question:** The stripped steering-column switch holes are most likely on Queenie, not confirmed. Look at the switch screws on both trucks (Conflict #1).
@@ -55,16 +55,18 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 ### Verified Specs, Torques & Rules
 
 - **Underhood vacuum reservoir ball:** Vacuum hose: 7/32 in rubber vacuum line to firewall check valve *(verify on vehicle)* | Purpose: Stores intake vacuum for HVAC blend/defrost doors and cruise control
-- **Composite headlamp and wrap-around amber corner lamp:** Low beam: 9006 (confirmed composite on Kinger scan) | High beam: 9005 (confirmed composite on Kinger scan) | Park / turn: 3157NA
+- **Composite headlamp and wrap-around amber corner lamp (RPO T61 DRL):** Low beam: 9006 (confirmed composite on Kinger scan) | High beam: 9005 (confirmed composite on Kinger scan) | Park / turn: 3157NA | DRL (RPO T61): Factory Daytime Running Lamps
+- **Extended cab shell (RPO 12U Summit White, SLS 1SC/YC3):** Paint (RPO 12U): GM Summit White (WA-U5111, BC/CC) w/ 41A black D88 accent stripe | Interior (RPO 13H/13I): Medium Gray cloth, B30 full carpet & B32 floor mats | Trim (RPO YC3 / 1SC): SLS Extended Cab (model TS10653)
 - **Rear cab corner seam (under back glass):** Sealer: Paintable automotive urethane seam sealer (never silicone)
 - **Tail / stop / backup lamp:** Tail / stop / backup: 3057
-- **Boxed ladder frame rails:** Wheelbase: 122.9 in (312 cm)
-- **Front wheel and tire:** Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m) | Standard tire: P205/75R15 *(verify on vehicle)*
-- **Rear wheel and tire:** Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
+- **Boxed ladder frame rails:** Wheelbase: 122.9 in (312 cm) | GVWR / Suspension: 4,400 lb (RPO C3A, Z83 Smooth Ride, 6MR/7MR front coils)
+- **Front wheel and tire:** Wheel / Tire (RPO PH1 / P06 / QCE): 15 x 7 in steel rally wheels w/ bright trim rings, P205/75R15 (confirmed on glove box RPO sticker) | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
+- **Rear wheel and tire:** Wheel / Tire (RPO PH1 / P06 / QCE): 15 x 7 in steel rally wheels w/ bright trim rings, P205/75R15 | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
 - **Front disc brake caliper:** Guide pin torque (single-piston): 37 ft-lb (50 N·m) | Banjo bolt: 32 ft-lb (43 N·m)
-- **Rear axle (GM 7.5 / 7.625 10-bolt):** Lubricant: 80W-90 GL-5, ~2.0 qt
+- **Rear axle (GM 7.5 / 7.625 10-bolt, RPO GU4 3.08):** Ratio (RPO GU4): 3.08:1 open differential (no G80 locker — confirmed on glove box RPO sticker) | Lubricant: 80W-90 GL-5, ~2.0 qt
 - **Front lower control arm (2WD):** Front pivot bolt: 85 ft-lb (115 N·m) | Rear pivot bolt: 72 ft-lb (98 N·m) | Lower ball joint nut: 79 ft-lb (107 N·m)
 - **Front upper control arm (2WD):** Frame nuts: 65 ft-lb (88 N·m) | Shaft nuts: 85 ft-lb (115 N·m) | Upper ball joint nut: 61 ft-lb (83 N·m)
+- **Front coil spring (2WD, RPO Z83 / 6MR & 7MR):** Factory spring codes: 6MR (LH) / 7MR (RH), Z83 Smooth Ride 2WD
 - **Front shock absorber:** Upper stem nut: 132 in-lb (14.9 N·m) | Lower bolts: 20 ft-lb (27 N·m)
 - **Front stabilizer bar:** Frame clamp bolts: 26 ft-lb (35 N·m)
 - **Front stabilizer end link:** Link nut: 150 in-lb (17.0 N·m)
@@ -72,14 +74,14 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Pitman arm:** Gear shaft nut: 185 ft-lb (251 N·m) | Relay rod nut: 35 ft-lb (47 N·m)
 - **Steering tie rod and relay rod:** Knuckle nut: 39 ft-lb (53 N·m) *(verify on vehicle)* | Relay rod nut: 35 ft-lb (47 N·m)
 - **Fuel tank:** Capacity: 20 gal (76 L)
-- **4.3L V6 engine block (VIN Z):** Firing order: 1-6-5-4-3-2 | Oil capacity: 4.5 qt with filter
+- **4.3L V6 engine block (VIN Z, RPO LB4):** RPO / Emissions: LB4 4.3L TBI V6, California Tier 1 emissions (RPO YF5 / NB6 / YA7 — important when ordering O2/EGR/cat parts) | Firing order: 1-6-5-4-3-2 | Oil capacity: 4.5 qt with filter
 - **Valve cover:** Bolt torque: 90 in-lb (10.2 N·m)
 - **Engine oil pan:** Pan bolts: 100 in-lb (11.3 N·m) | Pan nuts: 204 in-lb (23.0 N·m)
 - **Engine oil drain plug:** Torque: 15–20 ft-lb (20–27 N·m)
 - **Engine oil filter:** Install: 3/4 turn after gasket contacts base
 - **Ignition distributor:** Note: 1995 transition year: check vertical vs horizontal cap before buying *(verify on vehicle)*
 - **Spark plugs (set of 6):** Torque: 11 ft-lb (15 N·m) | Gap: 0.035–0.045 in (verify underhood VECI label) *(verify on vehicle)*
-- **A/C compressor & clutch (rusted / missing bracket):** Donor bracket: 1994–1995 4.3L VIN Z S10/Sonoma ONLY (grab bracket + all bolts + rear brace; never 1996+ Vortec) | Rebuild rule: Do not reuse rusty/open compressor — buy new/reman compressor + accumulator + orifice tube + green R-134a O-rings
+- **A/C compressor & clutch (RPO C60, rusted / missing bracket):** Factory option: RPO C60 factory front A/C (confirmed on glove box RPO sticker) | Donor bracket: 1994–1995 4.3L VIN Z S10/Sonoma ONLY (grab bracket + all bolts + rear brace; never 1996+ Vortec) | Rebuild rule: Do not reuse rusty/open compressor — buy new/reman compressor + accumulator + orifice tube + green R-134a O-rings
 - **A/C clutch plug (on the compressor):** Wires: Dark green = feed, black = ground *(verify on vehicle)* | Rule: Feed comes from the factory A/C circuit, never straight from the battery
 - **Added red wire with inline fuse (not factory):** Runs from: Battery positive | Runs to: Over the coolant tank to the passenger fender, end not found yet *(verify on vehicle)*
 - **Underhood retractable reel work lamp (passenger firewall corner):** Location: Passenger-rear engine bay corner beside HVAC blower / hood hinge (confirmed on Kinger scan) | Fuse: Fuse 3 (T/L-CTSY 20 A, shared with park/license lamps) | Ground: G117 (rear of right cylinder head) | Bulb: #93 (verify socket) *(verify on vehicle)* | Why it fails: Blown Fuse 3, unplugged firewall feed, corroded reel slip-ring or bulb socket, or dead bulb
@@ -89,11 +91,11 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **A/C condenser core (in front of radiator):** Refrigerant: R-134a (1995 factory)
 - **Radiator and hoses:** Coolant capacity: 12.1 qt (50/50 green ethylene glycol)
 - **Radiator pressure cap:** Pressure rating: 15 psi
-- **4L60-E 4-speed automatic transmission:** Fluid: Dexron III (or GM Dexron VI) | Pan service fill: 3.5–5 qt (start at 3.5 qt, check hot in Park)
+- **4L60-E 4-speed automatic transmission (RPO M30):** RPO: M30 (4-speed auto w/ overdrive) | Fluid: Dexron III (or GM Dexron VI) | Pan service fill: 3.5–5 qt (start at 3.5 qt, check hot in Park)
 - **4L60-E transmission pan bolts:** Quantity: 16 *(verify on vehicle)* | Torque: 8–10 ft-lb (11–14 N·m)
 - **Brake master cylinder:** Fluid: DOT 3
 - **12 V side-terminal battery:** Group: GM side-terminal (Group 75) *(verify on vehicle)* | Good resting voltage: 12.4 V or more
-- **Steering column (1995–97 tilt, column shift):** Airbag coil (1995–97): GM 26034560 *(verify on vehicle)* | Support bracket nuts: 22 ft-lb (30 N·m) | Steering wheel nut: 30 ft-lb (41 N·m) | Multifunction switch screws: 53 in-lb (6.0 N·m)
+- **Steering column (1995–97 tilt & cruise, RPO N33 / K34 / ZQ3):** Factory RPOs: N33 tilt wheel, K34 cruise control, ZQ3 convenience package | Airbag coil (1995–97): GM 26034560 *(verify on vehicle)* | Support bracket nuts: 22 ft-lb (30 N·m) | Steering wheel nut: 30 ft-lb (41 N·m) | Multifunction switch screws: 53 in-lb (6.0 N·m)
 - **Yellow airbag CPA connector (base of column):** Rule: Pull airbag fuse, wait 10 min, unplug before column work
 - **Lower steering shaft pinch joint:** Pinch bolt torque: 26 ft-lb (35 N·m)
 - **Turn signal / wiper / cruise multifunction switch:** Connector: C206 (48-pin): A2 turn PPL, A11 horn BLK
@@ -106,8 +108,9 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Dash corner speaker (capped, parallel with door):** Size: 4x6 in *(verify on vehicle)* | Inline capacitor: 2.2–10 uF non-polarized (NP/BP) on + lead *(verify on vehicle)*
 - **Front door speaker:** Impedance: 3–4 ohms (check with meter)
 - **Upper seat belt B-pillar anchor bolt:** Bit size: GM T47 impact Torx (verify T47 vs T50) *(verify on vehicle)* | Threadlocker: Factory high-strength threadlocker; heat head before impact
-- **Illuminated sun visor (vanity mirror):** Pin A / Pin B (Fig. 41): ORG (Fuse 2 +12 V) / BLK (ground -> G112)
-- **Inside rearview mirror (map lamps & auto-dim):** Pins C / D (Fig. 41): ORG (Fuse 2 +12 V) / YEL (Fuse 11 ACC/RUN) | Pins A / B (Fig. 41): WHT (courtesy ground trigger) / BLK (shared visor ground)
+- **Front 60/40 split bench seat w/ armrest (RPO AM6):** Trim (RPO AM6 / 13H): 60/40 reclining split bench, Medium Gray cloth
+- **Illuminated sun visor (vanity mirror, RPO DH2):** RPO: DH2 (LH & RH illuminated vanity visors) | Pin A / Pin B (Fig. 41): ORG (Fuse 2 +12 V) / BLK (ground -> G112)
+- **Inside rearview mirror w/ dual reading lamps (RPO DC4):** RPO: DC4 (tilt mirror w/ dual map/reading lamps) | Pins C / D (Fig. 41): ORG (Fuse 2 +12 V) / YEL (Fuse 11 ACC/RUN) | Pins A / B (Fig. 41): WHT (courtesy ground trigger) / BLK (shared visor ground)
 - **Extended cab rear pillar speaker:** Size: 4x10 in *(verify on vehicle)* | Impedance: 3–4 ohms
 - **Powertrain Control Module (PCM):** Location: Behind right side of dash (4.3L VIN Z A/T)
 - **Brake warning Diode Module:** Location: On harness above left dash fuse block (Fig. 39)
