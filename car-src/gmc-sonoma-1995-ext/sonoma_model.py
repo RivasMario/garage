@@ -15,6 +15,7 @@ import math
 import os
 import struct
 
+import chassis
 import kinger  # Kinger's measured body and bay
 
 
@@ -447,6 +448,7 @@ class MeshPart:
 
 class GlbScene:
     def __init__(self):
+        self.fine = False
         self.materials = []
         self.parts = []
         self.outward = False
@@ -503,7 +505,9 @@ class GlbScene:
                     continue
                 n_verts = len(pos) // 3
                 p_bytes = struct.pack(f'<{len(pos)}f', *pos)
-                n_bytes = struct.pack(f'<{len(nor)}f', *nor)
+                # Normals as small whole numbers: a third off the file. Shiny body panels get the finer kind.
+                top, code, kind = (32767, 'h', 5122) if self.fine else (127, 'b', 5120)
+                n_bytes = b''.join(struct.pack(f'<4{code}', *(round(max(-1.0, min(1.0, c)) * top) for c in nor[q:q + 3]), 0) for q in range(0, len(nor), 3))
                 use_u32 = n_verts > 65535
                 i_fmt = 'I' if use_u32 else 'H'
                 i_ctype = 5125 if use_u32 else 5123
@@ -511,6 +515,7 @@ class GlbScene:
 
                 bv_p = push_bytes(p_bytes, 34962)
                 bv_n = push_bytes(n_bytes, 34962)
+                buffer_views[bv_n]['byteStride'] = 8 if self.fine else 4
                 bv_i = push_bytes(i_bytes, 34963)
 
                 mins = [min(pos[k::3]) for k in range(3)]
@@ -519,7 +524,7 @@ class GlbScene:
                 acc_p = len(accessors)
                 accessors.append({'bufferView': bv_p, 'componentType': 5126, 'count': n_verts, 'type': 'VEC3', 'min': mins, 'max': maxs})
                 acc_n = len(accessors)
-                accessors.append({'bufferView': bv_n, 'componentType': 5126, 'count': n_verts, 'type': 'VEC3'})
+                accessors.append({'bufferView': bv_n, 'componentType': kind, 'normalized': True, 'count': n_verts, 'type': 'VEC3'})
                 acc_i = len(accessors)
                 accessors.append({'bufferView': bv_i, 'componentType': i_ctype, 'count': len(idx), 'type': 'SCALAR'})
 
@@ -536,6 +541,8 @@ class GlbScene:
 
         doc = {
             'asset': {'version': '2.0', 'generator': 'garage-sonoma-builder'},
+            'extensionsUsed': ['KHR_mesh_quantization'],
+            'extensionsRequired': ['KHR_mesh_quantization'],
             'scene': 0,
             'scenes': [{'nodes': list(range(len(nodes)))}],
             'nodes': nodes,
@@ -576,10 +583,10 @@ SPECS = {
     'reg': {
         'wheelbase': 27.5,      # 108.3 in = 275 cm
         'length': 48.0,         # 189.0 in = 480 cm
-        'cab_rear': -19.2,      # regular cab rear wall
-        'bed_front': -19.7,
-        'bed_rear': -38.4,      # 6 ft Fleetside box
-        'rear_bumper': -39.4,
+        'cab_rear': -18.2,      # Kinger's scan, less the 3.7 the cab is shorter
+        'bed_front': -18.3,
+        'bed_rear': -37.75,     # 6 ft Fleetside box
+        'rear_bumper': -39.0,
         'paint': (0.89, 0.90, 0.91, 1.0),   # GM Summit White
         'has_jump_seats': False,
         'has_canopy': False,
@@ -625,36 +632,10 @@ def build_base(variant, out_path):
     wb = cfg['wheelbase']
     rear_z = -wb
     sc = GlbScene()
-    sc.outward = variant == 'ext'
+    sc.outward = True
     m = _make_materials(sc, cfg['paint'])
 
-    # ---- Boxed GMT325 2WD ladder frame & core support ----
-    fr = sc.part('frame_rails')
-    for sx in (1, -1):
-        fr.bevel_box(sx * 3.4, 2.5, -5.5, sx * 4.2, 3.7, 7.6, 0.08, m['frame'])
-        fr.bevel_box(sx * 3.5, 2.3, cfg['bed_front'], sx * 4.3, 3.5, -5.5, 0.08, m['frame'])
-        fr.bevel_box(sx * 3.5, 2.6, rear_z + 4.8, sx * 4.3, 3.8, cfg['bed_front'], 0.08, m['frame'])
-        fr.bevel_box(sx * 3.5, 4.1, rear_z - 3.8, sx * 4.3, 5.2, rear_z + 4.8, 0.08, m['frame'])
-        fr.bevel_box(sx * 3.5, 3.2, cfg['rear_bumper'] + 0.8, sx * 4.3, 4.3, rear_z - 3.8, 0.08, m['frame'])
-        # Cab mount outriggers
-        fr.box(sx * 4.2, 2.7, -6.8, sx * 5.6, 3.3, -5.8, m['frame'])
-        fr.box(sx * 4.2, 2.7, cfg['cab_rear'] + 0.8, sx * 5.6, 3.3, cfg['cab_rear'] + 1.8, m['frame'])
-    fr.box(-4.2, 2.5, 5.5, 4.2, 3.5, 6.2, m['frame'])
-    fr.box(-4.3, 2.2, -10.8, 4.3, 3.0, -9.6, m['frame'])
-    fr.box(-4.3, 3.6, rear_z + 4.6, 4.3, 4.5, rear_z + 5.6, m['frame'])
-    fr.box(-4.3, 3.3, cfg['rear_bumper'] + 1.0, 4.3, 4.2, cfg['rear_bumper'] + 1.8, m['frame'])
-    # Radiator core support & firewall bulkhead
-    if variant != 'ext':
-        fr.box(-6.9, 3.6, 5.7, -4.2, 9.3, 6.1, m['frame'])
-        fr.box(4.2, 3.6, 5.7, 6.9, 9.3, 6.1, m['frame'])
-        fr.box(-6.9, 8.9, 5.6, 6.9, 9.4, 6.2, m['frame'])
-    if variant != 'ext':
-        fr.box(-7.4, 4.0, -6.0, 7.4, 9.7, -5.7, m['frame'])  # firewall sheet metal
-
-    fc = sc.part('front_crossmember')
-    fc.bevel_box(-4.4, 2.4, -1.5, 4.4, 3.8, 1.5, 0.12, m['frame'])
-    for sx in (1, -1):
-        fc.bevel_box(sx * 3.6, 3.8, -1.2, sx * 5.2, 5.8, 1.2, 0.10, m['frame'])
+    chassis.build(sc, m, cfg)                                                   # everything under the truck
 
     # ---- Detailed 5-spoke GMC Sonoma Wheels (P205/75R15) ----
     wf = sc.part('wheel_front')
@@ -664,107 +645,6 @@ def build_base(variant, out_path):
     wr = sc.part('wheel_rear')
     wr.wheel(7.0, 3.44, rear_z, 3.44, 2.05, m['tire'], m['alum'], m['chrome'], m['trim'])
     sc.mirror(wr)
-
-    # ---- Front disc brakes ----
-    frot = sc.part('front_rotor')
-    frot.cyl((5.85, 3.44, 0.0), (6.15, 3.44, 0.0), 1.48, 1.48, m['steel'], segs=26)
-    frot.cyl((6.15, 3.44, 0.0), (6.45, 3.44, 0.0), 0.72, 0.65, m['iron'], segs=18)
-    sc.mirror(frot)
-
-    fcal = sc.part('front_caliper')
-    fcal.bevel_box(5.65, 2.85, -1.65, 6.32, 4.05, -0.75, 0.12, m['iron'])
-    sc.mirror(fcal)
-
-    # ---- Rear 10-bolt solid axle, drums, leaf springs, shocks, driveshaft ----
-    rax = sc.part('rear_axle')
-    rax.cyl((-6.0, 3.44, rear_z), (6.0, 3.44, rear_z), 0.42, 0.42, m['frame'], segs=18)
-    rax.cyl((-1.2, 3.44, rear_z), (1.2, 3.44, rear_z), 1.38, 1.38, m['iron'], segs=22)
-    rax.cyl((0.0, 3.50, rear_z), (0.0, 3.55, rear_z + 1.85), 0.66, 0.44, m['iron'], segs=16)
-    rax.bevel_box(-1.12, 2.38, rear_z - 1.48, 1.12, 4.52, rear_z - 1.02, 0.16, m['steel'])
-
-    rdrum = sc.part('rear_drum')
-    rdrum.cyl((5.55, 3.44, rear_z), (6.18, 3.44, rear_z), 1.40, 1.40, m['iron'], segs=26)
-    sc.mirror(rdrum)
-
-    leaf = sc.part('leaf_spring')
-    leaf_pts = [
-        (5.05, 3.65, rear_z + 5.7),
-        (5.05, 3.12, rear_z + 2.8),
-        (5.05, 2.85, rear_z),
-        (5.05, 3.18, rear_z - 2.8),
-        (5.05, 4.15, rear_z - 5.7),
-    ]
-    for stack in range(3):
-        off = stack * 0.14
-        span = leaf_pts if stack == 0 else leaf_pts[1:-1] if stack == 2 else leaf_pts
-        for i in range(len(span) - 1):
-            a, b = span[i], span[i + 1]
-            leaf.box(4.74, min(a[1], b[1]) - 0.10 - off, min(a[2], b[2]),
-                     5.36, max(a[1], b[1]) + 0.08 - off, max(a[2], b[2]), m['steel'])
-    leaf.bevel_box(4.64, 2.55, rear_z - 0.56, 5.46, 3.95, rear_z + 0.56, 0.08, m['frame'])
-    sc.mirror(leaf)
-
-    rshk = sc.part('rear_shock')
-    rshk.cyl((4.65, 3.0, rear_z + 0.6), (4.20, 4.35, rear_z + 2.0), 0.28, 0.28, m['shock'], segs=14)
-    rshk.cyl((4.20, 4.35, rear_z + 2.0), (3.85, 5.4, rear_z + 3.2), 0.13, 0.13, m['chrome'], segs=10)
-    sc.mirror(rshk)
-
-    ds = sc.part('driveshaft')
-    ds.cyl((0.0, 4.45, -11.5), (0.0, 3.55, rear_z + 1.8), 0.38, 0.38, m['steel'], segs=16)
-
-    # ---- 2WD Front suspension & steering ----
-    lca = sc.part('lower_control_arm')
-    lca.tube([(3.9, 2.8, 1.05), (5.8, 2.6, 0.0), (3.9, 2.8, -1.05)], 0.28, m['frame'], segs=12)
-    lca.bevel_box(4.1, 2.45, -0.82, 5.6, 2.95, 0.82, 0.08, m['frame'])
-    sc.mirror(lca)
-
-    uca = sc.part('upper_control_arm')
-    uca.tube([(4.2, 5.4, 0.92), (5.6, 5.0, 0.0), (4.2, 5.4, -0.92)], 0.21, m['frame'], segs=12)
-    sc.mirror(uca)
-
-    kn = sc.part('front_spindle')
-    kn.cyl((5.7, 2.6, 0.0), (5.6, 5.0, 0.0), 0.28, 0.24, m['iron'], segs=14)
-    kn.cyl((5.5, 3.44, 0.0), (6.0, 3.44, 0.0), 0.35, 0.30, m['iron'], segs=14)
-    sc.mirror(kn)
-
-    cspr = sc.part('coil_spring')
-    cspr.helix(4.85, 2.85, 5.55, 0.0, 0.56, 0.095, 6, m['steel'])
-    sc.mirror(cspr)
-
-    fshk = sc.part('front_shock')
-    fshk.cyl((4.85, 2.65, 0.0), (4.85, 4.5, 0.0), 0.24, 0.24, m['shock'], segs=14)
-    fshk.cyl((4.85, 4.5, 0.0), (4.85, 5.95, 0.0), 0.11, 0.11, m['chrome'], segs=10)
-    sc.mirror(fshk)
-
-    sway = sc.part('front_sway_bar')
-    sway.tube([(5.1, 3.3, 0.7), (4.2, 3.0, 2.1), (-4.2, 3.0, 2.1), (-5.1, 3.3, 0.7)], 0.16, m['frame'], segs=12)
-
-    slink = sc.part('front_sway_link')
-    slink.cyl((5.1, 2.6, 0.7), (5.1, 3.4, 0.7), 0.14, 0.14, m['steel'], segs=10)
-    sc.mirror(slink)
-
-    sbox = sc.part('steering_box')
-    sbox.bevel_box(4.1, 3.4, 1.8, 5.3, 4.9, 3.6, 0.14, m['iron'])
-    sbox.cyl((4.7, 4.6, 1.8), (4.1, 6.2, -3.5), 0.15, 0.15, m['steel'], segs=10)
-
-    pit = sc.part('pitman_arm')
-    pit.tube([(4.6, 3.4, 2.6), (4.1, 3.0, 1.1)], 0.20, m['iron'], segs=10)
-
-    trod = sc.part('tie_rod')
-    trod.tube([(0.0, 3.0, 1.1), (4.1, 3.0, 1.1), (5.65, 3.1, 0.85)], 0.14, m['steel'], segs=10)
-    sc.mirror(trod)
-
-    # ---- Fuel tank & Exhaust ----
-    ftank = sc.part('fuel_tank')
-    ftank.bevel_box(0.6, 3.0, rear_z + 3.8, 3.3, 5.5, rear_z + 13.8, 0.22, m['trim'])
-
-    exh = sc.part('exhaust_system')
-    exh.tube([(2.6, 6.2, -2.6), (2.2, 3.6, -4.4), (-1.4, 3.3, -6.4), (-2.2, 3.3, -12.0)], 0.24, m['exhaust'], segs=12)
-    exh.tube([(-2.6, 6.2, -2.6), (-2.3, 3.6, -4.6), (-2.2, 3.3, -12.0)], 0.24, m['exhaust'], segs=12)
-    exh.cyl((-2.2, 3.3, -12.0), (-2.2, 3.3, -15.5), 0.54, 0.54, m['exhaust'], segs=16)
-    exh.bevel_box(-3.1, 2.7, rear_z + 3.0, -1.3, 4.1, rear_z + 9.2, 0.20, m['exhaust'])
-    exh.tube([(-2.2, 3.3, -15.5), (-2.2, 3.3, rear_z + 9.2)], 0.26, m['exhaust'], segs=12)
-    exh.tube([(-2.2, 3.4, rear_z + 3.0), (-2.4, 4.9, rear_z), (-4.2, 3.6, rear_z - 4.2), (-6.8, 3.2, rear_z - 5.2)], 0.25, m['exhaust'], segs=12)
 
     # ---- 4.3L 90-degree VIN Z TBI V6 Engine ----
     eng = sc.part('engine_block')
@@ -779,14 +659,6 @@ def build_base(variant, out_path):
     eng.bevel_box(-1.4, 4.8, 2.0, 1.4, 7.2, 2.35, 0.14, m['iron'])
     eng.cyl((0.0, 5.2, 2.1), (0.0, 5.2, 2.68), 0.78, 0.78, m['frame'], segs=22)
     eng.cyl((0.0, 6.8, 2.1), (0.0, 6.8, 2.72), 0.58, 0.58, m['frame'], segs=20)
-    # Fan clutch + 5 cooling fan blades
-    eng.cyl((0.0, 6.8, 2.72), (0.0, 6.8, 3.55), 0.42, 0.36, m['alum'], segs=16)
-    for k in range(5):
-        ang = 2.0 * math.pi * k / 5.0
-        bx = 1.85 * math.cos(ang)
-        by = 6.8 + 1.85 * math.sin(ang)
-        eng.tube([(0.0, 6.8, 3.35), (bx, by, 3.35)], 0.18, m['trim'], segs=6)
-
     vc = sc.part('valve_cover')
     vc.bevel_box(1.30, 7.52, -3.45, 2.68, 8.42, 1.72, 0.18, m['frame'])
     # Center-bolt valve cover bosses
@@ -809,15 +681,8 @@ def build_base(variant, out_path):
     air.tube([(1.2, 9.25, -0.1), (3.5, 9.0, 1.6), (4.6, 8.65, 4.1)], 0.36, m['trim'], segs=14)
     air.cyl((0.0, 9.72, -0.5), (0.0, 9.90, -0.5), 0.15, 0.12, m['chrome'], segs=8)
 
-    opan = sc.part('oil_pan')
-    opan.bevel_box(-1.55, 3.4, -3.5, 1.55, 4.7, 1.8, 0.16, m['frame'])
-    opan.bevel_box(-1.35, 3.1, -3.3, 1.35, 3.6, -1.4, 0.14, m['frame'])
-
     dplug = sc.part('oil_drain_plug')
     dplug.cyl((0.0, 2.95, -2.7), (0.0, 3.15, -2.7), 0.14, 0.14, m['steel'], segs=6)
-
-    ofilt = sc.part('oil_filter')
-    ofilt.cyl((2.15, 3.7, -2.5), (2.15, 4.95, -2.5), 0.46, 0.46, m['oil_filter'], segs=20)
 
     ocap = sc.part('oil_fill_cap')
     ocap.cyl((2.0, 8.4, 0.9), (2.0, 8.8, 0.9), 0.28, 0.32, m['trim'], segs=16)
@@ -894,22 +759,6 @@ def build_base(variant, out_path):
     wres.cyl((6.2, 8.3, 2.9), (6.2, 8.55, 2.9), 0.22, 0.22, m['blue'], segs=12)
 
     # ---- 4L60-E Automatic Transmission ----
-    tr = sc.part('trans_4l60e')
-    tr.cyl((0.0, 5.3, -3.7), (0.0, 5.0, -6.0), 1.85, 1.35, m['alum'], segs=22)
-    tr.bevel_box(-1.45, 3.8, -9.8, 1.45, 6.2, -5.8, 0.20, m['alum'])
-    tr.cyl((0.0, 4.8, -9.8), (0.0, 4.45, -11.8), 0.95, 0.55, m['alum'], segs=16)
-
-    tpan = sc.part('trans_pan')
-    tpan.bevel_box(-1.55, 3.15, -9.5, 1.55, 3.80, -5.9, 0.12, m['frame'])
-
-    tbolts = sc.part('trans_pan_bolts')
-    for bx in (-1.45, 1.45):
-        for bz in (-9.3, -8.4, -7.5, -6.6, -6.0):
-            tbolts.cyl((bx, 3.05, bz), (bx, 3.22, bz), 0.08, 0.08, m['steel'], segs=6)
-    for bx in (-0.8, 0.0, 0.8):
-        for bz in (-9.4, -6.0):
-            tbolts.cyl((bx, 3.05, bz), (bx, 3.22, bz), 0.08, 0.08, m['steel'], segs=6)
-
     tdip = sc.part('trans_dipstick')
     tdip.tube([(-1.4, 4.5, -6.4), (-2.3, 6.8, -4.8), (-2.6, 8.75, -4.2)], 0.08, m['frame'], segs=8)
     tdip.cyl((-2.6, 8.75, -4.2), (-2.6, 9.0, -4.2), 0.18, 0.18, m['red'], segs=12)
@@ -1068,392 +917,18 @@ def build_base(variant, out_path):
     rspk.cyl((6.95, rspk_y, rspk_z), (7.35, rspk_y, rspk_z), 0.65, 0.65, m['trim'], segs=18)
     sc.mirror(rspk)
 
-    if variant == 'ext':
-        kinger.bay(sc, m)
+    kinger.bay(sc, m, variant)
     sc.export_glb(out_path)
 
 
 def build_body(variant, out_path):
     cfg = SPECS[variant]
-    wb = cfg['wheelbase']
-    rear_z = -wb
-    cab_r = cfg['cab_rear']
-    bed_f = cfg['bed_front']
-    bed_r = cfg['bed_rear']
-    rb_z = cfg['rear_bumper']
-
     sc = GlbScene()
-    sc.outward = variant == 'ext'
+    sc.fine = True
+    sc.outward = True
     m = _make_materials(sc, cfg['paint'])
 
-    if variant == 'ext':
-        kinger.body(sc, m)
-        sc.export_glb(out_path)
-        return
-
-    # ---- Sculpted, Crowned, Tapered 1995 Sonoma Hood ----
-    hood = sc.part('hood')
-    z_steps = [-5.65, -3.5, -0.5, 2.5, 5.2, 6.6, 7.25, 7.45]
-    y_base = [10.62, 10.52, 10.35, 10.12, 9.85, 9.58, 9.32, 9.10]
-    half_w = [6.65, 6.65, 6.62, 6.55, 6.38, 6.18, 5.95, 5.75]
-    top_grid, bot_grid = [], []
-    nx = 15
-    for zs, yb, hw in zip(z_steps, y_base, half_w):
-        row_t, row_b = [], []
-        for ix in range(nx):
-            u = -1.0 + 2.0 * ix / (nx - 1)  # -1..1
-            x = u * hw
-            # Smooth lateral crown + subtle raised center power bulge
-            crown = 0.34 * (1.0 - u * u) + 0.08 * math.exp(-((u * 2.2) ** 2))
-            if zs > 6.8:
-                crown *= 0.55
-            row_t.append((x, yb + crown, zs))
-            row_b.append((x, yb + crown - 0.22, zs))
-        top_grid.append(row_t)
-        bot_grid.append(row_b)
-    hood.smooth_grid(top_grid, m['paint'], flip=True)
-    hood.smooth_grid(bot_grid, m['trim'], flip=False)
-    # Stitch hood perimeter edges
-    for i in range(len(z_steps) - 1):
-        hood.quad(top_grid[i][0], top_grid[i + 1][0], bot_grid[i + 1][0], bot_grid[i][0], m['paint'])
-        hood.quad(top_grid[i][-1], bot_grid[i][-1], bot_grid[i + 1][-1], top_grid[i + 1][-1], m['paint'])
-    for j in range(nx - 1):
-        hood.quad(top_grid[-1][j], bot_grid[-1][j], bot_grid[-1][j + 1], top_grid[-1][j + 1], m['paint'])
-        hood.quad(top_grid[0][j], top_grid[0][j + 1], bot_grid[0][j + 1], bot_grid[0][j], m['paint'])
-
-    # ---- Sculpted Front Fenders with Curved Semicircular Wheel Arches ----
-    fend = sc.part('fender_front')
-    fend.panel_with_arch(
-        x_inner=6.55, x_outer=8.62, z_back=-5.75, z_front=7.25,
-        y_bot=3.65, y_top_back=10.58, y_top_front=9.45,
-        arch_z=0.0, arch_y=3.44, arch_r=3.95,
-        mat=m['paint'], flare_mat=m['molding'], segs=20, side=1.0,
-    )
-    # Black body-side rub strip behind front wheel arch
-    fend.bevel_box(8.52, 5.25, -5.70, 8.76, 5.75, -4.05, 0.06, m['molding'])
-    # Inner wheelhouse splash apron
-    fend.box(6.25, 6.6, -5.4, 6.65, 9.6, 5.5, m['trim'])
-    sc.mirror(fend)
-
-    # ---- Authentic 1994-97 GMC Sonoma Grille & Red GMC Emblem ----
-    gr = sc.part('grille')
-    # Dark recessed radiator opening
-    gr.bevel_box(-6.4, 5.65, 6.95, 6.4, 9.25, 7.38, 0.14, m['trim'])
-    if variant == 'ext':
-        # Kinger SLS (verified from KIRI scan): white body-colored surround + black recessed mesh + centered red GMC emblem
-        for gy in (6.20, 6.65, 7.10, 7.55, 8.00, 8.45):
-            gr.box(-4.35, gy, 7.28, 4.35, gy + 0.14, 7.50, m['molding'])
-        gr.bevel_box(-4.65, 8.88, 7.32, 4.65, 9.32, 7.65, 0.10, m['paint'])
-        gr.bevel_box(-4.65, 5.65, 7.32, 4.65, 6.08, 7.65, 0.10, m['paint'])
-        gr.bevel_box(-4.72, 5.68, 7.32, -4.30, 9.28, 7.64, 0.08, m['paint'])
-        gr.bevel_box(4.30, 5.68, 7.32, 4.72, 9.28, 7.64, 0.08, m['paint'])
-        gr.bevel_box(-1.55, 7.05, 7.46, 1.55, 7.75, 7.68, 0.06, m['red_badge'])
-    else:
-        for gy in (6.15, 6.55, 6.95, 7.95, 8.35, 8.75):
-            gr.box(-4.35, gy, 7.30, 4.35, gy + 0.14, 7.52, m['molding'])
-        gr.bevel_box(-4.55, 8.95, 7.32, 4.55, 9.32, 7.62, 0.09, m['chrome'])
-        gr.bevel_box(-4.55, 5.58, 7.32, 4.55, 5.92, 7.62, 0.09, m['chrome'])
-        gr.bevel_box(-4.65, 5.65, 7.32, -4.30, 9.25, 7.62, 0.08, m['chrome'])
-        gr.bevel_box(4.30, 5.65, 7.32, 4.65, 9.25, 7.62, 0.08, m['chrome'])
-        gr.bevel_box(-7.85, 7.15, 7.30, 7.85, 7.68, 7.68, 0.10, m['paint'])
-        gr.bevel_box(-1.35, 7.05, 7.58, 1.35, 7.78, 7.76, 0.06, m['red_badge'])
-
-    # ---- Flush 1994-97 Composite Headlamps & Wrap-Around Amber Corner Markers ----
-    hl = sc.part('headlight')
-    if variant == 'ext':
-        # Kinger SLS (verified from KIRI scan): wide flush composite lens + wrap-around outer amber corner marker
-        hl.bevel_box(4.78, 6.85, 7.22, 7.45, 8.75, 7.52, 0.10, m['reflector'])
-        hl.bevel_box(4.72, 6.80, 7.38, 7.52, 8.82, 7.65, 0.14, m['headlight'])
-        hl.bevel_box(7.45, 6.80, 6.75, 8.35, 8.78, 7.58, 0.14, m['amber'])
-        hl.bevel_box(4.70, 5.85, 7.32, 8.10, 6.65, 7.62, 0.10, m['paint'])
-    else:
-        hl.bevel_box(4.75, 7.75, 7.22, 7.75, 9.05, 7.52, 0.10, m['reflector'])
-        hl.bevel_box(4.65, 7.68, 7.38, 7.92, 9.12, 7.65, 0.14, m['headlight'])
-        hl.bevel_box(4.65, 5.92, 7.32, 8.15, 7.08, 7.64, 0.14, m['amber'])
-        hl.bevel_box(7.85, 5.95, 6.45, 8.32, 7.05, 7.55, 0.12, m['amber'])
-    sc.mirror(hl)
-
-    # ---- Contoured Front & Rear Step Bumpers (White SLS on Kinger, Chrome on Queenie) ----
-    bumper_mat = m['paint'] if variant == 'ext' else m['chrome']
-    valance_mat = m['paint'] if variant == 'ext' else m['trim']
-    fb = sc.part('bumper_front')
-    bf_grid = []
-    for ix in range(15):
-        u = -1.0 + 2.0 * ix / 14.0
-        x = u * 8.65
-        sweep = 0.65 * (u * u) ** 1.8
-        z_f = 8.62 - sweep
-        z_b = 7.42 - sweep * 0.6
-        bf_grid.append([
-            (x, 4.15, z_b),
-            (x, 4.15, z_f - 0.18),
-            (x, 4.45, z_f),
-            (x, 5.25, z_f),
-            (x, 5.55, z_f - 0.22),
-            (x, 5.55, z_b),
-        ])
-    fb.smooth_grid(bf_grid, bumper_mat, flip=False)
-    fb.bevel_box(-8.2, 4.72, 8.46, 8.2, 5.00, 8.67, 0.05, m['molding'])
-    if variant == 'ext':
-        # Kinger SLS bumper details from scan: black center plate bezel + twin lower bumper slots
-        fb.bevel_box(-1.65, 4.22, 8.48, 1.65, 5.10, 8.66, 0.05, m['trim'])
-        fb.bevel_box(4.6, 4.32, 8.38, 6.2, 4.62, 8.58, 0.04, m['trim'])
-        fb.bevel_box(-6.2, 4.32, 8.38, -4.6, 4.62, 8.58, 0.04, m['trim'])
-    fb.bevel_box(-8.35, 3.25, 7.35, 8.35, 4.18, 8.28, 0.16, valance_mat)
-
-    rb = sc.part('bumper_rear')
-    rb.bevel_box(-8.68, 3.72, rb_z, 8.68, 5.38, bed_r, 0.18, bumper_mat)
-    # Dark gray ribbed rear step pads flanking center plate pocket (verified from cover.jpg)
-    rb.bevel_box(3.35, 5.24, rb_z + 0.10, 7.95, 5.46, bed_r - 0.05, 0.06, m['molding'])
-    rb.bevel_box(-7.95, 5.24, rb_z + 0.10, -3.35, 5.46, bed_r - 0.05, 0.06, m['molding'])
-    rb.bevel_box(-3.2, 3.62, rb_z - 0.06, 3.2, 4.65, bed_r, 0.06, bumper_mat)
-
-    # ---- Tapered, Tumblehomed Cab Shell (Realistic 90s GM S-Series Greenhouse) ----
-    cab = sc.part('cab_shell')
-    # Rocker sills & cab floor pan
-    cab.bevel_box(-8.50, 3.45, cab_r, 8.50, 4.55, -5.75, 0.16, m['paint'])
-    # Cowl & wiper vent grille
-    cab.bevel_box(-8.35, 9.65, -6.55, 8.35, 10.65, -5.65, 0.14, m['paint'])
-    cab.box(-5.5, 10.58, -6.45, 5.5, 10.70, -5.80, m['trim'])  # black cowl vent louvers
-
-    # Crowned cab roof (smooth lofted roof skin!)
-    rz_list = [-10.75, -12.0, -15.0, cab_r + 2.0, cab_r + 0.25]
-    ry_list = [15.18, 15.52, 15.62, 15.58, 15.22]
-    rw_list = [6.95, 7.10, 7.15, 7.15, 7.05]
-    roof_top, roof_bot = [], []
-    for rz, ry, rw in zip(rz_list, ry_list, rw_list):
-        rt, rb_row = [], []
-        for ix in range(13):
-            u = -1.0 + 2.0 * ix / 12.0
-            cr = 0.26 * (1.0 - u * u)
-            rt.append((u * rw, ry + cr, rz))
-            rb_row.append((u * (rw - 0.18), ry + cr - 0.28, rz))
-        roof_top.append(rt)
-        roof_bot.append(rb_row)
-    cab.smooth_grid(roof_top, m['paint'], flip=True)
-    cab.smooth_grid(roof_bot, m['interior'], flip=False)
-    for i in range(len(rz_list) - 1):
-        cab.quad(roof_top[i][0], roof_top[i + 1][0], roof_bot[i + 1][0], roof_bot[i][0], m['paint'])
-        cab.quad(roof_top[i][-1], roof_bot[i][-1], roof_bot[i + 1][-1], roof_top[i + 1][-1], m['paint'])
-    for j in range(12):
-        cab.quad(roof_top[0][j], roof_top[0][j + 1], roof_bot[0][j + 1], roof_bot[0][j], m['paint'])
-        cab.quad(roof_top[-1][j], roof_bot[-1][j], roof_bot[-1][j + 1], roof_top[-1][j + 1], m['paint'])
-
-    # Rear cab wall below back glass
-    cab.bevel_box(-8.55, 4.35, cab_r, 8.55, 10.78, cab_r + 0.85, 0.18, m['paint'])
-
-    for sx in (1, -1):
-        # Sloped A-pillar with tumblehome (from beltline x=8.25 -> roof x=7.05)
-        cab.tube([(sx * 8.15, 10.55, -6.30), (sx * 7.60, 12.95, -8.55), (sx * 7.02, 15.22, -10.85)], 0.34, m['paint'], segs=12)
-        # Rear cab corner pillar (tumblehomed from x=8.45 at beltline -> x=7.08 at roof)
-        p_grid = []
-        for f in (0.0, 0.5, 1.0):
-            y = 10.65 + (15.30 - 10.65) * f
-            xo = sx * (8.52 - 1.42 * f)
-            xi = sx * (6.40 - 0.25 * f)
-            p_grid.append([
-                (xo, y, cab_r + 1.45),
-                (xo, y, cab_r + 0.10),
-                (xi, y, cab_r + 0.05),
-                (xi, y, cab_r + 1.15),
-            ])
-        cab.smooth_grid(p_grid, m['paint'], closed_v=True, flip=(sx < 0))
-        if variant == 'ext':
-            # Extended cab lower quarter panel + molding strip
-            cab.bevel_box(sx * 7.55, 4.35, cab_r, sx * 8.62, 10.72, -17.75, 0.12, m['paint'])
-            cab.bevel_box(sx * 8.52, 5.25, cab_r + 0.15, sx * 8.76, 5.75, -17.85, 0.06, m['molding'])
-            # B-pillar post (tumblehomed)
-            cab.tube([(sx * 8.30, 10.55, -18.0), (sx * 7.65, 12.95, -18.05), (sx * 7.12, 15.25, -18.10)], 0.42, m['paint'], segs=10)
-            # Tinted extended-cab quarter glass matching tumblehome + crisp black surround trim
-            q_pts = [
-                (sx * 8.28, 10.85, cab_r + 1.45),
-                (sx * 8.28, 10.85, -18.35),
-                (sx * 7.22, 14.95, -18.35),
-                (sx * 7.22, 14.95, cab_r + 1.45),
-            ]
-            if sx > 0:
-                cab.quad(q_pts[0], q_pts[1], q_pts[2], q_pts[3], m['tint'])
-            else:
-                cab.quad(q_pts[0], q_pts[3], q_pts[2], q_pts[1], m['tint'])
-            cab.tube(q_pts + [q_pts[0]], 0.11, m['trim'], segs=6)
-
-    # ---- Curved Tinted Windshield (w/ full black rubber gasket), Back Glass & Rear Cab Seam ----
-    ws = sc.part('windshield')
-    ws_grid = []
-    for row_f in (0.0, 0.5, 1.0):
-        y = 10.62 + (15.18 - 10.62) * row_f
-        z = -6.28 + (-10.82 - -6.28) * row_f
-        hw = 7.90 + (6.88 - 7.90) * row_f
-        row = []
-        for ix in range(11):
-            u = -1.0 + 2.0 * ix / 10.0
-            curve_z = 0.35 * (1.0 - u * u)  # realistic slight windshield curvature!
-            row.append((u * hw, y, z + curve_z))
-        ws_grid.append(row)
-    ws.smooth_grid(ws_grid, m['glass'], flip=True)
-    # Full perimeter black rubber windshield gasket (top, bottom, left, right)
-    ws.tube(ws_grid[0], 0.10, m['trim'], segs=6)
-    ws.tube(ws_grid[-1], 0.11, m['trim'], segs=6)
-    ws.tube([ws_grid[0][0], ws_grid[1][0], ws_grid[2][0]], 0.10, m['trim'], segs=6)
-    ws.tube([ws_grid[0][-1], ws_grid[1][-1], ws_grid[2][-1]], 0.10, m['trim'], segs=6)
-    # Windshield wiper arms resting at cowl
-    ws.tube([(4.2, 10.68, -6.2), (0.8, 11.15, -6.7)], 0.07, m['trim'], segs=6)
-    ws.tube([(-0.4, 10.68, -6.2), (-4.0, 11.15, -6.7)], 0.07, m['trim'], segs=6)
-
-    rwin = sc.part('rear_window')
-    rwin.box(-6.4, 10.85, cab_r + 0.12, 6.4, 14.90, cab_r + 0.40, m['tint'])
-    # Rubber window gasket surround
-    rwin.tube([(-6.45, 10.85, cab_r + 0.2), (6.45, 10.85, cab_r + 0.2), (6.30, 14.92, cab_r + 0.2), (-6.30, 14.92, cab_r + 0.2), (-6.45, 10.85, cab_r + 0.2)], 0.12, m['trim'], segs=8)
-
-    # Right rear cab corner seam under back glass (highlighted leak point)
-    seam = sc.part('rear_cab_seam')
-    seam.bevel_box(-8.45, 10.45, cab_r - 0.12, -5.8, 10.85, cab_r + 0.55, 0.06, m['red'])
-
-    # ---- Sculpted Doors, Tumblehomed Door Glass & Contoured Mirrors ----
-    door = sc.part('door')
-    # Smoothly curved door skin (rocker tuck + slight beltline shoulder)
-    d_grid = []
-    for iz in range(6):
-        z = -17.70 + (-5.85 - -17.70) * (iz / 5.0)
-        col = []
-        for iy in range(5):
-            f = iy / 4.0
-            y = 4.45 + (10.62 - 4.45) * f
-            x = 8.64 - (0.30 if f < 0.15 else 0.0) + 0.14 * math.sin(f * math.pi) - (0.20 if f > 0.85 else 0.0)
-            col.append((x, y, z))
-        d_grid.append(col)
-    door.smooth_grid(d_grid, m['paint'], flip=False)
-    door.box(7.85, 4.45, -17.65, 8.45, 10.55, -5.90, m['paint'])  # door inner volume
-    # Black body-side molding + recessed door handle
-    door.bevel_box(8.55, 5.25, -17.60, 8.80, 5.75, -5.95, 0.06, m['molding'])
-    door.bevel_box(8.55, 9.10, -16.85, 8.85, 9.60, -15.35, 0.08, m['trim'])
-    sc.mirror(door)
-
-    dgl = sc.part('door_glass')
-    # Tumblehomed side window following A-pillar slope!
-    dg_grid = [
-        [(8.35, 10.65, -17.55), (8.35, 10.65, -6.55)],
-        [(7.80, 12.85, -17.55), (7.78, 12.85, -8.75)],
-        [(7.22, 15.05, -17.55), (7.18, 15.05, -11.00)],
-    ]
-    dgl.smooth_grid(dg_grid, m['glass'], flip=True)
-    # Full perimeter black window channel & beltline trim around door glass
-    dgl.tube([(8.38, 10.65, -17.60), (8.38, 10.65, -6.50)], 0.10, m['trim'], segs=6)
-    dgl.tube([(8.38, 10.65, -17.60), (7.80, 12.85, -17.60), (7.22, 15.05, -17.60), (7.18, 15.05, -11.00), (7.78, 12.85, -8.75), (8.38, 10.65, -6.50)], 0.09, m['trim'], segs=6)
-    sc.mirror(dgl)
-
-    mir = sc.part('mirror')
-    mir.bevel_box(8.30, 10.45, -8.85, 8.95, 11.20, -8.05, 0.10, m['trim'])
-    mir.tube([(8.80, 10.80, -8.50), (9.35, 10.95, -8.65)], 0.16, m['trim'], segs=8)
-    mir.bevel_box(9.10, 10.45, -9.25, 10.50, 11.88, -8.25, 0.20, m['trim'])
-    mir.box(9.20, 10.58, -9.30, 10.38, 11.75, -9.20, m['reflector'])  # mirror glass
-    sc.mirror(mir)
-
-    # ---- Sculpted 6 ft Fleetside Pickup Bed with Curved Rear Wheel Arches ----
-    bed = sc.part('bed_outer')
-    # Dark textured bed floor & ribbed cargo bed interior
-    bed.box(-8.30, 5.45, bed_r + 0.55, 8.30, 6.20, bed_f, m['bedliner'])
-    bed.bevel_box(-8.45, 6.20, bed_f - 0.72, 8.45, 10.62, bed_f, 0.10, m['paint'])
-    for rx in range(-5, 6):
-        bed.box(rx * 1.1 - 0.18, 6.18, bed_r + 0.8, rx * 1.1 + 0.18, 6.32, bed_f - 0.8, m['bedliner'])
-    for sx in (1, -1):
-        bed.panel_with_arch(
-            x_inner=sx * 7.25, x_outer=sx * 8.64, z_back=bed_r, z_front=bed_f,
-            y_bot=3.70, y_top_back=10.62, y_top_front=10.62,
-            arch_z=rear_z, arch_y=3.44, arch_r=3.95,
-            mat=m['paint'], flare_mat=m['molding'], segs=20, side=sx,
-        )
-        # Black bed rail cap + side molding strips ahead & behind rear wheel arch
-        bed.bevel_box(sx * 7.20, 10.55, bed_r + 0.1, sx * 8.58, 10.74, bed_f - 0.1, 0.05, m['trim'])
-        bed.bevel_box(sx * 8.52, 5.25, rear_z + 4.05, sx * 8.76, 5.75, bed_f - 0.1, 0.06, m['molding'])
-        bed.bevel_box(sx * 8.52, 5.25, bed_r + 0.2, sx * 8.76, 5.75, rear_z - 4.05, 0.06, m['molding'])
-        # Inner wheel tub inside cargo bed
-        bed.bevel_box(sx * 5.65, 6.1, rear_z - 3.5, sx * 7.30, 8.35, rear_z + 3.5, 0.35, m['bedliner'])
-
-    # ---- Sculpted Tailgate & Taillights ----
-    tgate = sc.part('tailgate')
-    tgate.bevel_box(-7.25, 5.55, bed_r - 0.32, 7.25, 10.60, bed_r + 0.52, 0.12, m['paint'])
-    tgate.bevel_box(-7.25, 10.48, bed_r - 0.36, 7.25, 10.72, bed_r + 0.55, 0.06, m['trim'])  # tailgate cap
-    tgate.bevel_box(-1.15, 9.10, bed_r - 0.44, 1.15, 9.80, bed_r - 0.24, 0.08, m['trim'])   # latch bezel
-    tgate.bevel_box(-6.2, 6.25, bed_r - 0.40, -3.6, 6.72, bed_r - 0.28, 0.04, m['red_badge'])  # GMC TRUCK tailgate emblem
-
-    tl = sc.part('taillight')
-    tl.bevel_box(7.35, 6.85, bed_r - 0.30, 8.62, 9.75, bed_r + 0.45, 0.14, m['taillight'])
-    tl.bevel_box(7.42, 5.95, bed_r - 0.32, 8.55, 6.85, bed_r + 0.40, 0.10, m['headlight'])  # backup lens
-    sc.mirror(tl)
-
-    # ---- Authentic LEER Crown High-Rise Fiberglass Canopy (matched directly to Kinger's KIRI scan!) ----
-    if cfg['has_canopy']:
-        can = sc.part('leer_canopy')
-        # Smooth rising high-rise roof profile: starts at cab roof height (15.45) and rises smoothly to 16.75!
-        cz_prof = [bed_f, bed_f - 2.2, bed_f - 5.5, bed_f - 10.5, bed_r + 3.2, bed_r + 1.15]
-        cy_prof = [15.42, 16.05, 16.48, 16.65, 16.75, 16.60]
-        cw_prof = [7.15, 7.05, 6.95, 6.90, 6.85, 6.70]
-        c_top = []
-        for cz, cy, cw in zip(cz_prof, cy_prof, cw_prof):
-            row = []
-            for ix in range(13):
-                u = -1.0 + 2.0 * ix / 12.0
-                row.append((u * cw, cy + 0.24 * (1.0 - u * u), cz))
-            c_top.append(row)
-        can.smooth_grid(c_top, m['canopy'], flip=True)
-        # Front canopy bulkhead behind cab back glass
-        can.bevel_box(-8.30, 10.62, bed_f - 0.65, 8.30, 15.45, bed_f, 0.18, m['canopy'])
-        # Tapered smooth canopy fiberglass side shells + dual framed windows (long forward slider + tall rear quarter!)
-        z_split = bed_r + 5.2   # pillar separating long front slider from upright rear quarter window
-        for sx in (1, -1):
-            # Lower canopy overhang skirt hugging bed rails
-            can.bevel_box(sx * 7.80, 10.50, bed_r + 0.15, sx * 8.62, 11.45, bed_f, 0.10, m['canopy'])
-            # Front pillar, center mullion pillar between the 2 windows, and slanted rear corner pillar
-            can.bevel_box(sx * 7.55, 11.35, bed_f - 2.0, sx * 8.48, 15.65, bed_f, 0.16, m['canopy'])
-            can.bevel_box(sx * 7.42, 11.35, z_split - 0.45, sx * 8.28, 16.55, z_split + 0.45, 0.12, m['canopy'])
-            # Upper roof fascia above windows following the rising wedge
-            side_top = []
-            for cz, cy, cw in zip(cz_prof, cy_prof, cw_prof):
-                side_top.append([(sx * (cw + 0.55), cy - 1.25, cz), (sx * cw, cy, cz)])
-            can.smooth_grid(side_top, m['canopy'], flip=(sx < 0))
-            # Slanted rear canopy corner post (tilts forward ~14 deg matching scan!)
-            p_rear = [
-                [(sx * 8.45, 10.65, bed_r + 0.15), (sx * 8.45, 10.65, bed_r + 1.85), (sx * 7.45, 10.65, bed_r + 1.85), (sx * 7.45, 10.65, bed_r + 0.15)],
-                [(sx * 7.30, 16.55, bed_r + 1.15), (sx * 7.30, 16.55, bed_r + 2.45), (sx * 6.50, 16.55, bed_r + 2.45), (sx * 6.50, 16.55, bed_r + 1.15)],
-            ]
-            can.smooth_grid(p_rear, m['canopy'], closed_v=True, flip=(sx < 0))
-            # Window 1: Long forward dark-tinted slider window + black aluminum frame + center slider bar
-            w1 = [
-                (sx * 8.32, 11.55, z_split + 0.55),
-                (sx * 8.32, 11.55, bed_f - 2.10),
-                (sx * 7.58, 15.10, bed_f - 2.10),
-                (sx * 7.55, 15.35, z_split + 0.55),
-            ]
-            # Window 2: Tall upright rear quarter window
-            w2 = [
-                (sx * 8.32, 11.55, bed_r + 1.95),
-                (sx * 8.32, 11.55, z_split - 0.55),
-                (sx * 7.52, 15.40, z_split - 0.55),
-                (sx * 7.48, 15.55, bed_r + 2.35),
-            ]
-            for w_pts in (w1, w2):
-                if sx > 0:
-                    can.quad(w_pts[0], w_pts[1], w_pts[2], w_pts[3], m['tint'])
-                else:
-                    can.quad(w_pts[0], w_pts[3], w_pts[2], w_pts[1], m['tint'])
-                can.tube(w_pts + [w_pts[0]], 0.11, m['trim'], segs=6)
-            # Center vertical divider inside forward slider window
-            z_mid = 0.5 * (z_split + 0.55 + bed_f - 2.10)
-            can.tube([(sx * 8.34, 11.55, z_mid), (sx * 7.58, 15.22, z_mid)], 0.08, m['trim'], segs=6)
-
-        # Forward-sloping full-width black-framed rear liftglass + lower-right T-handle latch (matches cover.jpg!)
-        rg = [
-            (-7.25, 10.85, bed_r + 0.05),
-            (7.25, 10.85, bed_r + 0.05),
-            (6.55, 16.05, bed_r + 1.05),
-            (-6.55, 16.05, bed_r + 1.05),
-        ]
-        can.quad(rg[0], rg[1], rg[2], rg[3], m['tint'])
-        can.tube(rg + [rg[0]], 0.16, m['trim'], segs=8)
-        can.bevel_box(-7.30, 10.65, bed_r - 0.08, 7.30, 11.15, bed_r + 0.18, 0.06, m['trim'])  # lower black aluminum bar
-        can.bevel_box(-6.6, 10.75, bed_r - 0.20, -5.4, 11.05, bed_r - 0.02, 0.05, m['trim'])   # lower-right T-handle latch
-
+    kinger.body(sc, m, variant)
     sc.export_glb(out_path)
 
 
@@ -1470,7 +945,7 @@ def build_wiring(variant, out_path):
     bed_r = cfg['bed_rear']
     cab_r = cfg['cab_rear']
     sc = GlbScene()
-    sc.outward = variant == 'ext'
+    sc.outward = True
     m = _make_materials(sc, cfg['paint'])
 
     # Corrugated black automotive split-loom & wire jacket materials
@@ -1490,8 +965,7 @@ def build_wiring(variant, out_path):
     def offset_pts(pts, dx=0.0, dy=0.0, dz=0.0):
         return [(x + dx, y + dy, z + dz) for (x, y, z) in pts]
 
-    if variant == 'ext':
-        sc.warp = kinger.warp
+    sc.warp = kinger.warp
 
     # ---- Electrical modules, sensors & major multi-pin connectors ----
     pcm = sc.part('pcm_module')
@@ -1558,7 +1032,7 @@ def build_wiring(variant, out_path):
     g119.cyl((-2.5, 5.4, 1.5), (-2.85, 5.4, 1.5), 0.14, 0.14, m['copper'], segs=8)
 
     g402 = sc.part('ground_g402')
-    g402.cyl((4.1, 3.5, rear_z + 3.0), (4.45, 3.5, rear_z + 3.0), 0.14, 0.14, m['copper'], segs=8)
+    g402.cyl((3.84, 4.65, rear_z + 3.0), (4.0, 4.65, rear_z + 3.0), 0.14, 0.14, m['copper'], segs=8)
 
     # ---- Canonical orthogonal chassis loom corridors (hug sheet metal & frame!) ----
     spine_fw = [(6.4, 8.95, -5.5), (5.8, 8.95, -5.5), (1.3, 9.0, -5.5), (-3.8, 8.95, -5.5), (-6.0, 8.6, -5.5)]
@@ -1566,9 +1040,9 @@ def build_wiring(variant, out_path):
     spine_core = [(6.55, 8.75, 5.85), (5.5, 8.75, 5.85), (0.0, 8.80, 5.85), (-5.5, 8.75, 5.85), (-6.55, 8.75, 5.85)]
     spine_dash = [(7.1, 8.45, -7.5), (6.0, 8.45, -7.5), (3.7, 8.45, -7.5), (0.0, 8.45, -7.5), (-4.4, 8.45, -7.5), (-6.2, 8.3, -7.5)]
     spine_apillar_l = [(7.2, 8.5, -7.5), (7.25, 10.1, -7.0), (7.05, 12.4, -8.55), (6.6, 14.9, -10.55), (6.5, 14.95, -14.8), (0.0, 14.92, -14.8)]
-    spine_frame_l = [(5.8, 8.5, -5.5), (5.8, 4.2, -5.5), (4.12, 3.45, -5.5), (4.12, 3.45, -12.0), (4.12, 3.45, rear_z + 4.5), (4.12, 4.65, rear_z), (4.12, 3.85, bed_r + 1.0)]
-    spine_rear_x = [(4.12, 3.85, bed_r + 1.0), (7.6, 3.85, bed_r + 1.0), (7.6, 7.2, bed_r + 0.4)]
-    spine_rear_xr = [(4.12, 3.85, bed_r + 1.0), (-7.6, 3.85, bed_r + 1.0), (-7.6, 7.2, bed_r + 0.4)]
+    spine_frame_l = [(5.8, 8.5, -5.5), (5.8, 4.2, -5.5), (4.12, 3.45, -7.2), (4.12, 3.45, -12.0), (4.12, 3.45, rear_z + 9.0), (3.86, 3.6, rear_z + 6.4), (3.86, 5.2, rear_z + 1.0), (3.86, 5.2, rear_z - 1.5), (3.86, 4.5, bed_r + 1.0)]
+    spine_rear_x = [(3.86, 4.5, bed_r + 1.0), (7.6, 4.5, bed_r + 1.0), (7.6, 7.2, bed_r + 0.4)]
+    spine_rear_xr = [(3.86, 4.5, bed_r + 1.0), (-7.6, 4.5, bed_r + 1.0), (-7.6, 7.2, bed_r + 0.4)]
     spine_sill_l = [(7.15, 8.3, -7.5), (7.25, 4.7, -7.3), (7.25, 4.7, cab_r + 1.6)]
     spine_sill_r = [(-6.2, 8.2, -7.5), (-7.25, 4.7, -7.3), (-7.25, 4.7, cab_r + 1.6)]
 
@@ -1739,7 +1213,7 @@ def build_wiring(variant, out_path):
     w.tube([(7.1, 8.38, -7.48), (-4.4, 8.38, -7.48), (-4.2, 9.1, -7.9)], r_w, w_org, segs=6)
     w.tube([(-4.2, 9.1, -7.9), (-6.0, 8.3, -7.5), (-5.8, 7.6, -7.2)], r_w, w_grn, segs=6)
     w.tube([(-4.2, 9.0, -7.9), (-4.2, 8.46, -7.5), (5.8, 8.46, -7.5)]
-           + offset_pts(spine_frame_l[:-2], 0.04, 0.02, 0.0)
+           + offset_pts(spine_frame_l[:5], 0.04, 0.02, 0.0)
            + [(4.16, 3.47, rear_z + 9.0), (2.2, 5.2, rear_z + 9.0)], r_w, w_gry, segs=6)
 
     w = sc.part('wire_tbi_pcm')
@@ -1788,11 +1262,10 @@ def build_wiring(variant, out_path):
     w.tube(offset_pts(spine_frame_l, -0.03, -0.02, 0.0) + offset_pts(spine_rear_x[1:], 0.0, 0.02, 0.0), r_w, w_brn, segs=6)
     w.tube(offset_pts(spine_rear_xr, 0.0, -0.02, 0.0), r_w, w_grn, segs=6)
 
-    if variant == 'ext':
-        sc.warp = None
-        for p in sc.parts:
-            p.warp = None
-        kinger.wiring(sc, m)
+    sc.warp = None
+    for p in sc.parts:
+        p.warp = None
+    kinger.wiring(sc, m)
     sc.export_glb(out_path)
 
 

@@ -52,21 +52,21 @@ export default {
     ends: {
       badFuse: {
         name: 'Fuse 2 or fusible link D fault',
-        advice: 'Replace Fuse 2 (20 A). If both sides read 0 V, inspect fusible link D at the left rear engine-bay junction block.',
+        advice: ['Replace Fuse 2 (20 A). If both sides read 0 V, inspect fusible link D at the left rear engine-bay junction block.'],
       },
       openS210: {
         name: 'Open orange feed between Fuse 2 and relay center (splice S210)',
-        advice: 'Trace the orange wire from Fuse 2 through splice S210 behind the instrument panel to relay center pins C3 and C4.',
+        advice: ['Trace the orange wire from Fuse 2 through splice S210 behind the instrument panel to relay center pins C3 and C4.'],
       },
       badColumn: {
         name: 'Steering column horn button, pin, or airbag coil open',
         part: 'steeringColumn',
-        advice: 'Inspect the horn contact pin under the steering wheel, connector C206 pin A11 (black wire), and the steering column airbag clockspring coil (GM 26034560).',
+        advice: ['Inspect the horn contact pin under the steering wheel, connector C206 pin A11 (black wire), and the steering column airbag clockspring coil (GM 26034560).'],
       },
       badRelay: {
         name: 'Faulty horn relay or front-left crash harness damage at S145',
         part: 'relayCenter',
-        advice: 'Swap the horn relay with an identical Omron GM 12077866 relay. If still 0 V at the horns, inspect connector C104 A and splice S145 in the damaged front-left fender area.',
+        advice: ['Swap the horn relay with an identical Omron GM 12077866 relay. If still 0 V at the horns, inspect connector C104 A and splice S145 in the damaged front-left fender area.'],
       },
       badGroundOrHorn: {
         name: 'Damaged or corroded left radiator support ground (G108/G109) or seized horn',
@@ -76,7 +76,7 @@ export default {
       },
       none: {
         name: 'Replace the horn assembly or repair front-left ground wire',
-        advice: 'Bench-test each horn directly to 12 V and replace any failed horn or pinched front-left crash-zone wire.',
+        advice: ['Bench-test each horn directly to 12 V and replace any failed horn or pinched front-left crash-zone wire.'],
       },
     },
   },
@@ -111,7 +111,7 @@ export default {
       badFuse2: {
         name: 'Fuse 2 (HORN-DIM 20 A) or fusible link D fault',
         part: 'fuseBlock',
-        advice: 'Replace Fuse 2 (20 A) or test fusible link D at the engine-bay junction block.',
+        advice: ['Replace Fuse 2 (20 A) or test fusible link D at the engine-bay junction block.'],
       },
       badGround: {
         name: 'Clean G117 dash ground bus and repair broken visor splice',
@@ -122,7 +122,7 @@ export default {
       none: {
         name: 'Repair broken left visor ORG/BLK splice and inspect C208 at left A-pillar',
         part: 'sunVisor',
-        advice: 'Check wire colors at Queenie’s broken left visor plug (Fig. 41: ORG Pin A, BLK Pin B shared with the removed rearview mirror plug) and repair any broken crimp or corroded pin in white 10-pin connector C208.',
+        advice: ['Check wire colors at Queenie’s broken left visor plug (Fig. 41: ORG Pin A, BLK Pin B shared with the removed rearview mirror plug) and repair any broken crimp or corroded pin in white 10-pin connector C208.'],
       },
     },
   },
@@ -168,22 +168,22 @@ export default {
       fuelBleed: {
         name: 'Weak fuel pump check valve or leaking TBI fuel pressure regulator',
         part: 'tbiUnit',
-        advice: 'If double-priming fixes the long cold crank, residual fuel pressure (9–13 psi on TBI) is bleeding down overnight. Test TBI fuel pressure bleed-down, inspect the fuel filter, and check the TBI regulator diaphragm before pulling the tank pump.',
+        advice: ['If double-priming fixes the long cold crank, residual fuel pressure (9–13 psi on TBI) is bleeding down overnight. Test TBI fuel pressure bleed-down, inspect the fuel filter, and check the TBI regulator diaphragm before pulling the tank pump.'],
       },
       badFuelDelivery: {
         name: 'Low TBI fuel pressure, clogged fuel filter, or weak fuel pump relay/ground',
         part: 'fuelPumpRelay',
-        advice: 'Verify 12 V on the gray fuel pump wire (Fuse 9 -> Fuel pump relay), replace a clogged frame-rail fuel filter, and measure TBI fuel pressure (spec 9–13 psi).',
+        advice: ['Verify 12 V on the gray fuel pump wire (Fuse 9 -> Fuel pump relay), replace a clogged frame-rail fuel filter, and measure TBI fuel pressure (spec 9–13 psi).'],
       },
       needsTuneUp: {
         name: 'Worn distributor cap, rotor, or spark plugs',
         part: 'distributor',
-        advice: 'Use the Tune-up job to replace the plugs, cap, rotor, and air filter (verify vertical vs horizontal 1995 distributor cap before buying).',
+        advice: ['Use the Tune-up job to replace the plugs, cap, rotor, and air filter (verify vertical vs horizontal 1995 distributor cap before buying).'],
       },
       none: {
         name: 'Read OBD1 ALDL A217 codes & cold CTS temperature reading',
         part: 'aldlDlc',
-        advice: 'Check OBD1 codes via the 16-pin ALDL DLC (pin 6 to pin 5) and verify the Engine Coolant Temp (CTS) sensor reads ambient temperature when cold — a skewed CTS prevents cold-start enrichment without setting a code.',
+        advice: ['Check OBD1 codes via the 16-pin ALDL DLC (pin 6 to pin 5) and verify the Engine Coolant Temp (CTS) sensor reads ambient temperature when cold — a skewed CTS prevents cold-start enrichment without setting a code.'],
       },
     },
   },

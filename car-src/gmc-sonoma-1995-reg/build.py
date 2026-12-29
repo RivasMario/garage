@@ -20,6 +20,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         base_glb, body_glb, wiring_glb = build_truck('reg', tmp)
         for name, path in (('base', base_glb), ('body', body_glb), ('wiring', wiring_glb)):
+            subprocess.run([sys.executable, os.path.join(ROOT, 'car-src', 'tools', 'finish.py'), path, path], check=True)   # shade and grain
             subprocess.run(['node', os.path.join(ROOT, 'scripts', 'put-model.mjs'), KEY, name, path], check=True)
 
 

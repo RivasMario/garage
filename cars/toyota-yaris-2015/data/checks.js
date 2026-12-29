@@ -52,22 +52,22 @@ export default {
       noPower: {
         name: 'Check dash ACC/B+ fuse and ATOTO harness connector',
         part: 'dashFuseBox',
-        advice: 'Inspect the cabin RADIO/ACC fuses in the dash fuse box and the inline fuse on the back of the ATOTO harness before pulling the unit.',
+        advice: ['Inspect the cabin RADIO/ACC fuses in the dash fuse box and the inline fuse on the back of the ATOTO harness before pulling the unit.'],
       },
       fixed: {
         name: 'ATOTO recovered and 6-speaker EQ/crossovers verified',
         part: 'atotoHeadUnit',
-        advice: 'Back up your working settings. If testing the LE steering-wheel MODE button or USB dash-cam APK, change one item at a time without disabling core atoto.* or syt.* system services.',
+        advice: ['Back up your working settings. If testing the LE steering-wheel MODE button or USB dash-cam APK, change one item at a time without disabling core atoto.* or syt.* system services.'],
       },
       speakerCheck: {
         name: 'Inspect ATOTO speaker harness and door boots',
         part: 'wireAtotoAudio',
-        advice: 'Fade front-to-rear and balance left-to-right to isolate the quiet corner, then inspect the Metra/Toyota adapter splice behind the head unit and door boot wiring.',
+        advice: ['Fade front-to-rear and balance left-to-right to isolate the quiet corner, then inspect the Metra/Toyota adapter splice behind the head unit and door boot wiring.'],
       },
       none: {
         name: 'Open an ATOTO support ticket with exact model sticker & build info',
         part: 'atotoHeadUnit',
-        advice: 'Confirm the exact model sticker (S8L vs S9) and board/build string, and request the exact matching factory firmware package from ATOTO support. Never flash firmware from a different model or board.',
+        advice: ['Confirm the exact model sticker (S8L vs S9) and board/build string, and request the exact matching factory firmware package from ATOTO support. Never flash firmware from a different model or board.'],
       },
     },
   },

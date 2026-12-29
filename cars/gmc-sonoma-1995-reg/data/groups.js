@@ -2,7 +2,7 @@
 export const hood = {
   file: 'body',
   parts: ['hood'],
-  pose: { pivot: [0, 10.4, -5.65], axis: [1, 0, 0], deg: -50 },
+  pose: { pivot: [0, 10.6, -4.3], axis: [1, 0, 0], deg: -50 },
 };
 
 export const together = [

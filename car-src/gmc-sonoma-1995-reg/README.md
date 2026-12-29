@@ -11,7 +11,7 @@ This writes `cars/gmc-sonoma-1995-reg/model/base.glb.txt` and `body.glb.txt` via
 ## Dimensions and shape status
 
 - **Published 1995 GMC Sonoma 2WD Regular Cab Short Bed dimensions:** length 480 cm (189.0 in), width 173 cm (67.9 in, without mirrors), height 158 cm (62.1 in), wheelbase 275 cm (108.3 in), track 140 cm (55.0 in), standard tire P205/75R15.
-- **3D shapes:** initial procedural estimate built from published GM dimensions and component layouts. Planned to be refined with phone 3D scans (`car-src/README.md`, steps 2–5).
+- **3D shapes:** the same measured shapes as the extended cab next door (hood, face, bed, tail and engine bay from its phone scan), with a cab 37 cm shorter behind the doors, the difference in wheelbase. This truck itself has not been scanned.
 
 ## Sources for values and procedures
 
@@ -23,4 +23,5 @@ This writes `cars/gmc-sonoma-1995-reg/model/base.glb.txt` and `body.glb.txt` via
 ## Not yet verified on a truck
 
 - Socket sizes marked with `?` and specs marked `'check'` need confirmation on the physical truck.
-- Body and bay geometry are procedural estimates until phone 3D scans are imported.
+- Body and bay come from the scan of the extended cab. Where this truck differs, the model does not show it yet.
+- Her crash damage is built by `damage.py`: the same frame, fender and bumper, bent as the owner's photos show. Where each bend is comes from the photos, how deep it is was judged by eye. **Never measure or straighten the truck from it.** The job that frees the jammed driver door was put together from owners' reports on other trucks (explorerforum.com, 2carpros.com) and the bolt places in the fender job. No service manual page was found for it, and nobody has tried it on this truck yet. Under "My car" you can switch to the straight parts.

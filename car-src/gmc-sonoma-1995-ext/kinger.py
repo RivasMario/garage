@@ -54,6 +54,7 @@ HOOD_E = curve((-4.8, 10.62), (-2.8, 10.60), (-1, 10.42), (.4, 10.26), (2, 10.08
 HEAD_Z = curve((0, 7.80), (2, 7.66), (4, 7.32), (6, 6.75), (7, 6.26), (7.6, 5.76), (8.0, 5.2))   # front of the lamp panel, by x
 BUMP = [(0, 8.75), (2, 8.68), (4, 8.38), (6, 7.86), (7.2, 7.30), (7.9, 6.50), (8.22, 5.40), (8.32, 4.20)]
 CAB_BACK, BED_FRONT, BED_BACK = -21.86, -21.98, -41.45
+SHORT = 3.7                                                                     # difference in wheelbase to the regular cab, 122.9 - 108.3 in
 CANOPY = curve((-41, 16.88), (-39.4, 16.88), (-35, 16.68), (-31, 16.36), (-27, 16.10), (-25, 15.96), (-23, 15.76), (-21.9, 15.55))
 
 
@@ -181,22 +182,26 @@ def glazing(part, us, bot, top, f, m, glass, out=None, r=.07):
 STROKES = {
     'G': [(1, .8, .8, 1), (.8, 1, .2, 1), (.2, 1, 0, .8), (0, .8, 0, .2), (0, .2, .2, 0), (.2, 0, .8, 0), (.8, 0, 1, .2), (1, .2, 1, .5), (1, .5, .55, .5)],
     'M': [(0, 0, 0, 1), (0, 1, .5, .4), (.5, .4, 1, 1), (1, 1, 1, 0)], 'C': [(1, .8, .8, 1), (.8, 1, .2, 1), (.2, 1, 0, .8), (0, .8, 0, .2), (0, .2, .2, 0), (.2, 0, .8, 0), (.8, 0, 1, .2)],
+    'U': [(0, 1, 0, .2), (0, .2, .2, 0), (.2, 0, .8, 0), (.8, 0, 1, .2), (1, .2, 1, 1)], 'T': [(0, 1, 1, 1), (.5, 1, .5, 0)], 'I': [(.5, 0, .5, 1)],
+    'F': [(0, 0, 0, 1), (0, 1, 1, 1), (0, .55, .75, .55)], '-': [(.2, .5, .8, .5)],
     'S': [(1, .85, .8, 1), (.8, 1, .2, 1), (.2, 1, 0, .75), (0, .75, 1, .25), (1, .25, .8, 0), (.8, 0, .2, 0), (.2, 0, 0, .15)],
     'O': [(0, .2, .2, 0), (.2, 0, .8, 0), (.8, 0, 1, .2), (1, .2, 1, .8), (1, .8, .8, 1), (.8, 1, .2, 1), (.2, 1, 0, .8), (0, .8, 0, .2)],
     'N': [(0, 0, 0, 1), (0, 1, 1, 0), (1, 0, 1, 1)], 'A': [(0, 0, .5, 1), (.5, 1, 1, 0), (.2, .4, .8, .4)],
 }
 
 
-def letters(part, text, x, y, w, h, r, z, way, mat):
+def letters(part, text, x, y, w, h, r, z, way, mat, on=lambda x, y, z: (x, y, z)):
     """Raised letters. `way`: 1 when read from behind the truck looking forward (left is +x reversed), -1 from the front."""
     for k, c in enumerate(text):
         for a, b, p, q in STROKES[c]:
-            part.tube([(x + way * (k * w * 1.3 + a * w), y + b * h, z), (x + way * (k * w * 1.3 + p * w), y + q * h, z)], r, mat, segs=6)
+            part.tube([on(x + way * (k * w * 1.3 + a * w), y + b * h, z), on(x + way * (k * w * 1.3 + p * w), y + q * h, z)], r, mat, segs=6)
 
 
 # ---- Outer body ----
 
-def body(sc, m):
+def body(sc, m, variant='ext'):
+    short = variant == 'reg'                                                    # regular cab: the same truck, SHORT less cab behind the doors
+    cab_back = CAB_BACK + (SHORT if short else 0)
     paint, trim, inside = m['paint'], m['trim'], m['interior']
     stripe = m['stripe'] = sc.mat('stripe', (.30, .31, .33, 1.0), rough=.7)
 
@@ -306,8 +311,24 @@ def body(sc, m):
 
     # Cab: rocker, extended cab quarter with its window, pillars, roof, back wall
     cab = sc.part('cab_shell')
-    leave = lambda y: CAB_BACK + max(0, y - 10.3) * .16
+    leave = lambda y: cab_back + max(0, y - 10.3) * .16
     edge = 14.95
+
+    # Floor pan with its tunnel, ribs, toe board and two cross sills. Heights are estimates
+    def floor(x, z):
+        a = abs(x)
+        t = max(0.0, min(1.0, (z + 11.8) / 6.0))
+        w, h = .85 + 1.25 * t, .5 + 1.95 * t
+        q = max(0.0, min(1.0, (w + .45 - a) / .45))
+        rib = .07 * max(0.0, math.cos(2 * math.pi * a / .9)) ** 4 if 2.4 < a < 6.0 and z < -7.6 else 0
+        toe = max(0.0, -z * -1 + 7.0) ** 1.3 * 1.1 if z > -7.0 else 0
+        drop = .5 * max(0.0, min(1.0, (a - 6.2) / .3))
+        return x, 4.75 - rib - drop + max(h * q * q * (3 - 2 * q), toe), z
+    pan = sc.mat('undercoat', (.075, .075, .078, 1.0), 0, .85)
+    sheet(cab, sorted(set(span(-6.5, 6.5, .15))), cab_back + .15, -5.6, 26, floor, m['interior'], pan, .06, out=up)
+    for z in (-13.2, cab_back + 1.9):
+        for sx in (1, -1):
+            cab.bevel_box(sx * 1.45, 4.45, z - .3, sx * 6.3, 4.72, z + .3, .06, pan)
 
     def roof(z, q):
         s, a = (1 if q >= 0 else -1), abs(q)
@@ -322,11 +343,11 @@ def body(sc, m):
     sheet(cab, qs, 0, 1, 14, lambda q, t: roof(head(q) + (leave(15.2) - head(q)) * t, q), paint, inside, .14, up)
     for sx in (1, -1):
         way = (lambda f: f) if sx > 0 else flip
-        cab.bevel_box(sx * 6.3, 3.45, CAB_BACK, sx * 7.85, 4.3, -4.9, .10, paint)
-        sheet(cab, span(CAB_BACK, -16.53, .4), 3.6, 10.3, 24, way(side), paint, inside, .5)
-        rearward = lambda u, v: (lambda w: (UPPER(v), v, w))(u + (max(0, v - 10.3) * .16 * max(0, (-20.6 - u) / 1.26) if u < -20.6 else 0))
-        windowed(cab, CAB_BACK, -16.02, 10.3, edge, [(-20.45, -16.62, 10.42, 14.72, .38)], way(rearward), m, paint, inner=inside)
-        sheet(cab, span(CAB_BACK + .1, -16.6, .5), 5.30, 5.55, 1, way(off(side, .035)), stripe)
+        cab.bevel_box(sx * 6.3, 3.45, cab_back, sx * 7.85, 4.3, -4.9, .10, paint)
+        sheet(cab, span(cab_back, -16.53, .4), 3.6, 10.3, 24, way(side), paint, inside, .5)
+        rearward = lambda u, v: (lambda w: (UPPER(v), v, w))(u + (max(0, v - 10.3) * .16 * max(0, (cab_back + 1.26 - u) / 1.26)))
+        windowed(cab, cab_back, -16.02, 10.3, edge, [] if short else [(-20.45, -16.62, 10.42, 14.72, .38)], way(rearward), m, paint, inner=inside)
+        sheet(cab, span(cab_back + .1, -16.6, .5), 5.30, 5.55, 1, way(off(side, .035)), stripe)
         sheet(cab, span(-16.02, -10.9, .4), 14.86, edge, 1, way(lambda z, y: (UPPER(y), y, z)), paint, inside)
 
         def pillar(t, w, sx=sx):                                                # windshield post, from the cowl to the roof
@@ -343,6 +364,10 @@ def body(sc, m):
         sheet(cab, span(0, 1, .25), 0, 1, 6, gusset, paint, trim, .1, up)
 
     sheet(cab, span(-7.3, 7.3, .5), 0, 1, 2, lambda x, t: (x, (hood_y(x, rear(x)) - .16) * (1 - t) + 10.92 * t - .008 * x * x * t, rear(x) - .06 - .45 * t), trim, trim, .12, up)
+    for x in span(-6.4, 6.4, .8):                                               # air intake slots in the cowl
+        for t in (.30, .48, .66):
+            p, q = [(u, (hood_y(u, rear(u)) - .16) * (1 - t) + 10.92 * t - .008 * u * u * t + .008, rear(u) - .06 - .45 * t) for u in (x + .06, x + .68)]
+            sheet(cab, [0, 1], -.022, .022, 1, lambda w, d, p=p, q=q: (p[0] + (q[0] - p[0]) * w, p[1] + (q[1] - p[1]) * w, p[2] + (q[2] - p[2]) * w + d), m['tire'], out=up)
     back = lambda q, y: (q * (UPPER(y) if y > 10.3 else LOWER(y) - .1), y, leave(y) + .02)
     aft = lambda p: (0, 0, -1)
     windowed(cab, -1, 1, 3.6, edge + .1, [(-.86, .86, 10.95, 14.6, .06)], back, m, paint, .1, inside, out=aft, pane_of=sc.part('rear_window'))
@@ -359,7 +384,7 @@ def body(sc, m):
         ws.tube([shield(x0 + (x1 - x0) * t, .02 + .10 * t) for t in (0, .25, .5, .75, 1)], .06, trim, segs=6)
 
     seam = sc.part('rear_cab_seam')                                            # the leak: passenger side rear corner, below the back glass
-    seam.tube([back(q, 10.62) for q in (-.70, -.8, -.9, -.985)] + [flip(side)(CAB_BACK + .30, 10.42)], .10, m['red'], segs=8)
+    seam.tube([back(q, 10.62) for q in (-.70, -.8, -.9, -.985)] + [flip(side)(cab_back + .30, 10.42)], .10, m['red'], segs=8)
 
     door = sc.part('door')
     sheet(door, span(-16.45, -4.83, .4), 3.6, 10.27, 24, side, paint, inside, .55)
@@ -368,6 +393,8 @@ def body(sc, m):
     sheet(door, span(-16.15, -14.85, .3), 8.80, 9.12, 2, off(side, .12), m['molding'], trim, .06)
     door.tube([side(z, 10.29) for z in span(-15.98, -6.1, .6)], .07, trim, segs=6)
     sc.mirror(door)
+    letters(door, 'SONOMA', -5.8, 5.33, .34, .19, .022, 0, -1, m['plastic_w'], lambda u, y, _: off(side, .05)(u, y))
+    letters(sc.parts[-1], 'SONOMA', -8.4, 5.33, .34, .19, .022, 0, 1, m['plastic_w'], lambda u, y, _: flip(off(side, .05))(u, y))
 
     dg = sc.part('door_glass')
     slope = lambda u: min(14.84, 10.40 + (-6.25 - u) * .945)
@@ -402,6 +429,9 @@ def body(sc, m):
         w = side(BED_BACK, 7)[0]
         sheet(bed, [sx * 6.98, sx * 7.4, sx * (w - .02)], 5.7, 10.2, 6, lambda x, y: (x, y, BED_BACK - .04), paint, trim, out=aft)
     bed.box(-7.1, 6.0, BED_BACK + .1, 7.1, 6.2, BED_FRONT - .05, m['bedliner'])
+    for i in range(6):                                                          # cross sills under the floor
+        z = BED_BACK + 1.2 + (BED_FRONT - BED_BACK - 2.4) * i / 5
+        bed.bevel_box(-6.9, 5.72, z - .32, 6.9, 6.02, z + .32, .07, pan)
     bed.box(-7.1, 6.0, BED_FRONT - .25, 7.1, 10.25, BED_FRONT - .05, paint)
     for x in range(-6, 7):
         bed.box(x - .18, 6.2, BED_BACK + .3, x + .18, 6.32, BED_FRONT - .4, m['bedliner'])
@@ -414,11 +444,23 @@ def body(sc, m):
     letters(gate, 'GMC', -3.35, 5.98, .44, .30, .045, BED_BACK - .13, -1, m['red_badge'])
 
     tail = sc.part('taillight')
-    top = lambda z: 9.42 + (z + 41.4) * -.28
-    sheet(tail, span(BED_BACK, -39.85, .3), lambda z: 7.42, top, 6, off(side, .04), m['taillight'], trim, .06)
-    w = side(BED_BACK, 8.4)[0] + .04
-    sheet(tail, [7.0, 7.35, 7.7, w], 7.42, 9.5, 6, lambda x, y: (x, y, BED_BACK - .12), m['taillight'], trim, .06, aft)
-    sheet(tail, [7.45, 7.9], 7.6, 8.05, 1, lambda x, y: (x, y, BED_BACK - .15), m['headlight'], out=aft)
+    w = side(BED_BACK, 8.4)[0] + .08
+
+    def wrap(u, y, back=0.0):                                                   # u: 0 at the tailgate, 1 at the corner, 2 forward on the side
+        t = min(1.0, max(0.0, (u - .72) / .56))
+        a, b = (7.02 + (w - 7.02) * min(1, u), BED_BACK - .13), (w, BED_BACK - .13 + 1.65 * max(0.0, u - 1))
+        k = .05 * math.sin(math.pi * t)
+        p = a if u <= 1 else b
+        return p[0] - k * .5 - back * min(1, u) + (side(p[1], y)[0] - side(BED_BACK, 8.4)[0]) * min(1, u), y, p[1] + k * .5 + back
+    LAMP_T = (.04, 1.94, 7.44, 9.50, .16)
+    out_t = lambda p: (.6, 0, -1) if p[2] < BED_BACK + .02 else (1, 0, 0)
+    us = sorted(set(span(.04, 1.94, .08)))
+    edge_t = lambda u: .16 - math.sqrt(max(0, .16 ** 2 - max(0, abs(u - .99) - .79) ** 2))
+    sheet(tail, us, lambda u: 7.44 + edge_t(u), lambda u: 9.50 - edge_t(u), 10, wrap, m['taillight'], trim, .06, out_t)
+    ring_t = [wrap(u, 7.44 + edge_t(u), .01) for u in us] + [wrap(u, 9.50 - edge_t(u), .01) for u in reversed(us)]
+    tail.tube(ring_t + ring_t[:1], .035, trim, segs=6)
+    sheet(tail, span(.12, .92, .1), 7.60, 8.10, 2, lambda u, y: wrap(u, y, -.03), m['headlight'], out=out_t)     # reverse light
+    tail.tube([wrap(u, 8.16, -.02) for u in span(.06, 1.92, .1)], .02, trim, segs=5)
     sc.mirror(tail)
 
     # Rear step bumper
@@ -437,6 +479,12 @@ def body(sc, m):
         sheet(rb, span(s * 1.0, s * 2.35, .3), .12, .88, 2, lambda q, t: mix(step(q, 5.60), (step(q, 5.6)[0], 5.63, BED_BACK - .2), t), stripe, out=up)
         sheet(rb, span(s * 1.25, s * 2.6, .25), 4.35, 4.56, 1, lambda q, y: step(q, y, .03), stripe, out=outward)
     rb.bevel_box(-1.65, 3.72, -42.80, 1.65, 5.02, -42.55, .06, trim)            # empty license plate pocket
+
+    if short:                                                                   # bed, lamps and bumper move up behind the shorter cab; no cap
+        for p in sc.parts:
+            if p.name.removesuffix('_r') in ('bed_outer', 'tailgate', 'taillight', 'bumper_rear'):
+                shift(p, SHORT)
+        return
 
     # Cap: fiberglass, rises to the rear, two windows a side, slanted glass at the back
     can = sc.part('leer_canopy')
@@ -514,6 +562,13 @@ def filled(part, hole, f, mat, back=0.0, grow=0.0, out=None):
     sheet(part, angles, .01, 1, 6, lambda a, w: f(cu + (edge(a)[0] - cu) * w, cv + (edge(a)[1] - cv) * w, back), mat, out=out)
 
 
+def shift(part, dz, start=None, end=None):
+    """Moves a part forward. With `start` and `end` only what is behind `end`, fading out toward `start`."""
+    for pos, _, _ in part.prims.values():
+        for i in range(2, len(pos), 3):
+            pos[i] += dz if start is None else dz * min(1.0, max(0.0, (start - pos[i]) / (start - end)))
+
+
 def off(f, d):
     return lambda u, v: (lambda p: (p[0] + d, p[1], p[2]))(f(u, v))
 
@@ -541,9 +596,15 @@ def wheel(w, z, m):
         ring([(x - .04, 3.43), (x, 3.40), (x + .04, 3.43)], m['trim'], 36)
     ring([(6.2, 1.9), (7.86, 1.9), (7.92, 2.03), (7.94, 1.98), (7.86, 1.84), (7.62, 1.74), (7.45, 1.66)], m['alum'])
     ring([(7.45, 1.66), (7.40, 1.55), (7.50, 1.30), (7.52, 1.05), (7.46, .86), (7.44, 0.01)], m['steel_wheel'])
-    for i in range(8):                                                          # hand holes
+    for i in range(8):                                                          # hand holes, wider than high
         a = 2 * math.pi * (i + .5) / 8
-        w.cyl((7.36, y + 1.44 * math.cos(a), z + 1.44 * math.sin(a)), (7.49, y + 1.42 * math.cos(a), z + 1.42 * math.sin(a)), .17, .15, m['trim'], segs=12)
+
+        def hole(b, t, a=a):
+            u, v = .27 * t * math.cos(b), 1.43 + .17 * t * math.sin(b)
+            return 7.515 - .05 * (1 - t), y + v * math.cos(a) - u * math.sin(a), z + v * math.sin(a) + u * math.cos(a)
+        sheet(w, span(0, 2 * math.pi, .3), .01, 1, 2, hole, m['trim'], out=lambda p: (1, 0, 0))
+    inside = lambda prof, mat: w.smooth_grid([[(x, y + r * math.cos(2 * math.pi * i / n), z + r * math.sin(2 * math.pi * i / n)) for i in range(n)] for x, r in prof], mat, closed_v=True)
+    inside([(6.05, 1.97), (6.2, 1.86), (6.5, 1.80), (7.40, 1.74), (7.40, .5)], m['steel_wheel'])
     ring([(7.42, .92), (7.58, .90), (7.66, .80)], m['chrome'])
     ring([(7.60, .84), (7.70, .72), (7.72, .40), (7.80, .34), (7.80, .01)], m['trim'])
     w.box(7.79, y - .07, z - .26, 7.83, y + .07, z + .26, m['red_badge'])
@@ -556,7 +617,7 @@ MOVED = [
     ((-4.65, 7.55, 2.7), (-4.55, 8.35, 3.18)), ((-4.65, 7.55, 3.8), (-5.75, 8.35, 3.18)), ((2.45, 8.2, 1.5), (2.0, 9.0, 1.05)),
     ((6.5, 8.5, -3.5), (6.3, 9.55, -1.9)), ((5.25, 7.8, -2.4), (5.9, 9.3, .35)), ((-5.6, 7.6, -4.9), (-5.75, 9.0, -1.9)), ((-2.45, 8.2, 1.55), (-2.2, 9.5, .55)),
     ((-4.15, 8.85, -4.55), (-4.2, 10.0, .60)), ((3.5, 8.1, -3.7), (3.8, 8.7, -1.9)), ((0.0, 8.45, -.6), (0.0, 9.1, -.6)), ((0.0, 8.5, -3.65), (.2, 9.0, -2.6)),
-    ((6.55, 8.0, 6.4), (6.0, 7.75, 6.25)), ((-6.55, 8.0, 6.4), (-6.0, 7.75, 6.25)), ((1.3, 9.2, -5.3), (1.3, 9.75, -3.2)),
+    ((6.55, 8.0, 6.4), (5.75, 7.70, 6.0)), ((-6.55, 8.0, 6.4), (-5.75, 7.70, 6.0)), ((1.3, 9.2, -5.3), (1.3, 9.75, -3.2)),
 ]
 
 
@@ -577,8 +638,9 @@ def warp(p):
     return x, y, z
 
 
-def bay(sc, m):
+def bay(sc, m, variant='ext'):
     """Replaces the shared engine-bay parts by ones shaped and placed as on the scan. Heights are good to 2-3 cm."""
+    import engine                                                               # it uses the shapes above
     rust = sc.mat('rust', (.17, .065, .038, 1.0), .1, .85)
     beige = sc.mat('tank', (.60, .48, .27, 1.0), 0, .6)
     grey = sc.mat('shroud', (.035, .037, .04, 1.0), 0, .65)
@@ -593,7 +655,7 @@ def bay(sc, m):
         p = parts[name + '_r']
         p.prims = parts[name].mirrored_copy(name + '_r').prims
 
-    for name, z in (('wheel_front', 0.0), ('wheel_rear', -31.2)):
+    for name, z in (('wheel_front', 0.0), ('wheel_rear', -31.2 + (SHORT if variant == 'reg' else 0))):
         wheel(new(name), z, m)
         both(name)
 
@@ -607,98 +669,29 @@ def bay(sc, m):
     sheet(fr, span(-4.1, 4.1, .5), 0, 1, 2, lambda x, t: (x, 8.62 - .12 * t, 5.75 + (HEAD_Z(abs(x)) - .75 - 5.75) * t), grey, out=lambda p: (0, 1, 0))
     fr.bevel_box(-6.6, 6.2, 3.2, -3.5, 7.2, 5.2, .06, m['frame'])                # battery tray
 
-    # Air cleaner with its housing to the driver side, bellows and the box behind the core support
-    air = new('air_cleaner')
-    c = (-.25, -.60)
-    air.cyl((c[0], 9.05, c[1]), (c[0], 9.72, c[1]), 1.42, 1.62, rust, segs=40)
-    air.cyl((c[0], 9.72, c[1]), (c[0], 9.80, c[1]), 1.68, 1.68, rust, segs=40)
-    air.cyl((c[0], 9.80, c[1]), (c[0], 9.94, c[1]), 1.50, 1.36, rust, segs=40)
-    air.cyl((c[0], 9.94, c[1]), (c[0], 9.98, c[1]), .42, .36, rust, segs=24)
-    for x in (-.52, .52):
-        air.cyl((c[0] + x, 9.94, c[1]), (c[0] + x, 10.08, c[1]), .11, .09, m['frame'], segs=8)
-    air.bevel_box(.6, 9.12, -.35, 2.6, 9.85, 1.0, .12, rust)
-    bend = [bez((2.6, 9.50, .32), (3.45, 9.45, .45), (4.15, 9.20, 2.0), t / 9) for t in range(10)]
-    air.tube(bend, .46, m['trim'], segs=18)
-    for a, b in zip(bend[1:-1], bend[2:]):
-        air.cyl(a, mix(a, b, .35), .54, .54, m['tire'], segs=18)
-    air.bevel_box(4.0, 8.0, 1.75, 5.05, 9.40, 2.75, .20, m['trim'])
-    air.bevel_box(4.35, 7.7, 2.55, 5.25, 9.05, 3.95, .20, m['trim'])
-
-    tbi = new('tbi_unit')
-    tbi.bevel_box(-1.0, 8.1, -1.3, .5, 9.08, .1, .12, m['alum'])
-    for x in (-.55, .05):
-        tbi.cyl((x, 8.5, .1), (x, 8.5, .35), .16, .16, m['iron'], segs=10)
-
-    alt = new('alternator')
-    alt.cyl((2.0, 9.0, 1.10), (2.0, 9.0, 2.15), .76, .76, m['alum'], segs=26)
-    for i in range(16):
-        a = math.pi * i / 8
-        alt.box(2.0 + .76 * math.cos(a) - .05, 9.0 + .76 * math.sin(a) - .05, 1.35, 2.0 + .76 * math.cos(a) + .05, 9.0 + .76 * math.sin(a) + .05, 1.95, m['trim'])
-    alt.cyl((2.0, 9.0, 2.15), (2.0, 9.0, 2.62), .36, .36, m['steel'], segs=18)
-    alt.bevel_box(1.2, 7.6, 1.35, 2.8, 8.35, 1.95, .08, m['alum'])
-
-    if 'ac_compressor' in parts:
-        acc = new('ac_compressor')
-        acc.cyl((-2.15, 9.25, .35), (-2.15, 9.25, 1.55), .62, .62, m['iron'], segs=24)
-        acc.cyl((-2.15, 9.25, 1.55), (-2.15, 9.25, 2.05), .58, .58, rust, segs=24)
-        acc.cyl((-2.15, 9.25, 2.05), (-2.15, 9.25, 2.12), .28, .28, m['steel'], segs=16)
-        acc.bevel_box(-2.85, 9.05, .15, -2.35, 9.75, .75, .06, m['alum'])
-        dry = new('ac_accumulator')
-        dry.cyl((-4.2, 7.9, .65), (-4.2, 9.95, .65), .45, .45, m['alum'], segs=24)
-        dry.cyl((-4.2, 9.95, .65), (-4.2, 10.05, .65), .42, .30, m['alum'], segs=24)
-        dry.tube([(-4.2, 9.9, .3), (-4.25, 9.95, -.2), (-4.3, 9.6, -.9)], .12, m['alum'], segs=10)
-        loop = [bez((-3.95, 9.8, 1.1), (-3.9, 9.6, 4.7), (-2.75, 9.45, 3.9), t / 8) for t in range(9)] + [bez((-2.75, 9.45, 3.9), (-1.7, 9.35, 3.4), (-2.6, 9.65, .45), t / 8) for t in range(1, 9)]
-        dry.tube(loop, .15, m['tire'], segs=12)
-        dry.tube([(-2.7, 9.55, .45), (-3.35, 9.85, .15), (-3.55, 9.4, 1.2), (-3.62, 8.9, 5.0), (-3.5, 7.5, 5.6)], .09, m['alum'], segs=8)
+    if 'ac_condenser' in parts:
         cond = new('ac_condenser')
         cond.box(-4.0, 4.3, 5.78, 4.0, 8.4, 5.98, m['alum'])
 
-    # Radiator under its big plastic shroud
-    rad = new('radiator')
-    rad.box(-4.0, 4.0, 4.75, 4.0, 8.75, 5.15, m['alum'])
-    rad.bevel_box(-4.3, 3.9, 4.65, -3.9, 9.0, 5.2, .08, m['trim'])
-    rad.bevel_box(3.9, 3.9, 4.65, 4.3, 9.0, 5.2, .08, m['trim'])
-    sheet(rad, span(-3.3, 3.8, .35), 0, 1, 6, lambda x, t: (x, 9.22 - .20 * t * t, 5.2 - (1.25 + .60 * max(0, 1 - ((x - .1) / 2.2) ** 2) ** .5) * t), grey, grey, .1, lambda p: (0, 1, 0))
-    rad.bevel_box(-1.5, 9.14, 4.55, -.3, 9.24, 4.95, .04, grey)
-    rad.bevel_box(.8, 9.14, 4.55, 2.0, 9.24, 4.95, .04, grey)
-    for a, b in ((-3.3, -2.3), (2.4, 3.8)):
-        rad.box(a, 4.4, 3.9, b, 8.95, 4.75, grey)
-    rad.box(-2.3, 4.0, 3.9, 2.4, 4.7, 4.75, grey)
-    hose = [bez((.05, 8.75, 1.35), (.45, 9.45, 2.9), (1.9, 9.15, 3.15), t / 8) for t in range(9)] + [bez((1.9, 9.15, 3.15), (3.4, 9.0, 3.3), (4.1, 8.75, 4.7), t / 8) for t in range(1, 9)]
-    rad.tube(hose, .24, m['tire'], segs=16)
-    rad.cyl((2.5, 9.12, 3.17), (2.7, 9.10, 3.19), .26, .26, m['plastic_w'], segs=16)
-    rad.tube([(-.8, 5.4, 2.1), (-2.4, 4.7, 3.6), (-3.4, 4.6, 4.75)], .24, m['tire'], segs=12)
-    cap = new('radiator_cap')
-    cap.cyl((-3.72, 8.9, 4.88), (-3.72, 9.15, 4.88), .30, .30, m['chrome'], segs=20)
-    cap.bevel_box(-4.05, 9.12, 4.78, -3.39, 9.2, 4.98, .03, m['chrome'])
-
-    oil = new('oil_fill_cap')                                                   # passenger side on this truck, as scanned
-    oil.cyl((-2.75, 7.6, -1.4), (-2.75, 9.0, -1.4), .24, .26, m['trim'], segs=16)
-    oil.cyl((-2.75, 9.0, -1.4), (-2.75, 9.28, -1.4), .34, .32, m['trim'], segs=20)
-    oil.cyl((-2.75, 9.28, -1.4), (-2.75, 9.30, -1.4), .22, .22, m['yellow'], segs=16)
     stick = new('oil_dipstick')
     stick.tube([(-2.6, 5.2, .3), (-2.95, 7.2, 1.5), (-3.05, 8.75, 1.95)], .07, m['frame'], segs=8)
     stick.tube([(-3.05 + .17 * math.sin(a * math.pi / 8), 8.93 - .19 * math.cos(a * math.pi / 8), 1.95) for a in range(17)], .055, m['yellow'], segs=8)
 
-    # Belt tensioner: spring housing and pulley on the cast accessory bracket
-    ten = sc.part('belt_tensioner')
-    ten.bevel_box(-2.75, 7.75, 1.25, -1.15, 8.45, 2.15, .12, m['alum'])
-    ten.bevel_box(-1.25, 8.0, 1.5, -.35, 9.1, 2.0, .14, m['alum'])
-    ten.cyl((-.55, 8.95, 1.9), (-.55, 8.95, 2.75), .52, .48, m['alum'], segs=28)
-    ten.cyl((-.55, 8.95, 2.75), (-.55, 8.95, 2.83), .17, .15, m['steel'], segs=6)
-    ten.cyl((-1.65, 8.3, 2.25), (-1.65, 8.3, 2.7), .55, .55, m['trim'], segs=28)
-    ten.cyl((-1.65, 8.3, 2.7), (-1.65, 8.3, 2.78), .14, .14, m['chrome'], segs=6)
+    sc.part('belt_tensioner')
+    parts['belt_tensioner'] = sc.parts[-1]
+    engine.fit(sc, m, new)
 
     if 'ac_compressor' in parts:                                                # two-prong socket of the clutch coil, nothing plugged in on the scan
         plug = sc.part('ac_clutch_socket')
-        plug.bevel_box(-2.72, 9.72, 1.28, -2.36, 9.98, 1.62, .05, m['plastic_w'])
+        plug.bevel_box(-2.72, 9.86, 1.02, -2.36, 10.02, 1.36, .05, m['plastic_w'])
         for z in (1.38, 1.52):
-            plug.box(-2.58, 9.98, z - .02, -2.50, 10.10, z + .02, m['copper'])
+            plug.box(-2.58, 10.02, z - .28, -2.50, 10.10, z - .24, m['copper'])
 
-    fuse = sc.part('battery_added_fuse')                                        # not factory: battery + through an inline fuse, over the tank to the fender
-    fuse.tube([(-4.55, 8.42, 3.02), (-4.18, 8.55, 2.86), (-4.25, 8.80, 2.72), (-4.66, 9.20, 2.62), (-5.0, 9.28, 2.30)], .045, m['red'], segs=8)
-    fuse.cyl((-5.0, 9.28, 2.30), (-5.72, 9.12, 2.0), .15, .15, m['trim'], segs=14)
-    fuse.tube([(-5.72, 9.12, 2.0), (-6.25, 8.85, 2.0), (-6.72, 8.3, 2.1), (-6.78, 7.5, 2.2)], .035, m['trim'], segs=8)
+    if variant == 'ext':
+        fuse = sc.part('battery_added_fuse')                                        # not factory: battery + through an inline fuse, over the tank to the fender
+        fuse.tube([(-4.55, 8.42, 3.02), (-4.18, 8.55, 2.86), (-4.25, 8.80, 2.72), (-4.66, 9.20, 2.62), (-5.0, 9.28, 2.30)], .045, m['red'], segs=8)
+        fuse.cyl((-5.0, 9.28, 2.30), (-5.72, 9.12, 2.0), .15, .15, m['trim'], segs=14)
+        fuse.tube([(-5.72, 9.12, 2.0), (-6.25, 8.85, 2.0), (-6.72, 8.3, 2.1), (-6.78, 7.5, 2.2)], .035, m['trim'], segs=8)
 
     # Hood latch on the panel behind the grille; its cable route is an estimate
     latch = sc.part('hood_latch')
@@ -714,43 +707,21 @@ def bay(sc, m):
 
     # Parking brake cables: order and connections from Haynes 9-14 and 9-15 (1995 and later), exact path between them estimated
     front = sc.part('parking_brake_front_cable')
-    front.tube([(6.5, 7.0, -7.9), (6.4, 5.4, -7.6), (5.9, 4.3, -8.3), (4.75, 3.35, -10.2), (4.62, 3.1, -15.0)], .07, m['steel'], segs=10)
+    front.tube([(6.5, 7.0, -7.9), (6.4, 5.4, -7.6), (5.7, 4.5, -8.3), (4.7, 4.0, -9.6), (4.1, 3.6, -11.0), (3.98, 3.1, -13.0), (3.98, 3.1, -15.0)], .07, m['steel'], segs=10)
     eq = sc.part('parking_brake_equalizer')
-    eq.bevel_box(4.44, 2.95, -15.35, 4.80, 3.25, -15.0, .05, m['steel'])
-    eq.cyl((4.62, 3.1, -15.75), (4.62, 3.1, -17.4), .17, .17, m['alum'], segs=16)
-    eq.tube([(4.62, 3.1, -15.35), (4.62, 3.1, -15.75)], .05, m['steel'], segs=8)
-    eq.cyl((4.62, 3.1, -17.4), (4.62, 3.1, -17.6), .13, .13, m['chrome'], segs=6)
+    eq.bevel_box(3.80, 2.95, -15.35, 4.16, 3.25, -15.0, .05, m['steel'])
+    eq.cyl((3.98, 3.1, -15.75), (3.98, 3.1, -17.4), .17, .17, m['alum'], segs=16)
+    eq.tube([(3.98, 3.1, -15.35), (3.98, 3.1, -15.75)], .05, m['steel'], segs=8)
+    eq.cyl((3.98, 3.1, -17.4), (3.98, 3.1, -17.6), .13, .13, m['chrome'], segs=6)
     left = sc.part('parking_brake_left_cable')
-    left.tube([(4.68, 3.18, -17.4), (4.68, 3.3, -21.0), (4.62, 3.9, -26.0), (4.6, 4.5, -29.0), (5.0, 4.1, -30.4), (5.5, 3.7, -30.75)], .07, m['tire'], segs=10)
+    left.tube([(4.03, 3.16, -17.4), (4.03, 3.1, -21.0), (3.88, 3.1, -24.5), (3.95, 3.55, -27.5), (4.5, 3.95, -29.6), (5.15, 3.95, -30.4), (5.45, 3.8, -30.75)], .07, m['tire'], segs=10)
     right = sc.part('parking_brake_right_cable')
-    right.tube([(4.56, 3.02, -17.6), (4.5, 3.0, -20.5), (4.6, 4.0, -26.5), (3.9, 5.35, -28.2), (1.2, 5.1, -30.2), (0, 4.95, -31.0), (-2.6, 4.5, -31.0), (-4.9, 4.0, -30.7), (-5.5, 3.7, -30.75)], .07, m['tire'], segs=10)
+    right.tube([(3.93, 3.02, -17.6), (3.93, 2.95, -20.5), (3.75, 3.2, -25.0), (3.4, 4.9, -28.2), (1.2, 5.1, -30.2), (0, 4.95, -31.0), (-2.6, 4.5, -31.0), (-4.9, 4.0, -30.7), (-5.5, 3.7, -30.75)], .07, m['tire'], segs=10)
     right.bevel_box(-.15, 4.78, -31.12, .15, 5.06, -30.88, .03, m['steel'])
+    if variant == 'reg':
+        for p in (front, eq, left, right):
+            shift(p, SHORT, -9.0, -15.0)
 
-    tank = new('coolant_reservoir')
-    tank.bevel_box(-6.75, 6.7, -.35, -4.95, 8.68, 2.15, .28, beige)
-    tank.bevel_box(-6.6, 6.7, 1.9, -4.35, 8.45, 3.0, .24, beige)
-    tank.cyl((-5.3, 8.4, 2.70), (-5.3, 9.05, 2.70), .30, .30, beige, segs=20)
-    tank.cyl((-5.3, 9.05, 2.70), (-5.3, 9.20, 2.70), .34, .32, m['trim'], segs=20)
-    wash = new('washer_reservoir')
-    wash.bevel_box(5.95, 6.6, 2.35, 6.78, 8.25, 4.7, .22, m['plastic_w'])
-    wash.cyl((6.4, 8.2, 2.85), (6.4, 9.1, 2.85), .22, .22, m['plastic_w'], segs=16)
-    wash.cyl((6.4, 9.1, 2.85), (6.4, 9.25, 2.85), .32, .30, m['trim'], segs=20)
-
-    # Brakes: booster under the cowl, master cylinder with its covered reservoir
-    bst = new('brake_booster')
-    bst.cyl((3.8, 8.9, -3.5), (3.8, 8.9, -3.1), .95, 1.18, m['trim'], segs=32)
-    bst.cyl((3.8, 8.9, -3.1), (3.8, 8.9, -2.45), 1.18, .85, m['trim'], segs=32)
-    mc = new('master_cylinder')
-    mc.cyl((3.8, 8.45, -2.45), (3.8, 8.45, .15), .36, .34, m['alum'], segs=18)
-    mc.bevel_box(3.35, 8.7, -1.75, 4.45, 9.45, .25, .12, m['plastic_w'])
-    mc.bevel_box(3.3, 9.45, -1.8, 4.3, 9.80, .20, .12, m['trim'])
-
-    bat = new('battery')
-    bat.bevel_box(-6.3, 7.2, 3.30, -3.95, 9.02, 5.20, .10, m['trim'])
-    bat.box(-5.9, 9.02, 3.45, -4.6, 9.04, 4.00, m['plastic_w'])
-    bat.box(-5.9, 9.02, 4.55, -4.35, 9.04, 4.95, m['yellow'])
-    bat.cyl((-4.55, 8.35, 3.32), (-4.55, 8.35, 3.16), .15, .15, m['red'], segs=12)
-    bat.cyl((-5.75, 8.35, 3.32), (-5.75, 8.35, 3.16), .15, .15, m['steel'], segs=12)
     neg = new('battery_neg_cable')
     neg.cyl((-5.75, 8.35, 3.16), (-5.75, 8.35, 3.0), .17, .17, m['steel'], segs=10)
     neg.tube([(-5.75, 8.35, 3.08), (-4.9, 8.75, 3.06), (-3.7, 8.2, 2.9), (-2.7, 6.0, 1.8)], .11, m['tire'], segs=10)
@@ -797,6 +768,8 @@ def bay(sc, m):
     both('seatbelt_upper_anchor')
     dash = parts['dashboard']
     sheet(dash, span(-7.0, 7.0, .7), 0, 1, 3, lambda x, t: (x, 10.55 + .05 * t - .003 * x * x, -6.1 + (2.7 - .045 * x * x) * t), m['trim'], out=lambda p: (0, 1, 0))
+    if variant == 'reg':                                                        # no dash speakers or jump seats; rear speakers stay behind the seat
+        return
     dspk = new('dash_speaker')                                                  # an add-on: 4x6 in the dash corner; exact place is an estimate
     oval(dspk, lambda a, b, h: (6.0 + a, 10.62 + h, -7.6 + b), .76, .51, m, (0, 1, 0))
     both('dash_speaker')
@@ -827,17 +800,10 @@ def wiring(sc, m):
     def new(name):
         parts[name].prims.clear()
         return parts[name]
-    abs_ = new('abs_bpmv')
-    abs_.bevel_box(5.15, 7.7, .05, 6.65, 9.0, 2.2, .12, m['alum'])
-    for x in (5.45, 5.9, 6.35):
-        for z in (.45, 1.05, 1.6):
-            abs_.cyl((x, 9.0, z), (x, 9.32, z), .17, .15, m['iron'], segs=12)
-    for i, x in enumerate((5.35, 5.6, 5.85, 6.1, 6.35)):                        # steel brake lines to the master cylinder and the frame
-        abs_.tube([(x, 9.0, .3), (x, 9.62, .1), (x - .25, 9.68, -.5 - .1 * i), (x - .95, 9.5, -1.35 - .1 * i), (4.5, 8.7, -1.6 - .1 * i)], .05, m['steel'], segs=8)
-    hv = new('hvac_blower')
-    hv.bevel_box(-5.2, 8.0, -3.3, -3.2, 10.0, -.45, .15, m['trim'])
-    hv.cyl((-5.9, 8.4, -2.2), (-4.9, 9.0, -2.2), .80, .80, m['trim'], segs=24)
-    hv.bevel_box(-4.6, 9.98, -1.6, -3.8, 10.12, -.9, .04, m['alum'])
+    import engine
+    k = engine.paints(sc)
+    engine.brake_unit(new('abs_bpmv'), m, k)
+    engine.heater_box(new('hvac_blower'), m, k)
     c = new('conn_c100')
     c.bevel_box(5.4, 8.7, -3.5, 6.2, 9.4, -2.9, .06, m['trim'])
     for name, x in (('ground_g114', 2.0),):

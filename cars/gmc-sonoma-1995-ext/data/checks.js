@@ -51,21 +51,21 @@ export default {
     ends: {
       badFuse: {
         name: 'Fuse 2 or fusible link D fault',
-        advice: 'Replace Fuse 2 (20 A). If both sides of Fuse 2 have 0 V and fuses 1, 7, and 13 are also dead, inspect fusible link D at the left rear engine-bay junction block.',
+        advice: ['Replace Fuse 2 (20 A). If both sides of Fuse 2 have 0 V and fuses 1, 7, and 13 are also dead, inspect fusible link D at the left rear engine-bay junction block.'],
       },
       openS210: {
         name: 'Open orange feed between Fuse 2 and relay center (splice S210)',
-        advice: 'Trace the orange wire from Fuse 2 through splice S210 behind the instrument panel to relay center pins C3 and C4.',
+        advice: ['Trace the orange wire from Fuse 2 through splice S210 behind the instrument panel to relay center pins C3 and C4.'],
       },
       badColumn: {
         name: 'Steering column horn button, pin, or airbag coil open',
         part: 'steeringColumn',
-        advice: 'Inspect the horn contact pin under the steering wheel, connector C206 pin A11 (black wire), and the steering column airbag clockspring coil (GM 26034560).',
+        advice: ['Inspect the horn contact pin under the steering wheel, connector C206 pin A11 (black wire), and the steering column airbag clockspring coil (GM 26034560).'],
       },
       badRelay: {
         name: 'Faulty horn relay or open dark green wire',
         part: 'relayCenter',
-        advice: 'Swap the horn relay with an identical Omron GM 12077866 relay in the relay center. If still 0 V at the horn plug, check connectors C200 C6, C104 A, and splice S145.',
+        advice: ['Swap the horn relay with an identical Omron GM 12077866 relay in the relay center. If still 0 V at the horn plug, check connectors C200 C6, C104 A, and splice S145.'],
       },
       badGroundOrHorn: {
         name: 'Corroded radiator support ground (G108/G109) or seized horn',
@@ -75,7 +75,7 @@ export default {
       },
       none: {
         name: 'Replace the horn assembly or inspect splice S145',
-        advice: 'If 12 V reaches the dark green wire and G108/G109 are clean bare metal, bench-test each horn directly to 12 V and replace any failed horn.',
+        advice: ['If 12 V reaches the dark green wire and G108/G109 are clean bare metal, bench-test each horn directly to 12 V and replace any failed horn.'],
       },
     },
   },
@@ -121,17 +121,17 @@ export default {
       badFuse16: {
         name: 'Fuse 16 (TURN-B/U 15 A) or ignition switch feed fault',
         part: 'fuseBlock',
-        advice: 'Test both tabs of Fuse 16 (15 A) with the key in RUN. If both sides read 0 V, check fusible links B/C at the junction block and ignition switch RUN output.',
+        advice: ['Test both tabs of Fuse 16 (15 A) with the key in RUN. If both sides read 0 V, check fusible links B/C at the junction block and ignition switch RUN output.'],
       },
       badFlasher: {
         name: 'Failed turn signal flasher on convenience center',
         part: 'convenienceCenter',
-        advice: 'Replace the turn signal flasher module plugged into the convenience center behind the center dash (hazards use a separate flasher).',
+        advice: ['Replace the turn signal flasher module plugged into the convenience center behind the center dash (hazards use a separate flasher).'],
       },
       badSwitch: {
         name: 'Multifunction switch or column housing fault',
         part: 'multifunctionSwitch',
-        advice: 'Power reaches C206 pin A2, so the column multifunction switch or its mounting is at fault. Use the Steering column & multifunction switch job.',
+        advice: ['Power reaches C206 pin A2, so the column multifunction switch or its mounting is at fault. Use the Steering column & multifunction switch job.'],
       },
       none: {
         name: 'Trace open purple wire or clean G117 cluster ground',
@@ -182,12 +182,12 @@ export default {
       badFuse17: {
         name: 'Fuse 17 (WIPER 25 A) or ignition ACC/RUN feed',
         part: 'fuseBlock',
-        advice: 'Replace Fuse 17 (25 A). If both tabs are dead in ACC/RUN, inspect fusible links B/C and the ignition switch.',
+        advice: ['Replace Fuse 17 (25 A). If both tabs are dead in ACC/RUN, inspect fusible links B/C and the ignition switch.'],
       },
       openYellow: {
         name: 'Open yellow feed wire between Fuse 17 and wiper module pin C',
         part: 'wiperMotor',
-        advice: 'Trace the yellow wire from Fuse 17 through the firewall bulkhead connector to wiper motor module pin C.',
+        advice: ['Trace the yellow wire from Fuse 17 through the firewall bulkhead connector to wiper motor module pin C.'],
       },
       badG117: {
         name: 'Corroded ground G117 (rear of right cylinder head)',
@@ -198,7 +198,7 @@ export default {
       none: {
         name: 'Inspect wiper pulse board or column switch (BRN low / PPL high)',
         part: 'wiperMotor',
-        advice: 'With 12 V on pin C and a solid ground on pin B, probe pin E (BRN low) and pin D (PPL high) while moving the wiper stalk. If signals arrive, replace the wiper pulse board/motor; if not, check the column multifunction switch.',
+        advice: ['With 12 V on pin C and a solid ground on pin B, probe pin E (BRN low) and pin D (PPL high) while moving the wiper stalk. If signals arrive, replace the wiper pulse board/motor; if not, check the column multifunction switch.'],
       },
     },
   },
@@ -233,7 +233,7 @@ export default {
       badFuse2: {
         name: 'Fuse 2 (HORN-DIM 20 A) or fusible link D fault',
         part: 'fuseBlock',
-        advice: 'Replace Fuse 2 (20 A) or test fusible link D at the engine-bay junction block.',
+        advice: ['Replace Fuse 2 (20 A) or test fusible link D at the engine-bay junction block.'],
       },
       badGround: {
         name: 'Door jamb switch, dimmer switch, or G117 dash ground bus',
@@ -244,7 +244,7 @@ export default {
       none: {
         name: 'Inspect white 10-pin connector C208 at left A-pillar and door jamb switches',
         part: 'dashboard',
-        advice: 'Cab water leaks frequently corrode connector C208 (white 10-pin near left A-pillar) and door jamb switches. Clean green corrosion and test jumpering the WHT wire to bare metal.',
+        advice: ['Cab water leaks frequently corrode connector C208 (white 10-pin near left A-pillar) and door jamb switches. Clean green corrosion and test jumpering the WHT wire to bare metal.'],
       },
     },
   },

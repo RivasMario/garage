@@ -44,7 +44,7 @@ export default {
     safety: ['hotOil', 'usedOil'],
     supplies: ['4.5 qt motor oil (5W-30 or 10W-30 per temp chart)', 'New oil filter', 'New drain plug gasket if worn'],
     steps: [
-      { part: 'oilFillCap', do: 'Unscrew the oil filler cap on the driver-side valve cover so the oil drains smoothly.', tools: [], motion: { kind: 'turn', deg: -360 }, removes: ['oilFillCap'], view: { from: [9, 14, 6], at: [2.0, 8.5, 0.8] } },
+      { part: 'oilFillCap', do: 'Unscrew the oil filler cap on the valve cover so the oil drains smoothly.', tools: [], motion: { kind: 'turn', deg: -360 }, removes: ['oilFillCap'], view: { from: [-5, 15, 4], at: [-2.7, 9.1, -1.4] } },
       { part: 'oilDrainPlug', do: 'Place a drain pan under the rear of the oil pan, remove the drain plug, and let all oil drain.', tools: ['socket14?', 'ratchet', 'drainPan', 'gloves'], specs: [['Capacity', '4.5 qt (4.3 L) with filter']], motion: { kind: 'turn', deg: -360 }, removes: ['oilDrainPlug'], view: { from: [8, 2.0, -5], at: [0, 3.1, -2.7] } },
       { part: 'oilDrainPlug', do: 'Wipe the drain plug and pan mating face clean, thread the plug in by hand, and tighten to specification.', tools: ['socket14?', 'torqueFt', 'rags'], specs: [['Torque', '15–20 ft-lb (20–27 N·m)']], motion: { kind: 'turn', deg: 360 }, fits: ['oilDrainPlug'], view: { from: [8, 2.0, -5], at: [0, 3.1, -2.7] } },
       { part: 'oilFilter', do: 'Slide the drain pan under the spin-on oil filter on the lower left rear of the block and unscrew the filter.', tools: ['filterWrench', 'drainPan', 'gloves'], stuck: ['Confirm the old rubber gasket came off with the filter and is not stuck to the engine block.'], motion: { kind: 'turn', deg: -360 }, removes: ['oilFilter'], view: { from: [9, 2.5, -5], at: [2.1, 4.3, -2.5] } },
@@ -56,8 +56,8 @@ export default {
     name: 'Refill oil and check level',
     safety: ['running'],
     steps: [
-      { part: 'oilFillCap', do: 'Pour 4.5 qt of fresh engine oil through a funnel into the filler neck, then reinstall the oil filler cap by hand.', tools: ['funnel'], specs: [['Capacity', '4.5 qt (4.3 L) with filter']], motion: { kind: 'turn', deg: 360 }, fits: ['oilFillCap'], view: { from: [9, 14, 6], at: [2.0, 8.5, 0.8] } },
-      { part: 'oilDipstick', do: 'Start the engine for 30 seconds, verify oil pressure, shut it off, wait 5 minutes, and verify the level is in the cross-hatched range on the dipstick. Check underneath for leaks.', tools: ['rags', 'flashlight'], view: { from: [9, 13, 3], at: [2.8, 8.5, -0.8] } },
+      { part: 'oilFillCap', do: 'Pour 4.5 qt of fresh engine oil through a funnel into the filler neck, then reinstall the oil filler cap by hand.', tools: ['funnel'], specs: [['Capacity', '4.5 qt (4.3 L) with filter']], motion: { kind: 'turn', deg: 360 }, fits: ['oilFillCap'], view: { from: [-5, 15, 4], at: [-2.7, 9.1, -1.4] } },
+      { part: 'oilDipstick', do: 'Start the engine for 30 seconds, verify oil pressure, shut it off, wait 5 minutes, and verify the level is in the cross-hatched range on the dipstick. Check underneath for leaks.', tools: ['rags', 'flashlight'], view: { from: [-4.5, 13.5, 7], at: [-3, 8.8, 1.9] } },
     ],
   },
 
@@ -79,8 +79,8 @@ export default {
     name: 'Refill ATF and check hot in Park',
     safety: ['running'],
     steps: [
-      { part: 'transDipstick', do: 'Pull the transmission dipstick at the rear passenger side of the engine bay and pour in 3.5 qt of Dexron III or Dexron VI fluid through a clean funnel.', tools: ['funnel', 'rags'], specs: [['Initial fill', '3.5 qt (total pan service is 3.5–5 qt; do not overfill)']], view: { from: [-9, 14, -1], at: [-2.6, 8.6, -4.2] } },
-      { part: 'transDipstick', do: 'Start the engine, foot on brake, pause briefly in each gear range, return to Park at idle, and check the dipstick hot. Top up in 1/2-pint steps into the cross-hatched HOT zone.', tools: ['rags', 'flashlight'], specs: [['Check condition', 'Level ground, engine idling, transmission warm, shifter in Park']], view: { from: [-9, 14, -1], at: [-2.6, 8.6, -4.2] } },
+      { part: 'transDipstick', do: 'Pull the transmission dipstick at the rear passenger side of the engine bay and pour in 3.5 qt of Dexron III or Dexron VI fluid through a clean funnel.', tools: ['funnel', 'rags'], specs: [['Initial fill', '3.5 qt (total pan service is 3.5–5 qt; do not overfill)']], view: { from: [-6.5, 15.5, 1], at: [-1.9, 8.8, -2.8] } },
+      { part: 'transDipstick', do: 'Start the engine, foot on brake, pause briefly in each gear range, return to Park at idle, and check the dipstick hot. Top up in 1/2-pint steps into the cross-hatched HOT zone.', tools: ['rags', 'flashlight'], specs: [['Check condition', 'Level ground, engine idling, transmission warm, shifter in Park']], view: { from: [-6.5, 15.5, 1], at: [-1.9, 8.8, -2.8] } },
     ],
   },
 
@@ -89,7 +89,7 @@ export default {
     name: 'Test the battery',
     safety: ['batteryGas'],
     steps: [
-      { part: 'battery', do: 'With the engine off, measure DC voltage across the two side terminals.', tools: ['multimeter'], specs: [['Good resting voltage', '12.4 V or more'], ['Engine running', '13.5–14.8 V', 'check']], view: { from: [-11, 13, 8], at: [-6.0, 7.3, 3.2] } },
+      { part: 'battery', do: 'With the engine off, measure DC voltage across the two side terminals.', tools: ['multimeter'], specs: [['Good resting voltage', '12.4 V or more'], ['Engine running', '13.5–14.8 V', 'check']], view: { from: [-9, 15, 9], at: [-5.1, 8.2, 4.2] } },
     ],
   },
 
@@ -97,10 +97,10 @@ export default {
     name: 'Disconnect and remove the battery',
     safety: ['batteryShort', 'batteryGas'],
     steps: [
-      { part: 'batteryNegCable', do: 'Loosen the negative side-terminal bolt and pull the black ground cable clear of the post.', tools: ['wrench8?'], specs: [['Order', 'Negative off first, on last']], motion: { kind: 'turn', deg: -180 }, removes: ['batteryNegCable'], view: { from: [-9, 11, 8], at: [-4.7, 7.5, 3.8] } },
-      { part: 'batteryPosCable', do: 'Loosen the positive side-terminal bolt and pull the red cable clear so it cannot touch metal.', tools: ['wrench8?'], motion: { kind: 'turn', deg: -180 }, removes: ['batteryPosCable'], view: { from: [-9, 11, 7], at: [-4.7, 7.5, 2.7] } },
-      { part: 'batteryHoldDown', do: 'Remove the hold-down bolt and wedge at the base of the battery tray.', tools: ['socket13?', 'ratchet', 'extension'], motion: { kind: 'turn', deg: -360 }, removes: ['batteryHoldDown'], view: { from: [-10, 12, 9], at: [-5.9, 6.4, 4.6] } },
-      { part: 'battery', do: 'Lift the battery straight up and out of the tray, keeping it level.', tools: ['workGloves'], motion: { kind: 'pull', out: [[0, 2.2, 0], [0, 4.0, 0]] }, removes: ['battery'], view: { from: [-11, 14, 8], at: [-6.0, 7.3, 3.2] } },
+      { part: 'batteryNegCable', do: 'Loosen the negative side-terminal bolt and pull the black ground cable clear of the post.', tools: ['wrench8?'], specs: [['Order', 'Negative off first, on last']], motion: { kind: 'turn', deg: -180 }, removes: ['batteryNegCable'], view: { from: [-6.6, 14.5, -0.5], at: [-5.6, 8.4, 3] } },
+      { part: 'batteryPosCable', do: 'Loosen the positive side-terminal bolt and pull the red cable clear so it cannot touch metal.', tools: ['wrench8?'], motion: { kind: 'turn', deg: -180 }, removes: ['batteryPosCable'], view: { from: [-3, 14.5, -1], at: [-4.6, 8.35, 3.1] } },
+      { part: 'batteryHoldDown', do: 'Remove the hold-down bolt and wedge at the base of the battery tray.', tools: ['socket13?', 'ratchet', 'extension'], motion: { kind: 'turn', deg: -360 }, removes: ['batteryHoldDown'], view: { from: [-1.5, 13.5, 2.5], at: [-3.9, 7.4, 4.2] } },
+      { part: 'battery', do: 'Lift the battery straight up and out of the tray, keeping it level.', tools: ['workGloves'], motion: { kind: 'pull', out: [[0, 2.2, 0], [0, 4.0, 0]] }, removes: ['battery'], view: { from: [-9, 15, 9], at: [-5.1, 8.2, 4.2] } },
     ],
   },
 
@@ -108,10 +108,10 @@ export default {
     name: 'Clean contacts and install the battery',
     safety: ['batteryShort', 'batteryGas'],
     steps: [
-      { part: 'battery', do: 'Brush corrosion from both cable ends, then lower the battery into the tray with the side terminals facing the engine.', tools: ['terminalBrush', 'workGloves'], motion: { kind: 'fit', out: [[0, 2.2, 0], [0, 4.0, 0]] }, fits: ['battery'], view: { from: [-11, 14, 8], at: [-6.0, 7.3, 3.2] } },
-      { part: 'batteryHoldDown', do: 'Fit the hold-down wedge against the battery base lip and tighten the bolt until the battery cannot shift.', tools: ['socket13?', 'ratchet', 'extension'], specs: [['Torque', 'No value given. Snug, by hand']], motion: { kind: 'turn', deg: 360 }, fits: ['batteryHoldDown'], view: { from: [-10, 12, 9], at: [-5.9, 6.4, 4.6] } },
-      { part: 'batteryPosCable', do: 'Fit the positive (red) cable onto the rear side terminal and tighten the side bolt.', tools: ['wrench8?'], specs: [['Torque', 'No value given. Snug, by hand']], stuck: ['Do not overtighten side-terminal bolts; the lead threads strip easily.'], motion: { kind: 'turn', deg: 180 }, fits: ['batteryPosCable'], view: { from: [-9, 11, 7], at: [-4.7, 7.5, 2.7] } },
-      { part: 'batteryNegCable', do: 'Fit the negative (black) cable onto the front side terminal and tighten the side bolt.', tools: ['wrench8?'], specs: [['Order', 'Negative last'], ['Torque', 'No value given. Snug, by hand']], motion: { kind: 'turn', deg: 180 }, fits: ['batteryNegCable'], view: { from: [-9, 11, 8], at: [-4.7, 7.5, 3.8] } },
+      { part: 'battery', do: 'Brush corrosion from both cable ends, then lower the battery into the tray with the side terminals facing the engine.', tools: ['terminalBrush', 'workGloves'], motion: { kind: 'fit', out: [[0, 2.2, 0], [0, 4.0, 0]] }, fits: ['battery'], view: { from: [-9, 15, 9], at: [-5.1, 8.2, 4.2] } },
+      { part: 'batteryHoldDown', do: 'Fit the hold-down wedge against the battery base lip and tighten the bolt until the battery cannot shift.', tools: ['socket13?', 'ratchet', 'extension'], specs: [['Torque', 'No value given. Snug, by hand']], motion: { kind: 'turn', deg: 360 }, fits: ['batteryHoldDown'], view: { from: [-1.5, 13.5, 2.5], at: [-3.9, 7.4, 4.2] } },
+      { part: 'batteryPosCable', do: 'Fit the positive (red) cable onto the rear side terminal and tighten the side bolt.', tools: ['wrench8?'], specs: [['Torque', 'No value given. Snug, by hand']], stuck: ['Do not overtighten side-terminal bolts; the lead threads strip easily.'], motion: { kind: 'turn', deg: 180 }, fits: ['batteryPosCable'], view: { from: [-3, 14.5, -1], at: [-4.6, 8.35, 3.1] } },
+      { part: 'batteryNegCable', do: 'Fit the negative (black) cable onto the front side terminal and tighten the side bolt.', tools: ['wrench8?'], specs: [['Order', 'Negative last'], ['Torque', 'No value given. Snug, by hand']], motion: { kind: 'turn', deg: 180 }, fits: ['batteryNegCable'], view: { from: [-6.6, 14.5, -0.5], at: [-5.6, 8.4, 3] } },
     ],
   },
 
@@ -121,10 +121,10 @@ export default {
     safety: ['hotOil'],
     supplies: ['Round TBI air filter', '6x ACDelco CR43TS (or CR43TSM) copper spark plugs', 'Matching distributor cap, rotor, and wire set if worn'],
     steps: [
-      { part: 'airCleaner', do: 'Unscrew the center wing nut, lift off the round TBI air cleaner lid, replace the round paper filter, and inspect the TBI bore.', tools: [], motion: { kind: 'pull', out: [[0, 1.8, 0], [0, 3.0, 0]] }, removes: ['airCleaner'], view: { from: [8, 15, 6], at: [0, 9.2, -0.5] } },
-      { part: 'distributor', do: 'Inspect the distributor cap at the rear center of the V6 for cracks or carbon tracking. Confirm whether your 1995 truck uses a vertical or horizontal cap before ordering a replacement.', tools: ['flashlight'], specs: [['Firing order', '1-6-5-4-3-2'], ['1995 note', 'Wires out top = vertical cap; wires out sides = horizontal cap', 'check']], view: { from: [7, 15, 2], at: [0, 8.6, -3.6] } },
-      { part: 'sparkPlugs', do: 'Swap spark plugs one cylinder at a time so wires never cross. Verify the gap against the underhood VECI sticker, thread each plug in by hand, and tighten to spec.', tools: ['sparkSocket', 'ratchet', 'extension', 'torqueFt', 'feeler'], specs: [['Plug', 'ACDelco CR43TS copper'], ['Gap', '0.035–0.045 in (match VECI sticker)', 'check'], ['Torque', '11 ft-lb (15 N·m)']], stuck: ['Number 3 cylinder behind the steering shaft is easiest with a short extension and swivel from the wheel well.'], motion: { kind: 'turn', deg: 360 }, view: { from: [11, 11, 2], at: [2.7, 6.8, -0.8] } },
-      { part: 'airCleaner', do: 'Reinstall the round air cleaner housing and tighten the center wing nut by hand.', tools: [], motion: { kind: 'fit', out: [[0, 1.8, 0], [0, 3.0, 0]] }, fits: ['airCleaner'], view: { from: [8, 15, 6], at: [0, 9.2, -0.5] } },
+      { part: 'airCleaner', do: 'Unscrew the center wing nut, lift off the round TBI air cleaner lid, replace the round paper filter, and inspect the TBI bore.', tools: [], motion: { kind: 'pull', out: [[0, 1.8, 0], [0, 3.0, 0]] }, removes: ['airCleaner'], view: { from: [6, 16, 7], at: [0, 9.5, -0.4] } },
+      { part: 'distributor', do: 'Inspect the distributor cap at the rear center of the V6 for cracks or carbon tracking. Confirm whether your 1995 truck uses a vertical or horizontal cap before ordering a replacement.', tools: ['flashlight'], specs: [['Firing order', '1-6-5-4-3-2'], ['1995 note', 'Wires out top = vertical cap; wires out sides = horizontal cap', 'check']], view: { from: [4, 15, 3], at: [0.2, 8.9, -2.6] } },
+      { part: 'sparkPlugs', do: 'Swap spark plugs one cylinder at a time so wires never cross. Verify the gap against the underhood VECI sticker, thread each plug in by hand, and tighten to spec.', tools: ['sparkSocket', 'ratchet', 'extension', 'torqueFt', 'feeler'], specs: [['Plug', 'ACDelco CR43TS copper'], ['Gap', '0.035–0.045 in (match VECI sticker)', 'check'], ['Torque', '11 ft-lb (15 N·m)']], stuck: ['Number 3 cylinder behind the steering shaft is easiest with a short extension and swivel from the wheel well.'], motion: { kind: 'turn', deg: 360 }, view: { from: [6, 15.5, 3], at: [2.8, 7, -0.8] } },
+      { part: 'airCleaner', do: 'Reinstall the round air cleaner housing and tighten the center wing nut by hand.', tools: [], motion: { kind: 'fit', out: [[0, 1.8, 0], [0, 3.0, 0]] }, fits: ['airCleaner'], view: { from: [6, 16, 7], at: [0, 9.5, -0.4] } },
     ],
   },
 
@@ -132,8 +132,8 @@ export default {
   cleanHornGrounds: {
     name: 'Clean radiator support grounds G108 and G109',
     steps: [
-      { part: 'groundG108', do: 'Unbolt ground G108 on the left radiator support (and G109 on the right), wire-brush the ring terminal and sheet metal to bright bare metal, and tighten the bolt.', tools: ['socket10?', 'ratchet', 'wireBrush'], specs: [['Torque', 'No value given. Snug, by hand']], motion: { kind: 'turn', deg: 360 }, view: { from: [11, 11, 11], at: [6.1, 8.2, 6.0] } },
-      { part: 'horn', do: 'Press the horn pad on the steering wheel to confirm both horns sound cleanly.', tools: [], view: { from: [10, 10, 12], at: [5.5, 7.4, 6.3] } },
+      { part: 'groundG108', do: 'Unbolt ground G108 on the left radiator support (and G109 on the right), wire-brush the ring terminal and sheet metal to bright bare metal, and tighten the bolt.', tools: ['socket10?', 'ratchet', 'wireBrush'], specs: [['Torque', 'No value given. Snug, by hand']], motion: { kind: 'turn', deg: 360 }, view: { from: [8, 13, 1], at: [6.1, 8.2, 5.5] } },
+      { part: 'horn', do: 'Press the horn pad on the steering wheel to confirm both horns sound cleanly.', tools: [], view: { from: [8, 11, 12], at: [5.6, 7.2, 5.75] } },
     ],
   },
 
@@ -152,7 +152,7 @@ export default {
     name: 'Rule out hydraulic loss and test parking brake switch',
     safety: ['brakeSafety'],
     steps: [
-      { part: 'masterCylinder', do: 'Check the DOT 3 fluid level through both windows of the master cylinder reservoir. If low, stop and inspect every wheel cylinder, caliper, and line for leaks.', tools: ['flashlight'], specs: [['Fluid', 'DOT 3 (must be above MIN)']], view: { from: [9, 13, -1], at: [3.5, 8.8, -3.8] } },
+      { part: 'masterCylinder', do: 'Check the DOT 3 fluid level through both windows of the master cylinder reservoir. If low, stop and inspect every wheel cylinder, caliper, and line for leaks.', tools: ['flashlight'], specs: [['Fluid', 'DOT 3 (must be above MIN)']], view: { from: [8, 15, 3], at: [3.8, 9.2, -0.9] } },
       { part: 'parkingBrakePedal', do: 'Press the service brake pedal firmly to confirm it does not sink. Then pull the parking brake release handle and lift the parking brake pedal fully by hand to see if the BRAKE light goes out.', tools: [], view: { from: [9, 8.5, -13.5], at: [6.5, 5.8, -8.5] } },
       { part: 'parkingBrakePedal', do: 'Unplug the single TAN/WHT wire at the parking brake pedal switch with the key ON. If the BRAKE light goes out, the fault is the pedal or switch; if it stays on, check the Left I/P Diode Module, Brake Pressure Warning Switch (left rear engine bay, TAN/WHT), and ABS BPMV pin H (Fig. 39).', tools: ['key', 'flashlight'], view: { from: [9, 8.5, -13.5], at: [6.5, 6.2, -8.2] } },
       { part: 'rearDrum', do: 'Have a helper press and release the parking brake while you inspect the front cable along the left frame rail and the split to both rear drum cables. A cable that stays slack is seized inside its housing.', tools: ['helper', 'flashlight'], view: { from: [14, 4.0, -21], at: [5.5, 3.5, -27.5] } },
@@ -193,7 +193,7 @@ export default {
     safety: ['airbag', 'batteryShort'],
     steps: [
       { part: 'steeringWheel', do: 'Point the front wheels straight ahead, turn the ignition key to LOCK, remove the key, and loop the driver seat belt through the steering wheel rim and buckle it so the shaft cannot spin.', tools: ['key'], view: { from: [2, 11.5, -16], at: [3.7, 9.6, -11.8] } },
-      { part: 'batteryNegCable', do: 'Disconnect the negative battery cable first and tuck it clear of the post.', tools: ['wrench8?'], specs: [['Order', 'Negative off first']], motion: { kind: 'turn', deg: -180 }, removes: ['batteryNegCable'], view: { from: [-9, 11, 8], at: [-4.7, 7.5, 3.8] } },
+      { part: 'batteryNegCable', do: 'Disconnect the negative battery cable first and tuck it clear of the post.', tools: ['wrench8?'], specs: [['Order', 'Negative off first']], motion: { kind: 'turn', deg: -180 }, removes: ['batteryNegCable'], view: { from: [-6.6, 14.5, -0.5], at: [-5.6, 8.4, 3] } },
       { part: 'fuseBlock', do: 'Pull Fuse 22 (AIR BAG 10 A) from the left dash fuse block and wait 10 minutes.', tools: ['flashlight'], view: { from: [11, 9.0, -12], at: [7.2, 8.4, -8.5] } },
       { part: 'airbagCpaConnector', do: 'Remove the lower dash knee panel and unplug the bright yellow CPA connector at the base of the steering column.', tools: ['socket7?', 'ratchet', 'flashlight'], removes: ['airbagCpaConnector'], view: { from: [6, 7.5, -12.5], at: [3.7, 7.2, -7.5] } },
     ],
@@ -205,7 +205,7 @@ export default {
     steps: [
       { part: 'airbagCpaConnector', do: 'Plug the yellow CPA connector back together until it clicks, snap its lock tab in, and refit the lower dash knee panel.', tools: ['socket7?', 'ratchet'], fits: ['airbagCpaConnector'], view: { from: [6, 7.5, -12.5], at: [3.7, 7.2, -7.5] } },
       { part: 'fuseBlock', do: 'Reinstall the AIRBAG fuse in the left dash fuse block and unbuckle the seatbelt from the steering wheel.', tools: [], view: { from: [11, 9.0, -12], at: [7.2, 8.4, -8.5] } },
-      { part: 'batteryNegCable', do: 'Reconnect the negative battery cable and tighten the side-terminal bolt.', tools: ['wrench8?'], specs: [['Torque', 'No value given. Snug, by hand']], motion: { kind: 'turn', deg: 180 }, fits: ['batteryNegCable'], view: { from: [-9, 11, 8], at: [-4.7, 7.5, 3.8] } },
+      { part: 'batteryNegCable', do: 'Reconnect the negative battery cable and tighten the side-terminal bolt.', tools: ['wrench8?'], specs: [['Torque', 'No value given. Snug, by hand']], motion: { kind: 'turn', deg: 180 }, fits: ['batteryNegCable'], view: { from: [-6.6, 14.5, -0.5], at: [-5.6, 8.4, 3] } },
       { part: 'instrumentCluster', do: 'Stand clear of the wheel, turn key ON, and confirm the AIRBAG light flashes 7 times and goes out.', tools: ['key'], specs: [['Normal self-test', 'Flashes 7 times then turns off']], view: { from: [3.5, 11, -15], at: [3.7, 9.5, -9.4] } },
     ],
   },
@@ -213,7 +213,7 @@ export default {
   cleanGroundG117: {
     name: 'Clean ground G117 at rear of right cylinder head',
     steps: [
-      { part: 'groundG117', do: 'Locate ground G117 on the rear of the passenger-side cylinder head. Remove the ground nut or bolt, wire-brush the eyelets and contact face to bright bare metal, and retighten.', tools: ['socket10?', 'ratchet', 'extension', 'wireBrush', 'flashlight'], specs: [['Serves', 'Wiper module, dash ground bus, cluster, convenience center'], ['Torque', 'No value given. Snug, by hand']], motion: { kind: 'turn', deg: 360 }, view: { from: [-8, 13, -1], at: [-2.0, 7.3, -3.9] } },
+      { part: 'groundG117', do: 'Locate ground G117 on the rear of the passenger-side cylinder head. Remove the ground nut or bolt, wire-brush the eyelets and contact face to bright bare metal, and retighten.', tools: ['socket10?', 'ratchet', 'extension', 'wireBrush', 'flashlight'], specs: [['Serves', 'Wiper module, dash ground bus, cluster, convenience center'], ['Torque', 'No value given. Snug, by hand']], motion: { kind: 'turn', deg: 360 }, view: { from: [-5, 14, 2], at: [-2, 7.5, -3.2] } },
     ],
   },
 
@@ -254,13 +254,29 @@ export default {
     safety: ['airbag', 'steeringSafety'],
     supplies: ['Replacement pitman arm and/or steering gear box', 'NEW pitman-to-relay-rod nut', 'Power steering fluid'],
     steps: [
-      { part: 'columnShaftJoint', do: 'Pry off the plastic U-joint shield, paint-mark the intermediate shaft to the steering box input shaft, and remove the pinch bolt.', tools: ['paintMarker', 'socket12?', 'ratchet', 'extension'], motion: { kind: 'turn', deg: -360 }, removes: ['columnShaftJoint'], view: { from: [10, 7.5, -1], at: [4.3, 5.4, -0.8] } },
+      { part: 'columnShaftJoint', do: 'Pry off the plastic U-joint shield, paint-mark the intermediate shaft to the steering box input shaft, and remove the pinch bolt.', tools: ['paintMarker', 'socket12?', 'ratchet', 'extension'], motion: { kind: 'turn', deg: -360 }, removes: ['columnShaftJoint'], view: { from: [10, 8.0, -2], at: [4.1, 6.2, -3.5] } },
       { part: 'steeringBox', do: 'Place a drain pan underneath. Use a flare-nut wrench on the high-pressure power steering line and hose clamp pliers on the return line, then cap the ports.', tools: ['flareWrench', 'clampPliers', 'drainPan', 'rags'], view: { from: [11, 5.5, 6], at: [4.7, 4.2, 2.7] } },
       { part: 'pitmanArm', do: 'Paint-mark the pitman arm to the steering box shaft, remove the pitman-to-relay-rod nut, and separate the pitman arm from the relay rod with a puller.', tools: ['paintMarker', 'socket18?', 'ratchet', 'ballJointTool'], view: { from: [11, 3.2, 5], at: [4.3, 3.2, 1.8] } },
       { part: 'steeringBox', do: 'Remove the three steering gear-to-frame bolts from outside the left frame rail and lower the steering box out.', tools: ['socket18?', 'breakerBar', 'ratchet'], motion: { kind: 'pull', out: [[0, -1.8, 0], [0, -3.5, 0]] }, removes: ['steeringBox', 'pitmanArm'], view: { from: [11, 5.0, 6], at: [4.7, 4.2, 2.7] } },
       { part: 'pitmanArm', do: 'Clamp the steering box securely in a heavy vise to remove the pitman nut and pull the pitman arm with a pitman puller. Fit the replacement pitman arm aligned to the splines (NEVER hammer it on) and torque the gear-shaft nut.', tools: ['pitmanPuller', 'torqueFt'], specs: [['Pitman-to-gear Torque', '185 ft-lb (251 N·m)']], view: { from: [11, 3.2, 5], at: [4.3, 3.2, 1.8] } },
       { part: 'steeringBox', do: 'Lift the steering box into place, torque the three frame bolts, connect the relay rod with a NEW nut, torque the power steering line fittings, and align/torque the intermediate shaft pinch bolt.', tools: ['socket18?', 'socket12?', 'flareWrench', 'torqueFt'], specs: [['Frame bolts Torque', '55 ft-lb (75 N·m)'], ['Pitman-to-relay NEW nut', '35 ft-lb (47 N·m)'], ['Pressure line', '21 ft-lb (28 N·m)'], ['Pinch bolt', '26 ft-lb (35 N·m)']], motion: { kind: 'fit', out: [[0, -1.8, 0], [0, -3.5, 0]] }, fits: ['steeringBox', 'pitmanArm', 'columnShaftJoint'], view: { from: [11, 5.0, 6], at: [4.7, 4.2, 2.7] } },
       { part: 'powerSteeringPump', do: 'Fill the power steering reservoir to COLD, start the engine at fast idle, and slowly turn the steering wheel side-to-side (without hitting the stops) while topping off until air bubbles disappear.', tools: ['funnel', 'rags'], view: { from: [9, 12, 6], at: [2.5, 7.6, 1.9] } },
+    ],
+  },
+
+  // ---- Queenie: free the driver door while the bent fender is still on ----
+  freeJammedDoor: {
+    name: 'Free the driver door from the bent fender',
+    safety: ['sharpMetal'],
+    steps: [
+      { part: 'door', do: 'Unlock the driver door from the passenger side. Hold the outside handle open and pull the rear edge gently. If it moves, only the front edge is caught. If not, stop: check the latch and rods first.', tools: ['key', 'helper'], view: { from: [21, 9, -16], at: [8.1, 7, -14] } },
+      { part: 'door', do: 'Shine a light down the gap between fender and door. Mark every spot where metal touches metal with the paint marker. Expect most of them below the body line.', tools: ['flashlight', 'paintMarker'], view: { from: [20, 8.5, 1], at: [8.1, 7, -4.8] } },
+      { part: 'fenderFront', do: 'Loosen the fender bolts behind the front wheel and the two at the top rear under the hood. Leave them in by a few threads. The bolt inside the door opening cannot be reached yet.', tools: ['socket10?', 'socket13?', 'ratchet', 'extension', 'workGloves'], specs: [['Bolt places', 'Compare with the truck', 'check']], view: { from: [17, 7, 4], at: [7.8, 6, -3.5] } },
+      { part: 'fenderFront', do: 'Slide a wooden or plastic wedge into the gap at the lowest mark. Ease the fender outward and forward, a little at a time, from mark to mark, until the gap is clear.', tools: ['trimTool', 'workGloves', 'glasses', 'helper'], view: { from: [20, 8.5, 1], at: [8.1, 7, -4.8] } },
+      { part: 'door', do: 'Have a helper hold the fender away while you open the door slowly. If metal touches, stop and make more room. Never force the door: that bends the hinges.', tools: ['helper', 'workGloves'], view: { from: [23, 9, -4], at: [8.1, 7, -8] } },
+      { part: 'door', do: 'Lift the rear edge of the open door and watch the hinges. Play, a bent hinge or a cracked pillar is body shop work.', tools: ['flashlight', 'workGloves'], view: { from: [21, 9, -1], at: [8, 7, -5.5] } },
+      { part: 'door', do: 'Straighten the folded front lip of the door with padded pliers, a little at a time.', tools: ['pliers', 'rags', 'workGloves', 'glasses'], view: { from: [20, 8.5, 1], at: [8.1, 7, -4.8] } },
+      { part: 'fenderFront', do: 'Snug the bolts again with the fender as far forward as it goes. Open and close the door slowly five times and check that nothing touches.', tools: ['socket10?', 'socket13?', 'ratchet', 'extension'], specs: [['Torque', 'No value given. Snug, by hand']], view: { from: [20, 8.5, 1], at: [8.1, 7, -4.8] } },
     ],
   },
 

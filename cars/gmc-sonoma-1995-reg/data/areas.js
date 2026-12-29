@@ -11,7 +11,8 @@ export const areas = {
 export const files = {
   base: { name: 'chassis, engine and interior', area: 'bay', model: 'model/base.glb.txt' },
   body: { name: 'outer body', area: 'bay', model: 'model/body.glb.txt', shell: true },
+  damage: { name: 'crash damage', area: 'under', model: 'model/damage.glb.txt' },
   wiring: { name: 'electrical harnesses and modules', area: 'cabin', model: 'model/wiring.glb.txt' },
 };
 
-export const first = ['body', 'base', 'wiring'];
+export const first = ['body', 'base', 'damage', 'wiring'];

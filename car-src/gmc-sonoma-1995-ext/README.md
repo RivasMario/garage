@@ -13,6 +13,8 @@ This generates `base.glb` (chassis, ladder frame, 4.3L V6 TBI engine, 4L60-E tra
 - **Published 1995 GMC Sonoma 2WD Extended Cab Short Bed dimensions:** length 517 cm (203.7 in), width 173 cm (67.9 in, without mirrors), height 158 cm (62.2 in), wheelbase 312 cm (122.9 in), track 140 cm (55.0 in), standard tire P205/75R15.
 - **Outer body, canopy, wheels and visible engine bay** (`kinger.py`): sizes read from two phone scans of the truck, scaled to the published wheelbase. The scans stay local. The passenger side mirrors the driver side. Heights in the bay are good to 2–3 cm.
 - **Estimated:** number of wheel holes, battery hold-down, distributor, horns, grounds, wire routes, and everything under the truck, inside the cab or hidden in the bay (`sonoma_model.py`). The scans don't show these.
+- **Engine parts** (`engine.py`): places and outer sizes from the bay scan; details the scan doesn't show, from photos of the same parts on sale, looked at only.
+- **Under the truck** (`chassis.py`): published wheelbase, tire, rotor and leaf widths and the 39.6 in tank crossmember. Shapes follow frame drawings and photos of parts on sale, looked at only. Rail heights, exhaust, lines and tank position are estimates, not measured on a truck.
 - **Left out:** a red cap behind the air cleaner, until someone names it. The belt tensioner was named from the scan, not on the truck.
 
 ## Sources for values and procedures

@@ -18,7 +18,7 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'car-src', 'gmc-sonoma-1995-ext'))
 from sonoma_model import GlbScene  # noqa: E402
 import measured  # noqa: E402
-from bay import bay, dash_top, follow, unibody  # noqa: E402
+from bay import bay, boxes, cowl_tray, dash_top, follow, unibody  # noqa: E402
 
 KEY = 'toyota-yaris-2015'
 WB = 25.1       # 251 cm wheelbase
@@ -68,6 +68,7 @@ def _mats(sc):
 
 def build_base(out_path):
     sc = measured.smooth(GlbScene())
+    sc.outward = True
     m = _mats(sc)
     rz = -WB  # -25.1
 
@@ -271,7 +272,10 @@ def build_base(out_path):
 
 def build_body(out_path):
     sc = measured.smooth(GlbScene())
-    measured.body(sc, _mats(sc))
+    sc.outward = True
+    m = _mats(sc)
+    measured.body(sc, m)
+    cowl_tray(next(p for p in sc.parts if p.name == 'body_shell'), m)
     sc.export_glb(out_path)
 
 
@@ -282,6 +286,7 @@ def build_wiring(out_path):
     in Wiring mode, exposing slim parallel-routed color-coded wires inside every corridor.
     """
     sc = measured.smooth(GlbScene())
+    sc.outward = True
     plain = sc.part
     sc.part = lambda name: follow(plain(name))  # drawn on the first model; `follow` takes it to where things are
     m = _mats(sc)
@@ -480,6 +485,7 @@ def build_wiring(out_path):
     w.tube([(6.95, 2.94, -6.9), (6.95, 2.94, -14.5), (7.3, 4.9, -18.5)], rw, w_gry, segs=6)
     w.tube([(-6.95, 2.94, -6.9), (-6.95, 2.94, -14.5), (-7.3, 4.9, -18.5)], rw, w_gry, segs=6)
 
+    boxes(sc, m)
     sc.export_glb(out_path)
 
 
@@ -492,6 +498,7 @@ def main():
         build_body(d)
         build_wiring(w)
         for name, path in (('base', b), ('body', d), ('wiring', w)):
+            subprocess.run([sys.executable, os.path.join(ROOT, 'car-src', 'tools', 'finish.py'), path, path], check=True)   # shade and grain
             subprocess.run(['node', os.path.join(ROOT, 'scripts', 'put-model.mjs'), KEY, name, path], check=True)
 
 

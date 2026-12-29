@@ -10,6 +10,7 @@ export default {
   brakeSafety: 'A glowing red BRAKE light can mean low fluid or hydraulic failure. Never drive until low fluid and leaks are ruled out.',
   dlcPower: 'DLC pin 16 is always-hot +12 V battery power. Measure every pin with the key ON before connecting a wire; never connect anything to pin 16.',
   coilSpring: 'A 2WD front coil spring stores lethal energy. Always loop a heavy safety chain through the lower control arm and coil spring and support the inner arm with a floor jack before releasing the ball joint or pivot bolts.',
+  sharpMetal: 'Torn sheet metal cuts deep and can spring back. Wear work gloves and eye protection, and keep fingers out of the gap between the fender and the door.',
   airbag: '1995 Sonomas have a driver airbag. Point wheels straight, turn key to LOCK and remove it, disconnect negative battery cable, pull the airbag fuse, wait 10 minutes, and unplug the yellow CPA connector at the base of the column. Lock the wheel with the seatbelt whenever the steering box is disconnected.',
   steeringSafety: 'Never hammer a pitman arm onto the steering box shaft, never loosen a castle nut to align a cotter pin (always tighten to the next slot and fit a new cotter pin), and get a professional alignment after front-end work.',
   rideHeightTorque: 'Final-torque lower control arm pivot bolts ONLY with the truck resting at normal ride height so the rubber bushings do not tear.',

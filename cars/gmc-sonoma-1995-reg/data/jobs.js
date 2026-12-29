@@ -20,6 +20,15 @@ export default {
     procedures: ['openHood', 'disarmAirbag', 'raiseFront', 'swapSteeringBox', 'lowerFront', 'rearmAirbag', 'closeHood'],
     view: { from: [12, 4.8, 7], at: [4.6, 3.9, 2.3] },
   },
+  freeDoor: {
+    name: 'Get the jammed driver door open (before the fender swap)',
+    area: 'car',
+    files: ['base', 'body', 'damage'],
+    part: 'door',
+    parts: ['door', 'fenderFront'],
+    procedures: ['openHood', 'disarmAirbag', 'freeJammedDoor', 'rearmAirbag', 'closeHood'],
+    view: { from: [21, 9, 2], at: [8, 7, -5] },
+  },
   frontFenderDoor: {
     name: '3. Left fender, jammed driver door clearance & manual side mirror',
     area: 'car',

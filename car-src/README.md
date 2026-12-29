@@ -87,6 +87,8 @@ The tire size gives the height of the wheel's middle above the ground. It prints
 
 ## 5. Model the parts
 
+`car-src/tools/finish.py IN.glb OUT.glb` is the last step before `put-model.mjs`: it adds shade in corners and gaps, and grain on cast metal and rubber.
+
 Everything here runs from Python, so an agent can do it without opening Blender. `car-src/tools/model.py` makes the first version: it feels the scan from all sides, builds one smooth, symmetric body from it, and adds the wheels.
 
     pip install bpy                   # it needs one certain Python version. pip finds nothing? See "Requires" on https://pypi.org/project/bpy/
