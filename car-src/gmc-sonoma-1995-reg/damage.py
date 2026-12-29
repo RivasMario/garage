@@ -154,6 +154,13 @@ def main():
     sm.build_body('reg', None)
     sm.GlbScene.export_glb = keep
     base, body = made
+    skip = {'fender_front', 'fender_front_r', 'door', 'door_r', 'bumper_front'}
+    ctx = sm.GlbScene()
+    ctx.materials = list(body.materials)
+    ctx.parts = [p for p in body.parts if p.name not in skip]
+    tmp_dir = tempfile.TemporaryDirectory()
+    ctx_path = os.path.join(tmp_dir.name, 'context.glb')
+    ctx.export_glb(ctx_path)
     take = lambda sc, *names: [p for p in sc.parts if p.name in names]
     sc = sm.GlbScene()
     sc.fine = True
@@ -203,10 +210,10 @@ def main():
     sc.materials = [sc.materials[i] for i in used]
     for p in sc.parts:
         p.prims = {used.index(k): v for k, v in p.prims.items()}
-    with tempfile.TemporaryDirectory() as tmp:
+    with tmp_dir as tmp:
         path = os.path.join(tmp, 'damage.glb')
         sc.export_glb(path)
-        subprocess.run([sys.executable, os.path.join(ROOT, 'car-src', 'tools', 'finish.py'), path, path], check=True)
+        subprocess.run([sys.executable, os.path.join(ROOT, 'car-src', 'tools', 'finish.py'), path, path, '--with', ctx_path], check=True)
         subprocess.run(['node', os.path.join(ROOT, 'scripts', 'put-model.mjs'), KEY, 'damage', path], check=True)
 
 

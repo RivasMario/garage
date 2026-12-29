@@ -169,6 +169,7 @@ def main():
     ap.add_argument('out')
     ap.add_argument('--reach', type=float, default=2)
     ap.add_argument('--dark', type=float, default=.8)
+    ap.add_argument('--with', dest='extra', action='append', default=[], help='extra GLB files that cast shade onto src without being written out')
     a = ap.parse_args()
     doc, blob = read(a.src)
     if any('COLOR_0' in p['attributes'] for m in doc['meshes'] for p in m['primitives']):
@@ -198,6 +199,16 @@ def main():
             seen.add(id(p))
             N = array(doc, data, p['attributes']['NORMAL']).astype(float) @ np.linalg.inv(m[:3, :3])
             items.append((p, idx, P, N / np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)))
+    for extra in a.extra:
+        edoc, _ = read(extra)
+        edata = views(edoc, extra)
+        for m, mesh in places(edoc):
+            for p in edoc['meshes'][mesh]['primitives']:
+                if edoc['materials'][p['material']].get('alphaMode') == 'BLEND':
+                    continue
+                P = array(edoc, edata, p['attributes']['POSITION']).astype(float) @ m[:3, :3].T + m[:3, 3]
+                idx = array(edoc, edata, p['indices'])[:, 0].astype(int).reshape(-1, 3)
+                tris.append(P[idx])
     grid, lo = solid(np.concatenate(tris))
     points, normals = np.concatenate([i[2] for i in items]), np.concatenate([i[3] for i in items])
     light = shade(grid, lo, points, normals, a.reach, a.dark)
