@@ -1036,8 +1036,14 @@ def build_wiring(variant, out_path):
     diode = sc.part('diode_module')
     diode.bevel_box(6.2, 9.2, -8.8, 7.1, 9.7, -8.0, 0.05, m['trim'])
 
-    drl = sc.part('drl_module')
-    drl.bevel_box(5.2, 9.2, -8.8, 6.1, 9.8, -8.0, 0.05, m['blue'])
+    if variant == 'ext':
+        # RPO T61 Daytime Running Lamps module (present on Kinger SLS; Queenie SL does not list T61)
+        drl = sc.part('drl_module')
+        drl.bevel_box(5.2, 9.2, -8.8, 6.1, 9.8, -8.0, 0.05, m['blue'])
+
+    # Vehicle Speed Sensor (VSS) Buffer / DRAC (A/T only — Component Locator VIN Z p.4, under right side of dash)
+    vssb = sc.part('vss_buffer')
+    vssb.bevel_box(-4.85, 6.75, -8.15, -3.95, 7.45, -7.35, 0.05, m['plastic_w'])
 
     fprel = sc.part('fuel_pump_relay')
     fprel.bevel_box(-4.6, 8.85, -8.3, -3.9, 9.45, -7.6, 0.05, m['red'])
@@ -1152,6 +1158,10 @@ def build_wiring(variant, out_path):
     g402 = sc.part('ground_g402')
     g402.cyl((3.84, 4.65, rear_z + 3.0), (4.0, 4.65, rear_z + 3.0), 0.14, 0.14, m['copper'], segs=8)
 
+    # G404 (Mitchell Fig. 30: Left Rear Frame Rail — shared ground for tail/stop/turn, backup, markers & both license plate lamps)
+    g404 = sc.part('ground_g404')
+    g404.cyl((3.84, 4.65, bed_r + 1.55), (4.0, 4.65, bed_r + 1.55), 0.14, 0.14, m['copper'], segs=8)
+
     # ---- Canonical orthogonal chassis loom corridors (hug sheet metal & frame!) ----
     spine_fw = [(6.4, 8.95, -5.5), (5.8, 8.95, -5.5), (1.3, 9.0, -5.5), (-3.8, 8.95, -5.5), (-6.0, 8.6, -5.5)]
     spine_fend_l = [(5.8, 8.75, -5.5), (6.55, 8.65, -3.5), (6.55, 8.65, 1.5), (6.55, 8.75, 5.85)]
@@ -1218,6 +1228,9 @@ def build_wiring(variant, out_path):
     lrear.tube(spine_frame_l, 0.105, m_loom, segs=10)
     lrear.tube(spine_rear_x, 0.08, m_loom, segs=8)
     lrear.tube(spine_rear_xr, 0.08, m_loom, segs=8)
+    # Corrugated split-loom pigtails behind rear step bumper to LH & RH license-plate lamp sockets (Chilton Fig. 15.26)
+    for sx in (1, -1):
+        lrear.tube([(sx * 2.30, 4.65, bed_r + 1.35), (sx * 2.30, 4.95, bed_r + 0.35)], 0.062, m_loom, segs=8)
     lrear.tube([(4.12, 3.45, rear_z + 9.0), (2.2, 5.2, rear_z + 9.0)], 0.075, m_loom, segs=8)
     for cz in (-9.0, -16.0, -24.0, rear_z + 5.0):
         lrear.cyl((4.12, 3.45, cz), (4.12, 3.45, cz + 0.12), 0.13, 0.13, m_clip, segs=8)
@@ -1298,10 +1311,20 @@ def build_wiring(variant, out_path):
     w.tube([(3.48, 8.08, -8.35), (3.48, 8.52, -7.45), (5.80, 8.52, -7.45), (5.80, 9.00, -5.5), (1.3, 9.00, -5.5), (1.3, 9.2, -5.3)], r_w, w_ppl, segs=6)   # E3 PPL (HI)
     w.tube([(3.42, 8.08, -8.35), (3.42, 8.56, -7.45), (5.84, 8.56, -7.45), (5.84, 9.04, -5.5), (1.3, 9.04, -5.5), (1.3, 9.2, -5.3)], r_w, w_pnk, segs=6)   # PNK (Washer)
 
-    # 6. Courtesy / Dome (plus illuminated visors & powered rearview mirror on Kinger SLS only — Queenie SL fleet truck has neither!)
+    # 6. Courtesy / Dome, Footwells (LH & RH), Ashtray, Glovebox & Underhood Lamp (plus visors/mirror on Kinger SLS only)
     w = sc.part('wire_dome_power')
     w.tube(offset_pts(spine_apillar_l, 0.02, 0.02, 0.0), r_w, w_org, segs=6)
     w.tube(offset_pts(spine_apillar_l, -0.02, -0.02, 0.0), r_w, w_wht, segs=6)
+    # LH & RH under-dash footwell courtesy lamps (ORG CTSY + WHT door-switch ground)
+    for sx in (1, -1):
+        w.tube([(sx * 5.2, 8.45, -7.5), (sx * 5.2, 6.75, -8.35)], r_w, w_org, segs=6)
+        w.tube([(sx * 5.15, 8.45, -7.5), (sx * 5.15, 6.75, -8.35)], r_w, w_wht, segs=6)
+    # Ashtray lamp (center lower dash) & glovebox lamp (right dash)
+    w.tube([(0.0, 8.45, -7.5), (0.0, 7.35, -8.95)], r_w, w_org, segs=6)
+    w.tube([(-3.8, 8.45, -7.5), (-3.8, 7.85, -8.85)], r_w, w_org, segs=6)
+    # Underhood lamp 2-wire Metri-Pack 150 pigtail (GM 13586114: ORG hot + BLK ground up left firewall/hood hinge)
+    w.tube([(5.8, 8.95, -5.5), (5.5, 9.75, -3.5), (2.2, 10.35, -1.5)], r_w, w_org, segs=6)
+    w.tube([(5.75, 8.95, -5.5), (5.45, 9.75, -3.5), (2.15, 10.35, -1.5)], r_w, w_blk, segs=6)
 
     if variant == 'ext':
         # Left & Right Sun Visor Vanity Mirror wires (Pin A ORG Fuse 2 + Pin B BLK shared ground -> G112)
@@ -1377,9 +1400,10 @@ def build_wiring(variant, out_path):
     w = sc.part('wire_audio_front')
     w.tube([(0.0, 8.65, -8.4), (0.0, 8.40, -7.58), (7.2, 8.40, -7.58), (7.25, 6.7, -7.3), (7.9, 6.7, -6.5), (7.9, 6.2, -10.2)], r_w, w_gry, segs=6)
     w.tube([(0.0, 8.65, -8.4), (0.0, 8.40, -7.58), (-6.2, 8.40, -7.58), (-7.25, 6.7, -7.3), (-7.9, 6.7, -6.5), (-7.9, 6.2, -10.2)], r_w, w_grn, segs=6)
-    w = sc.part('wire_audio_dash')
-    w.tube([(0.0, 8.52, -7.55), (6.1, 8.52, -7.55), (6.1, 10.3, -7.6)], r_w, w_tan, segs=6)
-    w.tube([(0.0, 8.52, -7.55), (-6.1, 8.52, -7.55), (-6.1, 10.3, -7.6)], r_w, w_lgn, segs=6)
+    if variant == 'ext':
+        w = sc.part('wire_audio_dash')
+        w.tube([(0.0, 8.52, -7.55), (6.1, 8.52, -7.55), (6.1, 10.3, -7.6)], r_w, w_tan, segs=6)
+        w.tube([(0.0, 8.52, -7.55), (-6.1, 8.52, -7.55), (-6.1, 10.3, -7.6)], r_w, w_lgn, segs=6)
 
     if variant == 'ext':
         # Dedicated extended-cab rear speaker wires (Mitchell Fig. 53: LH YEL/BRN, RH LT BLU/DK BLU)
@@ -1397,10 +1421,23 @@ def build_wiring(variant, out_path):
     w.tube([(5.5, 7.4, 6.2), (6.1, 8.2, 6.0)], r_w, w_blk, segs=6)
     w.tube([(-5.5, 7.4, 6.2), (-6.1, 8.2, 6.0)], r_w, w_blk, segs=6)
 
-    # 16. Rear Frame Rail Lighting & G402 Harness (orthogonal inside frame + rear crossmember!)
+    # 16. Rear Frame Rail Exterior Lighting, Step-Bumper License-Plate Lamps, CHMSL & G404 (Mitchell Fig. 30, Chilton p.12-42)
     w = sc.part('wire_rear_frame')
+    # CKT 9 (BRN): Tail / Marker / LH & RH Step-Bumper License-Plate Lamps
     w.tube(offset_pts(spine_frame_l, -0.03, -0.02, 0.0) + offset_pts(spine_rear_x[1:], 0.0, 0.02, 0.0), r_w, w_brn, segs=6)
-    w.tube(offset_pts(spine_rear_xr, 0.0, -0.02, 0.0), r_w, w_grn, segs=6)
+    w.tube(offset_pts(spine_rear_xr, 0.0, 0.02, 0.0), r_w, w_brn, segs=6)
+    # CKT 18 (YEL) Left Tail/Stop/Turn & CKT 19 (DK GRN) Right Tail/Stop/Turn + LT GRN Backup
+    w.tube(offset_pts(spine_rear_x, 0.0, -0.02, 0.02), r_w, m['yellow'], segs=6)
+    w.tube(offset_pts(spine_rear_xr, 0.0, -0.02, 0.02), r_w, w_grn, segs=6)
+    w.tube([(3.86, 4.62, bed_r + 1.38), (7.22, 4.62, bed_r + 1.38), (7.22, 7.20, bed_r + 0.88)], r_w, w_lgn, segs=6)
+    w.tube([(3.86, 4.62, bed_r + 1.38), (-7.22, 4.62, bed_r + 1.38), (-7.22, 7.20, bed_r + 0.88)], r_w, w_lgn, segs=6)
+    # LH & RH Step-Bumper License-Plate Lamp Pigtails (CKT 9 BRN feed + CKT 150 BLK ground -> G404 on left rear frame rail)
+    for sx in (1, -1):
+        w.tube([(sx * 2.30, 4.67, bed_r + 1.35), (sx * 2.30, 4.95, bed_r + 0.35)], r_w, w_brn, segs=6)
+        w.tube([(sx * 2.26, 4.63, bed_r + 1.35), (sx * 2.26, 4.95, bed_r + 0.35)], r_w, w_blk, segs=6)
+    w.tube([(3.86, 4.63, bed_r + 1.55), (-2.26, 4.63, bed_r + 1.35)], r_w, w_blk, segs=6)
+    # CHMSL (Center High-Mounted Stop Lamp, CKT 17 WHT + CKT 150 BLK up left A-pillar to rear cab roof)
+    w.tube(offset_pts(spine_apillar_l, 0.0, 0.04, 0.0) + [(0.0, 15.05, cab_r + 0.55)], r_w, w_wht, segs=6)
 
     sc.warp = None
     for p in sc.parts:
