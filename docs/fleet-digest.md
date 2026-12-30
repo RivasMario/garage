@@ -1,6 +1,6 @@
 # Garage Fleet Sync Digest
 
-Auto-generated on 2026-12-29 from live validated 3D repair-guide data in `cars/`.
+Auto-generated on 2026-12-30 from live validated 3D repair-guide data in `cars/`.
 Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home paths, zero copyrighted manual files).
 
 ## Vehicles
