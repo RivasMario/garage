@@ -968,6 +968,7 @@ def build_wiring(variant, out_path):
     w_tan = sc.mat('w_tan', (0.82, 0.74, 0.58, 1.0), metal=0.0, rough=0.45)
     w_gry = sc.mat('w_gry', (0.58, 0.60, 0.63, 1.0), metal=0.0, rough=0.45)
     w_brn = sc.mat('w_brn', (0.46, 0.28, 0.14, 1.0), metal=0.0, rough=0.45)
+    w_lbl = sc.mat('w_lbl', (0.35, 0.72, 0.96, 1.0), metal=0.0, rough=0.45)
     w_wht = sc.mat('w_wht', (0.94, 0.94, 0.91, 1.0), metal=0.0, rough=0.45)
     w_blk = sc.mat('w_blk', (0.12, 0.12, 0.13, 1.0), metal=0.0, rough=0.55)
 
@@ -1173,11 +1174,17 @@ def build_wiring(variant, out_path):
     w.tube([(6.5, 8.5, -3.5), (6.4, 8.92, -5.5), (5.8, 8.70, -5.5), (5.8, 8.52, -7.45), (7.1, 8.48, -7.48), (7.2, 8.4, -8.5)], 0.036, m['red'], segs=8)
 
     w = sc.part('wire_jb_to_ign')
-    w.tube([(6.5, 8.44, -3.5), (6.36, 8.86, -5.5), (5.76, 8.64, -5.5), (5.76, 8.42, -7.52), (3.7, 8.42, -7.52), (3.7, 7.9, -8.4)], 0.034, m['red'], segs=8)
+    # Heavy-gauge ignition switch core fanning individually into C206 center-bolt cavities (D2/D5 RED, D6 BRN, C1 WHT, C5 PNK, C6 ORG)
+    w.tube([(6.5, 8.44, -3.5), (6.36, 8.86, -5.5), (5.76, 8.64, -5.5), (5.76, 8.42, -7.52), (3.44, 8.42, -7.52), (3.44, 7.98, -8.35)], 0.034, m['red'], segs=6)   # D2 RED (Link C)
+    w.tube([(6.5, 8.38, -3.5), (6.32, 8.80, -5.5), (5.72, 8.58, -5.5), (5.72, 8.36, -7.56), (3.92, 8.36, -7.56), (3.92, 7.98, -8.35)], 0.034, m['red'], segs=6)   # D5 RED (Link B)
+    w.tube([(4.04, 7.98, -8.35), (4.04, 8.34, -7.60), (7.10, 8.34, -7.60), (7.15, 8.32, -8.45)], 0.030, w_brn, segs=6)                                             # D6 BRN (ACCY/RUN)
+    w.tube([(3.34, 7.82, -8.35), (3.34, 8.28, -7.62), (7.06, 8.28, -7.62), (7.12, 8.26, -8.45)], 0.028, w_wht, segs=6)                                             # C1 WHT (A/T PRNDL/TRANS)
+    w.tube([(3.92, 7.82, -8.35), (3.92, 8.24, -7.64), (7.02, 8.24, -7.64), (7.08, 8.22, -8.45)], 0.032, w_pnk, segs=6)                                             # C5 PNK (IGN RUN/START)
+    w.tube([(4.04, 7.82, -8.35), (4.04, 8.20, -7.66), (6.98, 8.20, -7.66), (7.04, 8.18, -8.45)], 0.032, w_org, segs=6)                                             # C6 ORG (RUN HVAC/BRAKE)
 
     # 2. Starting & charging (Figs. 54-55)
     w = sc.part('wire_start_pnp')
-    w.tube([(3.7, 7.9, -8.4), (3.7, 8.40, -7.55), (5.75, 8.40, -7.55), (5.75, 8.60, -5.5), (-3.5, 8.42, -4.5), (-2.2, 5.6, -5.2), (-1.45, 5.0, -7.0)], r_w, m['yellow'], segs=6)
+    w.tube([(3.34, 7.98, -8.35), (3.34, 8.40, -7.55), (5.75, 8.40, -7.55), (5.75, 8.60, -5.5), (-3.5, 8.42, -4.5), (-2.2, 5.6, -5.2), (-1.45, 5.0, -7.0)], r_w, m['yellow'], segs=6)  # D1 YEL (START)
     w.tube([(-1.45, 5.0, -7.0), (-2.2, 5.55, -5.2), (-2.45, 4.9, -2.5)], r_w, w_ppl, segs=6)
 
     w = sc.part('wire_charge_lamp')
@@ -1189,7 +1196,7 @@ def build_wiring(variant, out_path):
     w.tube(offset_pts(spine_dash, 0.0, 0.04, 0.04)[:-1] + [(-4.8, 8.3, -7.8)], r_w, w_org, segs=6)
 
     w = sc.part('wire_horn_trigger')
-    w.tube([(-4.8, 8.25, -7.9), (-6.1, 8.25, -8.2), (-6.1, 8.38, -7.54), (3.7, 8.38, -7.54), (3.7, 7.8, -8.4), (3.7, 9.5, -11.5)], r_w, w_blk, segs=6)
+    w.tube([(-4.8, 8.25, -7.9), (-6.1, 8.25, -8.2), (-6.1, 8.38, -7.54), (3.82, 8.38, -7.54), (3.82, 7.56, -8.35), (3.82, 9.5, -11.5)], r_w, w_blk, segs=6)  # A11 BLK
 
     w = sc.part('wire_horn_out')
     w.tube([(-4.8, 8.4, -7.9), (-6.1, 8.4, -8.2), (-6.1, 8.48, -7.46), (5.8, 8.48, -7.46), (5.8, 8.75, -5.5)]
@@ -1204,14 +1211,27 @@ def build_wiring(variant, out_path):
            + [(6.55, 8.0, 6.4)], r_w, w_tan, segs=6)
     w.tube([(6.55, 8.78, 5.85), (-6.55, 8.78, 5.85), (-6.55, 8.0, 6.4)], r_w, w_lgn, segs=6)
 
-    # 5. Turn signals (Fig. 30) & Wipers (Fig. 64)
+    # 5. Turn signals & hazard (Fig. 30 — individual color-coded wires fanned into C206 A2/A6/A7/E2/E6/E7/E8 + Kinger K34 A12-A15)
     w = sc.part('wire_turn_flash')
-    w.tube([(7.1, 8.38, -7.55), (0.3, 8.38, -7.55), (0.3, 7.6, -7.9)], r_w, w_pnk, segs=6)
-    w.tube([(0.3, 7.6, -7.9), (0.3, 8.36, -7.46), (3.7, 8.36, -7.46), (3.7, 7.8, -8.4), (4.1, 9.4, -11.0)], r_w, w_ppl, segs=6)
+    w.tube([(7.1, 8.38, -7.55), (0.3, 8.38, -7.55), (0.3, 7.6, -7.9)], r_w, w_pnk, segs=6)                                        # Fuse 16 -> Turn flasher
+    w.tube([(0.3, 7.6, -7.9), (0.3, 8.36, -7.46), (3.34, 8.36, -7.46), (3.34, 7.56, -8.35), (3.95, 9.38, -10.9)], r_w, w_ppl, segs=6)   # A2 PPL (Turn IN)
+    w.tube([(3.52, 7.56, -8.35), (3.52, 8.46, -7.44), (5.72, 8.46, -7.44), (5.72, 8.72, -5.5)], r_w, m['blue'], segs=6)                 # A6 DK BLU (RF turn)
+    w.tube([(3.58, 7.56, -8.35), (3.58, 8.50, -7.44), (5.68, 8.50, -7.44), (5.68, 8.76, -5.5)], r_w, w_lbl, segs=6)                     # A7 LT BLU (LF turn)
+    w.tube([(3.38, 8.08, -8.35), (3.38, 8.30, -7.44), (4.65, 7.60, -7.85)], r_w, w_wht, segs=6)                                         # E2 WHT (Brake switch IN)
+    w.tube([(3.66, 8.08, -8.35), (3.66, 8.42, -7.42), (5.64, 8.42, -7.42), (5.64, 4.30, -5.5)], r_w, w_grn, segs=6)                     # E6 DK GRN (RR turn/stop)
+    w.tube([(3.72, 8.08, -8.35), (3.72, 8.44, -7.40), (5.60, 8.44, -7.40), (5.60, 4.34, -5.5)], r_w, m['yellow'], segs=6)               # E7 YEL (LR turn/stop)
+    w.tube([(0.4, 7.6, -7.9), (0.4, 8.32, -7.42), (3.78, 8.32, -7.42), (3.78, 8.08, -8.35)], r_w, w_brn, segs=6)                        # E8 BRN (Hazard IN)
+    if variant == 'ext':
+        # Kinger RPO K34 cruise stalk wires individually fanned into C206 A12-A15
+        for cx, mat in ((3.88, w_gry), (3.94, w_brn), (4.00, m['blue']), (4.06, w_gry)):
+            w.tube([(cx, 7.56, -8.35), (cx, 8.26, -7.40), (5.45, 8.75, -5.5), (5.28, 9.20, -2.1)], r_w * 0.85, mat, segs=6)
 
+    # Wipers & washer (Fig. 64 — individual color-coded wires fanned into C206 E4 YEL, E5 BRN, E3 PPL, PNK washer)
     w = sc.part('wire_wiper_feed')
-    w.tube([(7.1, 8.35, -7.52), (3.7, 8.35, -7.52), (4.1, 9.3, -10.9)], r_w, m['yellow'], segs=6)
-    w.tube([(3.7, 8.50, -7.45), (5.8, 8.50, -7.45), (5.8, 9.0, -5.5), (1.3, 9.0, -5.5), (1.3, 9.2, -5.3)], r_w, w_ppl, segs=6)
+    w.tube([(7.1, 8.35, -7.52), (3.54, 8.35, -7.52), (3.54, 8.08, -8.35), (4.05, 9.30, -10.9)], r_w, m['yellow'], segs=6)               # E4 YEL (Fuse 17 IN)
+    w.tube([(3.60, 8.08, -8.35), (3.60, 8.48, -7.45), (5.76, 8.48, -7.45), (5.76, 8.96, -5.5), (1.3, 8.96, -5.5), (1.3, 9.2, -5.3)], r_w, w_brn, segs=6)   # E5 BRN (LOW)
+    w.tube([(3.48, 8.08, -8.35), (3.48, 8.52, -7.45), (5.80, 8.52, -7.45), (5.80, 9.00, -5.5), (1.3, 9.00, -5.5), (1.3, 9.2, -5.3)], r_w, w_ppl, segs=6)   # E3 PPL (HI)
+    w.tube([(3.42, 8.08, -8.35), (3.42, 8.56, -7.45), (5.84, 8.56, -7.45), (5.84, 9.04, -5.5), (1.3, 9.04, -5.5), (1.3, 9.2, -5.3)], r_w, w_pnk, segs=6)   # PNK (Washer)
 
     # 6. Courtesy / Dome (plus illuminated visors & powered rearview mirror on Kinger SLS only — Queenie SL fleet truck has neither!)
     w = sc.part('wire_dome_power')

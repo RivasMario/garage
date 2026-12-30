@@ -221,7 +221,7 @@ const circuitRow = id => row(circuits[id].name, '', () => openCircuit(id));
 let framed = false;
 function wholeCar(again, wiring = false) {
   if (!browsing()) view?.showAll(); // what was hidden for a job comes back after it
-  return () => { if (!view) return; $('load').hidden = true; turn++; waiting = false; if (!framed || again) { framed = true; view.enter('car'); view.overview(areas.car.view); bodyButtons(); rest(); } view.wiring(wiring); };
+  return () => { if (!view) return; $('load').hidden = true; turn++; waiting = false; if (!framed || again) { framed = true; view.enter('car'); view.overview(areas.car.view); rest(); } bodyButtons(); view.wiring(wiring); };
 }
 function home() {
   leave();
@@ -591,7 +591,7 @@ const runSim = (kind, baseMs) => {
     replayRaf = requestAnimationFrame(tick);
   });
 };
-const bodyButtons = () => { const swappable = !!jobs[root(live.job || '')]?.canSwap, canUseSwap = !!view && !!switched && (browsing() || swappable); $('swap').hidden = !canUseSwap; if ($('replay')) $('replay').hidden = !canUseSwap || !replayCfg && !repairCfg; if ($('playRepair')) $('playRepair').hidden = !repairCfg; if (!canUseSwap && replayRaf) stopReplay(true); if (switched) $('swap').textContent = places[switched].button[optionAt(switched) ? 1 : 0]; $('hood').hidden = !view?.hasHood(); $('body').hidden = !view?.hasBody(); $('wheels').hidden = !view?.hasWheels(); if ($('frame')) $('frame').hidden = !view?.hasFrame(); if (!view) return; $('hood').textContent = view.raised() ? 'Close hood' : 'Open hood'; $('body').textContent = view.stripped() ? 'Show body' : 'Hide body'; $('wheels').textContent = view.unwheeled() ? 'Show tires' : 'Hide tires'; if ($('frame')) $('frame').textContent = view.unframed() ? 'Show frame' : 'Hide frame'; };
+const bodyButtons = () => { const onWiring = screen === openWiring || live.mode === 'circuit', swappable = !!jobs[root(live.job || '')]?.canSwap, canUseSwap = !!view && !!switched && !onWiring && (browsing() || swappable); $('swap').hidden = !canUseSwap; if ($('replay')) $('replay').hidden = !canUseSwap || !replayCfg && !repairCfg; if ($('playRepair')) $('playRepair').hidden = !repairCfg; if (!canUseSwap && replayRaf) stopReplay(true); if (switched) $('swap').textContent = places[switched].button[optionAt(switched) ? 1 : 0]; $('hood').hidden = !view?.hasHood(); $('body').hidden = !view?.hasBody(); $('wheels').hidden = !view?.hasWheels(); if ($('frame')) $('frame').hidden = !view?.hasFrame(); if (!view) return; $('hood').textContent = view.raised() ? 'Close hood' : 'Open hood'; $('body').textContent = view.stripped() ? 'Show body' : 'Hide body'; $('wheels').textContent = view.unwheeled() ? 'Show tires' : 'Hide tires'; if ($('frame')) $('frame').textContent = view.unframed() ? 'Show frame' : 'Hide frame'; };
 $('hood').onclick = () => { view.raiseHood(!view.raised()); bodyButtons(); };
 $('swap').onclick = () => { stopReplay(true); const on = optionAt(switched), swappable = !!jobs[root(live.job || '')]?.canSwap; trying = null; setFitted(switched, on ? '' : Object.keys(places[switched].options)[0]); closePart(); if (screen === openFitted || swappable) screen(); view.refresh(); view.hold(); bodyButtons(); rest(); };
 if ($('playReplay')) $('playReplay').onclick = () => runSim('impact', 4500);
