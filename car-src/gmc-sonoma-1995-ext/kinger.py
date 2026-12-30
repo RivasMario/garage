@@ -561,11 +561,27 @@ def body(sc, m, variant='ext'):
         bed.box(x - .18, 6.2, BED_BACK + .3, x + .18, 6.32, BED_FRONT - .4, m['bedliner'])
     bed.tube([off(side, .015)(-24.05 + .84 * math.cos(a * math.pi / 14), 7.15 + .84 * math.sin(a * math.pi / 14)) for a in range(29)], .03, trim, segs=5)
 
+    # Tailgate (drop-down bed door): stamped steel skin with horizontal beltline crease, top lip cap, recessed upper-center handle bezel + lift latch, inner bedliner & support cables
     gate = sc.part('tailgate')
-    sheet(gate, span(-6.9, 6.9, .5), 5.72, 10.12, 10, lambda x, y: (x, y, BED_BACK - .09 + .22 * max(0, 6.9 - y) ** 2 * .3), paint, trim, .35, aft)
-    gate.bevel_box(-.82, 8.22, BED_BACK - .20, .82, 9.02, BED_BACK - .02, .08, trim)
-    letters(gate, 'SONOMA', 6.55, 5.98, .42, .30, .035, BED_BACK - .13, -1, trim)
-    letters(gate, 'GMC', -3.35, 5.98, .44, .30, .045, BED_BACK - .13, -1, m['red_badge'])
+    def gate_skin(x, y):
+        # Matches rear bed-side horizontal beltline crease around y=7.45 and subtle lower tuck
+        crease = .06 * math.exp(-((y - 7.45) / .28) ** 2)
+        tuck = .18 * max(0, 6.75 - y) ** 2 * .32
+        return x, y, BED_BACK - .10 - crease + tuck
+    sheet(gate, span(-6.85, 6.85, .35), 5.75, 10.12, 16, gate_skin, paint, m['bedliner'], .34, aft)
+    # Protective top edge cap & horizontal upper character recess
+    gate.bevel_box(-6.86, 10.06, BED_BACK - .12, 6.86, 10.22, BED_BACK + .28, .05, trim)
+    # Recessed upper-center tailgate handle bezel (authentic 1995 Sonoma position near top) + lift handle + lock cylinder
+    gate.bevel_box(-.86, 9.10, BED_BACK - .16, .86, 9.76, BED_BACK - .04, .06, trim)
+    gate.box(-.72, 9.20, BED_BACK - .18, .72, 9.66, BED_BACK - .14, m['frame'])
+    gate.bevel_box(-.56, 9.40, BED_BACK - .22, .56, 9.60, BED_BACK - .13, .04, trim)   # lift latch lever
+    gate.cyl((.64, 9.42, BED_BACK - .18), (.64, 9.42, BED_BACK - .12), .07, .07, m['chrome'], segs=12)
+    # Left & right pivot hinge pins + steel support cables inside bed edges
+    for sx in (1, -1):
+        gate.cyl((sx * 6.86, 5.95, BED_BACK + .06), (sx * 7.06, 5.95, BED_BACK + .06), .10, .10, m['steel'], segs=10)
+        gate.tube([(sx * 6.78, 8.85, BED_BACK + .22), (sx * 6.86, 7.60, BED_BACK + .30), (sx * 6.78, 6.35, BED_BACK + .22)], .03, m['steel'], segs=6)
+    letters(gate, 'SONOMA', 6.45, 6.18, .38, .28, .035, BED_BACK - .13, -1, trim)
+    letters(gate, 'GMC', -3.65, 6.18, .44, .30, .045, BED_BACK - .13, -1, m['red_badge'])
 
     tail = sc.part('taillight')
     w = side(BED_BACK, 8.4)[0] + .08
@@ -587,22 +603,38 @@ def body(sc, m, variant='ext'):
     tail.tube([wrap(u, 8.16, -.02) for u in span(.06, 1.92, .1)], .02, trim, segs=5)
     sc.mirror(tail)
 
-    # Rear step bumper
+    # Rear step bumper: classic 1995 S-series dropped-center step shelf with tow-ball mounting hole, recessed license plate pocket & dual plate lamps
     rb = sc.part('bumper_rear')
-    pts = [(0, -42.72), (3, -42.70), (6, -42.62), (7.3, -42.30), (7.95, -41.45), (8.12, -39.75)]
+    pts = [(0, -42.72), (2.25, -42.71), (5.5, -42.60), (7.25, -42.28), (7.95, -41.45), (8.12, -39.75)]
     rx, rz = curve(*[(i, p[0]) for i, p in enumerate(pts)]), curve(*[(i, p[1]) for i, p in enumerate(pts)])
-    rp = curve((3.6, .55), (3.9, .15), (4.4, 0), (5.2, 0), (5.45, .10), (5.55, .30))
+    rp = curve((3.6, .52), (3.9, .14), (4.35, 0), (5.2, 0), (5.45, .10), (5.55, .28))
 
     def step(q, y, push=0.0):
         s, a = (1 if q >= 0 else -1), abs(q)
         return s * (rx(a) - (rp(y) * .4 - push) * min(1, a / 5)), y, rz(a) + (rp(y) - push) * (1 - min(1, a / 5))
     outward = lambda p: (p[0] * .3, 0, -1.6 if p[2] < -41 else -.1)
-    sheet(rb, span(-5, 5, .2), 3.6, 5.55, 14, step, paint, trim, out=outward)
-    sheet(rb, span(-3.95, 3.95, .25), 0, 1, 3, lambda q, t: mix(step(q, 5.55), (step(q, 5.55)[0], 5.58, BED_BACK - .12), t), paint, trim, out=up)
+    # Left & right full-height bumper wings (|q| >= 1.0 -> |x| >= 2.25)
     for s in (1, -1):
-        sheet(rb, span(s * 1.0, s * 2.35, .3), .12, .88, 2, lambda q, t: mix(step(q, 5.60), (step(q, 5.6)[0], 5.63, BED_BACK - .2), t), stripe, out=up)
-        sheet(rb, span(s * 1.25, s * 2.6, .25), 4.35, 4.56, 1, lambda q, y: step(q, y, .03), stripe, out=outward)
-    rb.bevel_box(-1.65, 3.72, -42.80, 1.65, 5.02, -42.55, .06, trim)            # empty license plate pocket
+        qs = span(1.0, 5.0, .2) if s > 0 else span(-5.0, -1.0, .2)
+        sheet(rb, qs, 3.6, 5.55, 12, step, paint, trim, out=outward)
+        # Wing top deck & ribbed black step pad
+        qs_top = span(1.0, 3.95, .25) if s > 0 else span(-3.95, -1.0, .25)
+        sheet(rb, qs_top, 0, 1, 3, lambda q, t: mix(step(q, 5.55), (step(q, 5.55)[0], 5.58, BED_BACK - .12), t), paint, trim, out=up)
+        rb.bevel_box(s * 2.35, 5.54, -42.58, s * 6.55, 5.66, BED_BACK - .25, .04, trim)
+        # Inner side walls framing the dropped center step recess
+        rb.bevel_box(s * 2.18, 4.62, -42.68, s * 2.34, 5.58, BED_BACK - .18, .04, paint)
+    # Dropped center step deck (horizontal steel shelf at y=4.66 with recessed lower license-plate valence)
+    rb.bevel_box(-2.26, 4.44, -42.72, 2.26, 4.68, BED_BACK - .15, .05, paint)
+    rb.bevel_box(-2.05, 4.64, -42.64, 2.05, 4.72, -41.55, .03, trim)           # center rubber step pad
+    # Center tow-ball mounting hole (1.25 in bore right in the middle of the step shelf)
+    rb.cyl((0.0, 4.68, -42.18), (0.0, 4.74, -42.18), .22, .22, m['steel'], segs=20)
+    rb.cyl((0.0, 4.42, -42.18), (0.0, 4.75, -42.18), .15, .15, m['frame'], segs=20)
+    # Recessed lower center face (license plate pocket + dual hood-style plate lamps)
+    rb.bevel_box(-2.26, 3.62, -42.18, 2.26, 4.48, -41.92, .05, paint)
+    rb.bevel_box(-1.55, 3.74, -42.24, 1.55, 4.42, -42.15, .03, trim)            # license plate recess backing
+    for sx in (1, -1):
+        rb.bevel_box(sx * 1.75, 4.18, -42.34, sx * 2.05, 4.42, -42.14, .04, trim)   # plate lamp housing
+        rb.box(sx * 1.77, 4.22, -42.35, sx * 1.98, 4.34, -42.22, m['headlight'])    # plate lamp lens
 
     if short:                                                                   # bed, lamps and bumper move up behind the shorter cab; no cap
         for p in sc.parts:

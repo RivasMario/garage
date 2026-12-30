@@ -106,11 +106,11 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
   }
 
   // ---- hidden, isolated and faint parts. All kept by part id.
-  const glass = F.glass(), night = matchMedia('(prefers-color-scheme: dark)'); let hidden = [], iso = null, bare = false, noWheels = false, past = [], trace = null, web = false; // `trace`: the objects of the circuit on show, or with `web` all the wiring of the car
+  const glass = F.glass(), night = matchMedia('(prefers-color-scheme: dark)'); let hidden = [], iso = null, bare = false, noWheels = false, noFrame = false, past = [], trace = null, web = false; // `trace`: the objects of the circuit on show, or with `web` all the wiring of the car
   const lone = () => iso || trace, wiry = n => isWiring(parts[owner[n]]), weave = () => { trace = Object.keys(nodes).filter(n => wiry(n) && !n.includes('_loom_')); }; // the tape around modeled wires (`_loom_`) goes faint, so their colors show
   // with a part isolated the faint car is drawn first and its depth wiped, so nothing crosses the part
   const wipe = new THREE.Mesh(new THREE.PlaneGeometry(.001, .001), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false })); Object.assign(wipe, { renderOrder: -1, frustumCulled: false, visible: false, onBeforeRender: r => r.clearDepth() }); scene.add(wipe);
-  const auto = new Set(), veil = new Set(), need = new Set(), gone = new Set(), stay = new Set(), shell = new Set(), wheels = new Set(), moving = new Set();
+  const auto = new Set(), veil = new Set(), need = new Set(), gone = new Set(), stay = new Set(), shell = new Set(), wheels = new Set(), frame = new Set(), moving = new Set();
   // a part and what goes with it: the clamps and bolts that hold it first, its cap and its plug
   const kit = id => [id, ...Object.keys(parts).filter(k => parts[k].holds?.[0] === id || parts[k].axis && !parts[k].holds && parts[k].on?.[0] === id)];
   const fill = (set, ids, both) => { set.clear(); for (const id of ids) for (const n of list(id)) { set.add(n); if (both && nodes[pair(n)]) set.add(pair(n)); } };
@@ -132,8 +132,11 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
   const onWheel = (id, seen = []) => { const by = [sits[id], ...parts[id]?.on || []].filter(k => k && !seen.includes(k)); return isWheel(id) || by.length > 0 && by.every(k => onWheel(k, [...seen, id])); };
   const rolling = () => { const known = {}; wheels.clear(); for (const n in nodes) if (owner[n] && (known[owner[n]] ??= onWheel(owner[n]))) wheels.add(n); }; rolling();
   const atWheel = () => { const id = step?.part || focus?.id; return !!id && list(id).some(n => wheels.has(n)); }, unwheeled = () => noWheels && !atWheel();
+  const isFrame = id => !!parts[id] && /\b(frame|rails|subframe|unibody)\b/i.test(parts[id].name || '') && !/\b(wire|wires|loom|harness|bolt|mount|bushing|door|window|mirror)\b/i.test(parts[id].name || '');
+  const framing = () => { frame.clear(); for (const n in nodes) if (owner[n] && isFrame(owner[n])) frame.add(n); }; framing();
+  const atFrame = () => { const id = step?.part || focus?.id; return !!id && list(id).some(n => frame.has(n)); }, unframed = () => noFrame && !atFrame();
   const mine = n => !!sel && list(sel.id).includes(n) || !!pre && list(pre.id).includes(n);
-  const shown = n => replay ? !gone.has(n) && !(stripped() && shell.has(n) && !stay.has(n)) && !(unwheeled() && wheels.has(n) && !stay.has(n)) && !spare(n) : mine(n) || need.has(n) && !away?.has(n) || !away?.has(n) && !gone.has(n) && !(lid.has(n) && lidOff()) && !(stripped() && shell.has(n) && !stay.has(n)) && !(unwheeled() && wheels.has(n) && !stay.has(n)) && (away || !spare(n)); // a spare part is not on the car until a step fits it
+  const shown = n => replay ? !gone.has(n) && !(stripped() && shell.has(n) && !stay.has(n)) && !(unwheeled() && wheels.has(n) && !stay.has(n)) && !(unframed() && frame.has(n) && !stay.has(n)) && !spare(n) : mine(n) || need.has(n) && !away?.has(n) || !away?.has(n) && !gone.has(n) && !(lid.has(n) && lidOff()) && !(stripped() && shell.has(n) && !stay.has(n)) && !(unwheeled() && wheels.has(n) && !stay.has(n)) && !(unframed() && frame.has(n) && !stay.has(n)) && (away || !spare(n)); // a spare part is not on the car until a step fits it
   // bring every object in line with what is hidden and faint; `now` skips the fade
   function settle(now) {
     fill(need, step ? [step.part, ...(step.with || []), ...(step.fits || []), ...(step.removes || [])] : focus ? [focus.id] : []); fill(gone, hidden.flatMap(kit), true); fill(stay, iso ? kit(iso) : []); if (trace && !iso) for (const n of trace) stay.add(n);
@@ -398,7 +401,7 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
     return loaded[key] ||= fetch(key, onProgress).then(build).then(g => {
       delete bytes[key]; const fresh0 = [];
       for (const o of [...g.children]) if (o.name) { root.add(o); adopt(o); fresh0.push(o); if (o.name.endsWith('_r') && owner[pair(o.name)]) owner[o.name] ||= owner[pair(o.name)]; } root.updateMatrixWorld(true); fresh0.forEach(around0);
-      for (const id in parts) if ((parts[id].file || 'base') === key) { locate(id); measure(id); } holdAll(); border(); shells(); rolling(); wireUp(); settle(true); prepare();
+      for (const id in parts) if ((parts[id].file || 'base') === key) { locate(id); measure(id); } holdAll(); border(); shells(); rolling(); framing(); wireUp(); settle(true); prepare();
     }).finally(() => { loading--; takeIn(); }).catch(e => { delete loaded[key]; delete bytes[key]; throw e; });
   }
   let entered = null;
@@ -512,6 +515,7 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
     showAll() { if (!hidden.length && !iso) return; hidden = []; iso = null; past = []; undone(); },
     stripBody(on) { bare = on; settle(); look = true; }, hasBody: () => shell.size > 0 && !onBody(), stripped, inBody: id => list(id).some(n => shell.has(n)),
     stripWheels(on) { noWheels = on; settle(); look = true; }, hasWheels: () => wheels.size > 0 && !atWheel(), unwheeled, inWheels: id => list(id).some(n => wheels.has(n)),
+    stripFrame(on) { noFrame = on; settle(); look = true; }, hasFrame: () => frame.size > 0 && !atFrame(), unframed, inFrame: id => list(id).some(n => frame.has(n)),
     setReplay(t, cfg) {
       if (t == null || !cfg) { replay = null; resetReplayPos(); clearLight(); settle(); look = true; return ''; }
       resetReplayPos();
