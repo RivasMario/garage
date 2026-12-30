@@ -921,11 +921,16 @@ def build_base(variant, out_path):
     # Pedal arm & ribbed rubber foot pad
     pbrk.tube([(6.52, 7.05, -7.80), (6.50, 5.35, -8.70)], 0.11, m['steel'], segs=8)
     pbrk.bevel_box(6.10, 5.02, -9.02, 6.90, 5.52, -8.50, 0.06, m['tire'])
-    # Under-dash BRAKE RELEASE T-handle & steel release linkage rod to ratchet pawl (Chilton 9-18 step 2)
+    # Under-dash BRAKE RELEASE T-handle, sheathed release cable routing down to the swaged ball-end
+    # & pivoting bottom release latch lever/pawl that disengages the ratcheting sector cam (Chilton 9-18..9-19)
     pbrk.bevel_box(5.95, 7.62, -9.35, 6.75, 7.92, -8.98, 0.05, m['trim'])
-    pbrk.tube([(6.35, 7.77, -8.98), (6.45, 7.55, -8.25), (6.56, 7.28, -7.88)], 0.045, m['steel'], segs=6)
+    pbrk.tube([(6.35, 7.77, -8.98), (6.42, 7.45, -8.45), (6.44, 6.85, -8.15), (6.48, 6.42, -7.92)], 0.042, m['trim'], segs=6)
+    # Swaged metal ball-end at bottom of release cable + pivoting release latch lever engaging the ratchet cam
+    pbrk.cyl((6.42, 6.38, -7.92), (6.56, 6.38, -7.92), 0.075, 0.075, m['chrome'], segs=10)
+    pbrk.bevel_box(6.46, 6.34, -8.02, 6.66, 6.68, -7.68, 0.025, m['steel'])
+    pbrk.cyl((6.44, 6.58, -7.76), (6.72, 6.58, -7.76), 0.055, 0.055, m['chrome'], segs=8)
     # Parking brake indicator switch (GM 22545055) on base of pedal bracket (Component Locator p.4)
-    pbrk.bevel_box(6.48, 6.45, -7.65, 6.74, 6.72, -7.35, 0.03, m['copper'])
+    pbrk.bevel_box(6.48, 6.45, -7.55, 6.74, 6.72, -7.28, 0.03, m['copper'])
 
     rad_u = sc.part('radio_unit')
     rad_u.bevel_box(-1.2, 8.2, -9.75, 1.0, 9.4, -8.5, 0.08, m['trim'])
