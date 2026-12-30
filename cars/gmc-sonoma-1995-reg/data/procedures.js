@@ -217,6 +217,21 @@ export default {
     ],
   },
 
+  // ---- Queenie Job 0: Interactive Crash Damage & Frame Load-Path Analysis ----
+  crashLoadPathTour: {
+    name: 'Trace the front-left crash load path (press S at any step to compare Straight vs. Damaged)',
+    steps: [
+      { part: 'bumperFrontHurt', do: '1. Primary contact: a low, rigid front-left oblique hit shoved the left bumper end inward and downward (~8–13 cm) and tore the top strip off its clips. Press S to flip Straight vs. Damaged.', tools: [], specs: [['Impact angle', '~10:30–11:00 o\'clock oblique (low front crash beam)'], ['View tip', 'Press S anytime to toggle Straight ↔ Damaged']], view: { from: [16, 6.5, 16], at: [5.5, 5.2, 6.5] } },
+      { part: 'fenderFrontHurt', do: '2. Sheet-metal crush: the left fender crumpled ~8–9 cm behind the headlamp and drove straight rearward, closing the door gap and slamming into the driver door\'s lower front lip.', tools: [], specs: [['Measured crush', '~8–9 cm inward behind headlamp (from exterior scan)']], view: { from: [19, 8.5, 8], at: [6.8, 7.2, 0.5] } },
+      { part: 'wheelFrontHurt', do: '3. Wheel & suspension load: the front-left wheel took a direct rearward and inward blow — shoved ~3.5 cm back with ~6° negative camber (original wheel/tire blown, front shocks leaking).', tools: [], specs: [['Setback / Camber', '~3.5 cm rearward / ~−6° camber (check spindle, arms & crossmember)']], view: { from: [17, 5.0, 6], at: [6.8, 3.5, 0] } },
+      { part: 'frameRailsHurt', do: '4. Critical frame V-buckle: force traveled past the rigid coil-spring tower and folded the left boxed rail inward right ahead of the #1 cab mount. Coating split on BOTH top and bottom edges — treat as a kink until cold-pulled and dye-penetrant crack-tested.', tools: [], seeThrough: ['fenderFrontHurt', 'wheelFrontHurt', 'bumperFrontHurt', 'doorHurt'], specs: [['Status', 'DO NOT DRIVE — unclip brake lines & harness over the crease before any pull'], ['Shop gate', 'Demand 3D printouts (≤3 mm at LCA mounts) + dye-penetrant crack test; swap frame if cracked']], view: { from: [14, 4.5, -2.5], at: [4.1, 3.8, -2.8] } },
+      { part: 'steeringBox', do: '5. Steering & crossmember stress: crash load passed through the tie rod, pitman arm, steering box, and crossmember. Inspect all 3 box ears, rail cracks at the 3 mounting bolts, sector-shaft splines, LCA pivot holes, and right-rail sway.', tools: [], seeThrough: ['fenderFrontHurt', 'wheelFrontHurt', 'bumperFrontHurt', 'hood'], specs: [['Steering box rail bolts', '55 ft-lb (75 N·m)'], ['High-risk checks', 'Box ears, rail bolt cracks, twisted sector splines, ovaled LCA holes, right-rail sway']], view: { from: [12, 5.0, 6.5], at: [4.6, 4.1, 2.2] } },
+      { part: 'doorHurt', do: '6. Jammed door & snapped mirror: the pushed-back fender folded the lower front lip of the driver door and jammed it shut; the manual side mirror snapped off at the stalk.', tools: [], specs: [['Rule', 'Never force the jammed door open from inside — loosen fender bolts and wedge clear first']], view: { from: [20, 8.5, -2], at: [8.0, 7.2, -6.5] } },
+      { part: 'doorGlassHurt', do: '7. Bent driver door top: the upper window frame and rain visor bowed outward away from the A-pillar and roofline. Measure both door-opening diagonals and the #1 cab mount before re-arching the window frame.', tools: [], specs: [['Why it bowed', 'IIHS S-10 offset tests show crash load alone bows the door out (plus any prying after the jam)']], view: { from: [19, 13.5, -5], at: [7.2, 12.6, -10.5] } },
+      { part: 'groundG108', do: '8. Crash-zone electrical: left radiator core-support shift sits right on the horn ground and front lamp loom. Inspect the left core-support ground (G108 / G125/G130/G180), S145 splice, left ABS sensor wire, and the harness crossing the rail buckle.', tools: [], seeThrough: ['fenderFrontHurt', 'bumperFrontHurt', 'grille', 'hood'], specs: [['Check', 'Clean left core-support ground to bare metal & test horn relay / DK GRN wire']], view: { from: [11, 11.5, 11], at: [5.8, 8.0, 5.6] } },
+    ],
+  },
+
   // ---- Queenie Job 1: 2WD Front Suspension, Spindle & Coil Spring Rebuild ----
   stripFrontCorner: {
     name: 'Remove caliper, shock, sway link, tie rod, spindle, arms & coil spring',

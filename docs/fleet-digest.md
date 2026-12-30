@@ -215,12 +215,13 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 ## 1995 GMC Sonoma SL Reg Cab (Queenie) (`gmc-sonoma-1995-reg`)
 
 - **Parts modeled:** 164
-- **Jobs / diagnostic trees:** 14 (3 interactive fault-finders)
+- **Jobs / diagnostic trees:** 15 (3 interactive fault-finders)
 - **Routed 3D wiring circuits:** 18
 
 ### Jobs & Diagnostics
 
 **Queenie front-left crash rebuild**
+- 0. Crash damage & frame load-path analysis (press S: Straight ↔ Damaged)
 - 1. Front-left 2WD suspension, spindle & coil spring rebuild *(left/right)*
 - 2. Steering gear box, pitman arm & power steering bleed
 - Get the jammed driver door open (before the fender swap)

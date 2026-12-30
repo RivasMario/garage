@@ -1,6 +1,15 @@
 // Repair jobs tailored specifically to Queenie (1995 GMC Sonoma SL Regular Cab, 2WD, 4.3L VIN Z, 4L60-E).
 // Reflects Queenie's actual open issues: front-left crash rebuild, horn/G108, broken left visor bridge, cold long crank, oil/trans leaks & front shocks.
 export default {
+  crashDamageTour: {
+    name: '0. Crash damage & frame load-path analysis (press S: Straight ↔ Damaged)',
+    area: 'car',
+    files: ['base', 'body', 'damage'],
+    part: 'frameRailsHurt',
+    parts: ['bumperFrontHurt', 'fenderFrontHurt', 'wheelFrontHurt', 'frameRailsHurt', 'doorHurt', 'doorGlassHurt', 'mirrorHurt'],
+    procedures: ['crashLoadPathTour'],
+    view: { from: [19, 9.5, 13], at: [5.5, 6.2, -1.0] },
+  },
   frontCornerRebuild: {
     name: '1. Front-left 2WD suspension, spindle & coil spring rebuild',
     area: 'under',
