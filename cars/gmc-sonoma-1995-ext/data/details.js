@@ -167,7 +167,7 @@ export default {
   wireGroundBus: { does: 'Chassis ground return harness tying the dash ground bus, wiper module, PCM, and horns to G117, G114, G108, and G109.' },
   wireRearFrame: { does: 'Rear exterior lighting harness running inside the left boxed frame rail to both taillights and ground G402.' },
   absWheelSensor: { does: 'Magnetic front wheel speed sensor mounted at each 2WD front steering knuckle feeding the 4WAL ABS BPMV.' },
-  hvacBlower: { does: 'Cab heater/A/C blower motor and firewall speed-resistor pack mounted on the passenger cowl.' },
+  hvacBlower: { does: 'Cab heater/A/C blower motor, firewall speed-resistor pack, and passenger-firewall A/C clutch & blower high-speed relay bracket (Mitchell 1995 VIN Z Locator & Kinger bay scan).' },
   headlampSwitch: { does: 'Instrument panel headlamp, park lamp, and dash illumination dimmer switch.' },
   sirDerm: { does: 'Supplemental Inflatable Restraint (SIR) Diagnostic & Energy Reserve Module bolted to the center floor tunnel.' },
   wireLoomForward: { does: 'Corrugated black split-loom trunk hugging the left inner fender and upper radiator core support for headlamps, horns, and grounds.' },

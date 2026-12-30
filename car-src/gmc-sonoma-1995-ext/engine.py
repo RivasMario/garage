@@ -407,10 +407,12 @@ def fan(eng, m, k):
 
 
 def heater_box(hv, m, k, variant='ext'):
-    """Firewall HVAC housing: compact heat-only plenum on reg (no A/C), or full A/C evaporator suitcase on ext."""
+    """Firewall HVAC housing & passenger-firewall relay bracket (Mitchell 1995 VIN Z Locator + Kinger bay scan)."""
     if variant == 'reg':
         soft(hv, (-5.50, 7.65, -3.45), (-3.85, 9.55, -2.05), .14, k['plastic'], None, 3)
         lathe(hv, (-5.80, 8.45, -2.55), (1, .4, 0), [(0, -.30), (.50, -.30), (.68, -.20), (.72, .1), (.88, .12), (.88, .2), (.75, .24), (.75, .6)], k['plastic'], 36)
+        # Single high-speed blower motor relay on right firewall beside heat-only plenum
+        soft(hv, (-6.28, 8.92, -3.46), (-5.84, 9.38, -3.12), .04, k['plastic'], None, 2)
         return
     for x0, x1, xf in ((-5.62, -4.46, -4.72), (-4.44, -3.42, -4.0)):
         f = lambda x, y, z, xf=xf: (x + (xf - x) * .34 * max(0, (z + 2.2) / 1.8), y - .16 * max(0, (z + 2.2) / 1.8), z)
@@ -421,6 +423,12 @@ def heater_box(hv, m, k, variant='ext'):
     for z in (-2.4, -1.5, -.8):
         lathe(hv, (-4.44, 0, z), 'y', [(.07, 9.98), (.07, 10.04), (0, 10.04)], m['steel'], 6)
     lathe(hv, (-5.95, 8.45, -2.2), (1, .45, 0), [(0, -.35), (.55, -.35), (.72, -.25), (.76, .1), (.95, .12), (.95, .2), (.80, .24), (.80, .7)], k['plastic'], 40)
+    # Passenger-firewall A/C clutch + high-speed blower relay bracket with yellow factory label (confirmed on Kinger scan 9550aa76 & Mitchell Locator)
+    soft(hv, (-6.58, 8.75, -3.48), (-5.78, 9.38, -2.86), .05, k['plastic'], None, 2)
+    for rx in (-6.36, -5.98):
+        soft(hv, (rx - .14, 8.95, -3.38), (rx + .14, 9.46, -2.96), .03, k['black'], None, 2)
+    tag(hv, -6.52, -6.04, -3.32, -2.98, 9.468, m['yellow'])
+    tag(hv, -6.04, -5.84, -3.32, -2.98, 9.468, m['plastic_w'])
 
 
 def brake_unit(ab, m, k):

@@ -67,7 +67,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 ### Verified OEM Part Numbers, Specs, Torques & Rules
 
 - **Underhood vacuum reservoir ball:** OEM: `GM 15973049` | Location: Rear driver-side corner on underside of hood (confirmed on Kinger scan) | Vacuum hose: 7/32 in rubber vacuum line to firewall check valve *(verify on vehicle)* | Purpose: Stores intake vacuum for HVAC blend/defrost doors and cruise control
-- **Underhood work lamp (mercury switch, beside vacuum ball):** OEM: `GM 15709365` | Location: Rear driver-center underside of hood, just inboard of vacuum ball (confirmed on Kinger scan) | Connector / Bulb: GM 13586114 (Metri-Pack 150 2-way) / GM 142456 (#93 — verify base) *(verify on vehicle)* | Fuse: Fuse 3 (T/L-CTSY 20 A, shared with park/license lamps) | Ground: G117 (rear of right cylinder head) | Why it fails: Blown Fuse 3, unplugged firewall connector, corroded metal socket, or stuck mercury tilt switch
+- **Underhood work lamp (mercury switch, beside vacuum ball):** OEM: `GM 15709365` | Location: Rear driver-center underside of hood, just inboard of vacuum ball (confirmed on Kinger scan) | Connector / Bulb: GM 13586114 (Metri-Pack 150 2-way) / #93 bulb (GM 142456, confirmed in Sonoma Owner Manual) | Fuse: Fuse 3 (T/L-CTSY 20 A, shared with park/license lamps) | Ground: G117 (rear of right cylinder head) | Why it fails: Blown Fuse 3, unplugged firewall connector, corroded metal socket, or stuck mercury tilt switch
 - **Front fender:** OEM: `GM 12377871 (LH) / 12472736 (RH)`
 - **Front grille (RPO YC3 paint-to-match):** OEM: `GM 12471816`
 - **Composite headlamp and wrap-around amber corner lamp (RPO T61 DRL):** OEM: `GM 16525157 (LH) / 16525158 (RH)` | Low beam: 9006 (confirmed composite on Kinger scan) | High beam: 9005 (confirmed composite on Kinger scan) | Park / turn: 3157NA | DRL (RPO T61): Factory Daytime Running Lamps
@@ -79,35 +79,36 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Front wheel and tire:** OEM: `GM 9591890 (trim ring 15661035)` | Wheel / Tire (RPO PH1 / P06 / QCE): 15 x 7 in steel rally wheels w/ bright trim rings, P205/75R15 (confirmed on glove box RPO sticker) | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
 - **Rear wheel and tire:** OEM: `GM 9591890 (trim ring 15661035)` | Wheel / Tire (RPO PH1 / P06 / QCE): 15 x 7 in steel rally wheels w/ bright trim rings, P205/75R15 | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
 - **Under-bed spare tire and cable hoist:** Size: P205/75R15 on black steel spare rim | Location: Winched horizontally under rear bed floor behind rear axle
-- **Front brake rotor:** OEM: `GM 19202728`
+- **Front brake rotor:** OEM: `GM 19202728` | Max lateral runout: 0.003 in (Chilton 9-23) | Min pad lining: 1/8 in (3.2 mm, Chilton 1-36)
 - **Front disc brake caliper:** OEM: `GM 18060134 (LH) / 18060135 (RH)` | Front pads: GM 19152030 | Guide pin torque (single-piston): 37 ft-lb (50 N·m) | Banjo bolt: 32 ft-lb (43 N·m)
-- **Rear axle (GM 7.5 / 7.625 10-bolt, RPO GU4 3.08):** Ratio (RPO GU4): 3.08:1 open differential (no G80 locker — confirmed on glove box RPO sticker) | Lubricant: 80W-90 GL-5, ~2.0 qt
-- **Rear brake drum:** OEM: `GM 19152704 (shoes) / 19213357 (cyl)`
-- **Rear leaf spring pack (RPO Z83):** OEM: `GM 15153863`
-- **Rear shock absorber:** OEM: `GM 22064858`
+- **Rear axle (GM 7.5 / 7.625 10-bolt, RPO GU4 3.08):** Ratio (RPO GU4): 3.08:1 open differential (no G80 locker — confirmed on glove box RPO sticker) | Lubricant: 80W-90 GL-5, ~2.0 qt | Pinion shaft lock bolt: 25 ft-lb (34 N·m)
+- **Rear brake drum:** OEM: `GM 19152704 (shoes) / 19213357 (cyl)` | Wheel cylinder bolts: 115 in-lb (13 N·m) | Min shoe lining: 1/8 in (3.2 mm)
+- **Rear leaf spring pack (RPO Z83):** OEM: `GM 15153863` | Front bracket & shackle nuts: 89 ft-lb (121 N·m) | Axle U-bolt nuts: 73 ft-lb (99 N·m) | Rear sway bar (Blazer 23 mm): Clamp U-bolts 44 ft-lb (60 N·m) · End links 25–50 ft-lb (34–68 N·m)
+- **Rear shock absorber:** OEM: `GM 22064858` | Lower nut (1994–95): 73 ft-lb (99 N·m) | Upper nut: 22 ft-lb (30 N·m)
+- **Driveshaft:** U-joint strap bolts (V6): 33 ft-lb (45 N·m) | Center support bearing (thru 1998): 25 ft-lb (34 N·m)
 - **Front lower control arm (2WD):** OEM: `GM 15777767 / 15777768` | Lower ball joint: GM 88967425 / 19416896 | Front pivot bolt: 85 ft-lb (115 N·m) | Rear pivot bolt: 72 ft-lb (98 N·m) | Lower ball joint nut: 79 ft-lb (107 N·m)
 - **Front upper control arm (2WD):** OEM: `GM 19416902 (LH) / 19416899 (RH)` | Upper ball joint: GM 19133669 | Frame nuts: 65 ft-lb (88 N·m) | Shaft nuts: 85 ft-lb (115 N·m) | Upper ball joint nut: 61 ft-lb (83 N·m)
-- **Front steering knuckle / spindle:** OEM: `GM 18060563 (LH) / 18060564 (RH)`
+- **Front steering knuckle / spindle:** OEM: `GM 18060563 (LH) / 18060564 (RH)` | 2WD bearing preload: 12 ft-lb (16 N·m) while spinning wheel forward -> back off just loose -> finger-tight snug -> NEW cotter pin (Mitchell)
 - **Front coil spring (2WD, RPO Z83 / 6MR & 7MR):** OEM: `GM 15058961` | Factory spring codes: 6MR (LH) / 7MR (RH), Z83 Smooth Ride 2WD (3,976 lb catalog load — not Queenie 15058960)
 - **Front shock absorber:** OEM: `GM 22064445` | Upper stem nut: 132 in-lb (14.9 N·m) | Lower bolts: 20 ft-lb (27 N·m)
 - **Front stabilizer bar (25 mm, RPO Z83):** OEM: `GM 15677614` | Bushing / Clamp: GM 3927019 / GM 334671 | Frame clamp bolts: 26 ft-lb (35 N·m)
 - **Front stabilizer end link:** OEM: `GM 15991383` | Link nut: 150 in-lb (17.0 N·m)
-- **Steering gear box:** Pitman shaft seal kit: GM 26002516 | Frame bolts: 55 ft-lb (75 N·m) | Intermediate shaft pinch bolt: 26 ft-lb (35 N·m)
-- **Pitman arm:** OEM: `GM 26041014` | Idler arm: GM 26041013 | Gear shaft nut: 185 ft-lb (251 N·m) | Relay rod nut: 35 ft-lb (47 N·m)
-- **Steering tie rod and relay rod:** OEM: `GM 26041018 (outer) / 26041016 (inner)` | Relay rod: GM 12386615 (1994–95 outer tie rod — do not mix with 1996+ 26054936) | Knuckle nut: 39 ft-lb (53 N·m) *(verify on vehicle)* | Relay rod nut: 35 ft-lb (47 N·m)
+- **Steering gear box:** Pitman shaft seal kit: GM 26002516 | Frame bolts: 55 ft-lb (75 N·m) | Intermediate shaft pinch bolt: 26 ft-lb (35 N·m) | P/S line fittings / clamps: 21 ft-lb (28 N·m) / 17 in-lb (1.9 N·m) | Airbag caution: Buckle seatbelt through steering wheel rim when shaft is disconnected so clockspring cannot spin (Chilton 10-19)
+- **Pitman arm:** OEM: `GM 26041014` | Idler arm (1994–95): GM 26041013 · Frame bolts 60 ft-lb (81 N·m) · Relay rod 35 ft-lb (47 N·m) | Gear shaft nut: 185 ft-lb (251 N·m) | Relay rod nut: 35 ft-lb (47 N·m)
+- **Steering tie rod and relay rod:** OEM: `GM 26041018 (outer) / 26041016 (inner)` | Relay rod: GM 12386615 (1994–95 outer tie rod — do not mix with 1996+ 26054936) | Knuckle nut (1995+): 39 ft-lb (53 N·m) | Relay rod nut: 35 ft-lb (47 N·m) | Adjuster sleeve clamp bolts (1994–95): 168 in-lb (19 N·m)
 - **Fuel tank:** Capacity: 20 gal (76 L) | Rear fuel lines (Ext Cab): GM 15978938 (feed) / 15978937 (return)
-- **Exhaust system:** OEM: `GM 15994357 (Ext Cab muffler)` | O2 sensor (LB4): GM 19178959 (3-way; not L35 19178930) | Manifold pipe (LB4/M30): GM 15964507
-- **4.3L V6 engine block (VIN Z, RPO LB4):** RPO / Emissions: LB4 4.3L TBI V6, California Tier 1 emissions (RPO YF5 / NB6 / YA7 — important when ordering O2/EGR/cat parts) | Firing order: 1-6-5-4-3-2 | Oil capacity: 4.5 qt with filter
+- **Exhaust system:** OEM: `GM 15994357 (Ext Cab muffler)` | O2 sensor (LB4): GM 19178959 (3-way; not L35 19178930) | Manifold pipe (LB4/M30): GM 15964507 | Pipe-to-manifold nuts: 15–22 ft-lb (20–30 N·m)
+- **4.3L V6 engine block (VIN Z, RPO LB4):** RPO / Emissions: LB4 262 cu in 4.3L TBI V6, California Tier 1 emissions (RPO YF5 / NB6 / YA7 — important when ordering O2/EGR/cat parts) | Cylinders / Firing order: LH 1-3-5, RH 2-4-6 · Firing order 1-6-5-4-3-2 (Chilton 2B-21) | Oil capacity: 4.5 qt with filter (SAE 5W-30) | Rear main seal retainer: 132 in-lb (15 N·m)
 - **Valve cover:** Bolt torque: 90 in-lb (10.2 N·m)
-- **Intake manifold:** OEM: `GM 10172811 (gasket 12518285)` | MAP / ECT (PCM) / PCV: GM 12569240 / GM 15326386 / GM 8995284
-- **Throttle Body Injection (TBI) unit:** OEM: `GM 19110532 (injector) / 17113070 (TPS) / 25527077 (IAC)`
+- **Intake manifold:** OEM: `GM 10172811 (gasket 12518285)` | MAP / ECT (PCM) / PCV: GM 12569240 / GM 15326386 / GM 8995284 | Bolts (1994–95 VIN Z): 35 ft-lb (47 N·m) · Bolt A: 41 ft-lb (56 N·m)
+- **Throttle Body Injection (TBI) unit:** OEM: `GM 19110532 (injector) / 17113070 (TPS) / 25527077 (IAC)` | Fuel pressure (KOEO): 9–13 psi (drops 3–10 psi at idle, Chilton 4-27) | Injector resistance: 1.16–1.36 ohms (Chilton 4-27) | Mount bolts / IAC screws: 144 in-lb (16 N·m) / 156 in-lb (18 N·m)
 - **TBI round air cleaner housing:** OEM: `GM 25040929 (19542303 filter)`
 - **Engine oil pan:** Pan bolts: 100 in-lb (11.3 N·m) | Pan nuts: 204 in-lb (23.0 N·m)
 - **Engine oil drain plug:** Torque: 15–20 ft-lb (20–27 N·m)
 - **Engine oil filter:** OEM: `GM 19210286 / ACDelco PF52E` | Install: 3/4 turn after gasket contacts base
 - **Ignition distributor:** OEM: `GM 12598210 (cap 10452458 / coil 19418995)` | ICM / Pick-up coil: GM 19435461 / GM 10495089 | Note: 1995 transition year: check vertical (10477182) vs side-terminal (10452458) cap before buying *(verify on vehicle)*
-- **Spark plugs (set of 6):** OEM: `GM 19302741 / 19542395 (ACDelco CR43TS)` | Plug wires: GM 19154583 (90-deg LB4) | Torque: 11 ft-lb (15 N·m) | Gap: 0.035–0.045 in (verify underhood VECI label) *(verify on vehicle)*
-- **A/C compressor & clutch (RPO C60, rusted / missing bracket):** OEM: `GM 88964862 (ACDelco 15-20189)` | Factory option: RPO C60 factory front A/C (Harrison R4, confirmed on glove box RPO sticker) | Brackets / Braces: GM 10184901 (main), 10141982 (rear), 10239317 (rear lower brace), 10118761 (tensioner brace) | Donor bracket: 1994–1995 4.3L VIN Z S10/Sonoma ONLY (grab bracket + all bolts + rear brace; never 1996+ Vortec) | Rebuild rule: Do not reuse rusty/open compressor — buy new/reman compressor + accumulator + orifice tube (GM 3033879) + green R-134a O-rings
+- **Spark plugs (set of 6):** OEM: `GM 19302741 / 19542395 (ACDelco CR43TSM / CR43TS)` | Plug wires: GM 19154583 (90-deg LB4) | Torque: 11 ft-lb (15 N·m) | Gap: 0.045 in (1.14 mm, Chilton 1-37 — VECI supersedes if different)
+- **A/C compressor & clutch (RPO C60, rusted / missing bracket):** OEM: `GM 88964862 (ACDelco 15-20189)` | Factory option: RPO C60 factory front A/C (Harrison HR110-MD / R4 4-cyl, confirmed on glove box RPO sticker & Mitchell A/C specs) | Charge / Oil: 32 oz R-134a · 8 oz PAG oil (GM 12345923) · 70°F pressures: Low 20.5 psi / High 259 psi (Mitchell) | Brackets / Braces: GM 10184901 (main), 10141982 (rear), 10239317 (rear lower brace), 10118761 (tensioner brace) | Donor bracket: 1994–1995 4.3L VIN Z S10/Sonoma ONLY (grab bracket + all bolts + rear brace; never 1996+ Vortec) | Rebuild rule: Do not reuse rusty/open compressor — buy new/reman compressor + accumulator + orifice tube (GM 3033879) + green R-134a O-rings
 - **A/C clutch plug (on the compressor):** Wires: Dark green = feed, black = ground *(verify on vehicle)* | Rule: Feed comes from the factory A/C circuit, never straight from the battery
 - **Added red wire with inline fuse (not factory):** Runs from: Battery positive | Runs to: Over coolant tank to passenger fender (not canopy or stereo — likely old alarm, aux lights, trailer charge, or abandoned wire; pull fuse to ID) *(verify on vehicle)*
 - **Belt tensioner and accessory bracket (RPO C60):** OEM: `GM 10229114 (tensioner) / 10129560 (C60 idler)` | Identity: C60 with-A/C idler pulley 10129560 (not Queenie C42 10118713) *(verify on vehicle)*
@@ -117,11 +118,12 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **A/C condenser core (in front of radiator):** OEM: `GM 52474647` | Refrigerant: R-134a (1995 factory)
 - **Radiator and hoses:** OEM: `GM 52462548 (rad) / 15661068 (upper hose)` | Lower hose / Thermostat: GM 15149147 / GM 10190925 (195 °F) | Fan shroud: GM 15133506 (upper) / 15736666 (lower) | Coolant capacity: 12.1 qt (50/50 green ethylene glycol)
 - **Radiator pressure cap:** OEM: `GM 15075565` | Pressure rating: 15 psi
-- **4L60-E 4-speed automatic transmission (RPO M30):** RPO: M30 (4-speed auto w/ overdrive) | Fluid: Dexron III (or GM Dexron VI) | Pan service fill: 3.5–5 qt (start at 3.5 qt, check hot in Park)
-- **4L60-E transmission pan bolts:** Quantity: 16 *(verify on vehicle)* | Torque: 8–10 ft-lb (11–14 N·m)
-- **Brake master cylinder:** Fluid: DOT 3
+- **4L60-E 4-speed automatic transmission (RPO M30):** RPO: M30 (4-speed auto w/ overdrive) | Fluid: Dexron III (or GM Dexron VI) | Pan service fill: 3.5–5 qt (start at 3.5 qt, check hot in Park; Chilton 1-37: 5 qt) | P/N switch & lever nut (1995): 20 ft-lb (27 N·m) | Mount / Crossmember: To trans 18 ft-lb (24 N·m) · To crossmember 38 ft-lb (52 N·m) · Crossmember 35 ft-lb (47 N·m)
+- **4L60-E transmission pan bolts:** Quantity: 16 (4L60-E metric pan) | Torque: 8–10 ft-lb (11–14 N·m)
+- **Vacuum brake booster:** Mounting nuts: 27 ft-lb (37 N·m)
+- **Brake master cylinder:** Fluid: DOT 3 | Mounting nuts (1995+): 27 ft-lb (37 N·m)
 - **12 V side-terminal battery:** Group: GM side-terminal (Group 75) *(verify on vehicle)* | Good resting voltage: 12.4 V or more
-- **Steering column (1995–97 tilt & cruise, RPO N33 / K34 / ZQ3):** OEM: `GM 26050517 (coil 26087273)` | Factory RPOs: N33 tilt wheel, K34 cruise control, ZQ3 convenience package | Airbag coil (1995–97): GM 26087273 (replaces 26034560) | Support bracket nuts: 22 ft-lb (30 N·m) | Steering wheel nut: 30 ft-lb (41 N·m) | Multifunction switch screws: 53 in-lb (6.0 N·m)
+- **Steering column (1995–97 tilt & cruise, RPO N33 / K34 / ZQ3):** OEM: `GM 26050517 (coil 26087273)` | Factory RPOs: N33 tilt wheel, K34 cruise control, ZQ3 convenience package | Airbag coil (1995–97): GM 26087273 (replaces 26034560) | Support bracket nuts: 22 ft-lb (30 N·m) | Steering wheel nut: 30 ft-lb (41 N·m) | Switch / Lock / Shroud screws: Switch & lower shroud 53 in-lb (6.0 N·m) · Upper shroud & ign switch 12 in-lb (1.4 N·m)
 - **Yellow airbag CPA connector (base of column):** Rule: Pull Fuse 22 (AIR BAG 10 A), wait 10 min, unplug before column work | 2-pin SIR loom: Pin A WHT (ckt 347, DERM B9) · Pin B DK GRN (ckt 348, DERM B8) — separate from 48-pin C206
 - **Lower steering shaft pinch joint:** Pinch bolt torque: 26 ft-lb (35 N·m)
 - **Turn signal / wiper / cruise multifunction switch (RPO K34):** OEM: `GM 26100985` | Connector: C206 (48-pin): A2 turn PPL, A11 horn BLK
@@ -148,8 +150,8 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Fuel pump relay:** OEM: `GM 13500126` | Location: Behind glove box (Fuse 9 ECM BATT ORG feed -> GRY pump out)
 - **Starter motor and solenoid:** Location: Lower right side of 4.3L V6 engine
 - **4WAL ABS Brake Pressure Modulator Valve:** Location: Left inner fender near master cylinder; pin H feeds BRAKE lamp
-- **Front ABS wheel speed sensor (w/ brake shield):** OEM: `GM 15725355 (LH) / 15725356 (RH)`
-- **HVAC blower motor and firewall resistor pack:** OEM: `GM 15094285 (resistor) / 19118886 (relay)` | Location: Right engine-bay firewall cowl
+- **Front ABS wheel speed sensor (w/ brake shield):** OEM: `GM 15725355 (LH) / 15725356 (RH)` | Coil resistance (41–110°F): 1125–1700 ohms (920–1440 ohms <40°F, Chilton 9-23)
+- **HVAC blower motor, resistor & passenger-firewall A/C relay bracket:** OEM: `GM 15094285 (resistor) / 19118886 (relay)` | Location: Right engine-bay firewall cowl; A/C clutch relay & blower high-speed relay bracket mounted at passenger firewall corner (Mitchell 1995 VIN Z Locator & Kinger scan)
 - **Headlamp and panel dimmer switch:** OEM: `GM 19245091` | Location: Left dash bezel above fuse block
 - **SIR Airbag DERM (Diagnostic & Energy Reserve Module):** Location: Center floor tunnel under console/seat (Fig. 56)
 - **Overhead cab dome lamp:** Bulb: 212-2
@@ -261,7 +263,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 ### Verified OEM Part Numbers, Specs, Torques & Rules
 
 - **Underhood vacuum reservoir ball:** OEM: `GM 15973049` | Location: Rear driver-side corner on underside of hood | Vacuum hose: 7/32 in rubber vacuum line to firewall check valve *(verify on vehicle)* | Purpose: Stores intake vacuum so heater/defrost doors stay put under throttle
-- **Underhood work lamp (mercury switch, beside vacuum ball):** OEM: `GM 15709365` | Location: Rear driver-center underside of hood, just inboard of vacuum ball (confirmed on both Sonoma hood scans) | Connector / Bulb: GM 13586114 (Metri-Pack 150 2-way) / GM 142456 (#93 — verify base) *(verify on vehicle)* | Fuse: Fuse 3 (T/L-CTSY 20 A, shared with park/license lamps) | Ground: G117 (rear of right cylinder head) | Why it fails: Blown Fuse 3, unplugged firewall connector, corroded metal socket, or stuck mercury tilt switch
+- **Underhood work lamp (mercury switch, beside vacuum ball):** OEM: `GM 15709365` | Location: Rear driver-center underside of hood, just inboard of vacuum ball (confirmed on both Sonoma hood scans) | Connector / Bulb: GM 13586114 (Metri-Pack 150 2-way) / #93 bulb (GM 142456, confirmed in Sonoma Owner Manual) | Fuse: Fuse 3 (T/L-CTSY 20 A, shared with park/license lamps) | Ground: G117 (rear of right cylinder head) | Why it fails: Blown Fuse 3, unplugged firewall connector, corroded metal socket, or stuck mercury tilt switch
 - **Front fender:** OEM: `GM 12377871 (LH) / 12472736 (RH)`
 - **Front grille (non-YC3 base):** OEM: `GM 15647631`
 - **Composite headlamp and park lamp:** OEM: `GM 16525157 (LH) / 16525158 (RH)` | Low beam: 9006 (confirmed composite on Queenie scan) | High beam: 9005 (confirmed composite on Queenie scan) | Park / turn: 3157NA
@@ -275,46 +277,48 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Front wheel and tire, left one pushed back:** Crash status: CONFIRMED DAMAGED — original front-left tire/wheel blown; bed spare bolted on to roll | Crash shift: Left front wheel shoved ~3.5 cm rearward and ~6° negative camber from concrete median hit *(verify on vehicle)* | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
 - **Rear wheel and tire:** OEM: `GM 9591890` | Wheel / Tire (RPO PH1 / QCE): 15 x 7 in styled steel, P205/75R15 | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
 - **Under-bed spare tire and cable hoist:** Size: P205/75R15 on black steel spare rim | Location: Winched horizontally under rear bed floor behind rear axle
-- **Front brake rotor / disc:** OEM: `GM 19202728` | Crash status: INSPECT / CHECK BEARINGS — verify runout & wheel bearings after median hit (4.3L 19202728 only; do NOT use 2.2L 18060242) *(verify on vehicle)*
+- **Front brake rotor / disc:** OEM: `GM 19202728` | Crash status: INSPECT / CHECK BEARINGS — verify runout & wheel bearings after median hit (4.3L 19202728 only; do NOT use 2.2L 18060242) *(verify on vehicle)* | Max lateral runout: 0.003 in (Chilton 9-23) | Min pad lining: 1/8 in (3.2 mm, Chilton 1-36)
 - **Front disc brake caliper:** OEM: `GM 18060134 (LH) / 18060135 (RH)` | Crash status: INSPECT HOSE & PINS — check left rubber brake hose for stretch/cracks; keep single-piston matched L/R *(verify on vehicle)* | Front pads: GM 19152030 | Guide pin torque (single-piston): 37 ft-lb (50 N·m) | Guide pin torque (dual-piston donor): 85 ft-lb (115 N·m) | Banjo bolt: 32 ft-lb (43 N·m)
-- **Rear axle (GM 7.5 / 7.625 10-bolt, RPO GU4 3.08):** Ratio (RPO GU4): 3.08:1 open differential (no G80 locker) | Lubricant: 80W-90 GL-5, ~2.0 qt
-- **Rear brake drum:** OEM: `GM 19152704 (shoes) / 19213357 (cyl)`
-- **Rear leaf spring pack (RPO Z83):** OEM: `GM 15153863`
-- **Rear shock absorber:** OEM: `GM 22064858`
+- **Rear axle (GM 7.5 / 7.625 10-bolt, RPO GU4 3.08):** Ratio (RPO GU4): 3.08:1 open differential (no G80 locker) | Lubricant: 80W-90 GL-5, ~2.0 qt | Pinion shaft lock bolt: 25 ft-lb (34 N·m)
+- **Rear brake drum:** OEM: `GM 19152704 (shoes) / 19213357 (cyl)` | Wheel cylinder bolts: 115 in-lb (13 N·m) | Min shoe lining: 1/8 in (3.2 mm)
+- **Rear leaf spring pack (RPO Z83):** OEM: `GM 15153863` | Front bracket & shackle nuts: 89 ft-lb (121 N·m) | Axle U-bolt nuts: 73 ft-lb (99 N·m)
+- **Rear shock absorber:** OEM: `GM 22064858` | Lower nut (1994–95): 73 ft-lb (99 N·m) | Upper nut: 22 ft-lb (30 N·m)
+- **Driveshaft:** U-joint strap bolts (V6): 33 ft-lb (45 N·m)
 - **Front lower control arm (2WD):** OEM: `GM 15777767 / 15777768` | Crash status: CONFIRMED / HIGH RISK (LEFT) — used replacement LCA in hand; still need new lower ball joint | Lower ball joint: GM 88967425 / 19416896 | Front pivot bolt: 85 ft-lb (115 N·m) | Rear pivot bolt: 72 ft-lb (98 N·m) | Lower ball joint nut: 79 ft-lb (107 N·m)
 - **Front upper control arm (2WD):** OEM: `GM 19416902 (LH) / 19416899 (RH)` | Crash status: HIGH RISK (LEFT) — still need replacement UCA after frame clears; count & save shims first *(verify on vehicle)* | Upper ball joint: GM 19133669 | Frame nuts: 65 ft-lb (88 N·m) | Shaft nuts: 85 ft-lb (115 N·m) | Upper ball joint nut: 61 ft-lb (83 N·m)
-- **Front steering knuckle / spindle:** OEM: `GM 18060563 (LH) / 18060564 (RH)` | Crash status: HIGH RISK (LEFT) — ~6° negative camber; still need 1994–95 2WD single-piston spindle (verify Included Angle) *(verify on vehicle)*
+- **Front steering knuckle / spindle:** OEM: `GM 18060563 (LH) / 18060564 (RH)` | Crash status: HIGH RISK (LEFT) — ~6° negative camber; still need 1994–95 2WD single-piston spindle (verify Included Angle) *(verify on vehicle)* | 2WD bearing preload: 12 ft-lb (16 N·m) while spinning wheel forward -> back off just loose -> finger-tight snug -> NEW cotter pin (Mitchell)
 - **Front coil spring (2WD, RPO Z83 / 6MP / 7MP):** OEM: `GM 15058960` | Crash status: REPLACEMENT IN HAND — verify tag matches 6MP/7MP (GM 15058960) & free height vs right side *(verify on vehicle)* | Factory spring codes: Z83 Smooth Ride, 6MP (L) / 7MP (R) on glove box RPO sticker (3,549 lb catalog load — not Kinger 15058961)
 - **Front shock absorber:** OEM: `GM 22064445` | Crash status: CONFIRMED LEAKING (Firestone 10/05/26) — replace as a matched front pair | Upper stem nut: 132 in-lb (14.9 N·m) | Lower bolts: 20 ft-lb (27 N·m)
 - **Front stabilizer bar (25 mm, RPO Z83):** OEM: `GM 15677614` | Bushing / Clamp: GM 3927019 / GM 334671 | Frame clamp bolts: 26 ft-lb (35 N·m)
 - **Front stabilizer end link:** OEM: `GM 15991383` | Crash status: REPLACEMENT IN HAND (left end link) | Link nut: 150 in-lb (17.0 N·m)
-- **Steering gear box:** Crash status: HIGH RISK — tire hit concrete while steered left; inspect 3 ears, 3 rail holes & sector splines (plan on reman box) *(verify on vehicle)* | Pitman shaft seal kit: GM 26002516 | Frame bolts: 55 ft-lb (75 N·m) | Intermediate shaft pinch bolt: 26 ft-lb (35 N·m) | Power steering fittings: 21 ft-lb (28 N·m)
-- **Pitman arm:** OEM: `GM 26041014` | Crash status: REPLACEMENT IN HAND — check splines & align matchmarks (never hammer on) | Idler arm: GM 26041013 | Gear shaft nut: 185 ft-lb (251 N·m) | Relay rod nut: 35 ft-lb (47 N·m)
-- **Steering tie rod and relay rod:** OEM: `GM 26041018 (outer) / 26041016 (inner)` | Crash status: REPLACEMENT IN HAND (left tie rod + sleeve) — verify 5/8" 1995 thread & test taper in any 1996+ spindle *(verify on vehicle)* | Relay rod: GM 12386615 (1994–95 outer tie rod — do not mix with 1996+ 26054936) | Knuckle nut: 39 ft-lb (53 N·m) *(verify on vehicle)* | Relay rod nut: 35 ft-lb (47 N·m)
+- **Steering gear box:** Crash status: HIGH RISK — tire hit concrete while steered left; inspect 3 ears, 3 rail holes & sector splines (plan on reman box) *(verify on vehicle)* | Pitman shaft seal kit: GM 26002516 | Frame bolts: 55 ft-lb (75 N·m) | Intermediate shaft pinch bolt: 26 ft-lb (35 N·m) | P/S line fittings / clamps: 21 ft-lb (28 N·m) / 17 in-lb (1.9 N·m) | Airbag caution: Buckle seatbelt through steering wheel rim when shaft is disconnected so clockspring cannot spin (Chilton 10-19)
+- **Pitman arm:** OEM: `GM 26041014` | Crash status: REPLACEMENT IN HAND — check splines & align matchmarks (never hammer on) | Idler arm (1994–95): GM 26041013 · Frame bolts 60 ft-lb (81 N·m) · Relay rod 35 ft-lb (47 N·m) | Gear shaft nut: 185 ft-lb (251 N·m) | Relay rod nut: 35 ft-lb (47 N·m)
+- **Steering tie rod and relay rod:** OEM: `GM 26041018 (outer) / 26041016 (inner)` | Crash status: REPLACEMENT IN HAND (left tie rod + sleeve) — verify 5/8" 1995 thread & test taper in any 1996+ spindle *(verify on vehicle)* | Relay rod: GM 12386615 (1994–95 outer tie rod — do not mix with 1996+ 26054936) | Knuckle nut (1995+): 39 ft-lb (53 N·m) | Relay rod nut: 35 ft-lb (47 N·m) | Adjuster sleeve clamp bolts (1994–95): 168 in-lb (19 N·m)
 - **Fuel tank:** Capacity: 20 gal (76 L) | Rear return hose (Reg Cab): GM 15978935
-- **Exhaust system:** OEM: `GM 15994355 (Reg Cab muffler)` | O2 sensor (LB4): GM 19178959 (3-way; not L35 19178930) | Manifold pipe (LB4/M30): GM 15964507
-- **4.3L V6 engine block (RPO LB4, VIN Z, Federal FE9/NF2):** RPO / Engine: LB4 4.3L TBI V6, Federal Tier 1 emissions (FE9 / NF2), C42 heater-only (no factory A/C) | Firing order: 1-6-5-4-3-2 | Oil capacity: 4.5 qt with filter
+- **Exhaust system:** OEM: `GM 15994355 (Reg Cab muffler)` | O2 sensor (LB4): GM 19178959 (3-way; not L35 19178930) | Manifold pipe (LB4/M30): GM 15964507 | Pipe-to-manifold nuts: 15–22 ft-lb (20–30 N·m)
+- **4.3L V6 engine block (RPO LB4, VIN Z, Federal FE9/NF2):** RPO / Engine: LB4 262 cu in 4.3L TBI V6, Federal Tier 1 emissions (FE9 / NF2), C42 heater-only (no factory A/C) | Cylinders / Firing order: LH 1-3-5, RH 2-4-6 · Firing order 1-6-5-4-3-2 (Chilton 2B-21) | Oil capacity: 4.5 qt with filter (SAE 5W-30) | Rear main seal retainer: 132 in-lb (15 N·m)
 - **Valve cover:** Bolt torque: 90 in-lb (10.2 N·m)
-- **Intake manifold:** OEM: `GM 10172811 (gasket 12518285)` | MAP / ECT (PCM) / PCV: GM 12569240 / GM 15326386 / GM 8995284
-- **Throttle Body Injection (TBI) unit:** OEM: `GM 19110532 (injector) / 17113070 (TPS) / 25527077 (IAC)`
+- **Intake manifold:** OEM: `GM 10172811 (gasket 12518285)` | MAP / ECT (PCM) / PCV: GM 12569240 / GM 15326386 / GM 8995284 | Bolts (1994–95 VIN Z): 35 ft-lb (47 N·m) · Bolt A: 41 ft-lb (56 N·m)
+- **Throttle Body Injection (TBI) unit:** OEM: `GM 19110532 (injector) / 17113070 (TPS) / 25527077 (IAC)` | Fuel pressure (KOEO): 9–13 psi (drops 3–10 psi at idle, Chilton 4-27) | Injector resistance: 1.16–1.36 ohms (Chilton 4-27) | Mount bolts / IAC screws: 144 in-lb (16 N·m) / 156 in-lb (18 N·m)
 - **TBI round air cleaner housing:** OEM: `GM 25040929 (19542303 filter)`
 - **Engine oil pan:** Pan bolts: 100 in-lb (11.3 N·m) | Pan nuts: 204 in-lb (23.0 N·m)
 - **Engine oil drain plug:** Torque: 15–20 ft-lb (20–27 N·m)
 - **Engine oil filter:** OEM: `GM 19210286 / ACDelco PF52E` | Install: 3/4 turn after gasket contacts base
 - **Ignition distributor:** OEM: `GM 12598210 (cap 10452458 / coil 19418995)` | ICM / Pick-up coil: GM 19435461 / GM 10495089 | Note: 1995 transition year: check vertical (10477182) vs side-terminal (10452458) cap before buying *(verify on vehicle)*
-- **Spark plugs (set of 6):** OEM: `GM 19302741 / 19542395 (ACDelco CR43TS)` | Plug wires: GM 19154583 (90-deg LB4) | Torque: 11 ft-lb (15 N·m) | Gap: 0.035–0.045 in (verify underhood VECI label) *(verify on vehicle)*
+- **Spark plugs (set of 6):** OEM: `GM 19302741 / 19542395 (ACDelco CR43TSM / CR43TS)` | Plug wires: GM 19154583 (90-deg LB4) | Torque: 11 ft-lb (15 N·m) | Gap: 0.045 in (1.14 mm, Chilton 1-37 — VECI supersedes if different)
 - **Serpentine drive belt (no A/C):** OEM: `GM 10230729 (verify length on truck)`
 - **Belt tensioner & factory A/C-delete idler bracket:** OEM: `GM 10118713 (C42 idler) / 10184901 (main bracket)` | Configuration: Heat-only A/C-delete idler pulley 10118713 (confirmed on Queenie engine bay scan — not Kinger C60 10129560)
 - **Hood latch:** OEM: `GM 15732160 (support)` | Grease: White lithium
 - **Radiator and hoses:** OEM: `GM 52462548 (rad) / 15661068 (upper hose)` | Lower hose / Thermostat: GM 15149147 / GM 10190925 (195 °F) | Fan shroud: GM 15133506 (upper) / 15736666 (lower) | Coolant capacity: 12.1 qt (50/50 green ethylene glycol)
 - **Radiator pressure cap:** OEM: `GM 15075565` | Pressure rating: 15 psi
-- **4L60-E 4-speed automatic transmission (RPO M30):** RPO: M30 (4-speed auto w/ overdrive) | Fluid: Dexron III (or GM Dexron VI) | Pan service fill: 3.5–5 qt (start at 3.5 qt, check hot in Park)
-- **4L60-E transmission pan bolts:** Quantity: 16 *(verify on vehicle)* | Torque: 8–10 ft-lb (11–14 N·m)
-- **Brake master cylinder:** Fluid: DOT 3
+- **4L60-E 4-speed automatic transmission (RPO M30):** RPO: M30 (4-speed auto w/ overdrive) | Fluid: Dexron III (or GM Dexron VI) | Pan service fill: 3.5–5 qt (start at 3.5 qt, check hot in Park; Chilton 1-37: 5 qt) | P/N switch & lever nut (1995): 20 ft-lb (27 N·m) | Mount / Crossmember: To trans 18 ft-lb (24 N·m) · To crossmember 38 ft-lb (52 N·m) · Crossmember 35 ft-lb (47 N·m)
+- **4L60-E transmission pan bolts:** Quantity: 16 (4L60-E metric pan) | Torque: 8–10 ft-lb (11–14 N·m)
+- **Vacuum brake booster:** Mounting nuts: 27 ft-lb (37 N·m)
+- **Brake master cylinder:** Fluid: DOT 3 | Mounting nuts (1995+): 27 ft-lb (37 N·m)
 - **12 V side-terminal battery (green-top Interstate):** Group: GM side-terminal (Group 75, green-top Interstate on Queenie scan) | Good resting voltage: 12.4 V or more
 - **Horn:** Crash status: CONFIRMED DEAD — test relay click behind glove box, DK GRN 12 V wire & left core-support ground
 - **Ground G108 (left radiator support):** Crash status: IN IMPACT ZONE — clean to bare metal & voltage-drop test (< 0.1 V with headlamps on; 1995 locator: G125/G130/G180)
-- **Steering column (non-tilt, no cruise — confirmed):** OEM: `GM 26050516 (non-tilt) / coil 26087273` | Configuration: Fixed non-tilt column, no cruise (confirmed on truck & RPO sticker — no N33, no K34) | Airbag coil (1995–97): GM 26087273 (replaces 26034560) | Support bracket nuts: 22 ft-lb (30 N·m) | Steering wheel nut: 30 ft-lb (41 N·m) | Multifunction switch screws: 53 in-lb (6.0 N·m)
+- **Steering column (non-tilt, no cruise — confirmed):** OEM: `GM 26050516 (non-tilt) / coil 26087273` | Configuration: Fixed non-tilt column, no cruise (confirmed on truck & RPO sticker — no N33, no K34) | Airbag coil (1995–97): GM 26087273 (replaces 26034560) | Support bracket nuts: 22 ft-lb (30 N·m) | Steering wheel nut: 30 ft-lb (41 N·m) | Switch / Lock / Shroud screws: Switch & lower shroud 53 in-lb (6.0 N·m) · Upper shroud & ign switch 12 in-lb (1.4 N·m)
 - **Yellow airbag CPA connector (base of column):** Rule: Pull Fuse 22 (AIR BAG 10 A), wait 10 min, unplug before front-end/column work | 2-pin SIR loom: Pin A WHT (ckt 347, DERM B9) · Pin B DK GRN (ckt 348, DERM B8) — separate from 48-pin C206
 - **Lower steering shaft pinch joint:** Pinch bolt torque: 26 ft-lb (35 N·m)
 - **Turn signal / wiper multifunction switch (no cruise):** OEM: `GM 26100986`
@@ -339,8 +343,8 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Fuel pump relay:** OEM: `GM 13500126` | Location: Behind glove box (Fuse 9 ECM BATT ORG feed -> GRY pump out)
 - **Starter motor and solenoid:** Location: Lower right side of 4.3L V6 engine
 - **4WAL ABS Brake Pressure Modulator Valve:** Location: Left inner fender near master cylinder; pin H feeds BRAKE lamp
-- **Front ABS wheel speed sensor (w/ brake shield):** OEM: `GM 15725355 (LH) / 15725356 (RH)`
-- **Heater blower motor and firewall resistor pack (heat-only, no A/C):** OEM: `GM 15094285 (resistor) / 19118886 (relay)` | Location: Right engine-bay firewall cowl (Fig. 7 Heater circuit — no factory A/C)
+- **Front ABS wheel speed sensor (w/ brake shield):** OEM: `GM 15725355 (LH) / 15725356 (RH)` | Crash check (41–110°F): 1125–1700 ohms (920–1440 ohms <40°F, Chilton 9-23 — ohm-test left sensor after median hit)
+- **Heater blower motor, resistor & firewall relay (heat-only, no A/C):** OEM: `GM 15094285 (resistor) / 19118886 (relay)` | Location: Right engine-bay firewall cowl (Fig. 7 Heater circuit — blower high-speed relay only, no factory A/C)
 - **Headlamp and panel dimmer switch:** OEM: `GM 19245091` | Location: Left dash bezel above fuse block
 - **SIR Airbag DERM (Diagnostic & Energy Reserve Module):** Location: Center floor tunnel under console/seat (Fig. 56)
 - **Overhead cab dome lamp:** Bulb: 212-2
