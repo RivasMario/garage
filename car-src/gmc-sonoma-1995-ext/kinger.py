@@ -761,7 +761,7 @@ def wheel(w, z, m, trim_ring=True):
 # Where things were in sonoma_model.py and where the scan shows them. Wires near an old place move along.
 MOVED = [
     ((-4.65, 7.55, 2.7), (-4.55, 8.35, 3.18)), ((-4.65, 7.55, 3.8), (-5.75, 8.35, 3.18)), ((2.45, 8.2, 1.5), (2.0, 9.0, 1.05)),
-    ((6.5, 8.5, -3.5), (6.3, 9.55, -1.9)), ((5.25, 7.8, -2.4), (5.9, 9.3, .35)), ((-5.6, 7.6, -4.9), (-5.75, 9.0, -1.9)), ((-2.45, 8.2, 1.55), (-2.2, 9.5, .55)),
+    ((6.5, 8.5, -3.5), (6.22, 9.55, -2.20)), ((5.25, 7.8, -2.4), (5.9, 9.3, .35)), ((-5.6, 7.6, -4.9), (-5.75, 9.0, -1.9)), ((-2.45, 8.2, 1.55), (-2.2, 9.5, .55)),
     ((-4.15, 8.85, -4.55), (-4.2, 10.0, .60)), ((3.5, 8.1, -3.7), (3.8, 8.7, -1.9)), ((0.0, 8.45, -.6), (0.0, 9.1, -.6)), ((0.0, 8.5, -3.65), (.2, 9.0, -2.6)),
     ((6.55, 8.0, 6.4), (5.75, 7.70, 6.0)), ((-6.55, 8.0, 6.4), (-5.75, 7.70, 6.0)), ((1.3, 9.2, -5.3), (1.3, 9.75, -3.2)),
 ]
@@ -814,15 +814,7 @@ def bay(sc, m, variant='ext'):
     fr.bevel_box(4.3, 6.2, 5.25, 6.75, 8.8, 5.45, .05, m['frame'])
     sheet(fr, span(-4.1, 4.1, .5), 0, 1, 2, lambda x, t: (x, 8.62 - .12 * t, 5.75 + (HEAD_Z(abs(x)) - .75 - 5.75) * t), grey, out=lambda p: (0, 1, 0))
     fr.bevel_box(-6.6, 6.2, 3.2, -3.5, 7.2, 5.2, .06, m['frame'])                # battery tray
-    # Molded black inner wheelhouse domes on both sides of the engine bay (visible behind coolant tank & under ABS)
-    for sx in (-1, 1):
-        def dome(t, w, sx=sx):
-            a = -.15 + math.pi * 1.12 * t
-            z = -.1 + 3.2 * math.cos(a)
-            y = 5.3 + 3.15 * math.sin(a) * (1.0 - .18 * w)
-            x = sx * (4.15 + 2.55 * w)
-            return x, y, z
-        sheet(fr, span(0, 1, .08), 0, 1, 6, dome, grey, grey, .06, lambda p, sx=sx: (-sx * .4, 1, 0))
+    # Inner wheelhouse liners live on fender_front / fender_front_r (not frame_rails) so removing the fender clears the wheel arch and never clips the reservoirs or ABS unit.
 
     if 'ac_condenser' in parts:
         cond = new('ac_condenser')
@@ -855,9 +847,9 @@ def bay(sc, m, variant='ext'):
     if variant == 'ext':
         # Electronic cruise control servo module (RPO K34 confirmed on Kinger RPO sticker & bay scan) + throttle cable to TBI
         cc = sc.part('cruise_control')
-        cc.bevel_box(5.15, 8.85, -2.05, 6.25, 9.65, -1.05, .10, m['trim'])
-        cc.cyl((5.70, 9.25, -1.05), (5.70, 9.25, -.72), .22, .16, m['steel'], segs=12)
-        cc.tube([(5.70, 9.25, -.72), (5.10, 9.30, -.15), (3.40, 9.15, -.35), (1.75, 8.85, -.55), (.68, 8.50, -.60)], .045, m['trim'], segs=8)
+        cc.bevel_box(4.85, 8.90, -2.25, 5.72, 9.62, -1.30, .10, m['trim'])
+        cc.cyl((5.28, 9.26, -1.30), (5.28, 9.26, -.96), .20, .15, m['steel'], segs=12)
+        cc.tube([(5.28, 9.26, -.96), (4.85, 9.30, -.30), (3.40, 9.15, -.40), (1.75, 8.85, -.55), (.68, 8.50, -.60)], .045, m['trim'], segs=8)
 
     if 'ac_compressor' in parts:                                                # two-prong socket of the clutch coil, nothing plugged in on the scan
         plug = sc.part('ac_clutch_socket')
@@ -880,7 +872,7 @@ def bay(sc, m, variant='ext'):
     for x in (-.15, 1.5):
         latch.cyl((x, 8.64, 6.65), (x, 8.74, 6.65), .11, .11, m['steel'], segs=6)
     pull = sc.part('hood_release_cable')
-    pull.tube([(1.4, 8.66, 6.6), (3.6, 8.62, 6.0), (6.3, 8.55, 5.0), (6.72, 9.1, 3.4), (6.72, 9.35, -1.2), (6.5, 8.9, -3.5), (6.75, 7.4, -6.6), (6.75, 6.9, -7.6)], .05, m['trim'], segs=8)
+    pull.tube([(1.4, 8.66, 6.6), (3.6, 8.62, 6.0), (6.3, 8.55, 5.0), (6.78, 9.15, 3.4), (6.78, 9.58, -1.2), (6.72, 9.35, -2.8), (6.55, 8.9, -3.5), (6.75, 7.4, -6.6), (6.75, 6.9, -7.6)], .05, m['trim'], segs=8)
     pull.bevel_box(6.45, 6.75, -8.05, 6.95, 7.0, -7.55, .05, m['trim'])
 
     # Parking brake cables: order and connections from Haynes 9-14 and 9-15 (1995 and later), exact path between them estimated
@@ -911,8 +903,8 @@ def bay(sc, m, variant='ext'):
     hold.cyl((-3.78, 7.5, 4.25), (-3.78, 7.8, 4.25), .09, .09, m['chrome'], segs=6)
 
     jb = new('junction_block')
-    jb.bevel_box(6.0, 8.9, -2.5, 6.65, 9.5, -1.4, .08, m['trim'])
-    jb.cyl((6.3, 9.5, -1.9), (6.3, 9.68, -1.9), .12, .12, m['red'], segs=8)
+    jb.bevel_box(5.95, 8.88, -2.65, 6.50, 9.45, -1.75, .08, m['trim'])
+    jb.cyl((6.22, 9.45, -2.20), (6.22, 9.62, -2.20), .12, .12, m['red'], segs=8)
     wm = new('wiper_motor')
     wm.bevel_box(1.0, 9.35, -3.5, 2.3, 10.05, -2.75, .10, m['trim'])
     wm.cyl((1.0, 9.7, -3.1), (.3, 9.7, -3.1), .32, .32, m['iron'], segs=16)
