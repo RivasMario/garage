@@ -115,7 +115,7 @@ def frame(sc, m, k, L, cfg):
         soft(fr, (s * 4.66, 3.2, L + 5.55), (s * 4.72, 3.95, L + 6.25), .03, f)
         soft(fr, (s * 5.38, 3.2, L + 5.55), (s * 5.44, 3.95, L + 6.25), .03, f)
         lathe(fr, (s * 4.6, y(L - 6.2) - .1, L - 6.2), (s, 0, 0), [(.24, 0), (.24, .85), (0, .85)], f, 18)
-        soft(fr, (s * 4.3, 5.45, 7.0), (s * 3.3, 2.55, 7.36), .06, f)            # upright ends that carry the bumper
+        soft(fr, (s * 4.3, 5.45, 7.0), (s * 3.3, 3.65, 7.36), .06, f)            # upright ends that carry the bumper (tucked above air dam)
         lathe(fr, (s * 4.15, 5.35, 6.4), 'y', [(.36, 0), (.36, .1), (0, .1)], f, 20)
         beam(fr, [(s * 4.0, 3.9, 6.4), (s * 4.15, 5.4, 6.4)], (.5, .14), f, .04)
         soft(fr, (s * 2.35, 4.4, -1.0), (s * 3.5, 4.6, -.2), .06, f)             # engine mount brackets

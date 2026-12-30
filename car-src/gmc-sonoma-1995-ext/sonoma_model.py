@@ -1238,15 +1238,15 @@ def build_wiring(variant, out_path):
     w = sc.part('wire_horn_out')
     w.tube([(-4.8, 8.4, -7.9), (-6.1, 8.4, -8.2), (-6.1, 8.48, -7.46), (5.8, 8.48, -7.46), (5.8, 8.75, -5.5)]
            + offset_pts(spine_fend_l[1:], -0.04, -0.02, 0.0)
-           + [(5.5, 8.73, 5.85), (5.5, 7.4, 6.2)], r_w, w_grn, segs=6)
-    w.tube([(5.5, 8.73, 5.85), (-5.5, 8.73, 5.85), (-5.5, 7.4, 6.2)], r_w, w_grn, segs=6)
+           + [(5.5, 8.65, 5.38), (5.55, 7.05, 5.55)], r_w, w_grn, segs=6)
+    w.tube([(5.5, 8.65, 5.38), (-5.5, 8.65, 5.38), (-5.55, 7.05, 5.55)], r_w, w_grn, segs=6)
 
     # 4. Headlights & DRL (Figs. 35-37)
     w = sc.part('wire_headlights')
     w.tube([(6.1, 9.2, -9.2), (6.0, 8.54, -7.5), (5.8, 8.78, -5.5)]
            + offset_pts(spine_fend_l[1:], 0.04, 0.03, 0.0)
-           + [(6.55, 8.0, 6.4)], r_w, w_tan, segs=6)
-    w.tube([(6.55, 8.78, 5.85), (-6.55, 8.78, 5.85), (-6.55, 8.0, 6.4)], r_w, w_lgn, segs=6)
+           + [(5.95, 8.55, 5.44), (5.95, 7.75, 5.80)], r_w, w_tan, segs=6)
+    w.tube([(5.95, 8.55, 5.44), (-5.95, 8.55, 5.44), (-5.95, 7.75, 5.80)], r_w, w_lgn, segs=6)
 
     # 5. Turn signals & hazard (Fig. 30 — individual color-coded wires fanned into C206 A2/A6/A7/E2/E6/E7/E8 + Kinger K34 A12-A15)
     w = sc.part('wire_turn_flash')

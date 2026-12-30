@@ -231,22 +231,22 @@ def body(sc, m, variant='ext'):
         for cz in (-1.3, 1.5, 4.3):
             p = under(cx, cz, .29)
             hood.cyl((p[0], p[1] + .04, p[2]), (p[0], p[1] - .03, p[2]), .13, .13, trim, segs=10)
-    # Iconic GM black plastic spherical vacuum reservoir ball (driver-side rear underside of hood, matched to Kinger scan 9550aa76)
+    # Iconic GM black plastic spherical vacuum reservoir ball (driver-side rear underside of hood, tucked to clear cruise/junction block when closed)
     vb = sc.part('vacuum_reservoir_ball')
-    vc = under(5.45, -1.05, .78)
-    vr = .62  # ~12.4 cm (~4.9 in) diameter plastic vacuum storage sphere
+    vc = under(4.75, -0.95, .62)
+    vr = .54  # ~10.8 cm diameter plastic vacuum storage sphere (clears y<=9.62 bay components when hood is closed)
     def ball(phi, theta):
         return (vc[0] + vr * math.sin(theta) * math.cos(phi),
                 vc[1] + vr * math.cos(theta),
                 vc[2] + vr * math.sin(theta) * math.sin(phi))
     sheet(vb, span(0, 2 * math.pi, math.pi / 12), .08, math.pi - .08, 14, ball, trim, out=lambda p: (p[0] - vc[0], p[1] - vc[1], p[2] - vc[2]))
     # Molded mounting flange + two bolts securing the vacuum ball to the inner hood rib
-    vb.bevel_box(vc[0] - .76, vc[1] + .42, vc[2] - .28, vc[0] + .76, vc[1] + .58, vc[2] + .28, .06, trim)
-    for bx in (vc[0] - .60, vc[0] + .60):
-        vb.cyl((bx, vc[1] + .36, vc[2]), (bx, vc[1] + .60, vc[2]), .07, .07, m['steel'], segs=6)
+    vb.bevel_box(vc[0] - .70, vc[1] + .36, vc[2] - .26, vc[0] + .70, vc[1] + .50, vc[2] + .26, .05, trim)
+    for bx in (vc[0] - .54, vc[0] + .54):
+        vb.cyl((bx, vc[1] + .30, vc[2]), (bx, vc[1] + .52, vc[2]), .07, .07, m['steel'], segs=6)
     # Vacuum hose nipple + 7/32" black rubber vacuum line routing back toward the firewall check valve
-    vb.cyl((vc[0], vc[1] - .10, vc[2] - vr + .05), (vc[0], vc[1] - .10, vc[2] - vr - .22), .07, .06, trim, segs=10)
-    vb.tube([(vc[0], vc[1] - .10, vc[2] - vr - .18), under(5.25, -1.9, .55), under(5.35, -2.45, .38)], .045, m['tire'], segs=8)
+    vb.cyl((vc[0], vc[1] - .08, vc[2] - vr + .05), (vc[0], vc[1] - .08, vc[2] - vr - .20), .07, .06, trim, segs=10)
+    vb.tube([(vc[0], vc[1] - .08, vc[2] - vr - .16), under(5.00, -1.85, .48), under(5.20, -2.40, .36)], .045, m['tire'], segs=8)
     # GM mercury-switch underhood work lamp (just inboard of vacuum ball on rear driver-center hood underside, matched to scan 9550aa76)
     ul = sc.part('underhood_lamp')
     bulb_mat = sc.mat('underhood_bulb', (0.98, 0.95, 0.84, 1.0), metal=0.06, rough=0.12)
@@ -873,9 +873,10 @@ def bay(sc, m, variant='ext'):
     if variant == 'ext':
         # Electronic cruise control servo module (RPO K34 confirmed on Kinger RPO sticker & bay scan) + throttle cable to TBI
         cc = sc.part('cruise_control')
-        cc.bevel_box(4.85, 8.90, -2.25, 5.72, 9.62, -1.30, .10, m['trim'])
-        cc.cyl((5.28, 9.26, -1.30), (5.28, 9.26, -.96), .20, .15, m['steel'], segs=12)
-        cc.tube([(5.28, 9.26, -.96), (4.85, 9.30, -.30), (3.40, 9.15, -.40), (1.75, 8.85, -.55), (.68, 8.50, -.60)], .045, m['trim'], segs=8)
+        # Left firewall / inner-fender shelf behind ABS BPMV & outboard of brake booster (clears ABS, master cylinder & hood ball)
+        cc.bevel_box(4.98, 8.65, -3.22, 5.82, 9.36, -2.28, .09, m['trim'])
+        cc.cyl((5.38, 9.00, -2.28), (5.38, 9.00, -2.02), .18, .14, m['steel'], segs=12)
+        cc.tube([(5.38, 9.00, -2.02), (4.82, 9.10, -1.85), (3.10, 9.20, -1.65), (1.65, 8.92, -1.25), (.68, 8.50, -.60)], .045, m['trim'], segs=8)
 
     if 'ac_compressor' in parts:                                                # two-prong socket of the clutch coil, nothing plugged in on the scan
         plug = sc.part('ac_clutch_socket')
@@ -919,8 +920,8 @@ def bay(sc, m, variant='ext'):
             shift(p, SHORT, -9.0, -15.0)
 
     neg = new('battery_neg_cable')
-    neg.cyl((-6.13, 8.35, 3.30), (-6.13, 8.35, 3.16), .17, .17, m['steel'], segs=10)
-    neg.tube([(-6.13, 8.35, 3.22), (-5.20, 8.88, 3.22), (-3.85, 8.35, 3.15), (-2.7, 6.0, 1.8)], .11, m['tire'], segs=10)
+    neg.cyl((-6.02, 8.35, 3.26), (-6.02, 8.35, 3.12), .17, .17, m['steel'], segs=10)
+    neg.tube([(-6.02, 8.35, 3.18), (-5.15, 8.88, 3.18), (-3.85, 8.35, 3.12), (-2.7, 6.0, 1.8)], .11, m['tire'], segs=10)
     pos = new('battery_pos_cable')
     pos.cyl((-4.93, 8.35, 3.30), (-4.93, 8.35, 3.16), .17, .17, m['red'], segs=10)
     pos.tube([(-4.93, 8.35, 3.22), (-4.05, 8.15, 3.12), (-3.1, 6.2, .6), (-2.45, 4.9, -2.0)], .12, m['red'], segs=10)
