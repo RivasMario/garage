@@ -46,7 +46,11 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
   // ---- sides: the passenger's side has the driver's node names with _r. `hand` is the side that is worked on, `one` is set while only that side is on show.
   let hand = '', one = false; const pair = n => n.endsWith('_r') ? n.slice(0, -2) : n + '_r', twin = n => hand && nodes[n + '_r'] ? n + '_r' : n, list = id => (parts[id]?.nodes || []).map(twin);
   const over = id => !!hand && (!id || list(id).some((n, i) => n !== parts[id].nodes[i])), W = (a, id) => over(id) ? new THREE.Vector3(-a[0], a[1], a[2]) : V(a);
-  const spare = n => { const p = parts[owner[n]]; return !!p && absent(owner[n]); };
+  const spare = n => { const id = owner[n], p = parts[id]; if (!p) return false; if (replay && replay.vis.has(id)) return !replay.vis.get(id); return absent(id); };
+  let replay = null;
+  const imp = new THREE.Group(), impMat = new THREE.MeshBasicMaterial({ color: 0xef4444, transparent: true, opacity: .9, depthTest: false, toneMapped: false });
+  const impShaft = new THREE.Mesh(new THREE.CylinderGeometry(.11, .11, 1, 12), impMat), impHead = new THREE.Mesh(new THREE.ConeGeometry(.34, .95, 16), impMat);
+  impShaft.renderOrder = impHead.renderOrder = 10; imp.add(impShaft, impHead); imp.visible = false; scene.add(imp);
   // ---- the hood: off the car while a job in the engine bay is open, otherwise closed or raised by hand
   const lid = new Set(hood.parts.flatMap(id => parts[id]?.nodes || [])), raise = { k: 0, to: 0 }, lidOff = () => !!work && area === 'bay';
   const lift = () => { if (!raise.k) return; const { pose } = follow(hood); hold(Object.fromEntries(hood.parts.filter(id => parts[id] && !held[id]).map(id => [id, pose])), ease(raise.k)); };
@@ -507,6 +511,30 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
     showAll() { if (!hidden.length && !iso) return; hidden = []; iso = null; past = []; undone(); },
     stripBody(on) { bare = on; settle(); look = true; }, hasBody: () => shell.size > 0 && !onBody(), stripped, inBody: id => list(id).some(n => shell.has(n)),
     stripWheels(on) { noWheels = on; settle(); look = true; }, hasWheels: () => wheels.size > 0 && !atWheel(), unwheeled, inWheels: id => list(id).some(n => wheels.has(n)),
+    setReplay(t, cfg) {
+      if (t == null || !cfg) { replay = null; imp.visible = false; clearLight(); settle(); look = true; return ''; }
+      const vis = new Map(), active = []; let note = t <= .01 ? 'Pre-loss (0%)' : t >= .99 ? 'Full collision damage (100%)' : `${Math.round(t * 100)}%`;
+      for (const [t0, t1, ids, text] of cfg.stages || []) {
+        const p = Math.max(0, Math.min(1, (t - t0) / Math.max(.001, t1 - t0))), hurt = p >= .5;
+        if (t >= t0 && t <= t1) note = `${Math.round(t * 100)}% — ${text}`;
+        for (const sId of ids) {
+          const hId = Object.keys(parts).find(k => parts[k].replaces?.includes(sId));
+          vis.set(sId, !hurt); if (hId) vis.set(hId, hurt);
+          if (p > .05 && p < .95) active.push(hurt && hId ? hId : sId);
+        }
+      }
+      replay = { t, cfg, vis };
+      if (cfg.vector && t > .01 && t < .85) {
+        const a = V(cfg.vector.from), b = V(cfg.vector.to), dir = b.clone().sub(a), len = dir.length(), prog = Math.min(1, t / .45);
+        const tip = a.clone().lerp(b, prog), tail = tip.clone().addScaledVector(dir.clone().normalize(), -Math.max(1.2, len * .45));
+        const seg = tip.clone().sub(tail), sl = Math.max(.4, seg.length() - .95);
+        imp.position.copy(tail); imp.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), seg.clone().normalize());
+        impShaft.scale.set(1, sl, 1); impShaft.position.set(0, sl / 2, 0); impHead.position.set(0, sl + .45, 0);
+        impMat.opacity = t < .55 ? .92 : Math.max(0, .92 * (1 - (t - .55) / .30)); imp.visible = impMat.opacity > .02;
+      } else imp.visible = false;
+      clearLight(); for (const id of active) light(id);
+      settle(true); dirty = 3; return note;
+    },
     isHidden: id => parts[id].nodes.every(n => gone.has(n)), isolated: () => iso, needed: id => !sel || sel.id !== id ? false : list(id).some(n => need.has(n)), peeled: () => hidden.length > 0 || !!iso,
     zoomTo: frameUp, inset(px) { cover = canvas.clientWidth ? px / canvas.clientWidth : 0; },
     hasHood: () => [...lid].some(n => nodes[n]) && !lidOff() && !stripped(), raised: () => !!raise.to, raiseHood(on) { raise.to = on ? 1 : 0; look = true; dirty = 3; settle(); },
