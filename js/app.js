@@ -583,7 +583,7 @@ const bodyButtons = () => { const swappable = !!jobs[root(live.job || '')]?.canS
 $('hood').onclick = () => { view.raiseHood(!view.raised()); bodyButtons(); };
 $('swap').onclick = () => { stopReplay(true); const on = optionAt(switched), swappable = !!jobs[root(live.job || '')]?.canSwap; trying = null; setFitted(switched, on ? '' : Object.keys(places[switched].options)[0]); closePart(); if (screen === openFitted || swappable) screen(); view.refresh(); view.hold(); bodyButtons(); rest(); };
 if ($('playReplay')) $('playReplay').onclick = () => runSim('impact', 4200);
-if ($('playRepair')) $('playRepair').onclick = () => runSim('repair', 12000);
+if ($('playRepair')) $('playRepair').onclick = () => runSim('repair', 22000);
 if ($('scrub')) $('scrub').oninput = e => { stopReplay(false); const v = +e.target.value / 100, needFiles = [...new Set(Object.keys(parts).filter(id => parts[id].replaces || parts[id].spare).map(fileOf))]; when(needFiles, 'simulation', () => setReplayAt(v, replayKind)); };
 $('undo').onclick = () => view.undo(); $('showAll').onclick = () => view.showAll();
 $('body').onclick = () => { view.stripBody(!view.stripped()); bodyButtons(); const id = document.body.dataset.part; if (id && view.stripped() && view.inBody(id)) closePart(); };
