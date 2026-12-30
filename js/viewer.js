@@ -133,7 +133,7 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
   const rolling = () => { const known = {}; wheels.clear(); for (const n in nodes) if (owner[n] && (known[owner[n]] ??= onWheel(owner[n]))) wheels.add(n); }; rolling();
   const atWheel = () => { const id = step?.part || focus?.id; return !!id && list(id).some(n => wheels.has(n)); }, unwheeled = () => noWheels && !atWheel();
   const mine = n => !!sel && list(sel.id).includes(n) || !!pre && list(pre.id).includes(n);
-  const shown = n => mine(n) || need.has(n) && !away?.has(n) || !away?.has(n) && !gone.has(n) && !(lid.has(n) && lidOff()) && !(stripped() && shell.has(n) && !stay.has(n)) && !(unwheeled() && wheels.has(n) && !stay.has(n)) && (away || !spare(n)); // a spare part is not on the car until a step fits it
+  const shown = n => replay ? !gone.has(n) && !(stripped() && shell.has(n) && !stay.has(n)) && !(unwheeled() && wheels.has(n) && !stay.has(n)) && !spare(n) : mine(n) || need.has(n) && !away?.has(n) || !away?.has(n) && !gone.has(n) && !(lid.has(n) && lidOff()) && !(stripped() && shell.has(n) && !stay.has(n)) && !(unwheeled() && wheels.has(n) && !stay.has(n)) && (away || !spare(n)); // a spare part is not on the car until a step fits it
   // bring every object in line with what is hidden and faint; `now` skips the fade
   function settle(now) {
     fill(need, step ? [step.part, ...(step.with || []), ...(step.fits || []), ...(step.removes || [])] : focus ? [focus.id] : []); fill(gone, hidden.flatMap(kit), true); fill(stay, iso ? kit(iso) : []); if (trace && !iso) for (const n of trace) stay.add(n);
