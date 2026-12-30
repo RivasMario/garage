@@ -121,7 +121,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Brake master cylinder:** Fluid: DOT 3
 - **12 V side-terminal battery:** Group: GM side-terminal (Group 75) *(verify on vehicle)* | Good resting voltage: 12.4 V or more
 - **Steering column (1995–97 tilt & cruise, RPO N33 / K34 / ZQ3):** OEM: `GM 26050517 (coil 26087273)` | Factory RPOs: N33 tilt wheel, K34 cruise control, ZQ3 convenience package | Airbag coil (1995–97): GM 26087273 (replaces 26034560) | Support bracket nuts: 22 ft-lb (30 N·m) | Steering wheel nut: 30 ft-lb (41 N·m) | Multifunction switch screws: 53 in-lb (6.0 N·m)
-- **Yellow airbag CPA connector (base of column):** Rule: Pull airbag fuse, wait 10 min, unplug before column work
+- **Yellow airbag CPA connector (base of column):** Rule: Pull Fuse 22 (AIR BAG 10 A), wait 10 min, unplug before column work | 2-pin SIR loom: Pin A WHT (ckt 347, DERM B9) · Pin B DK GRN (ckt 348, DERM B8) — separate from 48-pin C206
 - **Lower steering shaft pinch joint:** Pinch bolt torque: 26 ft-lb (35 N·m)
 - **Turn signal / wiper / cruise multifunction switch (RPO K34):** OEM: `GM 26100985` | Connector: C206 (48-pin): A2 turn PPL, A11 horn BLK
 - **Interior fuse block (left side of dash, 1995 S-series):** Fuse 1 / 2 / 3: STOP-HAZ 20 A / HORN-DIM 20 A / T/L-CTSY 20 A | Fuse 4 / 5 / 7: GAUGES 20 A / ENG1 20 A / PWR AUX 25 A (DLC) | Fuse 9 / 10: ECM BATT 15 A (fuel pump) / ECM IGN 10 A (TBI) | Fuse 11 / 13 / 16 / 17: RADIO 20 A / RDO-BATT 15 A / TURN-B/U 15 A / WIPER 25 A | Fuse 18 / 22 / 23 / 24: BRAKE 15 A / AIR BAG 10 A / TRANS 10 A / PRNDL 10 A
@@ -154,7 +154,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Overhead cab dome lamp:** Bulb: 212-2
 - **Firewall bulkhead connector C100 / C104:** Pins: 15-pin black, left engine bay above wheelhouse
 - **Right dash harness connector C200:** Pins: 56-pin black, right side of dash (inspect for cab leak corrosion)
-- **Steering column connector C206:** Pins: 48-pin black at column (A2 turn PPL, A11 horn BLK)
+- **Steering column 48-pin bolt-in connector (C206):** Body: 48-pin black bulkhead with 7 mm center retaining bolt (rows A1–A17, B1–B6, C1–C6, D1–D6, E1–E13) | Ignition core (C/D): D2 RED (Link C +12V) · D5 RED (Link B +12V) · D1 YEL (START) · D6 BRN (ACCY/RUN) · C1 WHT (A/T PRNDL/TRANS) · C5 PNK (IGN RUN/START) · C6 ORG (RUN HVAC/BRAKE) | Turn & hazard (A/E): A2 PPL (turn flasher IN) · A6 DK BLU (RF turn) · A7 LT BLU (LF turn) · E2 WHT (brake IN) · E6 DK GRN (RR turn/stop) · E7 YEL (LR turn/stop) · E8 BRN (hazard IN) | Horn & wipers: A11 BLK (horn ground trigger) · E4 YEL (Fuse 17 wiper IN) · E5 BRN (wiper LOW) · E3 PPL (wiper HI) · PNK (washer) | Cruise (Kinger K34): A12 GRY (ON) · A13 BRN (Fuse 18 IGN IN) · A14 DK BLU (SET/COAST) · A15 GRY/BLK (RESUME/ACCEL) | Dimmer & key chime: YEL IN -> TAN (LO beam) / LT GRN (HI beam) · LT GRN/TAN (key-in-ignition chime)
 - **Left A-pillar dome connector C208:** Pins: 10-pin white near left A-pillar (check for water corrosion)
 - **Battery-to-alternator cable (fusible link G):** Runs from: Battery + | Runs to: Alternator BAT | Carries: 12 V always on, 12 ga fusible link G
 - **Alternator-to-junction block feed (fusible link F):** Runs from: Alternator BAT | Runs to: Junction block | Carries: 12 V always on, 12 ga blue fusible link F
@@ -298,7 +298,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Horn:** Crash status: CONFIRMED DEAD — test relay click behind glove box, DK GRN 12 V wire & left core-support ground
 - **Ground G108 (left radiator support):** Crash status: IN IMPACT ZONE — clean to bare metal & voltage-drop test (< 0.1 V with headlamps on; 1995 locator: G125/G130/G180)
 - **Steering column (non-tilt, no cruise — confirmed):** OEM: `GM 26050516 (non-tilt) / coil 26087273` | Configuration: Fixed non-tilt column, no cruise (confirmed on truck & RPO sticker — no N33, no K34) | Airbag coil (1995–97): GM 26087273 (replaces 26034560) | Support bracket nuts: 22 ft-lb (30 N·m) | Steering wheel nut: 30 ft-lb (41 N·m) | Multifunction switch screws: 53 in-lb (6.0 N·m)
-- **Yellow airbag CPA connector (base of column):** Rule: Pull airbag fuse, wait 10 min, unplug before front-end/column work
+- **Yellow airbag CPA connector (base of column):** Rule: Pull Fuse 22 (AIR BAG 10 A), wait 10 min, unplug before front-end/column work | 2-pin SIR loom: Pin A WHT (ckt 347, DERM B9) · Pin B DK GRN (ckt 348, DERM B8) — separate from 48-pin C206
 - **Lower steering shaft pinch joint:** Pinch bolt torque: 26 ft-lb (35 N·m)
 - **Turn signal / wiper multifunction switch (no cruise):** OEM: `GM 26100986`
 - **Interior fuse block (left side of dash, 1995 S-series):** Fuse 1 / 2 / 3: STOP-HAZ 20 A / HORN-DIM 20 A / T/L-CTSY 20 A | Fuse 4 / 5 / 7: GAUGES 20 A / ENG1 20 A / PWR AUX 25 A (DLC) | Fuse 9 / 10: ECM BATT 15 A (fuel pump) / ECM IGN 10 A (TBI) | Fuse 11 / 13 / 16 / 17: RADIO 20 A / RDO-BATT 15 A / TURN-B/U 15 A / WIPER 25 A | Fuse 18 / 22 / 23 / 24: BRAKE 15 A / AIR BAG 10 A / TRANS 10 A / PRNDL 10 A
@@ -329,7 +329,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Overhead cab dome lamp:** Bulb: 212-2
 - **Firewall bulkhead connector C100 / C104:** Pins: 15-pin black, left engine bay above wheelhouse
 - **Right dash harness connector C200:** Pins: 56-pin black, right side of dash
-- **Steering column connector C206:** Pins: 48-pin black at column (A2 turn PPL, A11 horn BLK)
+- **Steering column 48-pin bolt-in connector (C206):** Body: 48-pin black bulkhead with 7 mm center retaining bolt (rows A1–A17, B1–B6, C1–C6, D1–D6, E1–E13) | Ignition core (C/D): D2 RED (Link C +12V) · D5 RED (Link B +12V) · D1 YEL (START) · D6 BRN (ACCY/RUN) · C1 WHT (A/T PRNDL/TRANS) · C5 PNK (IGN RUN/START) · C6 ORG (RUN HVAC/BRAKE) | Turn & hazard (A/E): A2 PPL (turn flasher IN) · A6 DK BLU (RF turn) · A7 LT BLU (LF turn) · E2 WHT (brake IN) · E6 DK GRN (RR turn/stop) · E7 YEL (LR turn/stop) · E8 BRN (hazard IN) | Horn & wipers: A11 BLK (horn ground trigger) · E4 YEL (Fuse 17 wiper IN) · E5 BRN (wiper LOW) · E3 PPL (wiper HI) · PNK (washer) | Cruise (Queenie no K34): Cavities A12–A15 EMPTY (no factory cruise stalk) | Dimmer & key chime: YEL IN -> TAN (LO beam) / LT GRN (HI beam) · LT GRN/TAN (key-in-ignition chime)
 - **Left A-pillar dome connector C208:** Pins: 10-pin white near left A-pillar
 - **Battery-to-alternator cable (fusible link G):** Runs from: Battery + | Runs to: Alternator BAT | Carries: 12 V always on, 12 ga fusible link G
 - **Alternator-to-junction block feed (fusible link F):** Runs from: Alternator BAT | Runs to: Junction block | Carries: 12 V always on, 12 ga blue fusible link F
