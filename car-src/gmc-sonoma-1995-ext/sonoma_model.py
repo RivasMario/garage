@@ -356,23 +356,26 @@ class MeshPart:
         if self.warp:
             pts = [self.warp(p) for p in pts]
         if getattr(self, 'smooth_wires', False) and len(pts) >= 3:
-            # Mazda-style Catmull-Rom smooth spline so harnesses curve organically around corners
-            sm_pts = []
+            # Convex-hull-safe quadratic Bezier corner fillets: smooth organic bends with ZERO spline overshoot
+            sm_pts = [pts[0]]
             n = len(pts)
-            for i in range(n - 1):
-                p0 = pts[max(0, i - 1)]
-                p1 = pts[i]
-                p2 = pts[i + 1]
-                p3 = pts[min(n - 1, i + 2)]
-                sub = 4
-                for k in range(sub + (1 if i == n - 2 else 0)):
-                    t = k / sub
-                    t2, t3 = t * t, t * t * t
-                    pt = tuple(
-                        0.5 * ((2 * p1[c]) + (-p0[c] + p2[c]) * t + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * t2 + (-p0[c] + 3 * p1[c] - 3 * p2[c] + p3[c]) * t3)
-                        for c in range(3)
-                    )
-                    sm_pts.append(pt)
+            for i in range(1, n - 1):
+                p0, p1, p2 = pts[i - 1], pts[i], pts[i + 1]
+                v1 = _sub(p0, p1)
+                v2 = _sub(p2, p1)
+                l1 = math.sqrt(v1[0] ** 2 + v1[1] ** 2 + v1[2] ** 2)
+                l2 = math.sqrt(v2[0] ** 2 + v2[1] ** 2 + v2[2] ** 2)
+                if l1 < 1e-4 or l2 < 1e-4:
+                    sm_pts.append(p1)
+                    continue
+                d = min(0.45, 0.35 * l1, 0.35 * l2)
+                a = _add(p1, _scale(v1, d / l1))
+                c = _add(p1, _scale(v2, d / l2))
+                for k in range(5):
+                    t = k / 4.0
+                    u = 1.0 - t
+                    sm_pts.append(tuple(u * u * a[j] + 2 * u * t * p1[j] + t * t * c[j] for j in range(3)))
+            sm_pts.append(pts[-1])
             pts = sm_pts
         for i in range(len(pts) - 1):
             self.cyl(pts[i], pts[i + 1], r, r, mat, segs=segs, cap=(i == 0 or i == len(pts) - 2))
@@ -1155,9 +1158,9 @@ def build_wiring(variant, out_path):
     spine_core = [(6.55, 8.75, 5.85), (5.5, 8.75, 5.85), (0.0, 8.80, 5.85), (-5.5, 8.75, 5.85), (-6.55, 8.75, 5.85)]
     spine_dash = [(7.1, 8.45, -7.5), (6.0, 8.45, -7.5), (3.7, 8.45, -7.5), (0.0, 8.45, -7.5), (-4.4, 8.45, -7.5), (-6.2, 8.3, -7.5)]
     spine_apillar_l = [(7.2, 8.5, -7.5), (7.25, 10.1, -7.0), (7.05, 12.4, -8.55), (6.6, 14.9, -10.55), (6.5, 14.95, -14.8), (0.0, 14.92, -14.8)]
-    spine_frame_l = [(5.8, 8.5, -5.5), (5.8, 4.2, -5.5), (4.12, 3.45, -7.2), (4.12, 3.45, -12.0), (4.12, 3.45, rear_z + 9.0), (3.86, 3.6, rear_z + 6.4), (3.86, 5.2, rear_z + 1.0), (3.86, 5.2, rear_z - 1.5), (3.86, 4.5, bed_r + 1.0)]
-    spine_rear_x = [(3.86, 4.5, bed_r + 1.0), (7.6, 4.5, bed_r + 1.0), (7.6, 7.2, bed_r + 0.4)]
-    spine_rear_xr = [(3.86, 4.5, bed_r + 1.0), (-7.6, 4.5, bed_r + 1.0), (-7.6, 7.2, bed_r + 0.4)]
+    spine_frame_l = [(5.8, 8.5, -5.5), (5.8, 4.2, -5.5), (4.12, 3.45, -7.2), (4.12, 3.45, -12.0), (4.12, 3.45, rear_z + 9.0), (3.86, 3.6, rear_z + 6.4), (3.86, 5.2, rear_z + 1.0), (3.86, 5.2, rear_z - 1.5), (3.86, 4.65, bed_r + 1.35)]
+    spine_rear_x = [(3.86, 4.65, bed_r + 1.35), (7.25, 4.65, bed_r + 1.35), (7.25, 7.25, bed_r + 0.85)]
+    spine_rear_xr = [(3.86, 4.65, bed_r + 1.35), (-7.25, 4.65, bed_r + 1.35), (-7.25, 7.25, bed_r + 0.85)]
     spine_sill_l = [(7.15, 8.3, -7.5), (7.25, 4.7, -7.3), (7.25, 4.7, cab_r + 1.6)]
     spine_sill_r = [(-6.2, 8.2, -7.5), (-7.25, 4.7, -7.3), (-7.25, 4.7, cab_r + 1.6)]
 
@@ -1206,7 +1209,7 @@ def build_wiring(variant, out_path):
     lcab.tube(spine_sill_l, 0.085, m_loom, segs=8)
     lcab.tube(spine_sill_r, 0.085, m_loom, segs=8)
     for sx in (1, -1):
-        lcab.tube([(sx * 7.25, 6.7, -7.3), (sx * 7.9, 6.7, -6.5), (sx * 7.9, 6.2, -10.2)], 0.07, m_loom, segs=8)
+        lcab.tube([(sx * 7.25, 6.7, -7.3), (sx * 7.65, 6.7, -6.5), (sx * 7.65, 6.2, -10.2)], 0.07, m_loom, segs=8)
     if variant == 'ext':
         for sx in (1, -1):
             lcab.tube([(sx * 7.25, 4.7, cab_r + 1.6), (sx * 7.15, 11.05, -20.95)], 0.065, m_loom, segs=8)
