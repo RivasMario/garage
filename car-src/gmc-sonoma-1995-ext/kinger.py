@@ -1018,7 +1018,11 @@ def bay(sc, m, variant='ext'):
     oval(dspk, lambda a, b, h: (6.0 + a, 10.62 + h, -5.75 + b), .76, .51, m, (0, 1, 0))
     both('dash_speaker')
     seat = new('jump_seat')
-    seat.bevel_box(4.9, 6.0, -20.9, 6.7, 10.2, -17.9, .25, m['seat'])
+    # Side-facing extended-cab jump seat (RPO A78) folded UP and tucked flush into the cab side wall under the quarter window
+    seat.bevel_box(7.22, 6.20, -20.80, 7.62, 10.05, -18.20, .12, m['seat'])     # flush side-wall backrest pad
+    seat.bevel_box(6.74, 6.05, -20.68, 7.24, 9.75, -18.32, .14, m['seat'])      # folded-up seat cushion tucked flat against wall
+    seat.bevel_box(6.95, 5.68, -20.50, 7.52, 6.12, -18.50, .05, m['steel'])     # lower side-wall pivot hinge bracket
+    seat.box(6.90, 9.75, -19.65, 7.12, 10.12, -19.35, m['trim'])                # top release pull-strap
     both('jump_seat')
     spk = new('rear_speaker')                                                   # 4x10 upright in the rear pillar, between side and back window, above the jump seat
     oval(spk, lambda a, b, h: (UPPER(12.25 + b) - .22 - h, 12.25 + b, -21.0 + a + b * .10), .49, 1.25, m, (-1, 0, 0))
