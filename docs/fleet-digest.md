@@ -233,7 +233,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - Horn dead (check damaged front-left ground G108) *(interactive fault-finder)*
 - Dome & interior light out (Fig. 41 — SL fleet cab) *(interactive fault-finder)*
 - Long cranking when cold (TBI fuel pressure, CTS & spark check) *(interactive fault-finder)*
-- Steering column & multifunction switch check (1995–97 tilt)
+- Steering column & multifunction switch check (1995–97 non-tilt)
 - Read OBD1 trouble codes (ALDL / A217)
 - Battery test and replacement (side-terminal)
 
@@ -297,7 +297,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **12 V side-terminal battery (green-top Interstate):** Group: GM side-terminal (Group 75, green-top Interstate on Queenie scan) | Good resting voltage: 12.4 V or more
 - **Horn:** Crash status: CONFIRMED DEAD — test relay click behind glove box, DK GRN 12 V wire & left core-support ground
 - **Ground G108 (left radiator support):** Crash status: IN IMPACT ZONE — clean to bare metal & voltage-drop test (< 0.1 V with headlamps on; 1995 locator: G125/G130/G180)
-- **Steering column (no cruise — verify tilt vs fixed):** OEM: `GM 26050516 (non-tilt) / coil 26087273` | Tilt check: No N33 on RPO sticker — verify tilt lever on truck *(verify on vehicle)* | Airbag coil (1995–97): GM 26087273 (replaces 26034560) | Support bracket nuts: 22 ft-lb (30 N·m) | Steering wheel nut: 30 ft-lb (41 N·m) | Multifunction switch screws: 53 in-lb (6.0 N·m)
+- **Steering column (non-tilt, no cruise — confirmed):** OEM: `GM 26050516 (non-tilt) / coil 26087273` | Configuration: Fixed non-tilt column, no cruise (confirmed on truck & RPO sticker — no N33, no K34) | Airbag coil (1995–97): GM 26087273 (replaces 26034560) | Support bracket nuts: 22 ft-lb (30 N·m) | Steering wheel nut: 30 ft-lb (41 N·m) | Multifunction switch screws: 53 in-lb (6.0 N·m)
 - **Yellow airbag CPA connector (base of column):** Rule: Pull airbag fuse, wait 10 min, unplug before front-end/column work
 - **Lower steering shaft pinch joint:** Pinch bolt torque: 26 ft-lb (35 N·m)
 - **Turn signal / wiper multifunction switch (no cruise):** OEM: `GM 26100986`

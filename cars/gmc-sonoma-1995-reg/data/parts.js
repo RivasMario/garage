@@ -99,7 +99,7 @@ const parts = {
   // ---- Interior & Cabin ----
   dashboard: { name: 'Instrument panel (dashboard)', area: 'cabin', nodes: ['dashboard'] },
   instrumentCluster: { name: 'Instrument cluster', area: 'cabin', nodes: ['instrument_cluster'] },
-  steeringColumn: { name: 'Steering column (no cruise — verify tilt vs fixed)', number: 'GM 26050516 (non-tilt) / coil 26087273', area: 'cabin', nodes: ['steering_column'], specs: [['Tilt check', 'No N33 on RPO sticker — verify tilt lever on truck', 'check'], ['Airbag coil (1995–97)', 'GM 26087273 (replaces 26034560)'], ['Support bracket nuts', '22 ft-lb (30 N·m)'], ['Steering wheel nut', '30 ft-lb (41 N·m)'], ['Multifunction switch screws', '53 in-lb (6.0 N·m)']] },
+  steeringColumn: { name: 'Steering column (non-tilt, no cruise — confirmed)', number: 'GM 26050516 (non-tilt) / coil 26087273', area: 'cabin', nodes: ['steering_column'], specs: [['Configuration', 'Fixed non-tilt column, no cruise (confirmed on truck & RPO sticker — no N33, no K34)'], ['Airbag coil (1995–97)', 'GM 26087273 (replaces 26034560)'], ['Support bracket nuts', '22 ft-lb (30 N·m)'], ['Steering wheel nut', '30 ft-lb (41 N·m)'], ['Multifunction switch screws', '53 in-lb (6.0 N·m)']] },
   airbagCpaConnector: { name: 'Yellow airbag CPA connector (base of column)', area: 'cabin', nodes: ['airbag_cpa_connector'], specs: [['Rule', 'Pull airbag fuse, wait 10 min, unplug before front-end/column work']] },
   columnShaftJoint: { name: 'Lower steering shaft pinch joint', area: 'bay', nodes: ['column_shaft_joint'], axis: [1, 0, 0], specs: [['Pinch bolt torque', '26 ft-lb (35 N·m)']] },
   steeringWheel: { name: 'Steering wheel and driver airbag', area: 'cabin', nodes: ['steering_wheel'] },

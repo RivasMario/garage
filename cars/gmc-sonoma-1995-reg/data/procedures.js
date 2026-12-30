@@ -349,7 +349,7 @@ export default {
 
   // ---- Queenie Job 4: Steering Column / Multifunction Switch ----
   swapSteeringColumn: {
-    name: 'Inspect multifunction switch and service 1995–97 tilt column',
+    name: 'Inspect multifunction switch and service 1995–97 non-tilt column',
     safety: ['airbag'],
     steps: [
       { part: 'multifunctionSwitch', do: 'Pull the lower dash panel and column covers (T25 Torx and small bolts). Inspect the BOXI / GM 26100986 multifunction switch and mounting threads before ordering a full column.', tools: ['torx25?', 'socket7?', 'ratchet', 'flashlight'], view: { from: [6, 11.5, -14.5], at: [4.2, 9.5, -11.1] } },

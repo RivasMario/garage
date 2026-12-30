@@ -88,7 +88,7 @@ export default {
 
   dashboard: { does: 'Molded instrument panel housing the cluster, climate controls, glove box, and wiring harnesses.' },
   instrumentCluster: { does: 'Gauge pack displaying speed, coolant temperature, oil pressure, fuel, voltage, and warning lamps.' },
-  steeringColumn: { does: 'Collapsible tilt steering column housing the ignition switch, column shift linkage, and airbag coil.' },
+  steeringColumn: { does: 'Fixed (non-tilt, no cruise) collapsible steering column housing the ignition switch, column shift linkage, and 1995 driver airbag coil.' },
   airbagCpaConnector: { does: 'Bright yellow Connector Position Assurance (CPA) plug at the base of the steering column. Unplug after pulling the airbag fuse before steering box or column work.' },
   columnShaftJoint: { does: 'Pinch-bolt coupling joining the lower steering column shaft to the steering box input shaft. Always paint-mark before separating.' },
   steeringWheel: { does: 'Driver steering wheel with center horn switch and 1995 driver airbag module. Buckle the seatbelt around the rim when removing the steering box.' },

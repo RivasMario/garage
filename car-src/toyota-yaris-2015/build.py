@@ -30,18 +30,18 @@ TIRE_R = 3.04   # P175/65R15 (~60.9 cm dia -> 30.4 cm radius)
 
 def _mats(sc):
     return {
-        'paint': sc.mat('paint', (0.11, 0.115, 0.125, 1.0), metal=0.45, rough=0.25),  # Toyota 1G3 Magnetic Gray Metallic (matched to exterior scan)
-        'trim': sc.mat('trim', (0.06, 0.065, 0.07, 1.0), metal=0.0, rough=0.72),
-        'lens': sc.mat('lens', (0.85, 0.90, 0.95, 0.22), metal=0.1, rough=0.06, alpha='BLEND'),
-        'well': sc.mat('well', (0.13, 0.135, 0.15, 1.0), metal=0.7, rough=0.3),
-        'bowl': sc.mat('bowl', (0.34, 0.35, 0.37, 1.0), metal=0.6, rough=0.35),
-        'grille': sc.mat('grille', (0.032, 0.034, 0.038, 1.0), metal=0.12, rough=0.46),  # dark black 2015 X-face lower grille
-        'cover': sc.mat('cover', (0.042, 0.045, 0.050, 1.0), metal=0.22, rough=0.44),   # blacked-out multi-spoke wheel covers (scan)
-        'rim': sc.mat('rim', (0.055, 0.058, 0.062, 1.0), metal=0.35, rough=0.42),
-        'pane': sc.mat('pane', (0.018, 0.022, 0.028, 1.0), metal=0.1, rough=0.12),
-        'chrome': sc.mat('chrome', (0.84, 0.86, 0.89, 1.0), metal=0.92, rough=0.16),
-        'glass': sc.mat('glass', (0.10, 0.17, 0.22, 0.50), metal=0.15, rough=0.06, alpha='BLEND'),
-        'tint': sc.mat('tint', (0.07, 0.11, 0.15, 0.65), metal=0.12, rough=0.08, alpha='BLEND'),
+        'paint': sc.mat('paint', (0.22, 0.23, 0.25, 1.0), metal=0.55, rough=0.22),  # Toyota 1G3 Magnetic Gray Metallic (calibrated for linear PBR so body creases & X-grille pop)
+        'trim': sc.mat('trim', (0.045, 0.048, 0.052, 1.0), metal=0.02, rough=0.68),
+        'lens': sc.mat('lens', (0.88, 0.92, 0.97, 0.22), metal=0.14, rough=0.05, alpha='BLEND'),
+        'well': sc.mat('well', (0.16, 0.165, 0.18, 1.0), metal=0.72, rough=0.28),
+        'bowl': sc.mat('bowl', (0.42, 0.43, 0.46, 1.0), metal=0.65, rough=0.30),
+        'grille': sc.mat('grille', (0.026, 0.028, 0.032, 1.0), metal=0.14, rough=0.42),  # deep gloss-black 2015 X-face lower grille
+        'cover': sc.mat('cover', (0.088, 0.092, 0.100, 1.0), metal=0.30, rough=0.36),   # satin-black multi-spoke wheel covers (catches light on S-spokes)
+        'rim': sc.mat('rim', (0.12, 0.125, 0.135, 1.0), metal=0.42, rough=0.34),
+        'pane': sc.mat('pane', (0.022, 0.026, 0.032, 1.0), metal=0.14, rough=0.10),
+        'chrome': sc.mat('chrome', (0.88, 0.90, 0.93, 1.0), metal=0.94, rough=0.14),
+        'glass': sc.mat('glass', (0.12, 0.19, 0.25, 0.48), metal=0.20, rough=0.05, alpha='BLEND'),
+        'tint': sc.mat('tint', (0.08, 0.13, 0.18, 0.62), metal=0.18, rough=0.06, alpha='BLEND'),
         'headlight': sc.mat('headlight', (0.94, 0.96, 1.0, 0.86), metal=0.20, rough=0.10, alpha='BLEND'),
         'reflector': sc.mat('reflector', (0.86, 0.88, 0.92, 1.0), metal=0.88, rough=0.14),
         'amber': sc.mat('amber', (0.92, 0.48, 0.05, 0.94), metal=0.08, rough=0.20),
@@ -256,16 +256,23 @@ def build_base(out_path):
     rspk.cyl((7.15, 4.9, -18.5), (7.45, 4.9, -18.5), 0.65, 0.65, m['trim'], segs=16)
     sc.mirror(rspk)
 
-    # Front & 60/40 rear seats
+    # Front & 60/40 rear seats + headrests + center console & U340E shifter
     seat = sc.part('seat_front')
     seat.bevel_box(0.8, 4.2, -15.2, 5.8, 5.5, -10.8, 0.28, m['seat'])
     seat.bevel_box(0.9, 5.4, -16.1, 5.7, 10.8, -14.6, 0.30, m['seat'])
     seat.bevel_box(2.2, 10.9, -16.0, 4.4, 12.4, -15.0, 0.26, m['seat'])
     sc.mirror(seat)
+    # Center console, U340E gated shifter & handbrake lever on floor
+    dash.bevel_box(-0.95, 2.75, -16.0, 0.95, 4.65, -8.5, 0.14, m['trim'])
+    dash.cyl((0.0, 4.65, -10.6), (0.0, 6.25, -10.3), 0.10, 0.10, m['chrome'], segs=10)
+    dash.bevel_box(-0.26, 6.10, -10.55, 0.26, 6.65, -10.05, 0.10, m['trim'])
+    dash.tube([(0.32, 4.55, -13.6), (0.32, 5.35, -12.0)], 0.14, m['trim'], segs=8)
 
     rseat = sc.part('seat_rear')
     rseat.bevel_box(-6.4, 4.6, -24.2, 6.4, 5.9, -19.6, 0.28, m['seat'])
     rseat.bevel_box(-6.4, 5.8, -25.4, 6.4, 11.2, -23.8, 0.30, m['seat'])
+    for hx in (-4.4, 0.0, 4.4):
+        rseat.bevel_box(hx - 0.95, 11.2, -25.3, hx + 0.95, 12.5, -24.2, 0.22, m['seat'])
 
     bay(sc, m)
     sc.export_glb(out_path)

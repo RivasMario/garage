@@ -86,7 +86,7 @@ export default {
     view: { from: [10, 14.5, 6], at: [0, 8.5, -1.5] },
   },
   columnSwap: {
-    name: 'Steering column & multifunction switch check (1995–97 tilt)',
+    name: 'Steering column & multifunction switch check (1995–97 non-tilt)',
     area: 'cabin',
     files: ['base', 'body'],
     part: 'multifunctionSwitch',

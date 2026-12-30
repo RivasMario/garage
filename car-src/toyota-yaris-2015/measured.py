@@ -426,6 +426,8 @@ def body(sc, m):
     e = across(tail, 1.75, 7.8)
     sheet(ht, span(-e, e, .03), 7.0, 8.62, 6, lambda t, y: tail(t, y, .015), trim, out=aft)
     badge(ht, lambda x, y: (-x, 9.58 + y, tail(math.copysign(across(tail, abs(x), 9.58 + y), -x), 9.58 + y, .07)[2]), .52, .34, m)
+    # Chrome YARIS emblem bar on lower-left hatch (confirmed on Yaris exterior scan)
+    ht.tube([tail(across(tail, x, 7.62), 7.62, .05) for x in span(3.05, 4.45, .35)], .055, m['chrome'], segs=6)
     ht.tube([tail(t, 10.62, .10) for t in (.02, .12, .24)], .05, trim, segs=6)      # rear wiper
 
     # ---- Rear bumper ----
