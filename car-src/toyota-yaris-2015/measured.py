@@ -307,16 +307,18 @@ def body(sc, m):
                 x, y, z = tail(1 - (u - 1) * (1 - .70), y)
             return sx * x, y, z
         sheet(sh, span(0, 2, .1), 0, 1, 14, post, paint, inside, .14, lambda p, sx=sx: (sx, 0, -.6))
-        # cheek between fender and windshield, and the windshield post
-        sheet(sh, span(-4.7, -1.9, .2), lambda z: BELT(z) - .02, RAIL, 8, way(side), paint, inside, .12)
+        # Slim A-pillar base ahead of the front quarter glass, plus sleek windshield post
+        sheet(sh, span(-2.75, -1.9, .15), lambda z: BELT(z) - .02, RAIL, 8, way(side), paint, inside, .10)
 
         def pillar(t, w, sx=sx):
             a = screen(.985 * 1, t)
-            z = a[2] - .25 - .35 * t
+            z = a[2] - .14 - .16 * t
             b = side(z, RAIL(z))
-            p = bez(a, (a[0] + (b[0] - a[0]) * .55, max(a[1], b[1]) + .10, (a[2] + b[2]) / 2 + .05), b, w)
+            p = bez(a, (a[0] + (b[0] - a[0]) * .50, (a[1] + b[1]) * .5 + .04, (a[2] + b[2]) * .5), b, w)
             return sx * p[0], p[1], p[2]
-        sheet(sh, span(0, 1, .05), 0, 1, 6, pillar, paint, inside, .14, lambda p, sx=sx: (sx * .5, 1, .4))
+        sheet(sh, span(0, 1, .05), 0, 1, 6, pillar, paint, inside, .12, lambda p, sx=sx: (sx * .5, 1, .4))
+        # Slim vertical divider bar between front quarter glass and front door glass
+        sheet(sh, span(-6.18, -5.82, .12), lambda z: BELT(z) - .02, lambda z: RAIL(z) - .34, 6, way(side), trim, inside, .10)
         # black middle post
         sheet(sh, span(-14.75, -13.55, .2), lambda z: BELT(z) - .05, lambda z: RAIL(z) - .34, 6, way(side), trim, inside, .2)
 
@@ -348,8 +350,7 @@ def body(sc, m):
         return x - .05 * math.exp(-((y - crease(u)) / .16) ** 2) + .06 * math.exp(-((y - 3.3) / .35) ** 2), y, z
     fd = sc.part('door_front')
     sheet(fd, span(-14.12, -4.36, .3), 2.44, lambda z: BELT(z) - .03, 36, leaf, paint, inside, .30)
-    fd.tube([side(z, BELT(z) + .02) for z in span(-14.1, -5.2, .5)], .06, trim, segs=6)
-    sheet(fd, span(-6.15, -4.72, .2), lambda z: BELT(z) + .03, lambda z: RAIL(z) - .40, 5, side, trim, inside, .10)
+    fd.tube([side(z, BELT(z) + .02) for z in span(-14.1, -2.8, .5)], .06, trim, segs=6)
     grip(fd, -13.0, 8.42, m)
     sc.mirror(fd)
     rd = sc.part('door_rear')
@@ -369,7 +370,7 @@ def body(sc, m):
             d = max(0.0, r - min(z - a, b - z))
             return r - math.sqrt(max(0.0, r * r - d * d))
         return f
-    for a, b, r in ((-13.55, -6.1, .25), (-23.6, -14.75, .9)):
+    for a, b, r in ((-5.82, -2.80, .15), (-13.55, -6.18, .25), (-23.6, -14.75, .9)):
         f = corner(a, b, r)
         us = sorted(set(span(a, b, .35) + [a + r * k for k in (0, .06, .2, .45, .75, 1)] + [b - .25 * k for k in (0, .2, 1)]))
         glazing(gl, us, lambda z: BELT(z) + .06, lambda z, f=f, a=a: RAIL(z) - .38 - (f(z) if z < a + 2 else 0), lambda z, y: side(z, y), m, 'tint', r=.055)

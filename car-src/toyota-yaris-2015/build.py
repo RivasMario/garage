@@ -261,7 +261,7 @@ def build_base(out_path):
     sc.mirror(fspk)
 
     twt = sc.part('pillar_tweeter')
-    twt.cyl((6.8, 10.6, -7.6), (7.05, 10.6, -7.6), 0.28, 0.28, m['trim'], segs=12)
+    twt.cyl((6.18, 9.85, -4.65), (6.45, 9.85, -4.65), 0.24, 0.24, m['trim'], segs=12)
     sc.mirror(twt)
 
     rspk = sc.part('rear_door_speaker')
