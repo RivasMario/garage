@@ -926,19 +926,19 @@ def bay(sc, m, variant='ext'):
         latch.cyl((sx * 5.85, 8.62, 6.15), (sx * 5.85, 8.92, 6.15), .18, .16, m['tire'], segs=14)
     # Hood release cable, firewall grommet, retaining clips & 2-bolt interior T-handle lever (Chilton 11-7 Sec. 10)
     pull = sc.part('hood_release_cable')
-    pull.tube([(1.4, 8.66, 6.6), (3.6, 8.62, 6.0), (6.3, 8.55, 5.0), (6.78, 9.15, 3.4), (6.78, 9.58, -1.2), (6.72, 9.35, -2.8), (6.55, 8.9, -3.5), (6.72, 7.5, -6.6), (6.68, 7.05, -8.95)], .05, m['trim'], segs=8)
+    pull.tube([(1.4, 8.66, 6.6), (3.6, 8.62, 6.0), (6.3, 8.55, 5.0), (6.78, 9.15, 3.4), (6.78, 9.58, -1.2), (6.72, 9.35, -2.8), (6.55, 8.9, -3.5), (6.72, 7.5, -5.2), (6.68, 7.05, -7.10)], .05, m['trim'], segs=8)
     pull.cyl((6.55, 8.9, -3.40), (6.55, 8.9, -3.65), .18, .15, m['tire'], segs=12)             # rubber firewall grommet (Sec. 10.6)
     for cx, cy, cz in ((3.6, 8.62, 6.0), (6.78, 9.35, 1.5), (6.78, 9.56, -1.2)):
         pull.cyl((cx, cy, cz - .08), (cx, cy, cz + .08), .10, .10, m['steel'], segs=8)          # retaining clips (Sec. 10.4)
     # Interior 2-bolt under-dash HOOD release bracket & pull T-handle sitting visibly under lower-left dash edge (Sec. 10.5)
-    pull.bevel_box(6.48, 6.84, -9.22, 6.94, 7.26, -8.78, .04, m['steel'])
-    pull.bevel_box(6.14, 6.90, -9.62, 6.84, 7.16, -9.20, .04, m['trim'])
-    for bz in (-8.88, -9.12):
+    pull.bevel_box(6.48, 6.84, -7.37, 6.94, 7.26, -6.93, .04, m['steel'])
+    pull.bevel_box(6.14, 6.90, -7.77, 6.84, 7.16, -7.35, .04, m['trim'])
+    for bz in (-7.03, -7.27):
         pull.cyl((6.45, 7.18, bz), (6.96, 7.18, bz), .06, .06, m['chrome'], segs=6)
 
     # Parking brake cables & outside-left-rail 1995+ equalizer (Chilton 9-18..9-20 Figs. 11.4b, 11.4c, 12.6, 12.10, 12.12)
     front = sc.part('parking_brake_front_cable')
-    front.tube([(6.52, 7.05, -7.80), (6.45, 5.4, -7.6), (5.7, 4.5, -8.3), (4.85, 4.0, -9.6), (4.35, 3.6, -11.0), (4.22, 3.1, -13.0), (4.22, 3.1, -15.0)], .07, m['steel'], segs=10)
+    front.tube([(6.52, 7.05, -5.95), (6.45, 5.4, -6.2), (5.7, 4.5, -7.4), (4.85, 4.0, -9.2), (4.35, 3.6, -11.0), (4.22, 3.1, -13.0), (4.22, 3.1, -15.0)], .07, m['steel'], segs=10)
     # 1995+ equalizer mounted just OUTSIDE the left frame rail under driver's side (Fig. 11.4b)
     eq = sc.part('parking_brake_equalizer')
     eq.bevel_box(4.04, 2.95, -15.38, 4.40, 3.25, -14.98, .05, m['steel'])                       # front-to-left connector (Fig. 12.6)
@@ -994,17 +994,28 @@ def bay(sc, m, variant='ext'):
     dip.tube([(-1.4, 4.5, -6.0), (-2.0, 6.4, -3.7), (-1.9, 8.75, -2.85)], .08, m['frame'], segs=8)
     dip.cyl((-1.9, 8.75, -2.85), (-1.9, 9.0, -2.85), .18, .18, m['red'], segs=12)
 
-    # The cab's upper parts, moved in to the real pillars, and a dash top that reaches the glass
+    # Align the front cab interior (+1.85 = 18.5 cm forward) to Kinger's scanned firewall (-3.55) & windshield base (-2.96):
+    # gives a realistic ~42 cm dash depth, proper kick-panel pedal/handle placement, and real legroom to the seat.
+    for name in ('dashboard', 'instrument_cluster', 'steering_column', 'airbag_cpa_connector',
+                 'steering_wheel', 'multifunction_switch', 'fuse_block', 'relay_center',
+                 'convenience_center', 'aldl_dlc', 'parking_brake_pedal', 'radio_unit', 'radio_harness'):
+        if name in parts:
+            shift(parts[name], 1.85)
+    sjoint = new('column_shaft_joint')
+    sjoint.cyl((4.1, 6.2, -3.5), (3.7, 7.8, -4.15), .18, .18, m['steel'], segs=12)
+    sjoint.bevel_box(3.85, 5.95, -3.75, 4.35, 6.45, -3.25, .06, m['chrome'])
+
+    # The cab's upper parts, moved in to the real pillars, and a trim cowl lip bridging dash top (-4.15) to windshield base (-3.55)
     belt = new('seatbelt_upper_anchor')
     belt.bevel_box(6.20, 12.6, -16.55, 6.62, 13.7, -15.95, .08, m['steel'])
     belt.cyl((6.05, 13.25, -16.25), (6.45, 13.25, -16.25), .16, .16, m['chrome'], segs=8)
     both('seatbelt_upper_anchor')
     dash = parts['dashboard']
-    sheet(dash, span(-7.0, 7.0, .7), 0, 1, 3, lambda x, t: (x, 10.55 + .05 * t - .003 * x * x, -6.1 + (1.85 - .032 * x * x) * t), m['trim'], out=lambda p: (0, 1, 0))
+    sheet(dash, span(-7.0, 7.0, .7), 0, 1, 3, lambda x, t: (x, 10.55 + .05 * t - .003 * x * x, -4.25 + (.70 - .015 * x * x) * t), m['trim'], out=lambda p: (0, 1, 0))
     if variant == 'reg':                                                        # no dash speakers or jump seats; rear speakers stay behind the seat
         return
     dspk = new('dash_speaker')                                                  # an add-on: 4x6 in the dash corner; exact place is an estimate
-    oval(dspk, lambda a, b, h: (6.0 + a, 10.62 + h, -7.6 + b), .76, .51, m, (0, 1, 0))
+    oval(dspk, lambda a, b, h: (6.0 + a, 10.62 + h, -5.75 + b), .76, .51, m, (0, 1, 0))
     both('dash_speaker')
     seat = new('jump_seat')
     seat.bevel_box(4.9, 6.0, -20.9, 6.7, 10.2, -17.9, .25, m['seat'])

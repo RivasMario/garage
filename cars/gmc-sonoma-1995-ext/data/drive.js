@@ -22,7 +22,7 @@ export default {
     { nodes: ['front_sway_bar'], by: 'bar', times: -0.25, at: [0, 2.45, 3.0], axis: [1, 0, 0] },
     { nodes: ['wheel_rear'], by: 'rear', at: rear, axis: [1, 0, 0], on: 'axle' },
     { nodes: ['rear_axle'], on: 'axle' },
-    { nodes: ['steering_wheel'], by: 'steering', at: [3.70, 9.65, -12.0], axis: column },
+    { nodes: ['steering_wheel'], by: 'steering', at: [3.70, 9.65, -10.15], axis: column },
   ],
   links: [
     { nodes: ['lower_control_arm'], from: [3.65, 2.66, 0], to: [5.85, 2.55, 0] },

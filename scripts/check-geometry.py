@@ -121,8 +121,8 @@ def check_car(car_dir):
     if 'bed_outer' in body and 'dashboard' in base:
         lo, hi = base['dashboard']
         depth_cm = (hi[2] - lo[2]) * 10.0
-        if depth_cm > 56.0 or depth_cm < 25.0:
-            errors.append(f'{name} [proportions] dashboard: depth={depth_cm:.1f} cm outside realistic truck range [25..56] cm')
+        if depth_cm > 46.0 or depth_cm < 28.0:
+            errors.append(f'{name} [proportions] dashboard: depth={depth_cm:.1f} cm outside realistic truck range [28..46] cm')
 
     return errors
 
