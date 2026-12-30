@@ -170,24 +170,34 @@ export default {
   },
 
   courtesyDome: {
-    name: 'Dome, sun visors & rearview mirror courtesy circuit (Fig. 41)',
+    name: 'Dome, footwells, glove box, underhood, visors & mirror (Fig. 41)',
     system: 'Interior',
     look: [0.9, 0.9, -0.6],
-    does: 'Fuse 2 (HORN-DIM 20 A) feeds ORG constant 12 V through C208 up the left A-pillar to the dome lamp, both sun visor vanity mirrors, and inside rearview mirror pin C. Both visors share their BLK ground with rearview mirror pin B, while door jamb switches & dimmer ground WHT.',
+    does: 'Fuse 2 (HORN-DIM 20 A) feeds ORG constant 12 V to the dome lamp (via C208 up the left A-pillar), BOTH under-dash footwell courtesy lamps, the glove box lamp/switch, both illuminated sun visors (DH2), and the dual-reading rearview mirror (DC4). Door jamb switches and the dash dimmer ground WHT; Fuse 3 (T/L-CTSY 20 A) feeds the mercury-switch underhood work lamp (GM 15709365) via connector 13586114.',
     legs: [
       {
         name: 'Fuse 2 -> C208 (left A-pillar) -> Overhead dome lamp',
         path: ['fuse_block', 'conn_c208', 'wire_dome_power', 'dome_lamp', 'wire_ground_bus', 'ground_g117'],
       },
       {
-        name: 'Left & right sun visor vanity lamps (Pin A ORG / Pin B BLK)',
+        name: 'Both under-dash footwell courtesy lamps & glove box lamp (ORG / WHT)',
+        branch: true,
+        path: ['fuse_block', 'wire_cluster_illum', 'dashboard', 'wire_ground_bus', 'ground_g117'],
+      },
+      {
+        name: 'Left & right illuminated sun visors (DH2 — Pin A ORG / Pin B BLK)',
         branch: true,
         path: ['conn_c208', 'wire_sun_visor', 'sun_visor'],
       },
       {
-        name: 'Inside rearview mirror map lamps & auto-dim (ORG/YEL/WHT/BLK)',
+        name: 'Inside rearview mirror dual reading lamps (DC4 — ORG/YEL/WHT/BLK)',
         branch: true,
         path: ['conn_c208', 'wire_rearview_mirror', 'rearview_mirror'],
+      },
+      {
+        name: 'Underhood mercury-switch work lamp (Fuse 3 T/L-CTSY 20 A -> GM 15709365)',
+        branch: true,
+        path: ['fuse_block', 'conn_c100', 'underhood_lamp', 'wire_ground_bus', 'ground_g117'],
       },
     ],
   },
@@ -300,14 +310,27 @@ export default {
   },
 
   exteriorTailStop: {
-    name: 'Park, tail, stop & backup lamps (Fig. 30)',
+    name: 'Park, tail, stop, backup & UY7 trailer wiring (Fig. 30)',
     system: 'Lights',
     look: [0.8, 0.7, -0.9],
-    does: 'Rear lighting feeds drop out of firewall connector C100 into the corrugated loom inside the left boxed frame rail, branching across the rear crossmember to both taillights and ground G402.',
+    does: 'Rear lighting feeds drop out of firewall connector C100 into the corrugated loom inside the left boxed frame rail, branching across the rear crossmember to both taillights, the factory RPO UY7 trailer wiring harness, and ground G402.',
     legs: [
       {
-        name: 'Headlamp switch -> C100 -> Left frame rail -> Taillights -> G402',
+        name: 'Headlamp switch -> C100 -> Left frame rail -> Taillights & UY7 trailer -> G402',
         path: ['headlamp_switch', 'conn_c100', 'wire_rear_frame', 'taillight', 'ground_g402'],
+      },
+    ],
+  },
+
+  cruiseControlK34: {
+    name: 'Cruise control K34 & steering column C206 (WITH cruise)',
+    system: 'Engine & 4L60-E',
+    look: [0.9, 0.9, 0.5],
+    does: 'Kinger-only RPO K34: Fuse 18 (BRAKE) and the steering-column multifunction switch (GM 26100985 — turn/dimmer/wiper + cruise ON/SET/RESUME/COAST) route through column connector C206 and the brake-pedal cruise release switch (GM 15957987) to the electronic cruise servo (GM 25163349) and throttle cable (15954045) on the left inner fender. Queenie has no K34 cruise wires at C206.',
+    legs: [
+      {
+        name: 'Column switch (GM 26100985) -> C206 -> C100 -> K34 cruise servo -> Throttle',
+        path: ['fuse_block', 'multifunction_switch', 'conn_c206', 'conn_c100', 'cruise_control', 'tbi_unit'],
       },
     ],
   },
@@ -357,14 +380,14 @@ export default {
   },
 
   clusterIllum: {
-    name: 'Instrument cluster & dash illumination (Figs. 40 & 42)',
+    name: 'Instrument cluster, dash switches, ashtray/lighter & illumination (Figs. 40 & 42)',
     system: 'Interior',
     look: [0.6, 0.85, -1.0],
-    does: 'Fuse 4 (GAUGES 20 A) feeds cluster gauges and warning lamps while the headlamp dimmer outputs dimmed gray illumination to the cluster and center dash.',
+    does: 'Fuse 4 (GAUGES 20 A) feeds cluster gauges and warning lamps while the headlamp dimmer outputs dimmed GRY illumination to the cluster, dash control buttons (headlamp, HVAC panel, hazard/cargo), radio, and cigarette ashtray lamp (lighter socket fed by Fuse 7 PWR AUX). All dash switch grounds tie into the main dash trunk to G117.',
     legs: [
       {
-        name: 'Headlamp dimmer & Fuse 4 -> Cluster & center dash -> G117',
-        path: ['fuse_block', 'headlamp_switch', 'wire_cluster_illum', 'instrument_cluster', 'radio_unit', 'wire_ground_bus', 'ground_g117'],
+        name: 'Headlamp dimmer & Fuse 4 -> Cluster, dash switches, ashtray lamp & radio -> G117',
+        path: ['fuse_block', 'headlamp_switch', 'wire_cluster_illum', 'instrument_cluster', 'dashboard', 'radio_unit', 'wire_ground_bus', 'ground_g117'],
       },
     ],
   },

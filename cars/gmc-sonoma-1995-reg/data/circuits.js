@@ -42,7 +42,7 @@ export default {
     name: 'Master ground points G108–G402 (Figs. 31–32)',
     system: 'Power & grounds',
     look: [0.8, 0.9, 0.6],
-    does: 'Battery negative grounds at G119 (lower right engine) and G103. Check G108 (left radiator support — front-left impact zone) and G402 (left rear frame rail) carefully on Queenie.',
+    does: 'Battery negative grounds at G119 (lower right engine) and G103. Check the left radiator-support ground (Mitchell G108; 1995 locator lists G125/G130/G180 — front-left crash zone!) and G402 (left rear frame rail) carefully on Queenie.',
     legs: [
       {
         name: 'Battery negative -> G119 engine block',
@@ -70,10 +70,10 @@ export default {
   },
 
   startingCharging: {
-    name: 'Starting & charging circuits (Figs. 54–55)',
+    name: 'Starting, charging & aftermarket remote-start tap (Figs. 54–55)',
     system: 'Power & grounds',
     look: [-0.8, 0.9, 0.7],
-    does: 'Heavy battery cable feeds starter B directly. Key START sends 12 V (YEL) through the 4L60-E Park/Neutral switch (PPL) to starter solenoid S. Charging excites alternator L (BRN) via Fuse 4 GAUGES and the cluster BATTERY lamp.',
+    does: 'Heavy battery cable feeds starter B directly. Key START sends 12 V (YEL) through the 4L60-E Park/Neutral switch (PPL) to starter solenoid S. Charging excites alternator L (BRN) via Fuse 4 GAUGES and the cluster BATTERY lamp. Note: Queenie also has an Oct 2026 aftermarket remote start tapped into the steering-column ignition/starter/tach circuits.',
     legs: [
       {
         name: 'Heavy cranking power (Battery -> Starter B)',
@@ -163,14 +163,24 @@ export default {
   },
 
   courtesyDome: {
-    name: 'Dome & courtesy lamp circuit (Fig. 41 — SL fleet cab)',
+    name: 'Dome, footwells, glove box & underhood work lamp (Fig. 41 — SL fleet cab)',
     system: 'Interior',
     look: [0.9, 0.9, -0.6],
-    does: 'Fuse 2 (HORN-DIM 20 A) feeds ORG constant 12 V through white 10-pin connector C208 up the left A-pillar to the overhead dome lamp (base SL fleet trim has unpowered visors and a manual rearview mirror). Door jamb switches and the dash dimmer ground the WHT wire to G117.',
+    does: 'Fuse 2 (HORN-DIM 20 A) feeds ORG constant 12 V to the overhead dome lamp (via white 10-pin C208 up the left A-pillar), BOTH under-dash footwell courtesy lamps, and the glove box lamp/switch (base SL fleet trim has unpowered D34 visors and plain rearview mirror). Door jamb switches and the dash dimmer ground WHT to G117; Fuse 3 (T/L-CTSY 20 A) feeds the mercury-switch underhood work lamp (GM 15709365).',
     legs: [
       {
         name: 'Fuse 2 -> White 10-pin C208 -> Overhead dome lamp -> G117',
         path: ['fuse_block', 'conn_c208', 'wire_dome_power', 'dome_lamp', 'wire_ground_bus', 'ground_g117'],
+      },
+      {
+        name: 'Both under-dash footwell courtesy lamps & glove box lamp (ORG / WHT)',
+        branch: true,
+        path: ['fuse_block', 'wire_cluster_illum', 'dashboard', 'wire_ground_bus', 'ground_g117'],
+      },
+      {
+        name: 'Underhood mercury-switch work lamp (Fuse 3 T/L-CTSY 20 A -> GM 15709365)',
+        branch: true,
+        path: ['fuse_block', 'conn_c100', 'underhood_lamp', 'wire_ground_bus', 'ground_g117'],
       },
     ],
   },
@@ -247,26 +257,26 @@ export default {
   },
 
   headlightsDrl: {
-    name: 'Headlights low/high beam & DRL (Figs. 35–37)',
+    name: 'Headlights low/high beam (verify T61 DRL — Figs. 35–37)',
     system: 'Lights',
     look: [0.7, 0.9, 0.8],
-    does: 'Headlamp switch and column dimmer feed TAN (low beam) and LT GRN (high beam) through C100 along the left inner fender and across the upper radiator core support to both headlamps and grounds G108/G109.',
+    does: 'Headlamp switch and column dimmer (GM 26100986 non-cruise switch at C206) feed TAN (low beam) and LT GRN (high beam) through C100 along the left inner fender and across the upper radiator core support to both headlamps and left/right core-support grounds (G108 / G125/G130/G180 & G109). Note: T61 DRL is NOT on Queenie\'s RPO sticker (IP harness GM 12174103 non-T61) — verify physically if a DRL module is present.',
     legs: [
       {
-        name: 'Headlamp switch & DRL -> C100 -> Left & right headlamps -> G108/G109',
+        name: 'Headlamp switch & column dimmer -> C100 -> Left & right headlamps -> Core-support grounds',
         path: ['fuse_block', 'headlamp_switch', 'drl_module', 'conn_c100', 'wire_headlights', 'headlight', 'wire_ground_bus', 'ground_g108', 'ground_g109'],
       },
     ],
   },
 
   exteriorTailStop: {
-    name: 'Park, tail, stop & backup lamps (Fig. 30)',
+    name: 'Park, tail, stop, backup & UY7 trailer wiring (Fig. 30)',
     system: 'Lights',
     look: [0.8, 0.7, -0.9],
-    does: 'Rear lighting feeds drop out of firewall connector C100 into the corrugated loom inside the left boxed frame rail, branching across the rear crossmember to both taillights and ground G402.',
+    does: 'Rear lighting feeds drop out of firewall connector C100 into the corrugated loom inside the left boxed frame rail (inspect carefully where it crosses Queenie\'s rail buckle!), branching across the rear crossmember to both taillights, the factory RPO UY7 trailer wiring harness, and ground G402.',
     legs: [
       {
-        name: 'Headlamp switch -> C100 -> Left frame rail -> Taillights -> G402',
+        name: 'Headlamp switch -> C100 -> Left frame rail -> Taillights & UY7 trailer -> G402',
         path: ['headlamp_switch', 'conn_c100', 'wire_rear_frame', 'taillight', 'ground_g402'],
       },
     ],
@@ -304,27 +314,27 @@ export default {
   },
 
   sirAirbag: {
-    name: 'SIR driver airbag & DERM yellow conduit (Fig. 56)',
+    name: 'SIR driver airbag, clockspring & column C206 — NO cruise (Fig. 56)',
     system: 'Brakes & safety',
     look: [0.8, 0.8, -0.8],
-    does: 'Fuse 22 (AIR BAG 10 A) powers the floor-mounted SIR DERM, which connects through dedicated yellow safety conduit and the yellow CPA plug at the base of the steering column to the driver airbag coil. Pull Fuse 22 and wait 10 min before unplugging.',
+    does: 'Fuse 22 (AIR BAG 10 A) powers the floor-mounted SIR DERM through dedicated yellow conduit and the yellow CPA plug to the airbag clockspring (GM 26087273), which also carries the horn trigger (C206 A11). Queenie\'s column switch (GM 26100986 / BOXI) carries turn, dimmer, and wiper wires only — NO K34 cruise wires at C206 (unlike Kinger\'s GM 26100985). Pull Fuse 22 and wait 10 min before unplugging.',
     legs: [
       {
-        name: 'SIR DERM -> Yellow conduit -> Column CPA -> Driver airbag',
+        name: 'SIR DERM -> Yellow conduit -> Column CPA -> Clockspring -> Driver airbag',
         path: ['fuse_block', 'sir_derm', 'wire_sir_airbag', 'airbag_cpa_connector', 'steering_column', 'steering_wheel'],
       },
     ],
   },
 
   clusterIllum: {
-    name: 'Instrument cluster & dash illumination (Figs. 40 & 42)',
+    name: 'Instrument cluster, dash switches, ashtray/lighter & illumination (Figs. 40 & 42)',
     system: 'Interior',
     look: [0.6, 0.85, -1.0],
-    does: 'Fuse 4 (GAUGES 20 A) feeds cluster gauges and warning lamps while the headlamp dimmer outputs dimmed gray illumination to the cluster and center dash.',
+    does: 'Fuse 4 (GAUGES 20 A) feeds cluster gauges and warning lamps while the headlamp dimmer outputs dimmed GRY illumination to the cluster, dash control buttons (headlamp, heater blower/mode panel, hazard/cargo), radio, and cigarette ashtray lamp (lighter socket fed by Fuse 7 PWR AUX). All dash switch grounds tie into the main dash trunk to G117.',
     legs: [
       {
-        name: 'Headlamp dimmer & Fuse 4 -> Cluster & center dash -> G117',
-        path: ['fuse_block', 'headlamp_switch', 'wire_cluster_illum', 'instrument_cluster', 'radio_unit', 'wire_ground_bus', 'ground_g117'],
+        name: 'Headlamp dimmer & Fuse 4 -> Cluster, dash switches, ashtray lamp & radio -> G117',
+        path: ['fuse_block', 'headlamp_switch', 'wire_cluster_illum', 'instrument_cluster', 'dashboard', 'radio_unit', 'wire_ground_bus', 'ground_g117'],
       },
     ],
   },
