@@ -1262,8 +1262,10 @@ def build_wiring(variant, out_path):
     w.tube([(6.6, 9.4, -8.4), (5.8, 8.8, -5.5), (5.25, 7.8, -2.4), (3.5, 8.1, -3.7)], r_w, w_tan, segs=6)
 
     w = sc.part('wire_abs_sensors')
-    w.tube([(5.25, 7.8, -2.4), (6.5, 8.6, -2.4), (6.5, 8.6, 0.35), (5.65, 3.8, 0.35)], r_w, w_brn, segs=6)
-    w.tube([(5.25, 7.8, -2.4), (5.8, 8.92, -5.45), (-6.0, 8.6, -5.45), (-6.5, 8.4, 0.35), (-5.65, 3.8, 0.35)], r_w, w_lgn, segs=6)
+    # LF sensor: drops cleanly behind ABS BPMV down to the left frame rail & out along UCA (clears ABS block & washer tank)
+    w.tube([(5.25, 7.8, -2.4), (5.85, 7.45, -0.55), (4.55, 5.45, -0.55), (4.85, 4.70, 0.10), (5.65, 3.8, 0.35)], r_w, w_brn, segs=6)
+    # RF sensor: crosses firewall, drops BEHIND coolant reservoir (z<-0.35) to right frame rail & out along UCA (zero reservoir clipping)
+    w.tube([(5.25, 7.8, -2.4), (5.8, 8.92, -5.45), (-5.8, 8.85, -5.45), (-5.8, 7.40, -2.10), (-4.55, 5.45, -1.20), (-4.85, 4.70, 0.10), (-5.65, 3.8, 0.35)], r_w, w_lgn, segs=6)
 
     # 8. HVAC Blower Motor & Resistor (Fig. 7 Heater-only on Queenie SL; Fig. 5 + A/C clutch on Kinger SLS!)
     w = sc.part('wire_hvac_blower')
