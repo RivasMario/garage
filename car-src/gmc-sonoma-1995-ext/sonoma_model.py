@@ -814,10 +814,32 @@ def build_base(variant, out_path):
     clust.bevel_box(1.9, 8.8, -9.78, 5.5, 10.25, -9.1, 0.14, m['trim'])
 
     scol = sc.part('steering_column')
-    scol.cyl((3.7, 7.8, -6.0), (3.7, 9.5, -11.5), 0.42, 0.46, m['trim'], segs=16)
+    # Lower steel jacket + flared upper column shroud
+    scol.cyl((3.7, 7.8, -6.0), (3.7, 9.25, -10.55), 0.38, 0.42, m['trim'], segs=18)
+    scol.cyl((3.7, 9.25, -10.55), (3.7, 9.52, -11.42), 0.48, 0.52, m['trim'], segs=20)
+    # SIR clockspring coil (GM 26087273) tucked right behind the steering wheel hub
+    scol.cyl((3.7, 9.52, -11.40), (3.7, 9.58, -11.58), 0.50, 0.48, m['yellow'], segs=20)
+    # Ignition lock cylinder + wing-key ears on right side of upper column
+    scol.cyl((3.22, 9.35, -10.95), (2.92, 9.35, -10.95), 0.16, 0.15, m['trim'], segs=14)
+    scol.bevel_box(2.86, 9.20, -11.02, 2.96, 9.50, -10.88, 0.03, m['chrome'])
+    # Hazard flasher button on top of upper column shroud
+    scol.cyl((3.70, 9.88, -10.92), (3.70, 10.12, -10.92), 0.11, 0.10, m['red'], segs=12)
+    # Automatic column shift lever with rubber boot & textured grip on right side
+    scol.cyl((3.28, 9.48, -11.05), (3.02, 9.58, -11.08), 0.14, 0.09, m['tire'], segs=12)
+    scol.tube([(3.05, 9.56, -11.08), (2.45, 9.85, -11.18), (2.10, 10.02, -11.24)], 0.065, m['steel'], segs=8)
+    scol.cyl((2.25, 9.95, -11.22), (1.92, 10.10, -11.28), 0.10, 0.11, m['trim'], segs=12)
+    # Under-column wiring harness raceway channel leading down to C206
+    scol.bevel_box(3.38, 8.15, -10.85, 4.02, 8.48, -8.35, 0.04, m['trim'])
+    if variant == 'ext':
+        # Tilt wheel lever on Kinger (RPO N33) — omitted on Queenie's confirmed fixed non-tilt column
+        scol.tube([(4.15, 9.18, -10.95), (4.68, 9.02, -11.08)], 0.045, m['steel'], segs=8)
+        scol.cyl((4.62, 9.04, -11.06), (4.84, 8.98, -11.12), 0.075, 0.07, m['trim'], segs=10)
 
     cpa = sc.part('airbag_cpa_connector')
-    cpa.bevel_box(3.35, 7.05, -7.8, 4.05, 7.45, -7.1, 0.06, m['yellow'])
+    # Yellow 2-pin SIR CPA plug (two mating halves + CPA lock tab) at base of column
+    cpa.bevel_box(3.38, 7.05, -7.75, 4.02, 7.42, -7.42, 0.04, m['yellow'])
+    cpa.bevel_box(3.40, 7.07, -7.40, 4.00, 7.40, -7.08, 0.04, m['yellow'])
+    cpa.box(3.60, 7.40, -7.52, 3.80, 7.48, -7.32, m['red'])  # CPA lock clip
 
     sjoint = sc.part('column_shaft_joint')
     sjoint.cyl((4.1, 6.2, -3.5), (3.7, 7.8, -6.0), 0.18, 0.18, m['steel'], segs=12)
@@ -837,8 +859,9 @@ def build_base(variant, out_path):
     swh.tube([(4.3, 9.2, -11.9), (4.7, 8.2, -12.15)], 0.13, m['trim'], segs=8)
 
     mfsw = sc.part('multifunction_switch')
-    mfsw.tube([(4.0, 9.45, -11.1), (5.5, 9.6, -11.2)], 0.11, m['trim'], segs=8)
-    mfsw.bevel_box(3.85, 9.2, -11.3, 4.35, 9.7, -10.8, 0.08, m['yellow'])
+    mfsw.bevel_box(3.98, 9.22, -11.30, 4.42, 9.72, -10.72, 0.06, m['trim'])
+    mfsw.tube([(4.30, 9.48, -11.08), (5.45, 9.62, -11.20)], 0.09, m['trim'], segs=8)
+    mfsw.cyl((5.32, 9.60, -11.18), (5.68, 9.64, -11.22), 0.11, 0.11, m['steel' if variant == 'ext' else 'trim'], segs=10)  # wiper/cruise stalk tip
 
     fblk = sc.part('fuse_block')
     fblk.bevel_box(6.9, 7.7, -9.3, 7.6, 9.1, -7.8, 0.08, m['trim'])
@@ -1038,8 +1061,22 @@ def build_wiring(variant, out_path):
     c201.bevel_box(-5.75, 7.95, -8.55, -5.20, 8.45, -8.05, 0.05, m['trim'])
 
     c206 = sc.part('conn_c206')
-    c206.bevel_box(3.25, 7.45, -8.75, 4.15, 8.15, -7.95, 0.06, m['trim'])
-    c206.cyl((3.70, 7.80, -7.95), (3.70, 7.80, -7.82), 0.09, 0.09, m['steel'], segs=6)  # 7 mm center retaining bolt
+    # Wide 2-piece 48-pin bolt-in steering column bulkhead (column half + mating I/P half + center 7 mm hex retaining bolt)
+    c206.bevel_box(2.96, 7.74, -8.72, 4.44, 8.06, -7.86, 0.05, m['trim'])        # upper column-harness half
+    c206.bevel_box(2.98, 7.42, -8.70, 4.42, 7.72, -7.88, 0.05, m['trim'])        # lower I/P mating plug half
+    c206.cyl((3.70, 7.42, -8.29), (3.70, 7.24, -8.29), 0.11, 0.11, m['steel'], segs=6)  # 7 mm center retaining bolt
+    c206.cyl((3.70, 7.43, -8.29), (3.70, 7.36, -8.29), 0.18, 0.18, m['alum'], segs=12)  # bolt washer / boss
+    # Column-side multi-wire harness ribbon running UP the underside of the steering column from C206 into ignition switch, multifunction switch & horn hub
+    col_wires = [
+        (3.16, m['red']), (3.24, m['red']), (3.32, m['yellow']), (3.40, w_brn),
+        (3.48, w_wht), (3.56, w_pnk), (3.64, w_org), (3.72, w_ppl),
+        (3.80, m['blue']), (3.88, w_lbl), (3.96, w_grn), (4.04, m['yellow']),
+        (4.12, w_blk), (4.20, w_brn),
+    ] + ([(4.28, w_gry), (4.34, m['blue'])] if variant == 'ext' else [])
+    for wx, wmat in col_wires:
+        top_x = 3.25 if wx < 3.68 else 4.12
+        top_z = -10.85 if wx < 3.68 else -11.12
+        c206.tube([(wx, 8.02, -8.30), (wx, 8.22, -8.65), (3.70 + (wx - 3.70) * 0.45, 8.75, -9.85), (top_x, 9.35, top_z)], 0.022, wmat, segs=5)
 
     c207 = sc.part('conn_c207')
     c207.bevel_box(4.25, 7.45, -8.70, 4.95, 8.05, -8.05, 0.06, m['trim'])
