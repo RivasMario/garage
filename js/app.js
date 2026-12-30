@@ -563,11 +563,11 @@ function guide(id, at) {
 
 // a place with `button` has a switch on the 3D view too: between what the car came with and its first option. Not in a job, whose steps are made for the parts on the car
 const switched = Object.keys(places).find(k => places[k].button), replayCfg = switched && places[switched].replay, repairCfg = switched && places[switched].repair;
-let replayRaf = 0, replayT = 1, replayKind = 'impact', replaySpeed = 0.5;
+let replayRaf = 0, replayT = 1, replayKind = 'impact', replaySpeed = 0.5, replayActive = false;
 const speeds = [0.5, 0.25, 1];
 const simFiles = () => [...new Set(Object.keys(parts).filter(id => parts[id].replaces || parts[id].spare).map(fileOf))];
-const stopReplay = clear => { if (replayRaf) { cancelAnimationFrame(replayRaf); replayRaf = 0; } if ($('playReplay')) $('playReplay').textContent = '▶ ' + (replayCfg?.label || 'Impact'); if ($('playRepair')) $('playRepair').textContent = '▶ ' + (repairCfg?.label || 'Repair'); if (clear) { view?.setReplay(null); if ($('replayNote')) $('replayNote').textContent = ''; } };
-const setReplayAt = (t, kind = replayKind) => { replayKind = kind; replayT = Math.max(0, Math.min(1, t)); if ($('scrub')) $('scrub').value = String(Math.round(replayT * 100)); const msg = kind === 'repair' ? view?.setRepair(replayT, repairCfg) : view?.setReplay(replayT, replayCfg); if ($('replayNote')) $('replayNote').textContent = msg || ''; };
+const stopReplay = clear => { if (replayRaf) { cancelAnimationFrame(replayRaf); replayRaf = 0; } if ($('playReplay')) $('playReplay').textContent = '▶ ' + (replayCfg?.label || 'Impact'); if ($('playRepair')) $('playRepair').textContent = '▶ ' + (repairCfg?.label || 'Repair'); if (clear) { replayActive = false; view?.setReplay(null); if ($('replayNote')) $('replayNote').textContent = ''; if ($('exitReplay')) $('exitReplay').hidden = true; } };
+const setReplayAt = (t, kind = replayKind) => { replayActive = true; replayKind = kind; replayT = Math.max(0, Math.min(1, t)); if ($('scrub')) $('scrub').value = String(Math.round(replayT * 100)); if ($('exitReplay')) $('exitReplay').hidden = false; const msg = kind === 'repair' ? view?.setRepair(replayT, repairCfg) : view?.setReplay(replayT, replayCfg); if ($('replayNote')) $('replayNote').textContent = msg || ''; };
 const stepStage = dir => {
   stopReplay(false);
   const cfg = replayKind === 'repair' ? repairCfg : replayCfg, st = cfg?.stages;
@@ -599,6 +599,7 @@ if ($('playRepair')) $('playRepair').onclick = () => runSim('repair', 20000);
 if ($('prevStage')) $('prevStage').onclick = () => stepStage(-1);
 if ($('nextStage')) $('nextStage').onclick = () => stepStage(1);
 if ($('speedBtn')) $('speedBtn').onclick = () => { replaySpeed = speeds[(speeds.indexOf(replaySpeed) + 1) % speeds.length]; $('speedBtn').textContent = replaySpeed + '×'; };
+if ($('exitReplay')) $('exitReplay').onclick = () => { stopReplay(true); view?.refresh(); bodyButtons(); };
 if ($('scrub')) $('scrub').oninput = e => { stopReplay(false); const v = +e.target.value / 100; when(simFiles(), 'simulation', () => setReplayAt(v, replayKind)); };
 $('undo').onclick = () => view.undo(); $('showAll').onclick = () => view.showAll();
 $('body').onclick = () => { view.stripBody(!view.stripped()); bodyButtons(); const id = document.body.dataset.part; if (id && view.stripped() && view.inBody(id)) closePart(); };
@@ -615,7 +616,7 @@ $('brand').textContent = car.name; $('sections').querySelector('[data-section=wi
 const sections = { jobs: openJobs, car: openFitted, wiring: openWiring, cars: openCars }; if (shown !== cars[0]) document.title = shown.name; for (const b of $('sections').children) b.onclick = sections[b.dataset.section];
 addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return; const typing = e.target.matches?.('input:not([type=checkbox]):not([type=radio]),textarea');
-  if (e.key === 'Escape') { if (!$('keyList').hidden) showKeys(false); else if (typing) { e.target.value = ''; find(''); e.target.blur(); } else if (shownTool) hideNeeds(); else closePart(); return; }
+  if (e.key === 'Escape') { if (replayActive) { stopReplay(true); view?.refresh(); bodyButtons(); return; } if (!$('keyList').hidden) showKeys(false); else if (typing) { e.target.value = ''; find(''); e.target.blur(); } else if (shownTool) hideNeeds(); else closePart(); return; }
   if (typing) return;
   if (e.key === 'ArrowRight') return live.next?.(); if (e.key === 'ArrowLeft') return live.back?.(); if (e.repeat) return;
   const k = e.key.toLowerCase(), press = id => { if ($(id) && !$(id).closest('[hidden]') && !$(id).disabled) $(id).click(); }, button = { b: 'body', w: 'wheels', r: 'reset', u: 'undo', o: 'hood', s: 'swap', a: 'showAll', h: 'hide', i: 'isolate', f: 'zoom' }[k];
