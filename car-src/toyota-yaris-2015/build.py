@@ -215,34 +215,46 @@ def build_base(out_path):
     exh.tube([(-1.5, 4.5, -1.8), (0.0, 2.1, -5.0), (0.0, 2.1, rz + 3.5), (-3.8, 2.2, rz - 3.5)], 0.20, m['exhaust'], segs=10)
     exh.bevel_box(-4.8, 1.9, rz - 5.2, -3.0, 3.1, rz - 2.0, 0.16, m['exhaust'])
 
-    # ---- Interior: Dash, Cabin Filter, Steering Wheel + Clockspring + Driver Airbag, ATOTO, 6 Speakers, Seats ----
+    # ---- Interior: Sculpted XP130 Dash, Cabin Filter, Steering Wheel + Clockspring + Driver Airbag, ATOTO, 6 Speakers, Seats ----
     dash = sc.part('dashboard')
-    dash.bevel_box(-7.2, 6.2, -8.8, 7.2, 9.6, -4.1, 0.25, m['interior'])
+    # Recessed lower dash body & glove box (tucked forward — no giant blocky brick!)
+    dash.bevel_box(-6.45, 6.65, -6.25, 6.45, 8.72, -3.5, 0.22, m['interior'])
+    # Driver instrument cluster binnacle hood & recessed dark gauge face
+    dash.bevel_box(1.95, 8.65, -6.55, 5.05, 9.52, -4.35, 0.22, m['interior'])
+    dash.box(2.18, 8.72, -6.58, 4.82, 9.32, -6.48, m['trim'])
+    # Slim center stack bezel (ATOTO touchscreen + 3 round HVAC dials below)
+    dash.bevel_box(-1.55, 5.20, -7.25, 1.55, 8.85, -5.65, 0.16, m['interior'])
+    for kx in (-0.85, 0.0, 0.85):
+        dash.cyl((kx, 6.15, -7.22), (kx, 6.15, -7.42), 0.24, 0.22, m['trim'], segs=14)
+        dash.cyl((kx, 6.15, -7.40), (kx, 6.15, -7.44), 0.21, 0.21, m['chrome'], segs=14)
+    # Round outer dash air vents (iconic XP130 circular side vents)
+    for sx in (-1, 1):
+        dash.cyl((sx * 5.65, 8.15, -6.20), (sx * 5.65, 8.15, -6.38), 0.42, 0.42, m['trim'], segs=16)
 
     dash_top(dash, m)
 
     cfilt = sc.part('cabin_air_filter')
-    cfilt.bevel_box(-5.6, 6.7, -6.8, -3.4, 7.4, -5.2, 0.06, m['white'])
+    cfilt.bevel_box(-5.4, 6.85, -5.8, -3.4, 7.50, -4.3, 0.06, m['white'])
 
     scol = sc.part('steering_column')
-    scol.cyl((3.5, 6.8, -4.1), (3.5, 8.7, -10.2), 0.36, 0.40, m['trim'], segs=14)
+    scol.cyl((3.5, 6.85, -3.8), (3.5, 8.55, -8.8), 0.34, 0.38, m['trim'], segs=14)
 
     cclk = sc.part('spiral_cable')
-    cclk.cyl((3.5, 8.6, -9.9), (3.5, 8.75, -10.35), 0.56, 0.56, m['yellow'], segs=16)
+    cclk.cyl((3.5, 8.48, -8.5), (3.5, 8.60, -8.95), 0.52, 0.52, m['yellow'], segs=16)
 
     swh = sc.part('steering_wheel')
-    rim = [(3.5 + 1.65 * math.cos(2 * math.pi * i / 24), 8.85 + 1.55 * math.sin(2 * math.pi * i / 24), -10.7 + 0.35 * math.sin(2 * math.pi * i / 24)) for i in range(25)]
-    swh.tube(rim, 0.15, m['trim'], segs=10)
-    swh.tube([(1.95, 8.85, -10.7), (5.05, 8.85, -10.7)], 0.14, m['trim'], segs=8)
-    swh.tube([(3.5, 8.5, -10.7), (3.5, 7.35, -10.9)], 0.14, m['trim'], segs=8)
+    rim = [(3.5 + 1.58 * math.cos(2 * math.pi * i / 24), 8.68 + 1.48 * math.sin(2 * math.pi * i / 24), -9.35 + 0.32 * math.sin(2 * math.pi * i / 24)) for i in range(25)]
+    swh.tube(rim, 0.14, m['trim'], segs=10)
+    swh.tube([(2.02, 8.68, -9.35), (4.98, 8.68, -9.35)], 0.13, m['trim'], segs=8)
+    swh.tube([(3.5, 8.35, -9.35), (3.5, 7.25, -9.55)], 0.13, m['trim'], segs=8)
 
     abag = sc.part('driver_airbag')
-    abag.bevel_box(2.85, 8.35, -11.0, 4.15, 9.35, -10.45, 0.18, m['trim'])
-    abag.cyl((3.5, 8.85, -11.02), (3.5, 8.85, -10.95), 0.22, 0.22, m['chrome'], segs=12)
+    abag.bevel_box(2.88, 8.20, -9.62, 4.12, 9.15, -9.12, 0.16, m['trim'])
+    abag.cyl((3.5, 8.68, -9.64), (3.5, 8.68, -9.58), 0.21, 0.21, m['chrome'], segs=12)
 
     atoto = sc.part('atoto_head_unit')
-    atoto.bevel_box(-1.3, 7.4, -9.05, 1.3, 9.0, -7.8, 0.08, m['trim'])
-    atoto.box(-1.18, 7.52, -9.10, 1.18, 8.88, -9.02, m['blue'])
+    atoto.bevel_box(-1.25, 7.05, -7.42, 1.25, 8.55, -6.25, 0.08, m['trim'])
+    atoto.box(-1.14, 7.16, -7.46, 1.14, 8.44, -7.39, m['blue'])
 
     fspk = sc.part('front_door_speaker')
     fspk.cyl((7.15, 4.8, -9.2), (7.45, 4.8, -9.2), 0.68, 0.68, m['trim'], segs=16)

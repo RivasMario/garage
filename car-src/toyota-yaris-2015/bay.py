@@ -280,4 +280,5 @@ def unibody(ub, m):
 
 
 def dash_top(part, m):
-    sheet(part, span(-1, 1, .1), 0, 1, 8, lambda q, t: (q * (6.55 + .1 * t), 9.45 + .35 * math.sin(math.pi * min(1, t * 1.1)) * (1 - .4 * q * q), -2.3 - 3.9 * t), m['interior'], m['trim'], .1, lambda p: (0, 1, 0))
+    # Sleek low-slung XP130 upper dash pad sitting cleanly below windshield & beltline
+    sheet(part, span(-1, 1, .1), 0, 1, 8, lambda q, t: (q * (6.45 + .10 * t), 8.88 + .16 * math.sin(math.pi * min(1, t * 1.1)) * (1 - .45 * q * q) - .18 * t, -2.2 - 4.1 * t), m['interior'], m['trim'], .09, lambda p: (0, 1, 0))
