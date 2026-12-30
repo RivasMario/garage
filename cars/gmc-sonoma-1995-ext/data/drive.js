@@ -18,6 +18,7 @@ export default {
   moves: [
     { nodes: ['wheel_front', 'front_rotor'], by: 'front', at: hub, axis: [1, 0, 0], on: 'hub' },
     { nodes: ['front_spindle', 'front_caliper'], on: 'hub' },
+    { nodes: ['pitman_arm'], by: 'steering', times: 0.06, at: [4.72, 3.40, 2.65], axis: [0, 1, 0] },
     { nodes: ['front_sway_bar'], by: 'bar', times: -0.25, at: [0, 2.45, 3.0], axis: [1, 0, 0] },
     { nodes: ['wheel_rear'], by: 'rear', at: rear, axis: [1, 0, 0], on: 'axle' },
     { nodes: ['rear_axle'], on: 'axle' },

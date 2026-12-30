@@ -15,9 +15,12 @@ export default {
   chassis: { mass: 1480, front: 0.57, high: 0.66, spin: 3400, pitch: 3100, roll: 720, swing: { front: 1.38, rear: 1.60 }, damping: 0.30, heavyNose: 0.003, bar: { front: 22000, rear: 0 }, center: { front: 0.10, rear: 0.36 }, travel: 0.11, wheels: { front: 44, rear: 68 }, brakes: 1.05 },
   tires: { grip: 0.90, side: 0.82, fades: 0.10, peak: 10, rear: 0.85, shape: 1.35, spring: 220000, damper: 360, roll: 0.013, air: 0.78 },
   pivot: { low: [5.85, 2.55, 0], high: [5.65, 5.20, -0.05] }, axis: [0, 3.40, -27.4], bar: 0.55,
+  // Collision-damage physics (active when "Show collision damage" is on): left-pull from -6° camber & 3.5 cm setback, bent-wheel wobble, soft leaking FL shock, and fender-rub drag
+  damage: { pull: 0.22, wobble: 4.5, dampLeft: 0.30, rub: 35, top: 18.0, note: 'Collision damage active: severe left pull (-6° camber + 3.5 cm setback), bent LF wheel wobble, soft leaking FL shock, and fender rub (switch to "Show pre-loss" to compare straight!).' },
   moves: [
     { nodes: ['wheel_front', 'wheel_front_hurt', 'front_rotor'], by: 'front', at: hub, axis: [1, 0, 0], on: 'hub' },
     { nodes: ['front_spindle', 'front_caliper'], on: 'hub' },
+    { nodes: ['pitman_arm'], by: 'steering', times: 0.06, at: [4.72, 3.40, 2.65], axis: [0, 1, 0] },
     { nodes: ['front_sway_bar'], by: 'bar', times: -0.25, at: [0, 2.45, 3.0], axis: [1, 0, 0] },
     { nodes: ['wheel_rear'], by: 'rear', at: rear, axis: [1, 0, 0], on: 'axle' },
     { nodes: ['rear_axle'], on: 'axle' },

@@ -352,11 +352,35 @@ class MeshPart:
                 self.tri(p0, ring0[j], ring0[i], mat, nw)
                 self.tri(p1, ring1[i], ring1[j], mat, w)
 
-    def tube(self, pts, r, mat, segs=12):
+    def tube(self, pts, r, mat, segs=12, stripe=None):
         if self.warp:
             pts = [self.warp(p) for p in pts]
+        if getattr(self, 'smooth_wires', False) and len(pts) >= 3:
+            # Mazda-style Catmull-Rom smooth spline so harnesses curve organically around corners
+            sm_pts = []
+            n = len(pts)
+            for i in range(n - 1):
+                p0 = pts[max(0, i - 1)]
+                p1 = pts[i]
+                p2 = pts[i + 1]
+                p3 = pts[min(n - 1, i + 2)]
+                sub = 4
+                for k in range(sub + (1 if i == n - 2 else 0)):
+                    t = k / sub
+                    t2, t3 = t * t, t * t * t
+                    pt = tuple(
+                        0.5 * ((2 * p1[c]) + (-p0[c] + p2[c]) * t + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * t2 + (-p0[c] + 3 * p1[c] - 3 * p2[c] + p3[c]) * t3)
+                        for c in range(3)
+                    )
+                    sm_pts.append(pt)
+            pts = sm_pts
         for i in range(len(pts) - 1):
             self.cyl(pts[i], pts[i + 1], r, r, mat, segs=segs, cap=(i == 0 or i == len(pts) - 2))
+            if stripe is not None:
+                o = r * 0.58
+                a = (pts[i][0], pts[i][1] + o, pts[i][2] + o * 0.45)
+                b = (pts[i + 1][0], pts[i + 1][1] + o, pts[i + 1][2] + o * 0.45)
+                self.cyl(a, b, r * 0.52, r * 0.52, stripe, segs=max(4, segs - 2), cap=False)
 
     def helix(self, cx, y0, y1, cz, coil_r, wire_r, turns, mat):
         steps = turns * 16
@@ -471,7 +495,7 @@ class GlbScene:
 
     def part(self, name):
         p = MeshPart(name)
-        p.warp, p.outward = self.warp, self.outward
+        p.warp, p.outward, p.smooth_wires = self.warp, self.outward, getattr(self, 'smooth_wires', False)
         self.parts.append(p)
         return p
 
@@ -999,6 +1023,7 @@ def build_wiring(variant, out_path):
         return [(x + dx, y + dy, z + dz) for (x, y, z) in pts]
 
     sc.warp = kinger.warp
+    sc.smooth_wires = True
 
     # ---- Electrical modules, sensors & major multi-pin connectors ----
     pcm = sc.part('pcm_module')
@@ -1259,9 +1284,9 @@ def build_wiring(variant, out_path):
     w.tube([(3.72, 8.08, -8.35), (3.72, 8.44, -7.40), (5.60, 8.44, -7.40), (5.60, 4.34, -5.5)], r_w, m['yellow'], segs=6)               # E7 YEL (LR turn/stop)
     w.tube([(0.4, 7.6, -7.9), (0.4, 8.32, -7.42), (3.78, 8.32, -7.42), (3.78, 8.08, -8.35)], r_w, w_brn, segs=6)                        # E8 BRN (Hazard IN)
     if variant == 'ext':
-        # Kinger RPO K34 cruise stalk wires individually fanned into C206 A12-A15
-        for cx, mat in ((3.88, w_gry), (3.94, w_brn), (4.00, m['blue']), (4.06, w_gry)):
-            w.tube([(cx, 7.56, -8.35), (cx, 8.26, -7.40), (5.45, 8.75, -5.5), (5.28, 9.20, -2.1)], r_w * 0.85, mat, segs=6)
+        # Kinger RPO K34 cruise stalk wires individually fanned into C206 A12-A15 (A15 GRY/BLK striped!)
+        for cx, mat, st in ((3.88, w_gry, None), (3.94, w_brn, None), (4.00, m['blue'], None), (4.06, w_gry, w_blk)):
+            w.tube([(cx, 7.56, -8.35), (cx, 8.26, -7.40), (5.45, 8.75, -5.5), (5.28, 9.20, -2.1)], r_w * 0.85, mat, segs=6, stripe=st)
 
     # Wipers & washer (Fig. 64 — individual color-coded wires fanned into C206 E4 YEL, E5 BRN, E3 PPL, PNK washer)
     w = sc.part('wire_wiper_feed')
@@ -1292,11 +1317,11 @@ def build_wiring(variant, out_path):
         w.tube(offset_pts(spine_rvm, 0.02, -0.02, 0.0), r_w, w_wht, segs=6)
         w.tube(offset_pts(spine_rvm, -0.02, -0.02, 0.0), r_w, w_blk, segs=6)
 
-    # 7. Red BRAKE warning lamp (Fig. 39) & 4WAL ABS (Fig. 11)
+    # 7. Red BRAKE warning lamp (Fig. 39 — factory TAN/WHT striped wire!) & 4WAL ABS (Fig. 11)
     w = sc.part('wire_brake_warn')
-    w.tube([(3.7, 9.4, -9.3), (3.7, 8.50, -7.52), (6.6, 8.50, -7.52), (6.6, 9.4, -8.4)], r_w, w_tan, segs=6)
-    w.tube([(6.6, 9.4, -8.4), (7.1, 8.45, -7.52), (6.5, 6.5, -8.1)], r_w, w_tan, segs=6)
-    w.tube([(6.6, 9.4, -8.4), (5.8, 8.8, -5.5), (5.25, 7.8, -2.4), (3.5, 8.1, -3.7)], r_w, w_tan, segs=6)
+    w.tube([(3.7, 9.4, -9.3), (3.7, 8.50, -7.52), (6.6, 8.50, -7.52), (6.6, 9.4, -8.4)], r_w, w_tan, segs=6, stripe=w_wht)
+    w.tube([(6.6, 9.4, -8.4), (7.1, 8.45, -7.52), (6.5, 6.5, -8.1)], r_w, w_tan, segs=6, stripe=w_wht)
+    w.tube([(6.6, 9.4, -8.4), (5.8, 8.8, -5.5), (5.25, 7.8, -2.4), (3.5, 8.1, -3.7)], r_w, w_tan, segs=6, stripe=w_wht)
 
     w = sc.part('wire_abs_sensors')
     # LF sensor: drops cleanly behind ABS BPMV down to the left frame rail & out along UCA (clears ABS block & washer tank)

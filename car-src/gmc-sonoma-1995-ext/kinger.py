@@ -780,6 +780,17 @@ def wheel(w, z, m, trim_ring=True):
     ring([(7.42, .92), (7.58, .90), (7.66, .80)], m['chrome'])
     ring([(7.60, .84), (7.70, .72), (7.72, .40), (7.80, .34), (7.80, .01)], m['trim'])
     w.box(7.79, y - .07, z - .26, 7.83, y + .07, z + .26, m['red_badge'])
+    # 5 chrome lug nuts (5x4.75" bolt circle), valve stem & tire shoulder tread lugs so wheel spin is crisp in Drive mode
+    for i in range(5):
+        a = 2 * math.pi * i / 5 + .18
+        w.cyl((7.50, y + .62 * math.cos(a), z + .62 * math.sin(a)), (7.64, y + .62 * math.cos(a), z + .62 * math.sin(a)), .075, .065, m['chrome'], segs=6)
+    w.cyl((7.48, y + 1.76, z), (7.74, y + 1.84, z), .04, .035, m['tire'], segs=8)       # rubber valve stem
+    w.cyl((7.74, y + 1.84, z), (7.80, y + 1.86, z), .042, .042, m['chrome'], segs=6)    # valve cap
+    for i in range(18):
+        a = 2 * math.pi * i / 18
+        cy, cz = y + 3.36 * math.cos(a), z + 3.36 * math.sin(a)
+        w.box(6.14, cy - .08, cz - .08, 6.46, cy + .08, cz + .08, m['trim'])
+        w.box(7.54, cy - .08, cz - .08, 7.86, cy + .08, cz + .08, m['trim'])
 
 
 # ---- Engine bay ----

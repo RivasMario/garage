@@ -19,15 +19,16 @@ const ROUND = 2 * Math.PI / WRAP, uneven = (x, z) => .035 * (Math.sin((63 * z + 
 // ---- how the car drives, in meters, seconds, newtons and radians: a body on four springs, four wheels that hop on their tires, and tires that push only as far as they slip.
 // Left is plus: for steering, for the turn of the car and for its sliding. `u` is the speed ahead, `w` the speed to the left, `yaw` how fast it turns
 const STEP = 1 / 600, G = 9.81, mix = (a, b, k) => a + (b - a) * k, hold = (v, a, b) => Math.min(b, Math.max(a, v)), curve = (points, x) => { let i = 1; while (i < points.length - 1 && points[i][0] < x) i++; const [a, b] = points[i - 1], [c, d] = points[i]; return mix(b, d, hold((x - a) / (c - a), 0, 1)); };
-export function engine(D) {
-  const C = D.chassis, T = D.tires, P = D.power, a = D.base * (1 - C.front), b = D.base * C.front, half = D.track / 2, R = D.radius, springs = C.mass - 2 * C.wheels.front - 2 * C.wheels.rear;
+export function engine(D, hurt = false) {
+  const C = D.chassis, T = D.tires, P = D.power, DM = hurt ? D.damage : null, a = D.base * (1 - C.front), b = D.base * C.front, half = D.track / 2, R = D.radius, springs = C.mass - 2 * C.wheels.front - 2 * C.wheels.rear;
   // the wheels: where they are from the middle of the weight, what they carry at rest, and their spring and damper
   const wheels = [['front', 1], ['front', -1], ['rear', 1], ['rear', -1]].map(([end, side]) => {
     const front = end === 'front', load = C.mass * G * (front ? C.front : 1 - C.front) / 2, own = C.wheels[end], held = load / G - own, f = 2 * Math.PI * C.swing[end];
-    return { end, side, front, x: side * half, z: front ? a : -b, load, own, k: held * f * f, c: 2 * C.damping * held * f, bar: C.bar[end], center: C.center[end], y: 0, vy: 0, on: load, turned: 0, went: 0, was: 0, rolls: 0 };
+    const damp = DM && front && side > 0 ? (DM.dampLeft ?? 0.35) : 1;
+    return { end, side, front, x: side * half, z: front ? a : -b, load, own, k: held * f * f, c: 2 * C.damping * damp * held * f, bar: C.bar[end], center: C.center[end], y: 0, vy: 0, on: load, turned: 0, went: 0, was: 0, rolls: 0 };
   });
   const s = { gas: 0, brake: 0, steer: 0, gear: 'D', step: 1, v: 0, u: 0, w: 0, yaw: 0, rpm: D.idle, x: 0, z: 0, heading: 0, since: 9, bumps: 0, saves: 0, side: 0, crank: 0, shaft: 0, fore: 0, body: { y: 0, pitch: 0, roll: 0 }, travel: { front: { 1: 0, [-1]: 0 }, rear: { 1: 0, [-1]: 0 } }, shown: { front: { 1: 0, [-1]: 0 }, rear: { 1: 0, [-1]: 0 }, shaft: 0, fore: 0, crank: 0 }, wheels }, body = { y: 0, pitch: 0, roll: 0, vy: 0, vp: 0, vr: 0 }; let part = 0;
-  s.angle = () => s.steer * D.lock * RAD;
+  s.angle = () => (s.steer + (DM?.pull || 0) * Math.min(1, Math.abs(s.u) / 4)) * D.lock * RAD;
   const ratio = () => s.gear === 'R' ? D.reverse : D.gears[s.step - 1], turbine = (k = ratio()) => Math.abs(s.u) / R * 30 / Math.PI * D.axle * k;
   s.fits = () => { let k = 1; while (k < D.gears.length && turbine(D.gears[k - 1]) > 1900) k++; return k; }; // the gear for this speed
   // the push of a tire, from 0 to 1, for how far it slips: 1 is where it grips best, beyond that it slides and gives a little less (Pacejka's formula)
@@ -38,7 +39,7 @@ export function engine(D) {
     // the engine. Its converter slips below its stall speed, and multiplies the torque while it does
     const turns = turbine(), stall = mix(D.idle, P.stall, s.gas), free = !drives, to = free ? D.idle + s.gas * (D.most - D.idle) * .85 : Math.max(turns, stall), slips = free ? 0 : hold(turns / to, 0, 1), more = 1 + (P.boost - 1) * Math.max(0, 1 - slips / .88);
     s.rpm = near(s.rpm, Math.min(D.most, to), (s.since < P.shift ? 9000 : free ? 5000 : 14000) * dt);
-    const cut = s.gear === 'D' ? s.u > D.top : s.gear === 'R' ? s.u < -D.back : s.rpm > D.most - 30, pull = cut ? 0 : s.gas * curve(P.torque, s.rpm) * more * (s.since < P.shift ? .45 : 1), drag = (1 - s.gas) * (turns > D.idle * 1.3 ? P.drag * (s.rpm / 3000) : 0);
+    const cut = s.gear === 'D' ? s.u > (DM?.top || D.top) : s.gear === 'R' ? s.u < -D.back : s.rpm > D.most - 30, pull = cut ? 0 : s.gas * curve(P.torque, s.rpm) * more * (s.since < P.shift ? .45 : 1), drag = (1 - s.gas) * (turns > D.idle * 1.3 ? P.drag * (s.rpm / 3000) : 0) + (DM?.rub || 0) * Math.min(1, Math.abs(s.u) / 2);
     const push = free ? 0 : dir * pull * all * P.keeps / R / 2, slow = free ? 0 : drag * all / R / 2, heavy = C.mass + 60 + (free ? 0 : P.inertia * all * all / R / R);
     // stability control: when the car turns faster than its front wheels ask for, or its tail slides, it brakes the outer front wheel and takes gas away
     const fast = Math.abs(s.u), asks = hold(s.u * Math.tan(steer) / (D.base + C.heavyNose * s.u * s.u), -T.grip * .85 * G / Math.max(1, fast), T.grip * .85 * G / Math.max(1, fast)), tail = Math.atan2(s.w - s.yaw * b, Math.max(3, fast)), wild = fast < 4 || s.gear === 'R' ? 0 : hold((s.yaw - asks) * 5 - tail * 7 - Math.sign(s.yaw || 1) * .5, -1, 1), keeps = Math.sign(wild) === Math.sign(s.yaw) ? Math.abs(wild) : 0; s.saves = near(s.saves, keeps, dt * 8);
@@ -82,7 +83,8 @@ export function engine(D) {
 }
 
 // ---- where every part stands, seen from the body: { object's name: matrix }
-export function rig(D, has) {
+export function rig(D, has, hurt = false) {
+  const DM = hurt ? D.damage : null;
   const both = o => [[o.nodes, 1], [o.nodes.map(n => n + '_r'), -1]].map(([list, side]) => [list.filter(has), side]).filter(([list]) => list.length);
   const low = V(D.pivot.low), high = V(D.pivot.high), E = D.engine, seat = E && move(V(E.at)).multiply(spin(X, -E.tilt * RAD)), level = seat?.clone().invert();
   // the inner wheel turns more than the outer one
@@ -94,7 +96,10 @@ export function rig(D, has) {
     const middle = V(D.axis), axle = up((rear[1] + rear[-1]) / 2).multiply(about(middle, Z, Math.atan((rear[1] - rear[-1]) / D.track / 10))), along = (what, side) => what === 'hub' ? turned[side] : what === 'axle' ? axle : what === 'bar' ? up(by.bar * D.bar) : up(front[side] * (what || 0));
     const turn = (o, side) => (s.shown[o.by]?.[side] ?? by[o.by]) * (o.times || 1);
     for (const o of D.moves) for (const [list, side] of both(o)) {
-      const p = o.at && V(o.at), k = o.axis && V(o.axis).normalize(), m = o.by ? about(side < 0 ? mirror(p) : p, side < 0 ? new THREE.Vector3(k.x, -k.y, -k.z) : k, turn(o, side)) : new THREE.Matrix4(); put(list, along(o.on, side).clone().multiply(m));
+      const p = o.at && V(o.at), k = o.axis && V(o.axis).normalize();
+      let m = o.by ? about(side < 0 ? mirror(p) : p, side < 0 ? new THREE.Vector3(k.x, -k.y, -k.z) : k, turn(o, side)) : new THREE.Matrix4();
+      if (DM?.wobble && o.by === 'front' && side > 0) m = about(p, Z, DM.wobble * RAD * Math.sin(s.shown.front[1])).multiply(m);
+      put(list, along(o.on, side).clone().multiply(m));
     }
     for (const o of D.links || []) for (const [list, side] of both(o)) {
       const f = side < 0 ? mirror : v => v, p = f(V(o.from)), q = f(V(o.to)), end = q.clone().applyMatrix4(along(o.end ?? 'hub', side)), start = p.clone().applyMatrix4(along(o.start, side));
@@ -158,8 +163,8 @@ function halo(l, side) {
 }
 
 const el = (tag, set, ...kids) => { const e = Object.assign(document.createElement(tag), set); e.append(...kids); return e; };
-export function drive(D, view, place, onClose) {
-  const { scene } = view, s = engine(D), pose = rig(D, view.hasNode), floor = ground(D), belts = (D.belts || []).map(b => ({ b, m: marks(D, b) })), want = { gas: 0, brake: 0, steer: 0, bumps: false }, held = new Set(), light = { beam: 0, fog: false, turn: '', night: false }, middle = new THREE.Vector3(0, D.axis[1], -D.base * 5), sun = scene.children.find(o => o.isDirectionalLight && o.castShadow), day = sun.intensity;
+export function drive(D, view, place, onClose, hurt = false) {
+  const { scene } = view, s = engine(D, hurt), pose = rig(D, view.hasNode, hurt), floor = ground(D), belts = (D.belts || []).map(b => ({ b, m: marks(D, b) })), want = { gas: 0, brake: 0, steer: 0, bumps: false }, held = new Set(), light = { beam: 0, fog: false, turn: '', night: false }, middle = new THREE.Vector3(0, D.axis[1], -D.base * 5), sun = scene.children.find(o => o.isDirectionalLight && o.castShadow), day = sun.intensity;
   const halos = D.lamps.flatMap(l => (l.at ? l.one ? [0] : [1, -1] : []).map(side => ({ l, side, s: halo(l, side) }))); scene.add(floor, ...belts.map(b => b.m), ...halos.map(h => h.s));
   // ---- the panel
   const press = (name, text, key) => {
@@ -174,7 +179,8 @@ export function drive(D, view, place, onClose) {
   const more = pick('More lights', [['left', '◀', 'Left turn signal'], ['both', 'Hazard'], ['right', '▶', 'Right turn signal'], ['fog', 'Fog'], ['night', 'Night']], b => light.turn === b || !!light[b], b => { if (b === 'fog' || b === 'night') light[b] = !light[b]; else { light.turn = light.turn === b ? '' : b; lit = 0; } });
   const how = pick('Road and time', [['bumps', 'Speed bumps'], ['slow', 'Slow motion']], b => b === 'slow' ? slow : want.bumps, b => { if (b === 'slow') slow = !slow; else want.bumps = !want.bumps; });
   const looks = pick('Look at', D.views.map((v, i) => [i, v.name]), i => looking === +i, i => { looking = i; show(D.views[i]); }), close = el('button', { type: 'button', className: 'shut', textContent: 'Close', onclick: () => stop() });
-  const panel = el('section', { id: 'drive', ariaLabel: 'Drive' }, el('div', { className: 'dash' }, el('p', {}, speed, rpm), close), gears, el('label', { className: 'steer' }, el('span', { textContent: 'Steering' }), wheel), el('div', { className: 'pedals' }, brake, gas), el('div', { className: 'lights' }, beams, more, how), looks, el('small', { textContent: 'The road and all parts move at their real speed. Slow motion lets you see how they work.' }));
+  const note = hurt && D.damage?.note ? D.damage.note : 'The road and all parts move at their real speed. Slow motion lets you see how they work.';
+  const panel = el('section', { id: 'drive', ariaLabel: 'Drive' }, el('div', { className: 'dash' }, el('p', {}, speed, rpm), close), gears, el('label', { className: 'steer' }, el('span', { textContent: 'Steering' }), wheel), el('div', { className: 'pedals' }, brake, gas), el('div', { className: 'lights' }, beams, more, how), looks, el('small', { textContent: note }));
   place.append(panel);
   // the panel covers a side of the picture, or the bottom on a phone. The car goes to the middle of what is left
   function show(v) {
