@@ -4,6 +4,7 @@ export default {
   crashDamageTour: {
     name: '0. Crash damage & frame load-path analysis (press S: Straight ↔ Damaged)',
     area: 'car',
+    canSwap: true,
     files: ['base', 'body', 'damage'],
     part: 'frameRailsHurt',
     parts: ['bumperFrontHurt', 'fenderFrontHurt', 'wheelFrontHurt', 'frameRailsHurt', 'doorHurt', 'doorGlassHurt', 'mirrorHurt'],
