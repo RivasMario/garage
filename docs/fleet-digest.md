@@ -253,26 +253,27 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Manual side mirror (RPO D44):** OEM: `GM 15150849 (LH) / 15150850 (RH)`
 - **Tail / stop / backup lamp:** Tail / stop / backup: 3057
 - **Boxed ladder frame rails:** Wheelbase: 108.3 in (275 cm) | GVWR / Trim: 4,200 lb (RPO C5T, Z83 Smooth Ride, FLT/VQ2 fleet order)
-- **Frame rails, left one buckled:** Buckle: Left rail, between the front wheel and the cab mount | Bend shown: By eye from photos *(verify on vehicle)* | Wheelbase when straight: 108.3 in (275 cm)
+- **Frame rails, left one buckled:** Crash status: CONFIRMED DAMAGED — V-buckle behind spring tower; cold pull + dye-penetrant crack test required | Buckle: Left rail, between the front wheel and the cab mount (coating split top & bottom) | Bend shown: By eye from photos *(verify on vehicle)* | Wheelbase when straight: 108.3 in (275 cm)
+- **Front suspension crossmember:** Crash status: HIGH RISK — INSPECT LCA pivot holes for ovaling/cracks & check right-rail sway on 3D rack *(verify on vehicle)*
 - **Front wheel and tire:** OEM: `GM 9591890` | Wheel / Tire (RPO PH1 / QCE): 15 x 7 in styled steel, P205/75R15 (confirmed on glove box RPO sticker) | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
-- **Front wheel and tire, left one pushed back:** Crash shift: Left front wheel shoved rearward and tilted inward (negative camber) from bent suspension/rail *(verify on vehicle)* | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
+- **Front wheel and tire, left one pushed back:** Crash status: CONFIRMED DAMAGED — original front-left tire/wheel blown; bed spare bolted on to roll | Crash shift: Left front wheel shoved ~3.5 cm rearward and ~6° negative camber from concrete median hit *(verify on vehicle)* | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
 - **Rear wheel and tire:** OEM: `GM 9591890` | Wheel / Tire (RPO PH1 / QCE): 15 x 7 in styled steel, P205/75R15 | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
-- **Front brake rotor:** OEM: `GM 19202728`
-- **Front disc brake caliper:** OEM: `GM 18060134 (LH) / 18060135 (RH)` | Front pads: GM 19152030 | Guide pin torque (single-piston): 37 ft-lb (50 N·m) | Guide pin torque (dual-piston donor): 85 ft-lb (115 N·m) | Banjo bolt: 32 ft-lb (43 N·m)
+- **Front brake rotor / disc:** OEM: `GM 19202728` | Crash status: INSPECT / CHECK BEARINGS — verify runout & wheel bearings after median hit (4.3L 19202728 only; do NOT use 2.2L 18060242) *(verify on vehicle)*
+- **Front disc brake caliper:** OEM: `GM 18060134 (LH) / 18060135 (RH)` | Crash status: INSPECT HOSE & PINS — check left rubber brake hose for stretch/cracks; keep single-piston matched L/R *(verify on vehicle)* | Front pads: GM 19152030 | Guide pin torque (single-piston): 37 ft-lb (50 N·m) | Guide pin torque (dual-piston donor): 85 ft-lb (115 N·m) | Banjo bolt: 32 ft-lb (43 N·m)
 - **Rear axle (GM 7.5 / 7.625 10-bolt, RPO GU4 3.08):** Ratio (RPO GU4): 3.08:1 open differential (no G80 locker) | Lubricant: 80W-90 GL-5, ~2.0 qt
 - **Rear brake drum:** OEM: `GM 19152704 (shoes) / 19213357 (cyl)`
 - **Rear leaf spring pack (RPO Z83):** OEM: `GM 15153863`
 - **Rear shock absorber:** OEM: `GM 22064858`
-- **Front lower control arm (2WD):** OEM: `GM 15777767 / 15777768` | Lower ball joint: GM 88967425 / 19416896 | Front pivot bolt: 85 ft-lb (115 N·m) | Rear pivot bolt: 72 ft-lb (98 N·m) | Lower ball joint nut: 79 ft-lb (107 N·m)
-- **Front upper control arm (2WD):** OEM: `GM 19416902 (LH) / 19416899 (RH)` | Upper ball joint: GM 19133669 | Frame nuts: 65 ft-lb (88 N·m) | Shaft nuts: 85 ft-lb (115 N·m) | Upper ball joint nut: 61 ft-lb (83 N·m)
-- **Front steering knuckle / spindle:** OEM: `GM 18060563 (LH) / 18060564 (RH)`
-- **Front coil spring (2WD, RPO Z83 / 6MP / 7MP):** OEM: `GM 15058960` | Factory spring codes: Z83 Smooth Ride, 6MP (L) / 7MP (R) on glove box RPO sticker (3,549 lb catalog load — not Kinger 15058961)
-- **Front shock absorber:** OEM: `GM 22064445` | Upper stem nut: 132 in-lb (14.9 N·m) | Lower bolts: 20 ft-lb (27 N·m)
+- **Front lower control arm (2WD):** OEM: `GM 15777767 / 15777768` | Crash status: CONFIRMED / HIGH RISK (LEFT) — used replacement LCA in hand; still need new lower ball joint | Lower ball joint: GM 88967425 / 19416896 | Front pivot bolt: 85 ft-lb (115 N·m) | Rear pivot bolt: 72 ft-lb (98 N·m) | Lower ball joint nut: 79 ft-lb (107 N·m)
+- **Front upper control arm (2WD):** OEM: `GM 19416902 (LH) / 19416899 (RH)` | Crash status: HIGH RISK (LEFT) — still need replacement UCA after frame clears; count & save shims first *(verify on vehicle)* | Upper ball joint: GM 19133669 | Frame nuts: 65 ft-lb (88 N·m) | Shaft nuts: 85 ft-lb (115 N·m) | Upper ball joint nut: 61 ft-lb (83 N·m)
+- **Front steering knuckle / spindle:** OEM: `GM 18060563 (LH) / 18060564 (RH)` | Crash status: HIGH RISK (LEFT) — ~6° negative camber; still need 1994–95 2WD single-piston spindle (verify Included Angle) *(verify on vehicle)*
+- **Front coil spring (2WD, RPO Z83 / 6MP / 7MP):** OEM: `GM 15058960` | Crash status: REPLACEMENT IN HAND — verify tag matches 6MP/7MP (GM 15058960) & free height vs right side *(verify on vehicle)* | Factory spring codes: Z83 Smooth Ride, 6MP (L) / 7MP (R) on glove box RPO sticker (3,549 lb catalog load — not Kinger 15058961)
+- **Front shock absorber:** OEM: `GM 22064445` | Crash status: CONFIRMED LEAKING (Firestone 10/05/26) — replace as a matched front pair | Upper stem nut: 132 in-lb (14.9 N·m) | Lower bolts: 20 ft-lb (27 N·m)
 - **Front stabilizer bar (25 mm, RPO Z83):** OEM: `GM 15677614` | Bushing / Clamp: GM 3927019 / GM 334671 | Frame clamp bolts: 26 ft-lb (35 N·m)
-- **Front stabilizer end link:** OEM: `GM 15991383` | Link nut: 150 in-lb (17.0 N·m)
-- **Steering gear box:** Pitman shaft seal kit: GM 26002516 | Frame bolts: 55 ft-lb (75 N·m) | Intermediate shaft pinch bolt: 26 ft-lb (35 N·m) | Power steering fittings: 21 ft-lb (28 N·m)
-- **Pitman arm:** OEM: `GM 26041014` | Idler arm: GM 26041013 | Gear shaft nut: 185 ft-lb (251 N·m) | Relay rod nut: 35 ft-lb (47 N·m)
-- **Steering tie rod and relay rod:** OEM: `GM 26041018 (outer) / 26041016 (inner)` | Relay rod: GM 12386615 (1994–95 outer tie rod — do not mix with 1996+ 26054936) | Knuckle nut: 39 ft-lb (53 N·m) *(verify on vehicle)* | Relay rod nut: 35 ft-lb (47 N·m)
+- **Front stabilizer end link:** OEM: `GM 15991383` | Crash status: REPLACEMENT IN HAND (left end link) | Link nut: 150 in-lb (17.0 N·m)
+- **Steering gear box:** Crash status: HIGH RISK — tire hit concrete while steered left; inspect 3 ears, 3 rail holes & sector splines (plan on reman box) *(verify on vehicle)* | Pitman shaft seal kit: GM 26002516 | Frame bolts: 55 ft-lb (75 N·m) | Intermediate shaft pinch bolt: 26 ft-lb (35 N·m) | Power steering fittings: 21 ft-lb (28 N·m)
+- **Pitman arm:** OEM: `GM 26041014` | Crash status: REPLACEMENT IN HAND — check splines & align matchmarks (never hammer on) | Idler arm: GM 26041013 | Gear shaft nut: 185 ft-lb (251 N·m) | Relay rod nut: 35 ft-lb (47 N·m)
+- **Steering tie rod and relay rod:** OEM: `GM 26041018 (outer) / 26041016 (inner)` | Crash status: REPLACEMENT IN HAND (left tie rod + sleeve) — verify 5/8" 1995 thread & test taper in any 1996+ spindle *(verify on vehicle)* | Relay rod: GM 12386615 (1994–95 outer tie rod — do not mix with 1996+ 26054936) | Knuckle nut: 39 ft-lb (53 N·m) *(verify on vehicle)* | Relay rod nut: 35 ft-lb (47 N·m)
 - **Fuel tank:** Capacity: 20 gal (76 L) | Rear return hose (Reg Cab): GM 15978935
 - **Exhaust system:** OEM: `GM 15994355 (Reg Cab muffler)` | O2 sensor (LB4): GM 19178959 (3-way; not L35 19178930) | Manifold pipe (LB4/M30): GM 15964507
 - **4.3L V6 engine block (RPO LB4, VIN Z, Federal FE9/NF2):** RPO / Engine: LB4 4.3L TBI V6, Federal Tier 1 emissions (FE9 / NF2), C42 heater-only (no factory A/C) | Firing order: 1-6-5-4-3-2 | Oil capacity: 4.5 qt with filter
@@ -294,6 +295,8 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **4L60-E transmission pan bolts:** Quantity: 16 *(verify on vehicle)* | Torque: 8–10 ft-lb (11–14 N·m)
 - **Brake master cylinder:** Fluid: DOT 3
 - **12 V side-terminal battery (green-top Interstate):** Group: GM side-terminal (Group 75, green-top Interstate on Queenie scan) | Good resting voltage: 12.4 V or more
+- **Horn:** Crash status: CONFIRMED DEAD — test relay click behind glove box, DK GRN 12 V wire & left core-support ground
+- **Ground G108 (left radiator support):** Crash status: IN IMPACT ZONE — clean to bare metal & voltage-drop test (< 0.1 V with headlamps on; 1995 locator: G125/G130/G180)
 - **Steering column (no cruise — verify tilt vs fixed):** OEM: `GM 26050516 (non-tilt) / coil 26087273` | Tilt check: No N33 on RPO sticker — verify tilt lever on truck *(verify on vehicle)* | Airbag coil (1995–97): GM 26087273 (replaces 26034560) | Support bracket nuts: 22 ft-lb (30 N·m) | Steering wheel nut: 30 ft-lb (41 N·m) | Multifunction switch screws: 53 in-lb (6.0 N·m)
 - **Yellow airbag CPA connector (base of column):** Rule: Pull airbag fuse, wait 10 min, unplug before front-end/column work
 - **Lower steering shaft pinch joint:** Pinch bolt torque: 26 ft-lb (35 N·m)
