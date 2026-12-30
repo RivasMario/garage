@@ -96,6 +96,34 @@ def check_car(car_dir):
             if lo[1] < -0.15:
                 errors.append(f'{name} [{layer}] {n}: sinks below ground (y_min={lo[1]:.2f})')
 
+    # 6. Real-world proportions "Reality Check" (cm: min..max for W, H, L) so parts never balloon or shrink unrealistically
+    # Generic ranges across compact trucks & hatchbacks (1 model unit = 10 cm)
+    REALITY_CM = {
+        'wheel_front':         ((15, 28), (55, 76), (55, 76)),
+        'wheel_rear':          ((15, 28), (55, 76), (55, 76)),
+        'steering_wheel':      ((30, 44), (28, 44), (6, 18)),
+        'seat_front':          ((44, 140), (70, 96), (44, 68)),
+        'battery':             ((14, 30), (14, 28), (14, 30)),
+        'horn':                ((6, 16), (6, 16), (3, 12)),
+        'radio_unit':          ((14, 26), (5, 16), (8, 22)),
+        'parking_brake_pedal': ((8, 24), (16, 38), (12, 36)),
+    }
+    for part_name, lims in REALITY_CM.items():
+        if part_name not in base:
+            continue
+        lo, hi = base[part_name]
+        dims = [(hi[i] - lo[i]) * 10.0 for i in range(3)]
+        for ax, got, (mn, mx) in zip(('W', 'H', 'L'), dims, lims):
+            if got < mn or got > mx:
+                errors.append(f'{name} [proportions] {part_name}: {ax}={got:.1f} cm outside realistic range [{mn}..{mx}] cm')
+
+    # Dash depth sanity check on pickups (where console is not merged into dashboard)
+    if 'bed_outer' in body and 'dashboard' in base:
+        lo, hi = base['dashboard']
+        depth_cm = (hi[2] - lo[2]) * 10.0
+        if depth_cm > 56.0 or depth_cm < 25.0:
+            errors.append(f'{name} [proportions] dashboard: depth={depth_cm:.1f} cm outside realistic truck range [25..56] cm')
+
     return errors
 
 

@@ -1000,7 +1000,7 @@ def bay(sc, m, variant='ext'):
     belt.cyl((6.05, 13.25, -16.25), (6.45, 13.25, -16.25), .16, .16, m['chrome'], segs=8)
     both('seatbelt_upper_anchor')
     dash = parts['dashboard']
-    sheet(dash, span(-7.0, 7.0, .7), 0, 1, 3, lambda x, t: (x, 10.55 + .05 * t - .003 * x * x, -6.1 + (2.7 - .045 * x * x) * t), m['trim'], out=lambda p: (0, 1, 0))
+    sheet(dash, span(-7.0, 7.0, .7), 0, 1, 3, lambda x, t: (x, 10.55 + .05 * t - .003 * x * x, -6.1 + (1.85 - .032 * x * x) * t), m['trim'], out=lambda p: (0, 1, 0))
     if variant == 'reg':                                                        # no dash speakers or jump seats; rear speakers stay behind the seat
         return
     dspk = new('dash_speaker')                                                  # an add-on: 4x6 in the dash corner; exact place is an estimate
