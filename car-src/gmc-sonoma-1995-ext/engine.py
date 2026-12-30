@@ -206,7 +206,7 @@ def alternator(alt, m, k):
     bolt(alt, (2.03, 9.0, 2.86), 'z', .09, m, .10)
     soft(alt, (1.62, 9.10, .92), (1.98, 9.38, 1.10), .05, k['plastic'])
     lathe(alt, (2.40, 9.22, 1.10), (0, 0, -1), [(.12, 0), (.12, .16), (.07, .20), (0, .20)], m['red'], 14)
-    soft(alt, (1.25, 7.62, 1.38), (2.85, 8.32, 1.98), .14, k['cast'], None, 3)
+    soft(alt, (1.25, 7.62, 1.72), (2.85, 8.32, 2.22), .14, k['cast'], None, 3)
 
 
 def compressor(acc, m, k):
@@ -326,28 +326,28 @@ def radiator_cap(cap, m, k, variant='ext'):
 
 
 def battery(bat, m, k, variant='ext'):
-    soft(bat, (-6.30, 7.2, 3.42), (-3.98, 8.72, 5.22), .07, k['plastic'], None, 2)
+    soft(bat, (-6.64, 7.2, 3.42), (-4.42, 8.72, 5.22), .07, k['plastic'], None, 2)
     lid_mat = k['interstate'] if variant == 'reg' else k['plastic']
-    soft(bat, (-6.34, 8.66, 3.38), (-3.94, 8.98, 5.26), .07, lid_mat, None, 2)
+    soft(bat, (-6.68, 8.66, 3.38), (-4.38, 8.98, 5.26), .07, lid_mat, None, 2)
     for z in span(3.48, 5.16, .12):                                             # ribs of the case
-        soft(bat, (-4.0, 7.3, z - .02), (-3.95, 8.6, z + .02), .015, k['plastic'], None, 1)
+        soft(bat, (-4.44, 7.3, z - .02), (-4.39, 8.6, z + .02), .015, k['plastic'], None, 1)
     y = 8.985
     if variant == 'reg':                                                        # Interstate green-top battery (Queenie bay scan)
-        tag(bat, -5.98, -4.32, 3.68, 4.35, y, m['plastic_w'])
-        tag(bat, -5.82, -4.48, 4.55, 4.92, y, m['plastic_w'])
+        tag(bat, -6.34, -4.72, 3.68, 4.35, y, m['plastic_w'])
+        tag(bat, -6.18, -4.88, 4.55, 4.92, y, m['plastic_w'])
         for z in (4.38, 4.48):
-            soft(bat, (-6.08, 8.95, z), (-4.22, 9.02, z + .05), .02, k['interstate'], None, 1)
+            soft(bat, (-6.44, 8.95, z), (-4.62, 9.02, z + .05), .02, k['interstate'], None, 1)
     else:
-        tag(bat, -6.02, -5.18, 3.62, 4.06, y, m['plastic_w'])
-        tag(bat, -5.18, -4.78, 3.62, 4.06, y, k['green'])
-        tag(bat, -4.78, -4.56, 3.62, 4.06, y, m['yellow'])
-        tag(bat, -6.02, -4.30, 4.74, 5.04, y, m['yellow'])
-        tag(bat, -5.75, -4.45, 4.46, 4.62, y, m['alum'])
+        tag(bat, -6.38, -5.54, 3.62, 4.06, y, m['plastic_w'])
+        tag(bat, -5.54, -5.14, 3.62, 4.06, y, k['green'])
+        tag(bat, -5.14, -4.92, 3.62, 4.06, y, m['yellow'])
+        tag(bat, -6.38, -4.66, 4.74, 5.04, y, m['yellow'])
+        tag(bat, -6.11, -4.81, 4.46, 4.62, y, m['alum'])
         for z in (4.18, 4.34):
-            soft(bat, (-6.1, 8.95, z), (-4.2, 9.02, z + .07), .02, k['plastic'], None, 1)
-    lathe(bat, (-6.12, 0, 3.68), 'y', [(.08, 8.98), (.08, 8.99), (0, 8.99)], m['yellow'], 18)
-    lathe(bat, (-4.55, 8.35, 3.42), (0, 0, -1), [(.17, 0), (.17, .10), (.13, .12), (0, .12)], m['red'], 18)
-    lathe(bat, (-5.75, 8.35, 3.42), (0, 0, -1), [(.17, 0), (.17, .10), (.13, .12), (0, .12)], m['steel'], 18)
+            soft(bat, (-6.46, 8.95, z), (-4.56, 9.02, z + .07), .02, k['plastic'], None, 1)
+    lathe(bat, (-6.46, 0, 3.68), 'y', [(.08, 8.98), (.08, 8.99), (0, 8.99)], m['yellow'], 18)
+    lathe(bat, (-4.93, 8.35, 3.42), (0, 0, -1), [(.17, 0), (.17, .10), (.13, .12), (0, .12)], m['red'], 18)
+    lathe(bat, (-6.13, 8.35, 3.42), (0, 0, -1), [(.17, 0), (.17, .10), (.13, .12), (0, .12)], m['steel'], 18)
 
 
 def booster(bst, m, k):
