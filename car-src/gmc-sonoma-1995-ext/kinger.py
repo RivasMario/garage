@@ -926,15 +926,15 @@ def bay(sc, m, variant='ext'):
         latch.cyl((sx * 5.85, 8.62, 6.15), (sx * 5.85, 8.92, 6.15), .18, .16, m['tire'], segs=14)
     # Hood release cable, firewall grommet, retaining clips & 2-bolt interior T-handle lever (Chilton 11-7 Sec. 10)
     pull = sc.part('hood_release_cable')
-    pull.tube([(1.4, 8.66, 6.6), (3.6, 8.62, 6.0), (6.3, 8.55, 5.0), (6.78, 9.15, 3.4), (6.78, 9.58, -1.2), (6.72, 9.35, -2.8), (6.55, 8.9, -3.5), (6.75, 7.4, -6.6), (6.75, 6.9, -7.6)], .05, m['trim'], segs=8)
+    pull.tube([(1.4, 8.66, 6.6), (3.6, 8.62, 6.0), (6.3, 8.55, 5.0), (6.78, 9.15, 3.4), (6.78, 9.58, -1.2), (6.72, 9.35, -2.8), (6.55, 8.9, -3.5), (6.72, 7.5, -6.6), (6.68, 7.05, -8.95)], .05, m['trim'], segs=8)
     pull.cyl((6.55, 8.9, -3.40), (6.55, 8.9, -3.65), .18, .15, m['tire'], segs=12)             # rubber firewall grommet (Sec. 10.6)
     for cx, cy, cz in ((3.6, 8.62, 6.0), (6.78, 9.35, 1.5), (6.78, 9.56, -1.2)):
         pull.cyl((cx, cy, cz - .08), (cx, cy, cz + .08), .10, .10, m['steel'], segs=8)          # retaining clips (Sec. 10.4)
-    # Interior 2-bolt under-dash hood release bracket & T-handle lever (Sec. 10.5)
-    pull.bevel_box(6.48, 6.72, -7.95, 6.96, 7.12, -7.52, .04, m['steel'])
-    pull.bevel_box(6.22, 6.76, -8.28, 6.92, 6.98, -7.92, .04, m['trim'])
-    for bz in (-7.62, -7.86):
-        pull.cyl((6.45, 7.04, bz), (6.98, 7.04, bz), .06, .06, m['chrome'], segs=6)
+    # Interior 2-bolt under-dash HOOD release bracket & pull T-handle sitting visibly under lower-left dash edge (Sec. 10.5)
+    pull.bevel_box(6.48, 6.84, -9.22, 6.94, 7.26, -8.78, .04, m['steel'])
+    pull.bevel_box(6.14, 6.90, -9.62, 6.84, 7.16, -9.20, .04, m['trim'])
+    for bz in (-8.88, -9.12):
+        pull.cyl((6.45, 7.18, bz), (6.96, 7.18, bz), .06, .06, m['chrome'], segs=6)
 
     # Parking brake cables & outside-left-rail 1995+ equalizer (Chilton 9-18..9-20 Figs. 11.4b, 11.4c, 12.6, 12.10, 12.12)
     front = sc.part('parking_brake_front_cable')
