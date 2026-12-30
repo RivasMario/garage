@@ -603,32 +603,45 @@ def body(sc, m, variant='ext'):
     tail.tube([wrap(u, 8.16, -.02) for u in span(.06, 1.92, .1)], .02, trim, segs=5)
     sc.mirror(tail)
 
-    # Rear step bumper — matched 1:1 to Queenie & Kinger rear scans: continuous full-width painted step bar, top black step pads, recessed center license-plate pocket with angled side bevels, dual plate lamps & top-center tow-ball mounting hole
+    # Rear step bumper — 1995 GMC Sonoma factory step bumper: full-height wraparound outer wings with black top pads,
+    # recessed upright license-plate back wall under the tailgate, and a lower protruding center step shelf IN FRONT OF
+    # the license plate with a black rubber pad and circular tow-ball mounting hole.
     rb = sc.part('bumper_rear')
     pts = [(0, -42.72), (3, -42.70), (6, -42.60), (7.3, -42.28), (7.95, -41.45), (8.12, -39.75)]
     rx, rz = curve(*[(i, p[0]) for i, p in enumerate(pts)]), curve(*[(i, p[1]) for i, p in enumerate(pts)])
-    rp = curve((3.65, .52), (3.95, .14), (4.40, 0), (5.20, 0), (5.45, .10), (5.55, .28))
+    rp = curve((3.65, .52), (3.95, .14), (4.30, 0), (5.20, 0), (5.45, .10), (5.55, .28))
 
     def step(q, y, push=0.0):
         s, a = (1 if q >= 0 else -1), abs(q)
-        # Subtle recessed center license-plate cove between |x|<1.75 & y<5.15 (closed steel face, no hole!)
         x_val = rx(a)
-        recess = .36 * max(0.0, 1.0 - max(0.0, x_val - 1.55) / .65) * max(0.0, min(1.0, (5.22 - y) / .22))
-        return s * (x_val - (rp(y) * .4 - push) * min(1, a / 5)), y, rz(a) + (rp(y) - push + recess) * (1 - min(1, a / 5))
+        # Center notch (|x| < 2.15): lower section (y <= 4.30) juts OUT rearward as the tow-ball step shelf;
+        # upper section (y > 4.30) steps INWARD to form the recessed vertical license-plate pocket wall.
+        in_cove = max(0.0, min(1.0, (2.55 - x_val) / .60))
+        is_upper = max(0.0, min(1.0, (y - 4.26) / .14))
+        dz = in_cove * (.92 * is_upper - .26 * (1.0 - is_upper))
+        return s * (x_val - (rp(y) * .4 - push) * min(1, a / 5)), y, rz(a) + (rp(y) - push + dz) * (1 - min(1, a / 5))
     outward = lambda p: (p[0] * .3, 0, -1.6 if p[2] < -41 else -.1)
-    sheet(rb, span(-5, 5, .18), 3.65, 5.55, 16, step, paint, trim, out=outward)
-    # Full-width top step deck bridging cleanly back to the tailgate sill (no gap above the ball!)
-    sheet(rb, span(-3.95, 3.95, .22), 0, 1, 3, lambda q, t: mix(step(q, 5.55), (step(q, 5.55)[0], 5.58, BED_BACK - .10), t), paint, trim, out=up)
-    # Black textured rubber step pad across the top of the bumper (flanking wings + center tow-ball pad)
-    rb.bevel_box(-6.65, 5.54, -42.54, 6.65, 5.64, BED_BACK - .22, .04, trim)
-    # Center tow-ball mounting hole right on the horizontal step shelf (steel reinforcement ring + dark through-bore)
-    rb.cyl((0.0, 5.58, -42.16), (0.0, 5.66, -42.16), .24, .24, m['steel'], segs=20)
-    rb.cyl((0.0, 5.30, -42.16), (0.0, 5.67, -42.16), .15, .15, m['frame'], segs=20)
-    # Recessed license-plate backing & dual hood-style license-plate lamps flanking the plate pocket
-    rb.bevel_box(-1.55, 3.84, -42.44, 1.55, 5.02, -42.34, .03, trim)
+    # Dense sampling around the center notch transition (q in ±0.55..±0.95) for crisp step shoulders
+    qs_rb = sorted(set(span(-5, 5, .16) + [s * q for s in (-1, 1) for q in (.55, .62, .68, .74, .80, .86, .92)]))
+    sheet(rb, qs_rb, 3.65, 5.55, 22, step, paint, trim, out=outward)
+    # Full-width top return deck closing cleanly back to the tailgate sill (zero gap above the plate)
+    sheet(rb, span(-3.95, 3.95, .20), 0, 1, 3, lambda q, t: mix(step(q, 5.55), (step(q, 5.55)[0], 5.58, BED_BACK - .10), t), paint, trim, out=up)
+    # Protruding horizontal lower step shelf IN FRONT OF the license plate (|x| <= 2.15, y = 3.70..4.30, z = -42.96..-41.80)
+    rb.bevel_box(-2.22, 3.72, -42.96, 2.22, 4.30, -41.78, .05, paint)
+    # Black textured rubber step pad on top of the protruding tow-ball step shelf (in front of the license plate)
+    rb.bevel_box(-2.06, 4.29, -42.88, 2.06, 4.37, -41.92, .03, trim)
+    # Circular tow-ball mounting hole right in the middle of the protruding step shelf (steel collar + dark through-bore)
+    rb.cyl((0.0, 4.34, -42.44), (0.0, 4.40, -42.44), .26, .26, m['steel'], segs=20)
+    rb.cyl((0.0, 3.68, -42.44), (0.0, 4.41, -42.44), .16, .16, m['frame'], segs=20)
+    # Left & right outer wing black top rubber step pads + recessed horizontal outer bumper trim strips
     for sx in (1, -1):
-        rb.bevel_box(sx * 1.78, 4.78, -42.68, sx * 2.12, 5.06, -42.44, .04, trim)
-        rb.box(sx * 1.80, 4.80, -42.69, sx * 2.02, 4.94, -42.52, m['headlight'])
+        rb.bevel_box(min(sx * 2.48, sx * 6.75), 5.54, -42.54, max(sx * 2.48, sx * 6.75), 5.64, BED_BACK - .22, .04, trim)
+        rb.bevel_box(min(sx * 2.65, sx * 6.55), 4.78, -42.78, max(sx * 2.65, sx * 6.55), 4.98, -42.66, .03, trim)
+    # Recessed upright license-plate backing & dual hooded black plate lamps behind the step shelf
+    rb.bevel_box(-1.50, 4.46, -41.90, 1.50, 5.38, -41.78, .02, trim)
+    for sx in (1, -1):
+        rb.bevel_box(min(sx * 1.72, sx * 2.06), 4.92, -42.10, max(sx * 1.72, sx * 2.06), 5.20, -41.80, .03, trim)
+        rb.box(min(sx * 1.74, sx * 1.96), 4.94, -42.11, max(sx * 1.74, sx * 1.96), 5.06, -41.92, m['headlight'])
 
     if short:                                                                   # bed, lamps and bumper move up behind the shorter cab; no cap
         for p in sc.parts:
