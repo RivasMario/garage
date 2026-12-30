@@ -32,7 +32,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 
 ## 1995 GMC Sonoma SLS Ext Cab (Kinger) (`gmc-sonoma-1995-ext`)
 
-- **Parts modeled:** 183
+- **Parts modeled:** 184
 - **Jobs / diagnostic trees:** 20 (4 interactive fault-finders)
 - **Routed 3D wiring circuits:** 20
 
@@ -78,6 +78,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Boxed ladder frame rails:** Wheelbase: 122.9 in (312 cm) | GVWR / Suspension: 4,400 lb (RPO C3A, Z83 Smooth Ride, 6MR/7MR front coils)
 - **Front wheel and tire:** OEM: `GM 9591890 (trim ring 15661035)` | Wheel / Tire (RPO PH1 / P06 / QCE): 15 x 7 in steel rally wheels w/ bright trim rings, P205/75R15 (confirmed on glove box RPO sticker) | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
 - **Rear wheel and tire:** OEM: `GM 9591890 (trim ring 15661035)` | Wheel / Tire (RPO PH1 / P06 / QCE): 15 x 7 in steel rally wheels w/ bright trim rings, P205/75R15 | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
+- **Under-bed spare tire and cable hoist:** Size: P205/75R15 on black steel spare rim | Location: Winched horizontally under rear bed floor behind rear axle
 - **Front brake rotor:** OEM: `GM 19202728`
 - **Front disc brake caliper:** OEM: `GM 18060134 (LH) / 18060135 (RH)` | Front pads: GM 19152030 | Guide pin torque (single-piston): 37 ft-lb (50 N·m) | Banjo bolt: 32 ft-lb (43 N·m)
 - **Rear axle (GM 7.5 / 7.625 10-bolt, RPO GU4 3.08):** Ratio (RPO GU4): 3.08:1 open differential (no G80 locker — confirmed on glove box RPO sticker) | Lubricant: 80W-90 GL-5, ~2.0 qt
@@ -230,7 +231,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 
 ## 1995 GMC Sonoma SL Reg Cab (Queenie) (`gmc-sonoma-1995-reg`)
 
-- **Parts modeled:** 178
+- **Parts modeled:** 179
 - **Jobs / diagnostic trees:** 15 (3 interactive fault-finders)
 - **Routed 3D wiring circuits:** 18
 
@@ -273,6 +274,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Front wheel and tire:** OEM: `GM 9591890` | Wheel / Tire (RPO PH1 / QCE): 15 x 7 in styled steel, P205/75R15 (confirmed on glove box RPO sticker) | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
 - **Front wheel and tire, left one pushed back:** Crash status: CONFIRMED DAMAGED — original front-left tire/wheel blown; bed spare bolted on to roll | Crash shift: Left front wheel shoved ~3.5 cm rearward and ~6° negative camber from concrete median hit *(verify on vehicle)* | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
 - **Rear wheel and tire:** OEM: `GM 9591890` | Wheel / Tire (RPO PH1 / QCE): 15 x 7 in styled steel, P205/75R15 | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
+- **Under-bed spare tire and cable hoist:** Size: P205/75R15 on black steel spare rim | Location: Winched horizontally under rear bed floor behind rear axle
 - **Front brake rotor / disc:** OEM: `GM 19202728` | Crash status: INSPECT / CHECK BEARINGS — verify runout & wheel bearings after median hit (4.3L 19202728 only; do NOT use 2.2L 18060242) *(verify on vehicle)*
 - **Front disc brake caliper:** OEM: `GM 18060134 (LH) / 18060135 (RH)` | Crash status: INSPECT HOSE & PINS — check left rubber brake hose for stretch/cracks; keep single-piston matched L/R *(verify on vehicle)* | Front pads: GM 19152030 | Guide pin torque (single-piston): 37 ft-lb (50 N·m) | Guide pin torque (dual-piston donor): 85 ft-lb (115 N·m) | Banjo bolt: 32 ft-lb (43 N·m)
 - **Rear axle (GM 7.5 / 7.625 10-bolt, RPO GU4 3.08):** Ratio (RPO GU4): 3.08:1 open differential (no G80 locker) | Lubricant: 80W-90 GL-5, ~2.0 qt

@@ -536,6 +536,23 @@ def oil_pan(sc, m, k):
         hose(f, [(2.15 + .455 * math.cos(t), 3.76, -2.5 + .455 * math.sin(t)), (2.15 + .465 * math.cos(t), 4.05, -2.5 + .465 * math.sin(t))], .02, m['oil_filter'], 6, 2)
 
 
+def spare_tire(sc, m, k, L):
+    """Under-bed full-size spare tire (P205/75R15 on black steel rim) winched horizontally under the rear crossmember."""
+    sp = sc.part('spare_tire')
+    zc = L - 5.9
+    # Horizontal tire carcass (y = 2.65..4.55, outer radius 3.38)
+    lathe(sp, (0, 0, zc), 'y', [
+        (1.92, 2.72), (2.75, 2.66), (3.22, 2.78), (3.38, 3.10), (3.40, 3.60),
+        (3.38, 4.10), (3.22, 4.42), (2.75, 4.54), (1.92, 4.48),
+    ], k['rubber'], 40)
+    # Black stamped steel spare rim + center hoist retainer plate & cable
+    lathe(sp, (0, 0, zc), 'y', [
+        (0, 3.15), (1.55, 3.15), (1.94, 2.74), (1.94, 4.46), (1.55, 4.15), (0, 4.15),
+    ], k['frame'], 32)
+    lathe(sp, (0, 0, zc), 'y', [(0, 2.98), (.52, 2.98), (.52, 3.16), (0, 3.16)], m['steel'], 18)  # hoist T-bar retainer
+    sp.cyl((0, 4.15, zc), (0, 5.45, zc), .04, .04, m['steel'], segs=8)                            # winch cable up to hoist
+
+
 def build(sc, m, cfg):
     k, L = paints(sc), -cfg['wheelbase']
     frame(sc, m, k, L, cfg)
@@ -555,3 +572,4 @@ def build(sc, m, cfg):
     exhaust(sc, m, k, L)
     gearbox(sc, m, k)
     oil_pan(sc, m, k)
+    spare_tire(sc, m, k, L)

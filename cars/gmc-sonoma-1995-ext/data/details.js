@@ -24,6 +24,7 @@ export default {
   frontCrossmember: { does: 'Structural front crossmember carrying the 2WD lower control arm pivots and coil spring pockets.' },
   wheelFront: { does: '5-lug front wheel and tire mounted on the 2WD front hub.' },
   wheelRear: { does: '5-lug rear wheel and tire mounted on the rear axle flange.' },
+  spareTire: { does: 'Full-size P205/75R15 spare tire on a black steel rim, winched up horizontally beneath the rear bed floor behind the rear axle.' },
   frontRotor: { does: 'Vented cast-iron front brake disc integral with the 2WD wheel bearing hub.' },
   frontCaliper: { does: 'Hydraulic front disc brake caliper clamping the pads against the rotor.' },
   rearAxle: { does: 'Solid 10-bolt rear axle housing carrying the differential and axle shafts. Support here with jack stands when lifting the rear.' },
