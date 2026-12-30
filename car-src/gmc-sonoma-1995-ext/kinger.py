@@ -908,31 +908,49 @@ def bay(sc, m, variant='ext'):
         fuse.cyl((-5.12, 9.30, 2.30), (-5.82, 9.15, 2.0), .15, .15, m['trim'], segs=14)
         fuse.tube([(-5.82, 9.15, 2.0), (-6.32, 8.88, 2.0), (-6.74, 8.3, 2.1), (-6.78, 7.5, 2.2)], .035, m['trim'], segs=8)
 
-    # Hood latch on the panel behind the grille; its cable route is an estimate
+    # Hood latch assembly on upper radiator core support (Chilton 11-7 Figs. 9.6 & 9.7):
+    # 2-bolt mounting plate, primary jaw/pawl + return spring, curved vertical secondary safety catch hook,
+    # and left/right adjustable rubber hood bumpers on the outer corners of the core support.
     latch = sc.part('hood_latch')
-    latch.bevel_box(-.35, 8.52, 6.35, 1.75, 8.64, 6.95, .04, rust)
-    latch.bevel_box(.45, 8.64, 6.5, .60, 9.0, 6.85, .03, rust)
-    latch.bevel_box(.95, 8.64, 6.5, 1.10, 9.0, 6.85, .03, rust)
-    latch.tube([(.2, 8.72, 6.6), (.55, 8.86, 6.68), (.85, 8.80, 6.68), (.95, 8.70, 6.62)], .06, m['steel'], segs=8)
-    for x in (-.15, 1.5):
-        latch.cyl((x, 8.64, 6.65), (x, 8.74, 6.65), .11, .11, m['steel'], segs=6)
+    latch.bevel_box(-.40, 8.50, 6.32, 1.80, 8.66, 6.98, .04, rust)
+    latch.bevel_box(.42, 8.66, 6.48, .60, 9.04, 6.86, .03, rust)
+    latch.bevel_box(.94, 8.66, 6.48, 1.12, 9.04, 6.86, .03, rust)
+    # Primary locking jaw & return spring + vertical secondary safety catch lever (Fig. 9.6)
+    latch.tube([(.18, 8.72, 6.60), (.55, 8.86, 6.68), (.85, 8.80, 6.68), (.95, 8.70, 6.62)], .06, m['steel'], segs=8)
+    latch.tube([(.72, 8.68, 6.72), (.72, 9.18, 6.86), (.58, 9.26, 6.96)], .055, m['steel'], segs=8)
+    latch.cyl((.10, 8.68, 6.56), (.42, 8.68, 6.56), .08, .08, m['chrome'], segs=10)
+    for x in (-.18, 1.52):
+        latch.cyl((x, 8.64, 6.65), (x, 8.76, 6.65), .11, .11, m['chrome'], segs=6)
+    # Left & right adjustable screw-in rubber hood bumpers on radiator core support corners (Fig. 9.7)
+    for sx in (1, -1):
+        latch.cyl((sx * 5.85, 8.62, 6.15), (sx * 5.85, 8.92, 6.15), .18, .16, m['tire'], segs=14)
+    # Hood release cable, firewall grommet, retaining clips & 2-bolt interior T-handle lever (Chilton 11-7 Sec. 10)
     pull = sc.part('hood_release_cable')
     pull.tube([(1.4, 8.66, 6.6), (3.6, 8.62, 6.0), (6.3, 8.55, 5.0), (6.78, 9.15, 3.4), (6.78, 9.58, -1.2), (6.72, 9.35, -2.8), (6.55, 8.9, -3.5), (6.75, 7.4, -6.6), (6.75, 6.9, -7.6)], .05, m['trim'], segs=8)
-    pull.bevel_box(6.45, 6.75, -8.05, 6.95, 7.0, -7.55, .05, m['trim'])
+    pull.cyl((6.55, 8.9, -3.40), (6.55, 8.9, -3.65), .18, .15, m['tire'], segs=12)             # rubber firewall grommet (Sec. 10.6)
+    for cx, cy, cz in ((3.6, 8.62, 6.0), (6.78, 9.35, 1.5), (6.78, 9.56, -1.2)):
+        pull.cyl((cx, cy, cz - .08), (cx, cy, cz + .08), .10, .10, m['steel'], segs=8)          # retaining clips (Sec. 10.4)
+    # Interior 2-bolt under-dash hood release bracket & T-handle lever (Sec. 10.5)
+    pull.bevel_box(6.48, 6.72, -7.95, 6.96, 7.12, -7.52, .04, m['steel'])
+    pull.bevel_box(6.22, 6.76, -8.28, 6.92, 6.98, -7.92, .04, m['trim'])
+    for bz in (-7.62, -7.86):
+        pull.cyl((6.45, 7.04, bz), (6.98, 7.04, bz), .06, .06, m['chrome'], segs=6)
 
-    # Parking brake cables: order and connections from Haynes 9-14 and 9-15 (1995 and later), exact path between them estimated
+    # Parking brake cables & outside-left-rail 1995+ equalizer (Chilton 9-18..9-20 Figs. 11.4b, 11.4c, 12.6, 12.10, 12.12)
     front = sc.part('parking_brake_front_cable')
-    front.tube([(6.5, 7.0, -7.9), (6.4, 5.4, -7.6), (5.7, 4.5, -8.3), (4.7, 4.0, -9.6), (4.1, 3.6, -11.0), (3.98, 3.1, -13.0), (3.98, 3.1, -15.0)], .07, m['steel'], segs=10)
+    front.tube([(6.52, 7.05, -7.80), (6.45, 5.4, -7.6), (5.7, 4.5, -8.3), (4.85, 4.0, -9.6), (4.35, 3.6, -11.0), (4.22, 3.1, -13.0), (4.22, 3.1, -15.0)], .07, m['steel'], segs=10)
+    # 1995+ equalizer mounted just OUTSIDE the left frame rail under driver's side (Fig. 11.4b)
     eq = sc.part('parking_brake_equalizer')
-    eq.bevel_box(3.80, 2.95, -15.35, 4.16, 3.25, -15.0, .05, m['steel'])
-    eq.cyl((3.98, 3.1, -15.75), (3.98, 3.1, -17.4), .17, .17, m['alum'], segs=16)
-    eq.tube([(3.98, 3.1, -15.35), (3.98, 3.1, -15.75)], .05, m['steel'], segs=8)
-    eq.cyl((3.98, 3.1, -17.4), (3.98, 3.1, -17.6), .13, .13, m['chrome'], segs=6)
+    eq.bevel_box(4.04, 2.95, -15.38, 4.40, 3.25, -14.98, .05, m['steel'])                       # front-to-left connector (Fig. 12.6)
+    eq.cyl((4.22, 3.1, -15.72), (4.22, 3.1, -17.38), .19, .14, m['alum'], segs=16)              # tapered equalizer sleeve (Fig. 11.4b)
+    eq.tube([(4.22, 3.1, -15.38), (4.22, 3.1, -15.72)], .05, m['steel'], segs=8)
+    eq.cyl((4.22, 3.1, -17.38), (4.22, 3.1, -17.85), .12, .12, m['steel'], segs=10)             # tension coil spring (Fig. 11.4c)
+    eq.cyl((4.22, 3.1, -17.85), (4.22, 3.1, -18.08), .14, .14, m['chrome'], segs=6)             # hex adjuster nut + locknut (Fig. 11.4c)
     left = sc.part('parking_brake_left_cable')
-    left.tube([(4.03, 3.16, -17.4), (4.03, 3.1, -21.0), (3.88, 3.1, -24.5), (3.95, 3.55, -27.5), (4.5, 3.95, -29.6), (5.15, 3.95, -30.4), (5.45, 3.8, -30.75)], .07, m['tire'], segs=10)
+    left.tube([(4.27, 3.16, -17.38), (4.27, 3.1, -21.0), (4.10, 3.1, -24.5), (4.05, 3.55, -27.5), (4.5, 3.95, -29.6), (5.15, 3.95, -30.4), (5.45, 3.8, -30.75)], .07, m['tire'], segs=10)
     right = sc.part('parking_brake_right_cable')
-    right.tube([(3.93, 3.02, -17.6), (3.93, 2.95, -20.5), (3.75, 3.2, -25.0), (3.4, 4.9, -28.2), (1.2, 5.1, -30.2), (0, 4.95, -31.0), (-2.6, 4.5, -31.0), (-4.9, 4.0, -30.7), (-5.5, 3.7, -30.75)], .07, m['tire'], segs=10)
-    right.bevel_box(-.15, 4.78, -31.12, .15, 5.06, -30.88, .03, m['steel'])
+    right.tube([(4.17, 3.02, -18.08), (4.17, 2.95, -20.5), (3.85, 3.2, -25.0), (3.4, 4.9, -28.2), (1.2, 5.1, -30.2), (0, 4.95, -31.0), (-2.6, 4.5, -31.0), (-4.9, 4.0, -30.7), (-5.5, 3.7, -30.75)], .07, m['tire'], segs=10)
+    right.bevel_box(-.15, 4.78, -31.12, .15, 5.06, -30.88, .03, m['steel'])                     # differential top cable clip (Chilton 12.13)
     if variant == 'reg':
         for p in (front, eq, left, right):
             shift(p, SHORT, -9.0, -15.0)
