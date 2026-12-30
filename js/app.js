@@ -563,28 +563,43 @@ function guide(id, at) {
 
 // a place with `button` has a switch on the 3D view too: between what the car came with and its first option. Not in a job, whose steps are made for the parts on the car
 const switched = Object.keys(places).find(k => places[k].button), replayCfg = switched && places[switched].replay, repairCfg = switched && places[switched].repair;
-let replayRaf = 0, replayT = 1, replayKind = 'impact';
+let replayRaf = 0, replayT = 1, replayKind = 'impact', replaySpeed = 0.5;
+const speeds = [0.5, 0.25, 1];
+const simFiles = () => [...new Set(Object.keys(parts).filter(id => parts[id].replaces || parts[id].spare).map(fileOf))];
 const stopReplay = clear => { if (replayRaf) { cancelAnimationFrame(replayRaf); replayRaf = 0; } if ($('playReplay')) $('playReplay').textContent = '▶ ' + (replayCfg?.label || 'Impact'); if ($('playRepair')) $('playRepair').textContent = '▶ ' + (repairCfg?.label || 'Repair'); if (clear) { view?.setReplay(null); if ($('replayNote')) $('replayNote').textContent = ''; } };
 const setReplayAt = (t, kind = replayKind) => { replayKind = kind; replayT = Math.max(0, Math.min(1, t)); if ($('scrub')) $('scrub').value = String(Math.round(replayT * 100)); const msg = kind === 'repair' ? view?.setRepair(replayT, repairCfg) : view?.setReplay(replayT, replayCfg); if ($('replayNote')) $('replayNote').textContent = msg || ''; };
-const runSim = (kind, durMs) => {
+const stepStage = dir => {
+  stopReplay(false);
+  const cfg = replayKind === 'repair' ? repairCfg : replayCfg, st = cfg?.stages;
+  if (!st?.length) return;
+  const stops = [0, ...st.map(s => (s[0] + s[1]) / 2), 1];
+  let idx = stops.findIndex(v => v >= replayT - 0.005);
+  if (idx < 0) idx = stops.length - 1;
+  const next = dir > 0 ? Math.min(stops.length - 1, Math.abs(stops[idx] - replayT) < 0.01 ? idx + 1 : idx) : Math.max(0, idx - 1);
+  when(simFiles(), 'simulation', () => setReplayAt(stops[next], replayKind));
+};
+const runSim = (kind, baseMs) => {
   if (replayRaf && replayKind === kind) return stopReplay(false);
   stopReplay(false);
-  const needFiles = [...new Set(Object.keys(parts).filter(id => parts[id].replaces || parts[id].spare).map(fileOf))];
-  when(needFiles, 'simulation', () => {
-    let start = performance.now(), from = replayKind === kind && replayT < .99 ? replayT : 0;
+  when(simFiles(), 'simulation', () => {
+    let last = performance.now();
+    if (replayKind !== kind || replayT >= .99) replayT = 0;
     replayKind = kind;
     const btn = $(kind === 'repair' ? 'playRepair' : 'playReplay');
     if (btn) btn.textContent = '❚❚ Pause';
-    const tick = now => { const t = Math.min(1, from + (now - start) / durMs); setReplayAt(t, kind); if (t < 1) replayRaf = requestAnimationFrame(tick); else stopReplay(false); };
+    const tick = now => { const dt = Math.min(100, now - last); last = now; const t = Math.min(1, replayT + (dt * replaySpeed) / baseMs); setReplayAt(t, kind); if (t < 1) replayRaf = requestAnimationFrame(tick); else stopReplay(false); };
     replayRaf = requestAnimationFrame(tick);
   });
 };
 const bodyButtons = () => { const swappable = !!jobs[root(live.job || '')]?.canSwap, canUseSwap = !!view && !!switched && (browsing() || swappable); $('swap').hidden = !canUseSwap; if ($('replay')) $('replay').hidden = !canUseSwap || !replayCfg && !repairCfg; if ($('playRepair')) $('playRepair').hidden = !repairCfg; if (!canUseSwap && replayRaf) stopReplay(true); if (switched) $('swap').textContent = places[switched].button[optionAt(switched) ? 1 : 0]; $('hood').hidden = !view?.hasHood(); $('body').hidden = !view?.hasBody(); $('wheels').hidden = !view?.hasWheels(); if (!view) return; $('hood').textContent = view.raised() ? 'Close hood' : 'Open hood'; $('body').textContent = view.stripped() ? 'Show body' : 'Hide body'; $('wheels').textContent = view.unwheeled() ? 'Show tires' : 'Hide tires'; };
 $('hood').onclick = () => { view.raiseHood(!view.raised()); bodyButtons(); };
 $('swap').onclick = () => { stopReplay(true); const on = optionAt(switched), swappable = !!jobs[root(live.job || '')]?.canSwap; trying = null; setFitted(switched, on ? '' : Object.keys(places[switched].options)[0]); closePart(); if (screen === openFitted || swappable) screen(); view.refresh(); view.hold(); bodyButtons(); rest(); };
-if ($('playReplay')) $('playReplay').onclick = () => runSim('impact', 4200);
-if ($('playRepair')) $('playRepair').onclick = () => runSim('repair', 22000);
-if ($('scrub')) $('scrub').oninput = e => { stopReplay(false); const v = +e.target.value / 100, needFiles = [...new Set(Object.keys(parts).filter(id => parts[id].replaces || parts[id].spare).map(fileOf))]; when(needFiles, 'simulation', () => setReplayAt(v, replayKind)); };
+if ($('playReplay')) $('playReplay').onclick = () => runSim('impact', 4500);
+if ($('playRepair')) $('playRepair').onclick = () => runSim('repair', 20000);
+if ($('prevStage')) $('prevStage').onclick = () => stepStage(-1);
+if ($('nextStage')) $('nextStage').onclick = () => stepStage(1);
+if ($('speedBtn')) $('speedBtn').onclick = () => { replaySpeed = speeds[(speeds.indexOf(replaySpeed) + 1) % speeds.length]; $('speedBtn').textContent = replaySpeed + '×'; };
+if ($('scrub')) $('scrub').oninput = e => { stopReplay(false); const v = +e.target.value / 100; when(simFiles(), 'simulation', () => setReplayAt(v, replayKind)); };
 $('undo').onclick = () => view.undo(); $('showAll').onclick = () => view.showAll();
 $('body').onclick = () => { view.stripBody(!view.stripped()); bodyButtons(); const id = document.body.dataset.part; if (id && view.stripped() && view.inBody(id)) closePart(); };
 $('wheels').onclick = () => { view.stripWheels(!view.unwheeled()); bodyButtons(); const id = document.body.dataset.part; if (id && view.unwheeled() && view.inWheels(id)) closePart(); };
