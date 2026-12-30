@@ -2,13 +2,13 @@
 // Reflects Queenie's actual open issues: front-left crash rebuild, horn/G108, broken left visor bridge, cold long crank, oil/trans leaks & front shocks.
 export default {
   crashDamageTour: {
-    name: '0. Crash damage & frame load-path analysis (press S: Straight ↔ Damaged)',
+    name: '0. Full Crash → Frame Machine → Driving Parts → Body Rebuild Walkthrough',
     area: 'car',
     canSwap: true,
     files: ['base', 'body', 'damage'],
     part: 'frameRailsHurt',
-    parts: ['bumperFrontHurt', 'fenderFrontHurt', 'wheelFrontHurt', 'frameRailsHurt', 'doorHurt', 'doorGlassHurt', 'mirrorHurt'],
-    procedures: ['crashLoadPathTour'],
+    parts: ['bumperFrontHurt', 'fenderFrontHurt', 'wheelFrontHurt', 'frameRailsHurt', 'doorHurt', 'doorGlassHurt', 'mirrorHurt', 'steeringBox', 'lowerControlArm', 'frontSpindle'],
+    procedures: ['crashLoadPathTour', 'frameMachineRepairStage', 'drivingPartsRebuildStage', 'bodyAndDoorFinishStage'],
     view: { from: [19, 9.5, 13], at: [5.5, 6.2, -1.0] },
   },
   frontCornerRebuild: {

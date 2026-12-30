@@ -222,7 +222,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 ### Jobs & Diagnostics
 
 **Queenie front-left crash rebuild**
-- 0. Crash damage & frame load-path analysis (press S: Straight ↔ Damaged)
+- 0. Full Crash → Frame Machine → Driving Parts → Body Rebuild Walkthrough
 - 1. Front-left 2WD suspension, spindle & coil spring rebuild *(left/right)*
 - 2. Steering gear box, pitman arm & power steering bleed
 - Get the jammed driver door open (before the fender swap)
