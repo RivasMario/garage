@@ -1,0 +1,50 @@
+// Interactive Drive mode config for Kinger (1995 GMC Sonoma SLS Ext Cab 2WD, 4.3L LB4 TBI V6, 4L60-E, RPO GU4 3.08).
+// Coordinates in model units (1 = 10 cm), driver's side (+X); right-hand twins (_r) are mirrored automatically.
+const hub = [7.0, 3.40, 0], rear = [7.0, 3.40, -31.2], column = [0, -0.30, 0.954];
+const running = [
+  'wheelFront', 'wheelRear', 'frontRotor', 'frontCaliper', 'frontSpindle',
+  'lowerControlArm', 'upperControlArm', 'coilSpring', 'frontShock', 'frontSwayBar', 'frontSwayLink',
+  'steeringBox', 'pitmanArm', 'tieRod', 'steeringWheel', 'steeringColumn',
+  'rearAxle', 'leafSpring', 'rearShock', 'driveshaft', 'trans4l60e',
+];
+export default {
+  // 4L60-E 4-speed automatic + RPO GU4 3.08:1 rear axle; 4.3L LB4 TBI V6 (165 hp @ 4000, 319 N·m @ 2400)
+  gears: [3.06, 1.63, 1.00, 0.70], reverse: 2.29, axle: 3.08, idle: 650, most: 4800, top: 44.0, back: 10.5,
+  radius: 0.340, base: 3.122, track: 1.40, lock: 36.0, turns: 3.4, half: 8.6, nose: 8.6,
+  power: { torque: [[600, 210], [1200, 275], [2000, 310], [2400, 319], [3200, 300], [4000, 272], [4800, 225]], stall: 1850, boost: 2.0, shift: 0.28, keeps: 0.80, drag: 55, inertia: 0.14 },
+  chassis: { mass: 1620, front: 0.56, high: 0.68, spin: 4200, pitch: 3800, roll: 780, swing: { front: 1.35, rear: 1.55 }, damping: 0.30, heavyNose: 0.003, bar: { front: 22000, rear: 0 }, center: { front: 0.10, rear: 0.36 }, travel: 0.11, wheels: { front: 44, rear: 68 }, brakes: 1.05 },
+  tires: { grip: 0.90, side: 0.82, fades: 0.10, peak: 10, rear: 0.85, shape: 1.35, spring: 220000, damper: 360, roll: 0.013, air: 0.82 },
+  pivot: { low: [5.85, 2.55, 0], high: [5.65, 5.20, -0.05] }, axis: [0, 3.40, -31.2], bar: 0.55,
+  moves: [
+    { nodes: ['wheel_front', 'front_rotor'], by: 'front', at: hub, axis: [1, 0, 0], on: 'hub' },
+    { nodes: ['front_spindle', 'front_caliper'], on: 'hub' },
+    { nodes: ['front_sway_bar'], by: 'bar', times: -0.25, at: [0, 2.45, 3.0], axis: [1, 0, 0] },
+    { nodes: ['wheel_rear'], by: 'rear', at: rear, axis: [1, 0, 0], on: 'axle' },
+    { nodes: ['rear_axle'], on: 'axle' },
+    { nodes: ['steering_wheel'], by: 'steering', at: [3.70, 9.65, -12.0], axis: column },
+  ],
+  links: [
+    { nodes: ['lower_control_arm'], from: [3.65, 2.66, 0], to: [5.85, 2.55, 0] },
+    { nodes: ['upper_control_arm'], from: [4.25, 5.72, 0], to: [5.65, 5.20, -0.05] },
+    { nodes: ['coil_spring', 'front_shock'], from: [4.85, 5.30, 0], to: [4.85, 2.62, 0], end: 0.60 },
+    { nodes: ['front_sway_link'], from: [5.10, 3.40, 0.96], start: 'bar', to: [5.10, 2.42, 0.96], end: 0.55 },
+    { nodes: ['driveshaft'], by: 'shaft', times: -1, from: [0, 4.42, -11.75], to: [0, 3.44, -29.0], end: 'axle' },
+    { nodes: ['rear_shock'], from: [4.65, 5.10, -29.5], to: [4.65, 3.10, -31.0], end: 'axle' },
+  ],
+  lamps: [
+    { nodes: ['headlight'], on: ['headlight', 'chrome'], by: 'low', color: 0xfff5dc, power: 2.2, at: [6.0, 7.68, 7.3], faces: [0.1, 0, 1], size: 3.4 },
+    { nodes: ['headlight'], on: ['headlight'], by: 'high', color: 0xffffff, power: 4.5, at: [5.5, 7.68, 7.4], faces: [0, 0, 1], size: 4.4 },
+    { nodes: ['headlight'], on: ['amber'], by: 'park', color: 0xff8c12, power: 2.0, at: [7.2, 7.55, 6.7], faces: [0.4, 0, 0.9], size: 1.8 },
+    { nodes: ['headlight'], on: ['amber'], by: 'turn', color: 0xff8c12, power: 4.0, at: [7.2, 7.55, 6.7], faces: [0.3, 0, 0.95], size: 2.5 },
+    { nodes: ['taillight'], on: ['taillight'], by: 'tail', color: 0xff1006, power: 1.8, at: [7.7, 8.6, -41.7], faces: [0.15, 0, -1], size: 2.8 },
+    { nodes: ['taillight'], on: ['headlight'], by: 'back', color: 0xf4f8ff, power: 2.2, at: [7.6, 7.85, -41.7], faces: [0, 0, -1], size: 2.2 },
+    { nodes: ['cab_shell'], on: ['taillight'], by: 'stop', color: 0xff0800, power: 2.5, one: true, at: [0, 15.45, -22.8], faces: [0, 0, -1], size: 2.0 },
+  ],
+  views: [
+    { name: 'Truck', from: [38, 19, 34], at: [0, 6.5, -15] },
+    { name: 'Front wheel', from: [20, 8.5, 14], at: [6.0, 3.8, 0] },
+    { name: 'Behind', from: [22, 16, -72], at: [0, 7.0, -32] },
+    { name: 'Driver’s seat', inside: true, from: [3.7, 13.4, -15.5], at: [3.6, 10.6, -7.0] },
+    { name: 'Driveline', from: [34, 21, 22], at: [0, 4.0, -14], only: running },
+  ],
+};

@@ -200,7 +200,7 @@ function frame({ mode, title = '', up, stage = '', count = '', tag = '', section
   $('up').hidden = !up; if (up) { $('upText').textContent = up[0]; $('up').onclick = up[1]; }
   for (const b of $('sections').children) if (b.dataset.section === section) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   $('side').hidden = mode === 'home'; $('resume').hidden = true; $('far').style.width = far * 100 + '%'; if (mode !== 'find') $('search').value = '';
-  $('tag').textContent = tag; $('reset').hidden = true; $('sheet').scrollTop = 0; live = { mode }; if (!browsing()) framed = false;
+  $('tag').textContent = tag; $('reset').hidden = true; $('sheet').scrollTop = 0; live = { mode }; if (!browsing()) framed = false; if (!browsing() || mode === 'home' || section === 'wiring') park();
 }
 // screens that show the whole car: the start, the lists and what was found
 const browsing = () => ['home', 'list', 'find'].includes(live.mode);
@@ -591,7 +591,11 @@ const runSim = (kind, baseMs) => {
     replayRaf = requestAnimationFrame(tick);
   });
 };
-const bodyButtons = () => { const onWiring = screen === openWiring || live.mode === 'circuit', swappable = !!jobs[root(live.job || '')]?.canSwap, canUseSwap = !!view && !!switched && !onWiring && (browsing() || swappable); $('swap').hidden = !canUseSwap; if ($('replay')) $('replay').hidden = !canUseSwap || !replayCfg && !repairCfg; if ($('playRepair')) $('playRepair').hidden = !repairCfg; if (!canUseSwap && replayRaf) stopReplay(true); if (switched) $('swap').textContent = places[switched].button[optionAt(switched) ? 1 : 0]; $('hood').hidden = !view?.hasHood(); $('body').hidden = !view?.hasBody(); $('wheels').hidden = !view?.hasWheels(); if ($('frame')) $('frame').hidden = !view?.hasFrame(); if (!view) return; $('hood').textContent = view.raised() ? 'Close hood' : 'Open hood'; $('body').textContent = view.stripped() ? 'Show body' : 'Hide body'; $('wheels').textContent = view.unwheeled() ? 'Show tires' : 'Hide tires'; if ($('frame')) $('frame').textContent = view.unframed() ? 'Show frame' : 'Hide frame'; };
+// ---- driving, for cars that have data/drive.js. The start screen, the wiring and every job end it
+let wheel = null;
+if ($('driving')) $('driving').onclick = async () => { const { drive } = await import('./drive.js'); if (wheel || !view || !browsing()) return; stopReplay(true); closePart(); wheel = drive(car.drive, { ...view, look(v) { closePart(true); view.look(v); } }, $('view'), () => { wheel = null; delete document.body.dataset.driving; bodyButtons(); if (screen === openWiring) view.wiring(true); }); document.body.dataset.driving = ''; bodyButtons(); };
+const park = () => wheel?.stop();
+const bodyButtons = () => { const onWiring = screen === openWiring || live.mode === 'circuit', swappable = !!jobs[root(live.job || '')]?.canSwap, canUseSwap = !!view && !!switched && !onWiring && !wheel && (browsing() || swappable); if ($('driving')) $('driving').hidden = !view || !car.drive || !browsing() || onWiring || !!wheel; $('swap').hidden = !canUseSwap; if ($('replay')) $('replay').hidden = !canUseSwap || !replayCfg && !repairCfg; if ($('playRepair')) $('playRepair').hidden = !repairCfg; if (!canUseSwap && replayRaf) stopReplay(true); if (switched) $('swap').textContent = places[switched].button[optionAt(switched) ? 1 : 0]; $('hood').hidden = !view?.hasHood(); $('body').hidden = !view?.hasBody(); $('wheels').hidden = !view?.hasWheels(); if ($('frame')) $('frame').hidden = !view?.hasFrame(); if (!view) return; $('hood').textContent = view.raised() ? 'Close hood' : 'Open hood'; $('body').textContent = view.stripped() ? 'Show body' : 'Hide body'; $('wheels').textContent = view.unwheeled() ? 'Show tires' : 'Hide tires'; if ($('frame')) $('frame').textContent = view.unframed() ? 'Show frame' : 'Hide frame'; };
 $('hood').onclick = () => { view.raiseHood(!view.raised()); bodyButtons(); };
 $('swap').onclick = () => { stopReplay(true); const on = optionAt(switched), swappable = !!jobs[root(live.job || '')]?.canSwap; trying = null; setFitted(switched, on ? '' : Object.keys(places[switched].options)[0]); closePart(); if (screen === openFitted || swappable) screen(); view.refresh(); view.hold(); bodyButtons(); rest(); };
 if ($('playReplay')) $('playReplay').onclick = () => runSim('impact', 4500);
@@ -608,7 +612,7 @@ if ($('frame')) $('frame').onclick = () => { view.stripFrame(!view.unframed()); 
 $('unname').onclick = () => closePart(); $('hideNamed').onclick = hidePart;
 $('reset').onclick = () => { view.recentre(); $('reset').hidden = true; };
 // ---- mouse and keyboard, or fingers
-const list = finger.matches ? [['Turn', 'Drag'], ['Move', 'Drag with two fingers'], ['Zoom', 'Pinch'], ['Name of a part', 'Tap'], ['Zoom to a part', 'Double tap']] : [['Turn', 'Drag'], ['Move', 'Right-drag or Shift-drag'], ['Zoom', 'Scroll'], ['Part details', 'Click'], ['Zoom to a part', 'Double-click or F'], ['Hide part', 'H'], ['Isolate part', 'I'], ['Close details', 'Esc'], ['Hide or show the body', 'B'], ['Hide or show the tires', 'W'], ['Hide or show the frame', 'X'], ['Reset view', 'R'], ['Open or close the hood', 'O'], ...(switched ? [['Switch ' + places[switched].name.toLowerCase(), 'S']] : []), ['Undo hide or isolate', 'U'], ['Show all', 'A'], ['Next or previous step', '→ or ←'], ['Answer a check', '1 to 9'], ['Find', '/']];
+const list = finger.matches ? [['Turn', 'Drag'], ['Move', 'Drag with two fingers'], ['Zoom', 'Pinch'], ['Name of a part', 'Tap'], ['Zoom to a part', 'Double tap']] : [['Turn', 'Drag'], ['Move', 'Right-drag or Shift-drag'], ['Zoom', 'Scroll'], ['Part details', 'Click'], ['Zoom to a part', 'Double-click or F'], ['Hide part', 'H'], ['Isolate part', 'I'], ['Close details', 'Esc'], ['Hide or show the body', 'B'], ['Hide or show the tires', 'W'], ['Hide or show the frame', 'X'], ['Reset view', 'R'], ['Open or close the hood', 'O'], ...car.drive ? [['Drive', 'G'], ['Gas, brake and steering', '↑ ↓ ← →']] : [], ...(switched ? [['Switch ' + places[switched].name.toLowerCase(), 'S']] : []), ['Undo hide or isolate', 'U'], ['Show all', 'A'], ['Next or previous step', '→ or ←'], ['Answer a check', '1 to 9'], ['Find', '/']];
 $('keyList').append(...list.map(([k, v]) => el('div', {}, el('dt', { textContent: k }), el('dd', { textContent: v }))));
 const showKeys = on => { $('keyList').hidden = !on; $('keys').setAttribute('aria-expanded', String(on)); };
 $('keys').onclick = () => showKeys($('keyList').hidden);
@@ -620,7 +624,7 @@ addEventListener('keydown', e => {
   if (e.key === 'Escape') { if (replayActive) { stopReplay(true); view?.refresh(); bodyButtons(); return; } if (!$('keyList').hidden) showKeys(false); else if (typing) { e.target.value = ''; find(''); e.target.blur(); } else if (shownTool) hideNeeds(); else closePart(); return; }
   if (typing) return;
   if (e.key === 'ArrowRight') return live.next?.(); if (e.key === 'ArrowLeft') return live.back?.(); if (e.repeat) return;
-  const k = e.key.toLowerCase(), press = id => { if ($(id) && !$(id).closest('[hidden]') && !$(id).disabled) $(id).click(); }, button = { b: 'body', w: 'wheels', x: 'frame', r: 'reset', u: 'undo', o: 'hood', s: 'swap', a: 'showAll', h: 'hide', i: 'isolate', f: 'zoom' }[k];
+  const k = e.key.toLowerCase(), press = id => { if ($(id) && !$(id).closest('[hidden]') && !$(id).disabled) $(id).click(); }, button = { b: 'body', w: 'wheels', x: 'frame', r: 'reset', u: 'undo', o: 'hood', g: 'driving', s: 'swap', a: 'showAll', h: 'hide', i: 'isolate', f: 'zoom' }[k];
   if (button) press(button); else if (k === '/') { e.preventDefault(); $('search').select(); } else if (/^[1-9]$/.test(k)) $('answers')?.querySelectorAll('button')[k - 1]?.click();
 });
 // the name of the part under the pointer
