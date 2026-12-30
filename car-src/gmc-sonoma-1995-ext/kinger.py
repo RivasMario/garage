@@ -625,23 +625,26 @@ def body(sc, m, variant='ext'):
     sheet(rb, qs_rb, 3.65, 5.55, 22, step, paint, trim, out=outward)
     # Full-width top return deck closing cleanly back to the tailgate sill (zero gap above the plate)
     sheet(rb, span(-3.95, 3.95, .20), 0, 1, 3, lambda q, t: mix(step(q, 5.55), (step(q, 5.55)[0], 5.58, BED_BACK - .10), t), paint, trim, out=up)
-    # Flush lower center step shelf IN FRONT OF the license plate (|x| <= 2.18, y = 3.74..4.38, z = -42.74..-42.14)
-    rb.bevel_box(-2.18, 3.74, -42.74, 2.18, 4.38, -42.14, .04, paint)
-    # Black textured rubber step pad on top of the center tow-ball step shelf
-    rb.bevel_box(-2.06, 4.37, -42.70, 2.06, 4.43, -42.20, .025, trim)
+    # Flush lower center step shelf IN FRONT OF the license plate, split slightly back from the plate wall to leave
+    # the factory bottom clearance/drain slot where the lower edge of the license plate drops in & water drains out.
+    rb.bevel_box(-2.18, 3.74, -42.74, 2.18, 4.38, -42.28, .04, paint)
+    # Dark through-slot recess right at the base of the license-plate pocket (plate clearance & water drain)
+    rb.box(-1.58, 3.74, -42.28, 1.58, 4.40, -42.12, m['frame'])
+    # Black textured rubber step pad on top of the center tow-ball step shelf (stops cleanly ahead of the plate slot)
+    rb.bevel_box(-2.06, 4.37, -42.70, 2.06, 4.43, -42.30, .025, trim)
     # Circular tow-ball mounting hole centered on the step shelf in front of the license plate
-    rb.cyl((0.0, 4.41, -42.46), (0.0, 4.46, -42.46), .24, .24, m['steel'], segs=20)
-    rb.cyl((0.0, 3.72, -42.46), (0.0, 4.47, -42.46), .15, .15, m['frame'], segs=20)
+    rb.cyl((0.0, 4.41, -42.50), (0.0, 4.46, -42.50), .24, .24, m['steel'], segs=20)
+    rb.cyl((0.0, 3.72, -42.50), (0.0, 4.47, -42.50), .15, .15, m['frame'], segs=20)
     # Left & right outer wing black top rubber step pads + recessed horizontal outer bumper trim strips
     for sx in (1, -1):
         rb.bevel_box(min(sx * 2.52, sx * 6.75), 5.54, -42.54, max(sx * 2.52, sx * 6.75), 5.64, BED_BACK - .22, .04, trim)
         rb.bevel_box(min(sx * 2.75, sx * 6.55), 4.78, -42.76, max(sx * 2.75, sx * 6.55), 4.96, -42.66, .03, trim)
-    # Recessed upright license-plate backing behind the step shelf
-    rb.bevel_box(-1.50, 4.50, -42.24, 1.50, 5.40, -42.14, .02, trim)
-    # Dual license-plate lamps mounted out on the left/right side cheeks of the step cutout, aimed inward at the plate
+    # Recessed upright license-plate backing dropping down into the bottom clearance/drain slot
+    rb.bevel_box(-1.50, 4.24, -42.22, 1.50, 5.40, -42.12, .02, trim)
+    # Dual hooded GM step-bumper rear license-plate lamps on the left/right side cheeks of the step cutout, aimed inward at the plate
     for sx in (1, -1):
-        rb.bevel_box(min(sx * 2.16, sx * 2.52), 4.86, -42.66, max(sx * 2.16, sx * 2.52), 5.18, -42.34, .03, trim)
-        rb.box(min(sx * 2.14, sx * 2.26), 4.90, -42.60, max(sx * 2.14, sx * 2.26), 5.12, -42.40, m['headlight'])
+        rb.bevel_box(min(sx * 2.16, sx * 2.50), 4.86, -42.64, max(sx * 2.16, sx * 2.50), 5.18, -42.34, .04, trim)
+        rb.cyl((sx * 2.28, 5.02, -42.49), (sx * 2.14, 5.02, -42.49), .13, .11, m['headlight'], segs=12)
 
     if short:                                                                   # bed, lamps and bumper move up behind the shorter cab; no cap
         for p in sc.parts:
