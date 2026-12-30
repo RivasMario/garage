@@ -46,11 +46,12 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
   // ---- sides: the passenger's side has the driver's node names with _r. `hand` is the side that is worked on, `one` is set while only that side is on show.
   let hand = '', one = false; const pair = n => n.endsWith('_r') ? n.slice(0, -2) : n + '_r', twin = n => hand && nodes[n + '_r'] ? n + '_r' : n, list = id => (parts[id]?.nodes || []).map(twin);
   const over = id => !!hand && (!id || list(id).some((n, i) => n !== parts[id].nodes[i])), W = (a, id) => over(id) ? new THREE.Vector3(-a[0], a[1], a[2]) : V(a);
-  const spare = n => { const id = owner[n], p = parts[id]; if (!p) return false; if (replay && replay.vis.has(id)) return !replay.vis.get(id); return absent(id); };
+  const spare = n => { const id = owner[n], p = parts[id]; if (!p) return false; if (replay) { if (replay.nodes?.has(n)) return !replay.nodes.get(n); if (replay.vis.has(id)) return !replay.vis.get(id); } return absent(id); };
   let replay = null;
-  const imp = new THREE.Group(), impMat = new THREE.MeshBasicMaterial({ color: 0xef4444, transparent: true, opacity: .9, depthTest: false, toneMapped: false });
-  const impShaft = new THREE.Mesh(new THREE.CylinderGeometry(.11, .11, 1, 12), impMat), impHead = new THREE.Mesh(new THREE.ConeGeometry(.34, .95, 16), impMat);
-  impShaft.renderOrder = impHead.renderOrder = 10; imp.add(impShaft, impHead); imp.visible = false; scene.add(imp);
+  const makeArrow = color => { const g = new THREE.Group(), mt = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: .92, depthTest: false, toneMapped: false }); const sh = new THREE.Mesh(new THREE.CylinderGeometry(.11, .11, 1, 12), mt), hd = new THREE.Mesh(new THREE.ConeGeometry(.34, .95, 16), mt); sh.renderOrder = hd.renderOrder = 10; g.add(sh, hd); g.visible = false; scene.add(g); return { g, mt, sh, hd }; };
+  const placeArrow = (ar, a, b, op) => { const seg = b.clone().sub(a), sl = Math.max(.4, seg.length() - .95); ar.g.position.copy(a); ar.g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), seg.clone().normalize()); ar.sh.scale.set(1, sl, 1); ar.sh.position.set(0, sl / 2, 0); ar.hd.position.set(0, sl + .45, 0); ar.mt.opacity = op; ar.g.visible = op > .02; };
+  const imp = makeArrow(0xef4444), pulls = [makeArrow(0x10b981), makeArrow(0x10b981)];
+  const resetReplayPos = () => { for (const n in nodes) if (home[n]) nodes[n].position.copy(home[n].p); imp.g.visible = false; pulls.forEach(a => a.g.visible = false); };
   // ---- the hood: off the car while a job in the engine bay is open, otherwise closed or raised by hand
   const lid = new Set(hood.parts.flatMap(id => parts[id]?.nodes || [])), raise = { k: 0, to: 0 }, lidOff = () => !!work && area === 'bay';
   const lift = () => { if (!raise.k) return; const { pose } = follow(hood); hold(Object.fromEntries(hood.parts.filter(id => parts[id] && !held[id]).map(id => [id, pose])), ease(raise.k)); };
@@ -512,7 +513,8 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
     stripBody(on) { bare = on; settle(); look = true; }, hasBody: () => shell.size > 0 && !onBody(), stripped, inBody: id => list(id).some(n => shell.has(n)),
     stripWheels(on) { noWheels = on; settle(); look = true; }, hasWheels: () => wheels.size > 0 && !atWheel(), unwheeled, inWheels: id => list(id).some(n => wheels.has(n)),
     setReplay(t, cfg) {
-      if (t == null || !cfg) { replay = null; imp.visible = false; clearLight(); settle(); look = true; return ''; }
+      if (t == null || !cfg) { replay = null; resetReplayPos(); clearLight(); settle(); look = true; return ''; }
+      resetReplayPos();
       const vis = new Map(), active = []; let note = t <= .01 ? 'Pre-loss (0%)' : t >= .99 ? 'Full collision damage (100%)' : `${Math.round(t * 100)}%`;
       for (const [t0, t1, ids, text] of cfg.stages || []) {
         const p = Math.max(0, Math.min(1, (t - t0) / Math.max(.001, t1 - t0))), hurt = p >= .5;
@@ -527,11 +529,58 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
       if (cfg.vector && t > .01 && t < .85) {
         const a = V(cfg.vector.from), b = V(cfg.vector.to), dir = b.clone().sub(a), len = dir.length(), prog = Math.min(1, t / .45);
         const tip = a.clone().lerp(b, prog), tail = tip.clone().addScaledVector(dir.clone().normalize(), -Math.max(1.2, len * .45));
-        const seg = tip.clone().sub(tail), sl = Math.max(.4, seg.length() - .95);
-        imp.position.copy(tail); imp.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), seg.clone().normalize());
-        impShaft.scale.set(1, sl, 1); impShaft.position.set(0, sl / 2, 0); impHead.position.set(0, sl + .45, 0);
-        impMat.opacity = t < .55 ? .92 : Math.max(0, .92 * (1 - (t - .55) / .30)); imp.visible = impMat.opacity > .02;
-      } else imp.visible = false;
+        placeArrow(imp, tail, tip, t < .55 ? .92 : Math.max(0, .92 * (1 - (t - .55) / .30)));
+      }
+      clearLight(); for (const id of active) light(id);
+      settle(true); dirty = 3; return note;
+    },
+    setRepair(t, cfg) {
+      if (t == null || !cfg) { replay = null; resetReplayPos(); clearLight(); settle(); look = true; return ''; }
+      resetReplayPos();
+      const vis = new Map(), nvis = new Map(), active = [];
+      let note = t <= .01 ? 'Start: Collision damaged (0%)' : t >= .99 ? 'Complete: Rebuilt on fixed frame (100%)' : `${Math.round(t * 100)}%`;
+      // Start with all damaged replacements visible & their straight counterparts hidden
+      for (const id in parts) if (parts[id].replaces) { vis.set(id, true); for (const old of parts[id].replaces) vis.set(old, false); }
+      for (const [t0, t1, act, ids, off, text] of cfg.stages || []) {
+        const p = Math.max(0, Math.min(1, (t - t0) / Math.max(.001, t1 - t0))), sm = p * p * (3 - 2 * p);
+        if (t >= t0 && t <= t1) note = `${Math.round(t * 100)}% — ${text}`;
+        const vOff = V(off);
+        if (act === 'off') {
+          for (const id of ids) {
+            const leftNodes = parts[id]?.nodes || [];
+            if (p >= 1) { for (const n of leftNodes) nvis.set(n, false); }
+            else if (p > 0) {
+              active.push(id);
+              for (const n of leftNodes) if (nodes[n] && home[n]) nodes[n].position.copy(home[n].p).addScaledVector(vOff, sm);
+            }
+          }
+        } else if (act === 'pull') {
+          const fixed = p >= .55;
+          for (const sId of ids) {
+            const hId = Object.keys(parts).find(k => parts[k].replaces?.includes(sId));
+            vis.set(sId, fixed); if (hId) vis.set(hId, !fixed);
+            if (p > .02 && p < .98) active.push(fixed ? sId : hId || sId);
+          }
+          if (p > .02 && p < .96 && cfg.pulls) {
+            const pulse = .55 + .45 * Math.sin(p * Math.PI * 3);
+            cfg.pulls.forEach((pl, idx) => { if (pulls[idx]) placeArrow(pulls[idx], V(pl.from), V(pl.to), .92 * pulse); });
+          }
+        } else if (act === 'on') {
+          for (const id of ids) {
+            const hId = Object.keys(parts).find(k => parts[k].replaces?.includes(id));
+            const leftNodes = parts[id]?.nodes || [];
+            if (p > 0) {
+              if (hId) { for (const n of parts[hId].nodes || []) nvis.set(n, false); vis.set(hId, false); }
+              vis.set(id, true); for (const n of leftNodes) nvis.set(n, true);
+              if (p < 1) {
+                active.push(id);
+                for (const n of leftNodes) if (nodes[n] && home[n]) nodes[n].position.copy(home[n].p).addScaledVector(vOff, 1 - sm);
+              }
+            }
+          }
+        }
+      }
+      replay = { t, cfg, vis, nodes: nvis };
       clearLight(); for (const id of active) light(id);
       settle(true); dirty = 3; return note;
     },
