@@ -1018,11 +1018,30 @@ def build_wiring(variant, out_path):
     c100 = sc.part('conn_c100')
     c100.bevel_box(5.4, 8.3, -5.9, 6.2, 9.0, -5.2, 0.06, m['trim'])
 
+    c101 = sc.part('conn_c101')
+    c101.bevel_box(-6.45, 8.45, 0.55, -5.95, 8.85, 1.10, 0.05, m['alum'])
+
+    c104 = sc.part('conn_c104')
+    c104.bevel_box(5.85, 8.35, 2.25, 6.45, 8.85, 2.90, 0.06, m['trim'])
+
+    c105 = sc.part('conn_c105')
+    c105.bevel_box(5.00, 9.05, -3.45, 5.45, 9.40, -3.05, 0.04, m['trim'])
+
+    c108 = sc.part('conn_c108')
+    c108.bevel_box(4.45, 9.05, -3.45, 4.90, 9.40, -3.05, 0.04, m['trim'])
+
     c200 = sc.part('conn_c200')
     c200.bevel_box(-6.6, 7.9, -8.6, -5.8, 8.6, -7.8, 0.06, m['trim'])
 
+    c201 = sc.part('conn_c201')
+    c201.bevel_box(-5.75, 7.95, -8.55, -5.20, 8.45, -8.05, 0.05, m['trim'])
+
     c206 = sc.part('conn_c206')
-    c206.bevel_box(3.3, 7.5, -8.7, 4.1, 8.1, -8.0, 0.06, m['trim'])
+    c206.bevel_box(3.25, 7.45, -8.75, 4.15, 8.15, -7.95, 0.06, m['trim'])
+    c206.cyl((3.70, 7.80, -7.95), (3.70, 7.80, -7.82), 0.09, 0.09, m['steel'], segs=6)  # 7 mm center retaining bolt
+
+    c207 = sc.part('conn_c207')
+    c207.bevel_box(4.25, 7.45, -8.70, 4.95, 8.05, -8.05, 0.06, m['trim'])
 
     c208 = sc.part('conn_c208')
     c208.bevel_box(7.0, 9.8, -7.3, 7.6, 10.4, -6.7, 0.05, w_wht)
@@ -1030,6 +1049,30 @@ def build_wiring(variant, out_path):
     c209 = sc.part('conn_c209')
     c209.cyl((7.3, 6.7, -6.5), (8.0, 6.7, -6.5), 0.24, 0.22, m['tire'], segs=10)
     sc.mirror(c209)
+
+    c210 = sc.part('conn_c210')
+    c210.bevel_box(-6.60, 7.15, -8.55, -6.05, 7.65, -8.05, 0.05, m['trim'])
+
+    c211 = sc.part('conn_c211')
+    c211.bevel_box(6.15, 7.90, -8.70, 6.60, 8.30, -8.25, 0.04, m['trim'])
+
+    c215 = sc.part('conn_c215')
+    c215.bevel_box(4.65, 8.15, -8.70, 5.20, 8.60, -8.15, 0.05, m['trim'])
+
+    c217 = sc.part('conn_c217')
+    c217.bevel_box(-5.05, 7.95, -8.55, -4.50, 8.45, -8.05, 0.05, m['trim'])
+
+    c220 = sc.part('conn_c220')
+    c220.bevel_box(5.30, 8.15, -8.70, 5.85, 8.60, -8.15, 0.05, m['trim'])
+
+    c221 = sc.part('conn_c221')
+    c221.bevel_box(5.65, 7.50, -8.65, 6.05, 7.90, -8.20, 0.04, m['trim'])
+
+    c224 = sc.part('conn_c224')
+    c224.bevel_box(-4.35, 7.95, -8.55, -3.75, 8.45, -8.05, 0.05, m['trim'])
+
+    c310 = sc.part('conn_c310')
+    c310.bevel_box(4.65, 4.80, -13.45, 5.15, 5.15, -12.95, 0.04, m['trim'])
 
     g109 = sc.part('ground_g109')
     g109.cyl((-6.1, 8.2, 5.95), (-6.1, 8.2, 6.25), 0.14, 0.14, m['copper'], segs=8)

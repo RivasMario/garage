@@ -32,7 +32,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 
 ## 1995 GMC Sonoma SLS Ext Cab (Kinger) (`gmc-sonoma-1995-ext`)
 
-- **Parts modeled:** 169
+- **Parts modeled:** 183
 - **Jobs / diagnostic trees:** 20 (4 interactive fault-finders)
 - **Routed 3D wiring circuits:** 20
 
@@ -152,10 +152,25 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Headlamp and panel dimmer switch:** OEM: `GM 19245091` | Location: Left dash bezel above fuse block
 - **SIR Airbag DERM (Diagnostic & Energy Reserve Module):** Location: Center floor tunnel under console/seat (Fig. 56)
 - **Overhead cab dome lamp:** Bulb: 212-2
-- **Firewall bulkhead connector C100 / C104:** Pins: 15-pin black, left engine bay above wheelhouse
-- **Right dash harness connector C200:** Pins: 56-pin black, right side of dash (inspect for cab leak corrosion)
+- **Engine-to-I/P bulkhead connector (C100):** Pins: Black 15-pin, left engine bay above wheelhouse
+- **Right engine-bay harness connector (C101):** Pins: Medium gray 5-pin, right engine bay near wheelhouse
+- **Forward lamp & horn connector (C104):** Pins: Black 15-pin, left engine bay above wheelhouse (Pin A DK GRN -> S145 -> both horns)
+- **Upper left-rear engine bay connector (C105):** Pins: 4-pin, upper left rear of engine compartment
+- **Upper left-rear engine bay connector (C108):** Pins: 4-pin, upper left rear of engine compartment
+- **Right dash main connector (C200):** Pins: Black 56-pin, right side of dash (C10 horn trigger BLK · C6 horn output DK GRN — inspect for cab leak corrosion)
+- **Right under-dash connector (C201):** Pins: Black 16-pin, behind right side of dash
 - **Steering column 48-pin bolt-in connector (C206):** Body: 48-pin black bulkhead with 7 mm center retaining bolt (rows A1–A17, B1–B6, C1–C6, D1–D6, E1–E13) | Ignition core (C/D): D2 RED (Link C +12V) · D5 RED (Link B +12V) · D1 YEL (START) · D6 BRN (ACCY/RUN) · C1 WHT (A/T PRNDL/TRANS) · C5 PNK (IGN RUN/START) · C6 ORG (RUN HVAC/BRAKE) | Turn & hazard (A/E): A2 PPL (turn flasher IN) · A6 DK BLU (RF turn) · A7 LT BLU (LF turn) · E2 WHT (brake IN) · E6 DK GRN (RR turn/stop) · E7 YEL (LR turn/stop) · E8 BRN (hazard IN) | Horn & wipers: A11 BLK (horn ground trigger) · E4 YEL (Fuse 17 wiper IN) · E5 BRN (wiper LOW) · E3 PPL (wiper HI) · PNK (washer) | Cruise (Kinger K34): A12 GRY (ON) · A13 BRN (Fuse 18 IGN IN) · A14 DK BLU (SET/COAST) · A15 GRY/BLK (RESUME/ACCEL) | Dimmer & key chime: YEL IN -> TAN (LO beam) / LT GRN (HI beam) · LT GRN/TAN (key-in-ignition chime)
-- **Left A-pillar dome connector C208:** Pins: 10-pin white near left A-pillar (check for water corrosion)
+- **Left dash bulkhead connector (C207):** Pins: Black 48-pin, left side of dash near steering column
+- **Left A-pillar dome connector (C208):** Pins: White 10-pin near left A-pillar (check for water corrosion)
+- **Door-jamb wiring boot (C209/C212 left · C214 right):** Pins: Left door: C209 (13-pin) + C212 (black 16-pin) · Right door: C214 (black 16-pin)
+- **Right dash connector (C210):** Pins: 13-pin, right side of dash
+- **Left dash connector (C211):** Pins: Black 6-pin, left side of dash
+- **Left dash column-area connector (C215):** Pins: Black 23-pin, left side of dash near steering column
+- **Right under-dash connector (C217):** Pins: Black 16-pin, behind right side of dash
+- **Left dash column-area connector (C220):** Pins: Black 23-pin, left side of dash near steering column
+- **Left dash column-area connector (C221):** Pins: Black 8-pin, left side of dash near steering column
+- **Right under-dash connector (C224):** Pins: Black 23-pin, behind right side of dash
+- **Driver seat-area harness connector (C310):** Location: Near driver seat / floor harness
 - **Battery-to-alternator cable (fusible link G):** Runs from: Battery + | Runs to: Alternator BAT | Carries: 12 V always on, 12 ga fusible link G
 - **Alternator-to-junction block feed (fusible link F):** Runs from: Alternator BAT | Runs to: Junction block | Carries: 12 V always on, 12 ga blue fusible link F
 - **Battery-to-starter heavy cable:** Runs from: Battery + | Runs to: Starter solenoid B | Carries: Unfused cranking current
@@ -215,7 +230,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 
 ## 1995 GMC Sonoma SL Reg Cab (Queenie) (`gmc-sonoma-1995-reg`)
 
-- **Parts modeled:** 164
+- **Parts modeled:** 178
 - **Jobs / diagnostic trees:** 15 (3 interactive fault-finders)
 - **Routed 3D wiring circuits:** 18
 
@@ -327,10 +342,25 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Headlamp and panel dimmer switch:** OEM: `GM 19245091` | Location: Left dash bezel above fuse block
 - **SIR Airbag DERM (Diagnostic & Energy Reserve Module):** Location: Center floor tunnel under console/seat (Fig. 56)
 - **Overhead cab dome lamp:** Bulb: 212-2
-- **Firewall bulkhead connector C100 / C104:** Pins: 15-pin black, left engine bay above wheelhouse
-- **Right dash harness connector C200:** Pins: 56-pin black, right side of dash
+- **Engine-to-I/P bulkhead connector (C100):** Pins: Black 15-pin, left engine bay above wheelhouse
+- **Right engine-bay harness connector (C101):** Pins: Medium gray 5-pin, right engine bay near wheelhouse
+- **Forward lamp & horn connector (C104):** Pins: Black 15-pin, left engine bay above wheelhouse (Pin A DK GRN -> S145 -> both horns — check after front-left crash!)
+- **Upper left-rear engine bay connector (C105):** Pins: 4-pin, upper left rear of engine compartment
+- **Upper left-rear engine bay connector (C108):** Pins: 4-pin, upper left rear of engine compartment
+- **Right dash main connector (C200):** Pins: Black 56-pin, right side of dash (C10 horn trigger BLK · C6 horn output DK GRN)
+- **Right under-dash connector (C201):** Pins: Black 16-pin, behind right side of dash
 - **Steering column 48-pin bolt-in connector (C206):** Body: 48-pin black bulkhead with 7 mm center retaining bolt (rows A1–A17, B1–B6, C1–C6, D1–D6, E1–E13) | Ignition core (C/D): D2 RED (Link C +12V) · D5 RED (Link B +12V) · D1 YEL (START) · D6 BRN (ACCY/RUN) · C1 WHT (A/T PRNDL/TRANS) · C5 PNK (IGN RUN/START) · C6 ORG (RUN HVAC/BRAKE) | Turn & hazard (A/E): A2 PPL (turn flasher IN) · A6 DK BLU (RF turn) · A7 LT BLU (LF turn) · E2 WHT (brake IN) · E6 DK GRN (RR turn/stop) · E7 YEL (LR turn/stop) · E8 BRN (hazard IN) | Horn & wipers: A11 BLK (horn ground trigger) · E4 YEL (Fuse 17 wiper IN) · E5 BRN (wiper LOW) · E3 PPL (wiper HI) · PNK (washer) | Cruise (Queenie no K34): Cavities A12–A15 EMPTY (no factory cruise stalk) | Dimmer & key chime: YEL IN -> TAN (LO beam) / LT GRN (HI beam) · LT GRN/TAN (key-in-ignition chime)
-- **Left A-pillar dome connector C208:** Pins: 10-pin white near left A-pillar
+- **Left dash bulkhead connector (C207):** Pins: Black 48-pin, left side of dash near steering column
+- **Left A-pillar dome connector (C208):** Pins: White 10-pin near left A-pillar
+- **Door-jamb wiring boot (C209/C212 left · C214 right):** Pins: Left door: C209 (13-pin) + C212 (black 16-pin) · Right door: C214 (black 16-pin)
+- **Right dash connector (C210):** Pins: 13-pin, right side of dash
+- **Left dash connector (C211):** Pins: Black 6-pin, left side of dash
+- **Left dash column-area connector (C215):** Pins: Black 23-pin, left side of dash near steering column
+- **Right under-dash connector (C217):** Pins: Black 16-pin, behind right side of dash
+- **Left dash column-area connector (C220):** Pins: Black 23-pin, left side of dash near steering column
+- **Left dash column-area connector (C221):** Pins: Black 8-pin, left side of dash near steering column
+- **Right under-dash connector (C224):** Pins: Black 23-pin, behind right side of dash
+- **Driver seat-area harness connector (C310):** Location: Near driver seat / floor harness
 - **Battery-to-alternator cable (fusible link G):** Runs from: Battery + | Runs to: Alternator BAT | Carries: 12 V always on, 12 ga fusible link G
 - **Alternator-to-junction block feed (fusible link F):** Runs from: Alternator BAT | Runs to: Junction block | Carries: 12 V always on, 12 ga blue fusible link F
 - **Battery-to-starter heavy cable:** Runs from: Battery + | Runs to: Starter solenoid B | Carries: Unfused cranking current
