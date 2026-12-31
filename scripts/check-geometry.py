@@ -5,8 +5,10 @@ Checks every car's base.glb.txt, body.glb.txt, and wiring.glb.txt for:
 1. Envelope leaks — any non-body part or wiring harness poking outside the
    vehicle's body/bumper envelope (rear of bed/bumper, front of front bumper,
    outside the outer body width, or below ground).
-2. Unintended solid-part overlap — flags major bounding-box & vertex-cell
-   collisions between mechanical/body parts that should never intersect.
+2. Real-world proportions — sizes of a few known parts in cm.
+
+It only looks at outer boxes, so it can't tell whether two parts run through
+each other: scripts/check-overlap.py does that for the Sonomas.
 
 Usage:
     python scripts/check-geometry.py [car-dir ...]

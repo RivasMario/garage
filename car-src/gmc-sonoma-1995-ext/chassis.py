@@ -133,9 +133,9 @@ def frame(sc, m, k, L, cfg):
         yy = 3.85 if x0 < 0 else 3.22
         for s in (1, -1):
             soft(fr, (x0 - .28, yy - .06, z + s * .398), (x0 + .28, yy + .06, z + s * .405), .003, k['hole'])
-    # Fuel tank crossmember 39.6 in long, one over the axle, one at the back
+    # Fuel tank crossmember 39.6 in long, dips under the driveshaft; one over the axle, one at the back
     z = L + 14.6
-    beam(fr, [(-4.4, 3.0, z), (-3.8, 3.5, z), (-3.2, 4.1, z), (-.9, 4.1, z), (-.4, 3.95, z), (.4, 3.95, z), (.9, 4.1, z), (3.2, 4.1, z), (3.8, 3.5, z), (4.4, 3.0, z)], (.6, .3), f, .05, .2)
+    beam(fr, [(-4.4, 3.0, z), (-3.8, 3.5, z), (-3.2, 4.1, z), (-1.3, 4.1, z), (-.65, 3.4, z), (.65, 3.4, z), (1.3, 4.1, z), (3.2, 4.1, z), (3.8, 3.5, z), (4.4, 3.0, z)], (.6, .3), f, .05, .2)
     z = L + 2.9
     beam(fr, [(-4.2, 5.2, z), (-3.3, 5.55, z), (-1.4, 5.7, z), (1.4, 5.7, z), (3.3, 5.55, z), (4.2, 5.2, z)], (.6, .32), f, .05, .25)
     z = end + 1.0
@@ -443,22 +443,19 @@ def tank(sc, m, k, L, cfg):
     a, lo, hi = sc.part('fuel_tank'), (.65, 3.0, L + 3.9), (3.55, 5.4, L + 13.7)
     under = cfg['cab_rear'] + .1                                                # the front end is lower, below the cab floor
 
-    def stepped(x, y, z):
-        t = max(0.0, min(1.0, (z - under + .9) / .9))
-        return x, y - max(0.0, y - 3.4) * .42 * t * t * (3 - 2 * t), z
-    soft(a, lo, (hi[0], hi[1], under - .3), .38, k['tank'], stepped, 4)
-    soft(a, (lo[0], lo[1], under - 1.4), hi, .38, k['tank'], stepped, 4)
+    soft(a, lo, (hi[0], hi[1], under - .3), .38, k['tank'], None, 4)
+    soft(a, (lo[0], lo[1], under - 1.4), (hi[0], 4.40, hi[2]), .38, k['tank'], None, 4)
     for i in range(6):
         z = lo[2] + 1.0 + 1.56 * i
         beam(a, [(1.1, 2.99, z), (3.1, 2.99, z)], (.5, .09), k['tank'], .04, 1)
     for z in (lo[2] + 2.4, hi[2] - 2.4):                                        # straps
         w = [(.60, 5.45), (.60, 3.25), (.72, 3.0), (.95, 2.93), (3.25, 2.93), (3.48, 3.0), (3.61, 3.25), (3.61, 5.45)]
         if z > under - .4:
-            w = [(x0, min(y0, 4.55)) for x0, y0 in w]
+            w = [(x0, min(y0, 4.42)) for x0, y0 in w]
         for (x0, y0), (x1, y1) in zip(w, w[1:]):
             beam(a, [(x0, y0, z), (x1, y1, z)], (.32, .04), m['steel'], .015, 5, up=(0, 1, 0) if abs(x1 - x0) > abs(y1 - y0) else (1, 0, 0))
         bolt(a, (3.0, 2.90, z), (0, -1, 0), .08, m)
-    lathe(a, (2.1, 5.38, L + 9.2), 'y', [(.62, 0), (.62, .1), (.5, .14), (0, .14)], m['steel'], 28)
+    lathe(a, (2.1, 5.38, L + 8.3), 'y', [(.62, 0), (.62, .1), (.5, .14), (0, .14)], m['steel'], 28)
     # Fuel filler & vent hoses stay strictly BELOW bed floor/cross-sills (y<=5.48) out past inner bed wall (x>7.2),
     # then turn up inside the hollow double-wall left bedside cavity (x=7.45..7.85) to the fuel filler door — ZERO bed clipping!
     hose(a, [(3.4, 4.90, L + 6.0), (4.8, 5.28, L + 6.0), (6.5, 5.42, L + 6.0), (7.48, 5.62, L + 6.0), (7.72, 6.55, L + 6.0), (7.88, 7.55, L + 6.0)], .19, k['rubber'], 16, 40)

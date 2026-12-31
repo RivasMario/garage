@@ -305,7 +305,7 @@ def body(sc, m, variant='ext'):
     zs = sorted(set(span(-4.75, 5.18, .14) + [ARCH_F[0] + s * ARCH_F[2] * q for s in (-1, 1) for q in (.9, .96, .99, .9999, 1.0001)]))
     sheet(fend, zs, 0, 4, 40, fender, paint, trim, .10)
     liner(fend, ARCH_F, m, 5.9)
-    sheet(fend, span(-3.5, 5.3, .8), 5.4, lambda z: HOOD_E(z) - .30, 4, lambda z, y: (6.88, y, z), trim, trim, .08, lambda p: (-1, 0, 0))
+    sheet(fend, span(-3.5, 5.3, .2), lambda z: arch(z, 5.4) + .05, lambda z: HOOD_E(z) - .30, 4, lambda z, y: (6.88, y, z), trim, trim, .08, lambda p: (-1, 0, 0))
     if not short:
         sheet(fend, span(-4.75, -4.1, .3), 5.30, 5.55, 1, off(side, .035), stripe)
     sc.mirror(fend)
@@ -426,6 +426,7 @@ def body(sc, m, variant='ext'):
     for sx in (1, -1):
         way = (lambda f: f) if sx > 0 else flip
         cab.bevel_box(sx * 6.3, 3.45, cab_back, sx * 7.85, 4.3, -4.9, .10, paint)
+        cab.bevel_box(sx * 6.3, 3.6, cab_back, sx * 8.25, 4.7, cab_back + .2, .05, paint)      # rear corner below the back wall, which ends above the tank
         sheet(cab, span(cab_back, -16.53, .4), 3.6, 10.3, 24, way(side), paint, inside, .5)
         rearward = lambda u, v: (lambda w: (UPPER(v), v, w))(u + (max(0, v - 10.3) * .16 * max(0, (cab_back + 1.26 - u) / 1.26)))
         windowed(cab, cab_back, -16.53, 10.3, edge, [] if short else [(-20.45, -16.82, 10.42, 14.72, .38)], way(rearward), m, paint, inner=inside)
@@ -454,7 +455,7 @@ def body(sc, m, variant='ext'):
     back = lambda q, y: (q * (UPPER(y) if y > 10.3 else LOWER(y) - .1), y, leave(y) + .02)
     aft = lambda p: (0, 0, -1)
     # Narrower rear window (-0.74..0.74) keeps solid wrap-around white C-pillars visible from the side like Kinger's real cab
-    windowed(cab, -1, 1, 3.6, edge + .02, [(-.74, .74, 10.95, 14.55, .08)], back, m, paint, .1, inside, out=aft, pane_of=sc.part('rear_window'))
+    windowed(cab, -1, 1, 4.6, edge + .02, [(-.74, .74, 10.95, 14.55, .08)], back, m, paint, .1, inside, out=aft, pane_of=sc.part('rear_window'))
     # Crisp top-rear cab roof header blending cleanly into the roof crown (no rearward puff/bulge)
     def cab_hdr(q, t):
         a, b = back(q, edge), roof(leave(15.2), q)
@@ -547,20 +548,27 @@ def body(sc, m, variant='ext'):
             a = side(z, 10.0)
             return bez(a, (a[0] - .1, 10.27, z), (7.15, 10.28, z), v - 3)
         sheet(bed, zs, 0, 4, 40, way(wall), paint, m['bedliner'], .12)
-        bed.box(sx * 7.0, 6.2, BED_BACK + .1, sx * 7.2, 10.25, BED_FRONT - .05, m['bedliner'])
+        sheet(bed, [min(BED_FRONT - .05, max(BED_BACK + .1, z)) for z in zs], lambda z: arch(z, 6.2), 10.25, 4, lambda z, y, sx=sx: (sx * 7.0, y, z), m['bedliner'], m['bedliner'], .2, lambda p, sx=sx: (-sx, 0, 0))
         if not short:
             for a, b in ((BED_BACK + .05, ARCH_R[0] - 4.45), (ARCH_R[0] + 4.45, BED_FRONT - .05)):
                 sheet(bed, span(a, b, .5), 5.30, 5.55, 1, way(off(side, .035)), stripe)
         liner(bed, ARCH_R, m, 5.6, sx)
         w = side(BED_BACK, 7)[0]
         sheet(bed, [sx * 6.98, sx * 7.4, sx * (w - .02)], 5.7, 10.2, 6, lambda x, y: (x, y, BED_BACK - .04), paint, trim, out=aft)
-    bed.box(-7.1, 6.0, BED_BACK + .1, 7.1, 6.2, BED_FRONT - .05, m['bedliner'])
+    TUB = (ARCH_R[0] - ARCH_R[2] * .79, ARCH_R[0] + ARCH_R[2] * .79)            # the floor leaves room for the tires, a wheel tub covers each
+    bed.box(-5.6, 6.0, BED_BACK + .1, 5.6, 6.2, BED_FRONT - .05, m['bedliner'])
+    for sx in (1, -1):
+        for a, b in ((BED_BACK + .1, TUB[0]), (TUB[1], BED_FRONT - .05)):
+            bed.box(*(sorted((sx * 5.6, sx * 7.1))[0], 6.0, a), *(sorted((sx * 5.6, sx * 7.1))[1], 6.2, b), m['bedliner'])
+        sheet(bed, span(TUB[0], TUB[1], .16), 5.95, lambda z: arch(z, 5.95) + .03, 1, lambda z, y, sx=sx: (sx * 5.6, y, z), m['bedliner'], trim, .06, lambda p, sx=sx: (-sx, 0, 0))
     for i in range(6):                                                          # cross sills under the floor
         z = BED_BACK + 1.2 + (BED_FRONT - BED_BACK - 2.4) * i / 5
-        bed.bevel_box(-6.9, 5.72, z - .32, 6.9, 6.02, z + .32, .07, pan)
+        w = 5.55 if TUB[0] < z + .32 and z - .32 < TUB[1] else 6.9
+        bed.bevel_box(-w, 5.72, z - .32, w, 6.02, z + .32, .07, pan)
     bed.box(-7.1, 6.0, BED_FRONT - .25, 7.1, 10.25, BED_FRONT - .05, paint)
     for x in range(-6, 7):
-        bed.box(x - .18, 6.2, BED_BACK + .3, x + .18, 6.32, BED_FRONT - .4, m['bedliner'])
+        for a, b in ((BED_BACK + .3, TUB[0]), (TUB[1], BED_FRONT - .4)) if abs(x) == 6 else ((BED_BACK + .3, BED_FRONT - .4),):
+            bed.box(x - .18, 6.2, a, x + .18, 6.32, b, m['bedliner'])
     bed.tube([off(side, .015)(-24.05 + .84 * math.cos(a * math.pi / 14), 7.15 + .84 * math.sin(a * math.pi / 14)) for a in range(29)], .03, trim, segs=5)
 
     # Tailgate (drop-down bed door) — matched to Queenie & Kinger rear scans: smooth slightly convex panel, upper-center handle bezel, red GMC on driver (+X) side, SONOMA on passenger (-X) side
@@ -940,18 +948,18 @@ def bay(sc, m, variant='ext'):
 
     # Parking brake cables & outside-left-rail 1995+ equalizer (Chilton 9-18..9-20 Figs. 11.4b, 11.4c, 12.6, 12.10, 12.12)
     front = sc.part('parking_brake_front_cable')
-    front.tube([(6.52, 7.05, -5.95), (6.45, 5.4, -6.2), (5.7, 4.5, -7.4), (4.85, 4.0, -9.2), (4.35, 3.6, -11.0), (4.22, 3.1, -13.0), (4.22, 3.1, -15.0)], .07, m['steel'], segs=10)
+    front.tube([(6.52, 7.05, -5.95), (6.45, 5.4, -6.2), (5.75, 4.4, -7.4), (5.45, 3.9, -9.2), (5.32, 3.5, -11.0), (5.30, 3.1, -13.0), (5.30, 3.1, -15.0)], .07, m['steel'], segs=10)
     # 1995+ equalizer mounted just OUTSIDE the left frame rail under driver's side (Fig. 11.4b)
     eq = sc.part('parking_brake_equalizer')
-    eq.bevel_box(4.04, 2.95, -15.38, 4.40, 3.25, -14.98, .05, m['steel'])                       # front-to-left connector (Fig. 12.6)
-    eq.cyl((4.22, 3.1, -15.72), (4.22, 3.1, -17.38), .19, .14, m['alum'], segs=16)              # tapered equalizer sleeve (Fig. 11.4b)
-    eq.tube([(4.22, 3.1, -15.38), (4.22, 3.1, -15.72)], .05, m['steel'], segs=8)
-    eq.cyl((4.22, 3.1, -17.38), (4.22, 3.1, -17.85), .12, .12, m['steel'], segs=10)             # tension coil spring (Fig. 11.4c)
-    eq.cyl((4.22, 3.1, -17.85), (4.22, 3.1, -18.08), .14, .14, m['chrome'], segs=6)             # hex adjuster nut + locknut (Fig. 11.4c)
+    eq.bevel_box(5.12, 2.95, -15.38, 5.48, 3.25, -14.98, .05, m['steel'])                       # front-to-left connector (Fig. 12.6)
+    eq.cyl((5.30, 3.1, -15.72), (5.30, 3.1, -17.38), .19, .14, m['alum'], segs=16)              # tapered equalizer sleeve (Fig. 11.4b)
+    eq.tube([(5.30, 3.1, -15.38), (5.30, 3.1, -15.72)], .05, m['steel'], segs=8)
+    eq.cyl((5.30, 3.1, -17.38), (5.30, 3.1, -17.85), .12, .12, m['steel'], segs=10)             # tension coil spring (Fig. 11.4c)
+    eq.cyl((5.30, 3.1, -17.85), (5.30, 3.1, -18.08), .14, .14, m['chrome'], segs=6)             # hex adjuster nut + locknut (Fig. 11.4c)
     left = sc.part('parking_brake_left_cable')
-    left.tube([(4.27, 3.16, -17.38), (4.27, 3.1, -21.0), (4.10, 3.1, -24.5), (4.05, 3.55, -27.5), (4.5, 3.95, -29.6), (5.15, 3.95, -30.4), (5.45, 3.8, -30.75)], .07, m['tire'], segs=10)
+    left.tube([(5.35, 3.16, -17.38), (5.60, 2.85, -20.0), (5.68, 2.95, -24.5), (5.68, 3.15, -27.5), (5.60, 3.6, -29.5), (5.50, 3.72, -30.3), (5.45, 3.8, -30.75)], .07, m['tire'], segs=10)
     right = sc.part('parking_brake_right_cable')
-    right.tube([(4.17, 3.02, -18.08), (4.17, 2.95, -20.5), (3.85, 3.2, -25.0), (3.4, 4.9, -28.2), (1.2, 5.1, -30.2), (0, 4.95, -31.0), (-2.6, 4.5, -31.0), (-4.9, 4.0, -30.7), (-5.5, 3.7, -30.75)], .07, m['tire'], segs=10)
+    right.tube([(5.25, 3.02, -18.08), (5.22, 2.9, -20.5), (5.12, 2.75, -24.6), (4.9, 2.7, -26.6), (4.3, 3.2, -27.8), (3.4, 4.7, -28.7), (1.2, 5.1, -30.2), (0, 4.95, -31.0), (-2.6, 4.5, -31.0), (-4.9, 4.0, -30.7), (-5.5, 3.7, -30.75)], .07, m['tire'], segs=10)
     right.bevel_box(-.15, 4.78, -31.12, .15, 5.06, -30.88, .03, m['steel'])                     # differential top cable clip (Chilton 12.13)
     if variant == 'reg':
         for p in (front, eq, left, right):
@@ -959,7 +967,7 @@ def bay(sc, m, variant='ext'):
 
     neg = new('battery_neg_cable')
     neg.cyl((-6.02, 8.35, 3.26), (-6.02, 8.35, 3.12), .17, .17, m['steel'], segs=10)
-    neg.tube([(-6.02, 8.35, 3.18), (-5.15, 8.88, 3.18), (-3.85, 8.35, 3.12), (-2.7, 6.0, 1.8)], .11, m['tire'], segs=10)
+    neg.tube([(-6.02, 8.35, 3.18), (-5.15, 8.88, 3.18), (-3.95, 8.35, 3.12), (-3.45, 6.7, 2.9), (-3.0, 5.95, 2.3), (-2.7, 5.85, 1.8)], .11, m['tire'], segs=10)
     pos = new('battery_pos_cable')
     pos.cyl((-4.93, 8.35, 3.30), (-4.93, 8.35, 3.16), .17, .17, m['red'], segs=10)
     pos.tube([(-4.93, 8.35, 3.22), (-4.05, 8.15, 3.12), (-3.1, 6.2, .6), (-2.45, 4.9, -2.0)], .12, m['red'], segs=10)
@@ -1024,7 +1032,7 @@ def bay(sc, m, variant='ext'):
     evap = sc.part('evap_canister')
     evap.cyl((5.35, 5.10, 3.65), (5.35, 6.45, 3.65), .48, .48, m['trim'], segs=18)
     evap.cyl((5.15, 6.45, 3.65), (5.15, 6.72, 3.65), .12, .12, m['trim'], segs=8)
-    evap.tube([(5.15, 6.70, 3.65), (4.20, 7.65, 2.40), (1.10, 8.20, .85), (.65, 8.35, .35)], .042, m['tire'], segs=8)
+    evap.tube([(5.15, 6.70, 3.65), (4.70, 7.5, 2.30), (3.75, 7.95, .95), (3.2, 8.45, .50), (2.6, 8.62, .0), (1.5, 8.62, -.25), (.65, 8.35, .35)], .042, m['tire'], segs=8)
     # 2. Inline steel fuel filter (GM 25171792 / GF652) clipped inside left frame rail under driver's seat
     ff = sc.part('fuel_filter')
     fz = -15.2 + (SHORT if variant == 'reg' else 0)
@@ -1099,8 +1107,8 @@ def bay(sc, m, variant='ext'):
         g = new(name)
         g.cyl((x, 7.3, -3.05), (x, 7.3, -3.30), .14, .14, m['copper'], segs=8)
     dip = new('trans_dipstick')
-    dip.tube([(-1.4, 4.5, -6.0), (-2.0, 6.4, -3.7), (-1.9, 8.75, -2.85)], .08, m['frame'], segs=8)
-    dip.cyl((-1.9, 8.75, -2.85), (-1.9, 9.0, -2.85), .18, .18, m['red'], segs=12)
+    dip.tube([(-1.4, 4.5, -6.0), (-1.95, 6.4, -4.1), (-1.95, 8.0, -3.72), (-1.9, 8.75, -3.4)], .08, m['frame'], segs=8)
+    dip.cyl((-1.9, 8.75, -3.4), (-1.9, 9.0, -3.3), .18, .18, m['red'], segs=12)
 
     # Align the front cab interior (+1.85 = 18.5 cm forward) to Kinger's scanned firewall (-3.55) & windshield base (-2.96):
     # gives a realistic ~42 cm dash depth, proper kick-panel pedal/handle placement, and real legroom to the seat.

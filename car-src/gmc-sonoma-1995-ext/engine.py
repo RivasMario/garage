@@ -313,8 +313,9 @@ def radiator(rad, m, k):
         hose(rad, [way[i - 1], way[i], way[i + 1]], .285, m['steel'], 26, 4)
     hose(rad, [(-.8, 5.4, 2.1), (-1.6, 4.95, 2.9), (-2.6, 4.65, 3.8), (-3.4, 4.6, 4.75)], .24, k['rubber'], 20, 40)
     # Passenger-side heater core supply/return hoses sweeping around right valve cover to firewall
-    hose(rad, [(-1.55, 8.45, .85), (-2.45, 8.65, .35), (-3.25, 8.70, -.65), (-3.85, 8.65, -2.05), (-4.35, 8.45, -3.35)], .17, k['rubber'], 18, 50)
-    hose(rad, [(-1.85, 8.05, 1.05), (-2.80, 8.15, .45), (-3.55, 8.20, -.85), (-4.10, 8.10, -2.20), (-4.60, 8.05, -3.35)], .15, k['rubber'], 16, 45)
+    # (estimated route: between the front of the head and the belt, then under the A/C compressor)
+    hose(rad, [(-1.0, 6.95, 2.1), (-2.55, 6.95, 2.1), (-2.95, 7.12, 1.5), (-3.05, 7.32, .4), (-3.5, 7.85, -.8), (-3.95, 8.2, -2.05), (-4.35, 8.45, -3.35)], .17, k['rubber'], 18, 60)
+    hose(rad, [(-1.0, 6.5, 2.1), (-2.55, 6.5, 2.1), (-2.93, 6.72, 1.5), (-3.10, 6.90, .4), (-3.75, 7.4, -.9), (-4.35, 7.85, -2.2), (-4.60, 8.05, -3.35)], .15, k['rubber'], 16, 55)
 
 
 def radiator_cap(cap, m, k, variant='ext'):
@@ -374,10 +375,11 @@ def master(mc, m, k, variant='ext'):
 
 def coolant_tank(tank, m, k, variant='ext'):
     sag = lambda x, y, z: (x, y - .10 * max(0, -.35 + (x + 6.75) * .5) - (.06 * math.sin(3 * x) * math.sin(2.6 * z) if y > 8.3 else 0), z)
-    soft(tank, (-6.80, 6.7, -.35), (-4.72, 8.72, 1.05), .22, k['tank'], sag, 4)
-    soft(tank, (-6.80, 6.7, .60), (-5.02, 8.72, 2.45), .22, k['tank'], sag, 4)
+    for x, y in ((-6.80, 7.78), (-5.80, 6.7)):                                  # the outer half sits on top of the wheelhouse
+        soft(tank, (x, y, -.35), (-4.72, 8.72, 1.05), .22, k['tank'], sag, 4)
+        soft(tank, (x, y, .60), (-5.02, 8.72, 2.45), .22, k['tank'], sag, 4)
     soft(tank, (-5.55, 6.7, 1.30), (-4.32, 8.55, 2.75), .20, k['tank'], None, 4)
-    soft(tank, (-6.05, 6.7, 2.10), (-4.55, 8.60, 3.02), .20, k['tank'], None, 4)
+    soft(tank, (-5.80, 6.7, 2.10), (-4.55, 8.60, 3.02), .20, k['tank'], None, 4)
     c = (-5.40, 0, 2.78)
     lathe(tank, c, 'y', [(.36, 8.5), (.34, 8.78), (.30, 8.80)], k['tank'], 28)
     lathe(tank, c, 'y', [(.36, 8.78), (.37, 8.98), (.33, 9.02), (0, 9.02)], k['plastic'], 32, lambda a: 1 + .02 * math.cos(16 * a))
@@ -388,7 +390,7 @@ def coolant_tank(tank, m, k, variant='ext'):
 
 def washer(wash, m, k, variant='ext'):
     body_mat = k['wash_blue'] if variant == 'reg' else m['plastic_w']
-    soft(wash, (5.95, 6.6, 2.35), (6.80, 8.25, 4.75), .24, body_mat, None, 4)
+    soft(wash, (5.95, 7.22, 2.35), (6.80, 8.25, 4.75), .24, body_mat, None, 4)
     hose(wash, [(6.42, 8.05, 3.25), (6.45, 8.6, 2.95), (6.46, 9.0, 2.84)], lambda t: .34 - .08 * t, m['plastic_w'], 24, 20)
     lathe(wash, (6.46, 9.0, 2.84), (0, 1, -.1), [(.33, 0), (.34, .10), (.30, .15), (0, .16)], k['plastic'], 30)
 

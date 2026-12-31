@@ -15,6 +15,8 @@ Run them from the top of the repo. `./update.py check` runs what has to pass, an
 | `new-car.mjs`, `put-model.mjs` | Start a car and give it its 3D files, see `car-src/README.md` |
 | `replace_in_blend.py` | Puts finished objects into a big `.blend` |
 | `test-*.mjs FOLDER` | One part of the app each: several cars (also on GitHub), what is on the car, saving, mouse and keys, the tool list. Pictures go to the folder |
+| `check-geometry.py` | Parts outside the body, below the ground or of an impossible size. Compares outer boxes only |
+| `check-overlap.py --car ext\|reg [--part NODE]` | Lists parts of the Sonomas that run through each other, how deep and where. Run it after moving or adding a part, about 1.5 minutes per truck |
 | `serve.mjs` | Opens the app in Chrome for the others |
 | `dev-server.py [--lan] [PORT]` | Threaded no-cache local HTTP server (`127.0.0.1:8000`, or `--lan` for Tailscale/phone access) |
 | `fedora.sh setup\|run\|service\|check` | Fedora helper: installs `dnf` deps, runs the server, or installs a `systemd --user` service |
