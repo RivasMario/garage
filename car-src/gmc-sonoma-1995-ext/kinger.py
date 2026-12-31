@@ -1110,24 +1110,24 @@ def bay(sc, m, variant='ext'):
         if name in parts:
             shift(parts[name], 1.85)
     # Complete intermediate steering shaft matched to Chilton 10-18..10-19 (Figs. 18.3a & 18.3b):
-    # bolted firewall seal flange & rubber boot -> upper U-joint yoke -> telescoping shaft (high & inboard of left UCA) ->
-    # round vibration-damper bell -> lower U-joint yoke with cross-trunnion, split clamp & horizontal pinch bolt (Fig. 18.3b).
+    # stays strictly INBOARD (x<=3.78 < UCA 4.11) & HIGH (y>=6.32 > UCA 6.22 & crossmember 5.86) until z=+1.58,
+    # completely clearing both the upper control arm (z<=1.46) and front crossmember (z<=1.57) before the lower U-joint!
     sjoint = new('column_shaft_joint')
     # Bolted steel firewall mounting flange + rubber column seal boot at z=-3.55
     sjoint.bevel_box(3.32, 7.02, -3.66, 4.24, 7.92, -3.48, .05, m['steel'])
-    sjoint.cyl((3.72, 7.72, -4.15), (3.80, 7.36, -3.32), .36, .24, m['tire'], segs=16)
+    sjoint.cyl((3.72, 7.72, -4.15), (3.76, 7.36, -3.32), .36, .24, m['tire'], segs=16)
     # Upper U-joint yoke & pinch bolt just outside firewall
-    sjoint.cyl((3.78, 7.26, -3.32), (3.82, 7.12, -2.96), .18, .18, m['steel'], segs=12)
-    sjoint.cyl((3.62, 7.19, -3.14), (3.98, 7.19, -3.14), .06, .06, m['chrome'], segs=6)
-    # Telescoping intermediate shaft stays HIGH & INBOARD (x=3.80..3.92, y=7.18..6.28) to clear left UCA & spring tower!
-    sjoint.cyl((3.82, 7.14, -3.02), (3.92, 6.28, .25), .15, .15, m['trim'], segs=14)
-    sjoint.cyl((3.92, 6.28, .25), (4.30, 5.42, 1.25), .11, .11, m['steel'], segs=14)
-    # Round cylindrical vibration-damper bell just above the lower U-joint (visible at top of Chilton Fig. 18.3b)
-    sjoint.cyl((4.26, 5.50, 1.15), (4.42, 5.16, 1.56), .26, .24, m['steel'], segs=16)
-    # Lower U-joint yoke arms + cross-trunnion + split clamp & horizontal pinch bolt on steering gear input shaft (Fig. 18.3b)
-    sjoint.cyl((4.42, 5.16, 1.56), (4.52, 4.95, 1.88), .19, .18, m['iron'], segs=14)
-    sjoint.cyl((4.30, 5.05, 1.72), (4.68, 5.05, 1.72), .07, .07, m['steel'], segs=8)     # U-joint cross-trunnion pin
-    sjoint.cyl((4.32, 4.96, 1.84), (4.74, 4.96, 1.84), .065, .065, m['chrome'], segs=6)  # horizontal lower pinch bolt (26 ft-lb)
+    sjoint.cyl((3.74, 7.26, -3.32), (3.74, 7.14, -2.96), .18, .18, m['steel'], segs=12)
+    sjoint.cyl((3.56, 7.20, -3.14), (3.92, 7.20, -3.14), .06, .06, m['chrome'], segs=6)
+    # Telescoping intermediate shaft clears UCA (x>=4.11, z<=1.46) & crossmember (y<=5.86, z<=1.57) with wide margin
+    sjoint.cyl((3.74, 7.14, -2.96), (3.74, 6.55, .35), .15, .15, m['trim'], segs=14)
+    sjoint.cyl((3.74, 6.55, .35), (3.78, 6.32, 1.56), .11, .11, m['steel'], segs=14)
+    # Round cylindrical vibration-damper bell ahead of crossmember (z>=1.58, Chilton Fig. 18.3b top)
+    sjoint.cyl((3.78, 6.32, 1.56), (4.22, 5.45, 1.78), .24, .22, m['steel'], segs=16)
+    # Lower U-joint yoke + cross-trunnion + split clamp & horizontal pinch bolt on steering gear input shaft (Fig. 18.3b)
+    sjoint.cyl((4.22, 5.45, 1.78), (4.52, 4.95, 1.94), .18, .17, m['iron'], segs=14)
+    sjoint.cyl((4.16, 5.20, 1.86), (4.56, 5.20, 1.86), .07, .07, m['steel'], segs=8)     # U-joint cross-trunnion pin
+    sjoint.cyl((4.30, 4.96, 1.92), (4.74, 4.96, 1.92), .065, .065, m['chrome'], segs=6)  # horizontal lower pinch bolt (26 ft-lb)
 
     # The cab's upper parts, moved in to the real pillars, and a trim cowl lip bridging dash top (-4.15) to windshield base (-3.55)
     belt = new('seatbelt_upper_anchor')
