@@ -429,8 +429,20 @@ def body(sc, m, variant='ext'):
         cab.bevel_box(sx * 6.3, 3.6, cab_back, sx * 8.25, 4.7, cab_back + .2, .05, paint)      # rear corner below the back wall, which ends above the tank
         sheet(cab, span(cab_back, -16.53, .4), 3.6, 10.3, 24, way(side), paint, inside, .5)
         rearward = lambda u, v: (lambda w: (UPPER(v), v, w))(u + (max(0, v - 10.3) * .16 * max(0, (cab_back + 1.26 - u) / 1.26)))
-        windowed(cab, cab_back, -16.53, 10.3, edge, [] if short else [(-20.45, -16.82, 10.42, 14.72, .38)], way(rearward), m, paint, inner=inside)
+        qw = None if short else sc.part('quarter_window' + ('' if sx > 0 else '_r'))
+        windowed(cab, cab_back, -16.53, 10.3, edge, [] if short else [(-20.45, -16.82, 10.42, 14.72, .38)], way(rearward), m, paint, inner=inside,
+                 pane_of=qw)
         if not short:
+            # Swing-out quarter window: hinged along the front edge, latch stud through the glass near the rear edge.
+            # Place of the stud and the wide front trim from walkaround photos of Kinger; the latch inside is a typical shape, not measured
+            gx = lambda y, d=0.0: sx * (UPPER(y) - d)
+            qw.tube([(gx(y), y, -16.90) for y in span(10.5, 14.64, .4)], .10, m['trim'], segs=6)
+            y, z = 12.74, -19.87
+            qw.cyl((gx(y, -.05), y, z), (gx(y, .02), y, z), .09, .09, m['trim'], segs=14)       # stud outside
+            qw.cyl((gx(y, .02), y, z), (gx(y, .22), y, z), .07, .07, m['trim'], segs=10)
+            qw.tube([(gx(y, .22), y, z), (gx(y, .30), y, z - .28), (gx(y, .24), y, z - .62)], .05, m['trim'], segs=8)      # folding link to the pillar
+            qw.tube([(gx(y, .30), y, z - .28), (gx(y - .45, .34), y - .45, z - .22)], .06, m['trim'], segs=8)              # finger lever
+            qw.bevel_box(gx(y, .30), y - .22, z - .72, gx(y, .16), y + .22, z - .56, .02, m['trim'])                          # base on the pillar
             sheet(cab, span(cab_back + .1, -16.6, .5), 5.30, 5.55, 1, way(off(side, .035)), stripe)
         sheet(cab, span(-16.53, -10.9, .4), 14.86, edge, 1, way(lambda z, y: (UPPER(y), y, z)), paint, inside)
 

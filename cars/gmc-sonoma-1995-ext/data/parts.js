@@ -15,6 +15,7 @@ const parts = {
   cabShell: { name: 'Extended cab shell (RPO 12U Summit White, SLS 1SC/YC3)', file: 'body', area: 'cabin', shell: true, nodes: ['cab_shell'], specs: [['Paint (RPO 12U)', 'GM Summit White (WA-U5111, BC/CC) w/ 41A black D88 accent stripe'], ['Interior (RPO 13H/13I)', 'Medium Gray cloth, B30 full carpet & B32 floor mats'], ['Trim (RPO YC3 / 1SC)', 'SLS Extended Cab (model TS10653)']] },
   windshield: { name: 'Windshield', file: 'body', area: 'cabin', shell: true, nodes: ['windshield'] },
   rearWindow: { name: 'Rear cab window', file: 'body', area: 'cabin', shell: true, nodes: ['rear_window'] },
+  quarterWindow: { name: 'Swing-out quarter window and latch', file: 'body', area: 'cabin', shell: true, nodes: ['quarter_window'] },
   rearCabSeam: { name: 'Rear cab corner seam (under back glass)', file: 'body', area: 'cabin', shell: true, nodes: ['rear_cab_seam'], specs: [['Sealer', 'Paintable automotive urethane seam sealer (never silicone)']] },
   door: { name: 'Cab door', file: 'body', area: 'cabin', shell: true, nodes: ['door'] },
   doorGlass: { name: 'Door window glass', file: 'body', area: 'cabin', shell: true, nodes: ['door_glass'] },

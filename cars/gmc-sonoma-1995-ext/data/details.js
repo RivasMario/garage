@@ -11,6 +11,7 @@ export default {
   cabShell: { does: 'Forms the extended cab roof, pillars, floor pan, and rear cab wall. Check the rear lower seam under the back glass for leaks.' },
   windshield: { does: 'Bonded front safety glass.' },
   rearWindow: { does: 'Back glass set into the rear cab wall above the lower cab seam.' },
+  quarterWindow: { does: 'Side window behind the door. Hinged along the front edge; the latch near the rear edge pushes it open a little for air and pulls it tight against its seal.' },
   rearCabSeam: { does: 'Factory body seam under the rear window corners where cracked seam sealer lets rainwater wick into the rear carpet and cab roof condensation.' },
   door: { does: 'Hinged cab door carrying the window regulator, mirror mount, and door speaker.' },
   doorGlass: { does: 'Side door window glass.' },
