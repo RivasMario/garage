@@ -813,10 +813,11 @@ def wheel(w, z, m, trim_ring=True):
 # ---- Engine bay ----
 
 # Where things were in sonoma_model.py and where the scan shows them. Wires near an old place move along.
+TUNNEL_IN = (-2.80, 5.75, -3.38)                                                # behind the right head, where the engine loom turns to the transmission
 MOVED = [
     ((-4.65, 7.55, 2.7), (-4.93, 8.35, 3.18)), ((-4.65, 7.55, 3.8), (-6.13, 8.35, 3.18)), ((2.45, 8.2, 1.5), (2.0, 9.0, 1.05)),
-    ((6.5, 8.5, -3.5), (6.22, 9.55, -2.20)), ((5.25, 7.8, -2.4), (5.9, 9.3, .35)), ((-5.6, 7.6, -4.9), (-5.75, 9.0, -1.9)), ((-2.45, 8.2, 1.55), (-2.2, 9.5, .55)),
-    ((-4.15, 8.85, -4.55), (-4.2, 10.0, .60)), ((3.5, 8.1, -3.7), (3.8, 8.7, -1.9)), ((0.0, 8.45, -.6), (0.0, 9.1, -.6)), ((0.0, 8.5, -3.65), (.2, 9.0, -2.6)),
+    ((6.5, 8.5, -3.5), (6.22, 9.55, -1.95)), ((5.25, 7.8, -2.4), (5.9, 9.3, .35)), ((-5.6, 7.6, -4.9), (-5.75, 9.0, -1.9)), ((-2.45, 8.2, 1.55), (-2.2, 9.5, .55)),
+    ((-4.15, 8.85, -4.55), (-4.2, 10.0, .60)), ((3.5, 8.1, -3.7), (3.8, 8.7, -1.9)), ((0.0, 8.45, -.6), (0.0, 9.1, -.6)), ((0.0, 8.5, -3.65), (.2, 9.0, -2.6)), ((-2.2, 5.6, -5.2), TUNNEL_IN),
     ((6.55, 8.0, 6.4), (5.75, 7.70, 6.0)), ((-6.55, 8.0, 6.4), (-5.75, 7.70, 6.0)), ((1.3, 9.2, -5.3), (1.3, 9.75, -3.2)),
 ]
 
@@ -836,6 +837,78 @@ def warp(p):
     elif z > 5 and y > 8.6:
         y = 8.95
     return x, y, z
+
+
+FW_Z = -3.08                                                                    # firewall outboard of the booster: both Queenie bay scans read -3.05 to -3.12
+PLUG = (5.95, 8.22)                                                             # middle of the bulkhead connector, from the same scans
+
+
+def toe_z(y):
+    """Front face of the sloped toe board."""
+    return -5.65 + (y - 4.0) * (2.10 / 2.30)
+
+
+def router():
+    """Takes whole wires of the shared wiring to this truck. On the left they pass the firewall only inside the bulkhead connector.
+
+    The shared wiring marks the left firewall by points near (5.8, 8.8, -5.5). Order of the terminals is not documented here, each wire just gets its own."""
+    count = [0]
+    at_wall = lambda p: 5.0 < p[0] < 6.5 and 8.4 < p[1] < 9.1 and -5.6 < p[2] < -5.4
+    cowl = lambda p: .5 < p[0] < 4.7 and 8.8 < p[1] < 9.1 and -5.6 < p[2] < -5.4     # the run across the bay
+
+    def route(pts, r):
+        out, i, up = [], 0, False
+        while i < len(pts):
+            if not at_wall(pts[i]):
+                p = pts[i]
+                if cowl(p):                                                     # over the booster and the wiper motor, below the cowl
+                    if out and not up:
+                        out.append((2.45, 9.4, -3.25))
+                    out.append((p[0], 10.2 + (p[1] - 8.95) * .5, -3.25))
+                    up = True
+                else:
+                    if up and p[0] < .5 and p[1] > 8:                            # down again, past the transmission dipstick if it goes that far
+                        x = -2.6 if p[0] < -2.6 else -.1
+                        out += [(x, 10.2, -3.25), (x, 9.2, -3.36)]
+                    elif up and p[2] > -2:
+                        out.append((2.45, 9.4, -3.25))
+                    up = False
+                    q = warp(p)
+                    if out and out[-1] == TUNNEL_IN and p[2] < -6:               # engine loom to the transmission: into the tunnel from the front
+                        out.append((-2.00, 5.45, -3.44))
+                    out.append(q)
+                i += 1
+                continue
+            j = i
+            while j + 1 < len(pts) and at_wall(pts[j + 1]):
+                j += 1
+            before, after = pts[i - 1] if i else None, pts[j + 1] if j + 1 < len(pts) else None
+            cabin = lambda q: q is not None and q[2] < -7
+            crosses = lambda q: q is not None and q[0] < 4.7 and q[1] > 8.6 and -5.6 < q[2] < -5.3
+            if r > .06:
+                x, y = PLUG
+            else:
+                n = count[0]
+                count[0] += 1
+                x, y = PLUG[0] + (-.36, -.27, -.18, -.09, .09, .18, .27, .36)[n % 8], PLUG[1] + (-.18, -.09, 0, .09, .18)[n // 8 % 5]
+            if before and after and not cabin(before) and not cabin(after):    # stays in the bay, passes above the connector
+                run = [(5.50, 8.72, -2.20)]
+            else:
+                run = [(x, y, -2.72), (x, y, -2.45)]
+                if cabin(before) or cabin(after):
+                    run.insert(0, (x, y, -3.80))
+                if after is None or cabin(after):
+                    run.reverse()
+            rise = [(5.30, 9.05, -2.75), (5.22, 9.95, -2.86), (4.60, 10.2 + (y - PLUG[1]) * .15, -3.15)]    # up between booster and connector
+            if crosses(before):
+                run = rise[::-1] + run
+            elif crosses(after):
+                run, up = run + rise, True
+            out += run
+            i = j + 1
+        return out
+
+    return route
 
 
 def bay(sc, m, variant='ext'):
@@ -861,8 +934,18 @@ def bay(sc, m, variant='ext'):
 
     # Core support, latch panel, firewall and cowl join the frame
     fr = parts['frame_rails']
-    fr.quad((-6.8, 6.3, -3.55), (6.8, 6.3, -3.55), (6.8, 10.3, -3.55), (-6.8, 10.3, -3.55), m['frame'])
-    fr.quad((-6.8, 4.0, -5.65), (6.8, 4.0, -5.65), (6.8, 6.3, -3.55), (-6.8, 6.3, -3.55), m['frame'])
+    arch = lambda x: 4.6 + 2.6 * max(0.0, 1 - (abs(x) / 2.351) ** 4) ** .5       # opening of the tunnel; its size is an estimate that clears the transmission
+    xs = [2.35 * math.sin(a) for a in span(-math.pi / 2, math.pi / 2, math.pi / 16)]
+    for x0, x1, y0, y1 in [(-6.8, xs[0], 6.3, 6.3), (xs[-1], 6.8, 6.3, 6.3)] + [(p, q, arch(p), arch(q)) for p, q in zip(xs, xs[1:])]:
+        fr.quad((x0, y0, -3.55), (x1, y1, -3.55), (x1, 10.3, -3.55), (x0, 10.3, -3.55), m['frame'])
+    sheet(fr, xs, 0, 1, 2, lambda x, t: (x, arch(x), -3.55 - 2.10 * t), m['frame'], out=lambda p: (p[0], 1, 0))      # tunnel up to where the floor pan starts
+    for sx in (1, -1):                                                          # toe boards, open at the tunnel for the transmission
+        fr.quad((sx * 2.35, 4.0, -5.65), (sx * 6.8, 4.0, -5.65), (sx * 6.8, 6.3, -3.55), (sx * 2.35, 6.3, -3.55), m['frame'])
+    # Left of the booster the firewall stands further forward, flat, and carries the bulkhead connector (Queenie bay scans)
+    for a, b, c, d in (((5.15, 7.5, FW_Z), (6.8, 7.5, FW_Z), (6.8, 10.3, FW_Z), (5.15, 10.3, FW_Z)),
+                       ((5.02, 7.5, -3.55), (5.15, 7.5, FW_Z), (5.15, 10.3, FW_Z), (5.02, 10.3, -3.55)),
+                       ((5.02, 7.1, -3.55), (6.8, 7.1, -3.55), (6.8, 7.5, FW_Z), (5.15, 7.5, FW_Z))):
+        fr.quad(a, b, c, d, m['frame'])
     fr.bevel_box(-6.75, 8.75, 5.15, 6.75, 9.20, 5.75, .08, m['frame'])
     fr.bevel_box(-6.75, 6.2, 5.25, -4.3, 8.8, 5.45, .05, m['frame'])
     fr.bevel_box(4.3, 6.2, 5.25, 6.75, 8.8, 5.45, .05, m['frame'])
@@ -902,9 +985,9 @@ def bay(sc, m, variant='ext'):
         # Electronic cruise control servo module (RPO K34 confirmed on Kinger RPO sticker & bay scan) + throttle cable to TBI
         cc = sc.part('cruise_control')
         # Left firewall / inner-fender shelf behind ABS BPMV & outboard of brake booster (clears ABS, master cylinder & hood ball)
-        cc.bevel_box(4.98, 8.65, -3.22, 5.82, 9.36, -2.28, .09, m['trim'])
-        cc.cyl((5.38, 9.00, -2.28), (5.38, 9.00, -2.02), .18, .14, m['steel'], segs=12)
-        cc.tube([(5.38, 9.00, -2.02), (4.82, 9.10, -1.85), (3.10, 9.20, -1.65), (1.65, 8.92, -1.25), (.68, 8.50, -.60)], .045, m['trim'], segs=8)
+        cc.bevel_box(5.62, 8.80, -3.04, 6.56, 9.80, -2.33, .09, m['trim'])         # above the bulkhead connector, both Kinger bay scans
+        cc.cyl((5.78, 9.00, -2.33), (5.78, 9.00, -2.05), .13, .11, m['steel'], segs=12)
+        cc.tube([(5.78, 9.00, -2.05), (4.82, 9.10, -1.85), (3.10, 9.20, -1.65), (1.65, 8.92, -1.25), (.68, 8.50, -.60)], .045, m['trim'], segs=8)
 
     if 'ac_compressor' in parts:                                                # two-prong socket of the clutch coil, nothing plugged in on the scan
         plug = sc.part('ac_clutch_socket')
@@ -936,8 +1019,8 @@ def bay(sc, m, variant='ext'):
         latch.cyl((sx * 5.85, 8.62, 6.15), (sx * 5.85, 8.92, 6.15), .18, .16, m['tire'], segs=14)
     # Hood release cable, firewall grommet, retaining clips & 2-bolt interior T-handle lever (Chilton 11-7 Sec. 10)
     pull = sc.part('hood_release_cable')
-    pull.tube([(1.4, 8.66, 6.6), (3.6, 8.62, 6.0), (6.3, 8.55, 5.0), (6.78, 9.15, 3.4), (6.78, 9.58, -1.2), (6.72, 9.35, -2.8), (6.55, 8.9, -3.5), (6.72, 7.5, -5.2), (6.68, 7.05, -7.10)], .05, m['trim'], segs=8)
-    pull.cyl((6.55, 8.9, -3.40), (6.55, 8.9, -3.65), .18, .15, m['tire'], segs=12)             # rubber firewall grommet (Sec. 10.6)
+    pull.tube([(1.4, 8.66, 6.6), (3.6, 8.62, 6.0), (6.3, 8.55, 5.0), (6.78, 9.15, 3.4), (6.78, 9.58, -1.2), (6.74, 9.1, -2.3), (6.62, 8.15, -2.85), (6.62, 8.1, -3.5), (6.72, 7.5, -5.2), (6.68, 7.05, -7.10)], .05, m['trim'], segs=8)
+    pull.cyl((6.62, 8.12, -2.98), (6.62, 8.12, -3.20), .16, .13, m['tire'], segs=12)           # rubber firewall grommet (Sec. 10.6), beside the bulkhead connector
     for cx, cy, cz in ((3.6, 8.62, 6.0), (6.78, 9.35, 1.5), (6.78, 9.56, -1.2)):
         pull.cyl((cx, cy, cz - .08), (cx, cy, cz + .08), .10, .10, m['steel'], segs=8)          # retaining clips (Sec. 10.4)
     # Interior 2-bolt under-dash HOOD release bracket & pull T-handle sitting visibly under lower-left dash edge (Sec. 10.5)
@@ -976,8 +1059,8 @@ def bay(sc, m, variant='ext'):
     hold.cyl((-4.24, 7.5, 4.25), (-4.24, 7.8, 4.25), .09, .09, m['chrome'], segs=6)
 
     jb = new('junction_block')
-    jb.bevel_box(5.95, 8.88, -2.65, 6.50, 9.45, -1.75, .08, m['trim'])
-    jb.cyl((6.22, 9.45, -2.20), (6.22, 9.62, -2.20), .12, .12, m['red'], segs=8)
+    jb.bevel_box(5.95, 8.88, -2.27, 6.50, 9.45, -1.58, .08, m['trim'])
+    jb.cyl((6.22, 9.45, -1.95), (6.22, 9.62, -1.95), .12, .12, m['red'], segs=8)
     wm = new('wiper_motor')
     wm.bevel_box(1.0, 9.35, -3.5, 2.3, 10.05, -2.75, .10, m['trim'])
     wm.cyl((1.0, 9.7, -3.1), (.3, 9.7, -3.1), .32, .32, m['iron'], segs=16)
@@ -1185,7 +1268,14 @@ def wiring(sc, m, variant='ext'):
     engine.brake_unit(new('abs_bpmv'), m, k)
     engine.heater_box(new('hvac_blower'), m, k, variant)
     c = new('conn_c100')
-    c.bevel_box(5.4, 8.7, -3.5, 6.2, 9.4, -2.9, .06, m['trim'])
+    x, y = PLUG                                                                 # flanged connector through the firewall, held by one middle bolt; back half goes to the fuse block
+    c.bevel_box(x - .53, y - .38, FW_Z, x + .53, y + .38, FW_Z + .09, .03, m['trim'])
+    c.bevel_box(x - .47, y - .32, FW_Z - .66, x + .47, y + .32, FW_Z, .04, m['alum'])
+    for sx in (-1, 1):
+        c.bevel_box(x + sx * .06, y - .29, FW_Z + .09, x + sx * .45, y + .29, FW_Z + .44, .04, m['trim'])
+    c.cyl((x, y, FW_Z + .09), (x, y, FW_Z + .40), .05, .05, m['steel'], segs=6)
+    for name, y0 in (('conn_c105', 9.10), ('conn_c108', 8.62)):                 # upper left rear of the bay (locator); place between booster and connector is an estimate
+        new(name).bevel_box(5.10, y0, -2.35, 5.44, y0 + .33, -1.95, .04, m['trim'])
     for name, x in (('ground_g114', 2.0),):
         new(name).cyl((x, 7.3, -3.05), (x, 7.3, -3.30), .14, .14, m['copper'], segs=8)
     new('ground_g109').cyl((-6.1, 8.2, 5.42), (-6.1, 8.2, 5.62), .14, .14, m['copper'], segs=8)
@@ -1204,7 +1294,9 @@ def wiring(sc, m, variant='ext'):
             continue
         for pos, _, _ in p.prims.values():
             for i in range(0, len(pos), 3):
-                y, z = pos[i + 1], pos[i + 2]
+                x, y, z = pos[i], pos[i + 1], pos[i + 2]
+                if y < 4.4 or (y < 6.3 and z > toe_z(y) and abs(x) > 2.4):      # under the floor or ahead of the toe board: not a dash wire
+                    continue
                 if y < 12.2 and -14.5 < z < -4.2:
                     # Full +1.85 shift in dash/column zone (-11.6..-6.0), smoothly blended to 0 at firewall (-4.2) & cab floor (-14.5)
                     if z >= -6.0:

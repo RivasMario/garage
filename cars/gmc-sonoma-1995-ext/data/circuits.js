@@ -151,7 +151,7 @@ export default {
       {
         name: 'Rear turn & backup harness along left frame rail',
         branch: true,
-        path: ['conn_c100', 'wire_rear_frame', 'taillight', 'ground_g402'],
+        path: ['multifunction_switch', 'conn_c206', 'wire_turn_flash', 'conn_c100', 'wire_rear_frame', 'taillight', 'ground_g402'],
       },
     ],
   },
