@@ -1191,9 +1191,11 @@ def build_wiring(variant, out_path):
     spine_core = [(6.55, 8.75, 5.85), (5.5, 8.75, 5.85), (0.0, 8.80, 5.85), (-5.5, 8.75, 5.85), (-6.55, 8.75, 5.85)]
     spine_dash = [(7.1, 8.45, -7.5), (6.0, 8.45, -7.5), (3.7, 8.45, -7.5), (0.0, 8.45, -7.5), (-4.4, 8.45, -7.5), (-6.2, 8.3, -7.5)]
     spine_apillar_l = [(7.2, 8.5, -7.5), (7.25, 10.1, -7.0), (7.05, 12.4, -8.55), (6.6, 14.9, -10.55), (6.5, 14.95, -14.8), (0.0, 14.92, -14.8)]
-    spine_frame_l = [(5.8, 8.5, -5.5), (5.8, 4.2, -5.5), (4.12, 3.45, -7.2), (4.12, 3.45, -12.0), (4.12, 3.45, rear_z + 9.0), (3.86, 3.6, rear_z + 6.4), (3.86, 5.2, rear_z + 1.0), (3.86, 5.2, rear_z - 1.5), (3.86, 4.65, bed_r + 1.35)]
-    spine_rear_x = [(3.86, 4.65, bed_r + 1.35), (7.25, 4.65, bed_r + 1.35), (7.25, 7.25, bed_r + 0.85)]
-    spine_rear_xr = [(3.86, 4.65, bed_r + 1.35), (-7.25, 4.65, bed_r + 1.35), (-7.25, 7.25, bed_r + 0.85)]
+    # Rear chassis loom drops over the top of the front rail into the open INWARD-facing C-channel cavity (x=3.95 -> 3.65),
+    # hugging the inner web all the way back with ZERO pass-through of the solid steel rail wall!
+    spine_frame_l = [(5.8, 8.5, -5.5), (5.2, 5.45, -5.5), (3.95, 4.65, -6.2), (3.95, 3.35, -7.8), (3.95, 3.35, -12.0), (3.95, 3.35, rear_z + 9.0), (3.68, 3.65, rear_z + 6.4), (3.68, 5.25, rear_z + 1.0), (3.68, 5.25, rear_z - 1.5), (3.68, 4.65, bed_r + 1.35)]
+    spine_rear_x = [(3.68, 4.65, bed_r + 1.35), (7.25, 4.65, bed_r + 1.35), (7.25, 7.25, bed_r + 0.85)]
+    spine_rear_xr = [(3.68, 4.65, bed_r + 1.35), (-7.25, 4.65, bed_r + 1.35), (-7.25, 7.25, bed_r + 0.85)]
     spine_sill_l = [(7.15, 8.3, -7.5), (7.25, 4.7, -7.3), (7.25, 4.7, cab_r + 1.6)]
     spine_sill_r = [(-6.2, 8.2, -7.5), (-7.25, 4.7, -7.3), (-7.25, 4.7, cab_r + 1.6)]
 
@@ -1254,9 +1256,9 @@ def build_wiring(variant, out_path):
     # Corrugated split-loom pigtails behind rear step bumper to LH & RH license-plate lamp sockets (Chilton Fig. 15.26)
     for sx in (1, -1):
         lrear.tube([(sx * 2.30, 4.65, bed_r + 1.35), (sx * 2.30, 4.95, bed_r + 0.35)], 0.062, m_loom, segs=8)
-    lrear.tube([(4.12, 3.45, rear_z + 9.0), (2.2, 5.2, rear_z + 9.0)], 0.075, m_loom, segs=8)
+    lrear.tube([(3.95, 3.35, rear_z + 9.0), (2.2, 5.2, rear_z + 9.0)], 0.075, m_loom, segs=8)
     for cz in (-9.0, -16.0, -24.0, rear_z + 5.0):
-        lrear.cyl((4.12, 3.45, cz), (4.12, 3.45, cz + 0.12), 0.13, 0.13, m_clip, segs=8)
+        lrear.cyl((3.95, 3.35, cz), (3.95, 3.35, cz + 0.12), 0.13, 0.13, m_clip, segs=8)
 
     # ---- Slim, parallel-offset color-coded wires INSIDE every loom (r_w = 0.028!) ----
     r_w = 0.028
