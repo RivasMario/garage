@@ -1059,3 +1059,28 @@ def wiring(sc, m, variant='ext'):
     for name, x in (('ground_g114', 2.0),):
         new(name).cyl((x, 7.3, -3.05), (x, 7.3, -3.30), .14, .14, m['copper'], segs=8)
     new('ground_g109').cyl((-6.1, 8.2, 5.42), (-6.1, 8.2, 5.62), .14, .14, m['copper'], segs=8)
+
+    # Align dash/column modules, connectors & dash-zone harnesses +1.85 forward to match the shifted dashboard/column/pedals
+    dash_boxes = (
+        'pcm_module', 'diode_module', 'drl_module', 'vss_buffer', 'fuel_pump_relay', 'headlamp_switch',
+        'conn_c200', 'conn_c201', 'conn_c206', 'conn_c207', 'conn_c208', 'conn_c210',
+        'conn_c211', 'conn_c215', 'conn_c217', 'conn_c220', 'conn_c221', 'conn_c224',
+    )
+    for name in dash_boxes:
+        if name in parts:
+            shift(parts[name], 1.85)
+    for p in sc.parts:
+        if not p.name.startswith('wire_'):
+            continue
+        for pos, _, _ in p.prims.values():
+            for i in range(0, len(pos), 3):
+                y, z = pos[i + 1], pos[i + 2]
+                if y < 12.2 and -14.5 < z < -4.2:
+                    # Full +1.85 shift in dash/column zone (-11.6..-6.0), smoothly blended to 0 at firewall (-4.2) & cab floor (-14.5)
+                    if z >= -6.0:
+                        w = max(0.0, (-4.2 - z) / 1.8)
+                    elif z <= -11.6:
+                        w = max(0.0, (z + 14.5) / 2.9)
+                    else:
+                        w = 1.0
+                    pos[i + 2] = z + 1.85 * w
