@@ -978,6 +978,112 @@ def bay(sc, m, variant='ext'):
     for i in range(6):
         a = math.pi * i / 3
         dist.cyl((.2 + .3 * math.cos(a), 8.95, -2.65 + .3 * math.sin(a)), (.2 + .3 * math.cos(a), 9.15, -2.65 + .3 * math.sin(a)), .08, .08, m['trim'], segs=8)
+
+    # ---- Batch 1: Real 1995 4.3L LB4 (VIN Z) engine sensors, ignition coil, EGR, O2 & PCV ----
+    # 1. Ignition coil (GM 19418995) — square laminated-core TBI coil on rear passenger-side intake bracket + coil wire to distributor
+    coil = sc.part('ignition_coil')
+    coil.bevel_box(-1.72, 8.16, -2.85, -1.08, 8.82, -2.18, .05, m['iron'])
+    coil.bevel_box(-1.60, 8.32, -2.72, -1.20, 8.96, -2.30, .05, m['trim'])
+    coil.cyl((-1.40, 8.96, -2.51), (-1.40, 9.18, -2.51), .11, .09, m['trim'], segs=10)
+    coil.tube([(-1.40, 9.16, -2.51), (-.75, 9.38, -2.60), (.20, 9.15, -2.65)], .055, m['trim'], segs=8)
+    # 2. MAP sensor (GM 12569240) + bracket (10068571) + vacuum hose (10118721) on passenger-side intake
+    maps = sc.part('map_sensor')
+    maps.bevel_box(-1.74, 8.16, -1.68, -1.56, 8.58, -1.16, .02, m['steel'])
+    maps.bevel_box(-1.62, 8.22, -1.64, -1.14, 8.62, -1.20, .04, m['trim'])
+    maps.tube([(-1.38, 8.22, -1.42), (-1.15, 8.20, -1.05), (-.85, 8.32, -.82)], .035, m['tire'], segs=6)
+    # 3. EGR valve (GM 12578040, gasket 12555896) + vacuum solenoid (10137639) on front intake manifold
+    egr = sc.part('egr_valve')
+    egr.bevel_box(-1.02, 8.14, .56, -.48, 8.28, 1.08, .03, m['iron'])
+    egr.cyl((-.75, 8.28, .82), (-.75, 8.70, .82), .30, .28, m['steel'], segs=16)
+    egr.bevel_box(-1.54, 8.16, .48, -1.18, 8.62, .86, .04, m['trim'])
+    egr.tube([(-1.18, 8.48, .68), (-.95, 8.66, .80), (-.75, 8.70, .82)], .028, m['tire'], segs=6)
+    # 4. ECT sensor (GM 15326386 PCM 2-wire on top-front intake) & temp gauge sender (GM 25037332 in left head)
+    ect = sc.part('ect_sensor')
+    ect.cyl((.68, 8.08, 1.15), (.68, 8.32, 1.15), .09, .09, m['copper'], segs=6)
+    ect.cyl((.68, 8.32, 1.15), (.68, 8.54, 1.15), .08, .07, m['trim'], segs=8)
+    ect.cyl((2.68, 7.02, .45), (2.94, 7.02, .45), .08, .07, m['copper'], segs=6)
+    # 5. Heated O2 sensor (GM 19178959, 3-wire) in left exhaust collector downpipe pre-converter
+    o2 = sc.part('o2_sensor')
+    o2.cyl((2.40, 5.45, -3.05), (2.78, 5.62, -3.05), .10, .09, m['steel'], segs=6)
+    o2.cyl((2.78, 5.62, -3.05), (3.02, 5.72, -3.05), .08, .07, m['trim'], segs=8)
+    # 6. Oil pressure / fuel pump switch beside distributor at rear of 4.3L block (Locator p.4)
+    ops = sc.part('oil_pressure_switch')
+    ops.cyl((.88, 7.95, -2.78), (.88, 8.20, -2.78), .09, .09, m['copper'], segs=6)
+    ops.cyl((.88, 8.20, -2.78), (.88, 8.76, -2.78), .14, .12, m['trim'], segs=12)
+    # 7. PCV valve (GM 8995284) in driver-side valve cover + rubber vacuum hose to front TBI base
+    pcv = sc.part('pcv_valve')
+    pcv.cyl((1.95, 8.28, -.35), (1.95, 8.58, -.35), .11, .08, m['trim'], segs=10)
+    pcv.tube([(1.95, 8.56, -.35), (1.45, 8.66, -.10), (.78, 8.42, .05)], .048, m['tire'], segs=8)
+    # 8. Knock sensor on lower right (passenger-side) engine block above oil pan rail
+    ks = sc.part('knock_sensor')
+    ks.cyl((-3.18, 5.35, -1.15), (-3.48, 5.35, -1.15), .11, .10, m['steel'], segs=6)
+    ks.cyl((-3.48, 5.35, -1.15), (-3.62, 5.35, -1.15), .09, .08, m['trim'], segs=8)
+
+    # ---- Batch 2: Fuel, EVAP & Cooling (real 1995 LB4 / M30 2WD hardware) ----
+    # 1. EVAP charcoal canister + purge solenoid on lower front-left inner fender (below washer tank)
+    evap = sc.part('evap_canister')
+    evap.cyl((5.35, 5.10, 3.65), (5.35, 6.45, 3.65), .48, .48, m['trim'], segs=18)
+    evap.cyl((5.15, 6.45, 3.65), (5.15, 6.72, 3.65), .12, .12, m['trim'], segs=8)
+    evap.tube([(5.15, 6.70, 3.65), (4.20, 7.65, 2.40), (1.10, 8.20, .85), (.65, 8.35, .35)], .042, m['tire'], segs=8)
+    # 2. Inline steel fuel filter (GM 25171792 / GF652) clipped inside left frame rail under driver's seat
+    ff = sc.part('fuel_filter')
+    fz = -15.2 + (SHORT if variant == 'reg' else 0)
+    ff.cyl((3.55, 3.35, fz - .55), (3.55, 3.35, fz + .55), .24, .24, m['steel'], segs=16)
+    ff.tube([(3.55, 3.35, fz - 2.2), (3.55, 3.35, fz - .55)], .045, m['steel'], segs=6)
+    ff.tube([(3.55, 3.35, fz + .55), (3.55, 3.35, fz + 2.2)], .045, m['steel'], segs=6)
+    # 3. Mechanical water pump & pulley bolted to front of 4.3L timing cover
+    wp = sc.part('water_pump')
+    wp.cyl((0.0, 6.55, 3.22), (0.0, 6.55, 3.88), .62, .48, m['iron'], segs=18)
+    wp.cyl((0.0, 6.55, 3.88), (0.0, 6.55, 4.12), .68, .68, m['trim'], segs=20)
+    # 4. Thermal fan clutch + 5-blade mechanical cooling fan centered inside radiator shroud
+    cfan = sc.part('cooling_fan')
+    cfan.cyl((0.0, 6.55, 4.12), (0.0, 6.55, 4.58), .52, .46, m['alum'], segs=18)
+    for i in range(5):
+        a = 2 * math.pi * i / 5
+        ca, sa = math.cos(a), math.sin(a)
+        px0, py0 = .42 * ca, 6.55 + .42 * sa
+        px1, py1 = 1.82 * ca, 6.55 + 1.82 * sa
+        tx, ty = -.26 * sa, .26 * ca
+        cfan.quad((px0 - tx, py0 - ty, 4.32), (px0 + tx, py0 + ty, 4.46), (px1 + tx, py1 + ty, 4.48), (px1 - tx, py1 - ty, 4.30), m['trim'])
+    # 5. Thermostat housing / water neck (GM 10190925) at top-front center of intake manifold
+    tstat = sc.part('thermostat_housing')
+    tstat.cyl((0.0, 8.12, 1.38), (0.0, 8.48, 1.38), .34, .26, m['alum'], segs=14)
+    tstat.cyl((0.0, 8.45, 1.38), (0.0, 8.68, 1.82), .22, .20, m['alum'], segs=12)
+    # 6. Heater core + twin copper firewall coolant tubes inside passenger HVAC cowl box
+    hcore = sc.part('heater_core')
+    hcore.bevel_box(-5.55, 6.95, -4.18, -4.42, 8.05, -3.55, .06, m['alum'])
+    for hy in (7.32, 7.72):
+        hcore.cyl((-4.85, hy, -3.55), (-4.85, hy, -2.85), .09, .09, m['copper'], segs=10)
+
+    # ---- Batch 3: 4L60-E VSS & Cab Pedals / Switches (real 1995 A/T 2WD hardware) ----
+    # 1. Vehicle Speed Sensor (VSS) on left rear of 4L60-E extension housing (Component Locator p.2)
+    vss = sc.part('vss_sensor')
+    vss.cyl((.62, 4.15, -10.95), (1.02, 4.15, -10.95), .12, .11, m['steel'], segs=10)
+    vss.cyl((1.02, 4.15, -10.95), (1.22, 4.15, -10.95), .11, .09, m['trim'], segs=8)
+    # 2. Brake pedal arm, wide A/T rubber pad, booster pushrod & stoplamp switch on bracket (Chilton 12-41)
+    bped = sc.part('brake_pedal')
+    bped.bevel_box(3.85, 7.20, -6.20, 4.45, 7.75, -5.65, .04, m['steel'])
+    bped.tube([(4.15, 7.45, -5.95), (4.15, 6.30, -6.75), (4.15, 5.48, -7.18)], .10, m['steel'], segs=8)
+    bped.bevel_box(3.55, 5.20, -7.35, 4.75, 5.75, -7.02, .05, m['tire'])
+    bped.cyl((4.15, 7.45, -5.95), (4.15, 7.75, -3.55), .06, .06, m['steel'], segs=8)
+    bped.bevel_box(3.96, 7.28, -6.48, 4.34, 7.62, -6.18, .03, m['plastic_w'])         # brake/stoplamp switch
+    # 3. Accelerator pedal + throttle cable running through firewall to TBI throttle lever
+    aped = sc.part('accel_pedal')
+    aped.tube([(2.18, 6.85, -5.85), (2.18, 5.85, -6.55), (2.18, 5.30, -6.78)], .07, m['steel'], segs=8)
+    aped.bevel_box(1.92, 4.82, -6.96, 2.42, 5.85, -6.68, .04, m['tire'])
+    aped.tube([(2.18, 6.85, -5.85), (2.10, 7.65, -3.55), (1.35, 8.45, -1.55), (.85, 8.42, -.55)], .04, m['trim'], segs=6)
+    # 4. Left & right A-pillar door-jamb courtesy light plunger switches
+    dj = sc.part('door_jamb_switch')
+    dj.cyl((7.05, 6.15, -4.95), (7.38, 6.15, -4.95), .09, .08, m['steel'], segs=8)
+    dj.cyl((7.38, 6.15, -4.95), (7.52, 6.15, -4.95), .05, .04, m['trim'], segs=8)
+    sc.mirror(dj)
+    # 5. Lower steering-column Ignition Switch & Headlamp Dimmer Switch (mounted on shifted lower column jacket)
+    igsw = sc.part('ignition_switch')
+    igsw.bevel_box(3.38, 8.32, -6.45, 4.02, 8.68, -5.55, .04, m['plastic_w'])
+    igsw.bevel_box(3.42, 8.02, -6.25, 3.98, 8.32, -5.65, .03, m['trim'])              # headlamp dimmer switch
+    # 6. Park/Neutral Safety & Backup Light Switch on top of A/T steering column (Locator p.4)
+    pnp = sc.part('pnp_switch')
+    pnp.bevel_box(3.36, 8.48, -7.28, 4.04, 8.84, -6.58, .04, m['trim'])
     plugs = new('spark_plugs')
     for sx in (1, -1):
         for i, z in enumerate((.9, -.8, -2.5)):
