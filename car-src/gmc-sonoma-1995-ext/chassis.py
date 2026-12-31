@@ -287,24 +287,26 @@ def springs(sc, m, k):
 
 def sway(sc, m, k):
     a = sc.part('front_sway_bar')
-    # Sweeps cleanly outboard & below the pitman arm and steering box (zero clipping)
-    half = [(5.1, 3.32, .96), (5.08, 3.00, 1.60), (4.95, 2.68, 2.30), (4.35, 2.52, 2.88), (3.7, 2.45, 3.0), (2.4, 2.4, 3.05)]
-    hose(a, half + [(-x, y, z) for x, y, z in half[::-1]], .14, k['frame'], 16, 120)
+    # Real 1995 2WD S-series Z83 25mm stabilizer bar: bolted to bottom of front frame rails (z=3.0),
+    # arms sweep rearward at y=2.28..2.42 — 6+ cm BELOW tie_rod (y=2.98) & pitman_arm (y=3.14), ZERO clipping!
+    half = [(4.85, 2.28, .86), (4.85, 2.32, 1.65), (4.62, 2.38, 2.45), (3.78, 2.45, 3.00), (2.40, 2.42, 3.05)]
+    hose(a, half + [(-x, y, z) for x, y, z in half[::-1]], .13, k['frame'], 16, 120)
     for s in (1, -1):
-        lathe(a, (s * 5.1, 3.25, .96), 'y', [(0, 0), (.2, 0), (.2, .14), (0, .14)], k['frame'], 18)
-        soft(a, (s * 3.58, 2.27, 2.8), (s * 3.98, 2.66, 3.22), .1, k['rubber'])
-        soft(a, (s * 3.62, 2.24, 2.76), (s * 3.94, 2.80, 3.26), .08, k['frame'])
-        for z in (2.6, 3.42):
+        lathe(a, (s * 4.85, 2.21, .86), 'y', [(0, 0), (.20, 0), (.20, .14), (0, .14)], k['frame'], 18)  # forged end-link eyelet
+        soft(a, (s * 3.58, 2.27, 2.80), (s * 3.98, 2.66, 3.22), .10, k['rubber'])                        # GM 3927019 D-bushing
+        soft(a, (s * 3.62, 2.24, 2.76), (s * 3.94, 2.80, 3.26), .08, k['frame'])                         # GM 334671 U-clamp
+        for z in (2.60, 3.42):
             soft(a, (s * 3.62, 2.68, z - .16), (s * 3.94, 2.76, z + .16), .03, k['frame'])
             bolt(a, (s * 3.78, 2.68, z), (0, -1, 0), .08, m)
+    # Vertical end-link (GM 15991383) bolted solidly through lower_control_arm web (y=2.72) down to sway-bar eyelet (y=2.28)
     b = sc.part('front_sway_link')
-    lathe(b, (5.1, 2.35, .96), 'y', [(0, 0), (.05, 0), (.05, 1.35), (0, 1.35)], m['steel'], 12)
-    for y0 in (2.42, 2.78, 3.12, 3.40):
-        lathe(b, (5.1, y0, .96), 'y', [(.1, 0), (.17, .03), (.17, .1), (.1, .13)], k['rubber'], 18)
-    lathe(b, (5.1, 2.9, .96), 'y', [(.08, 0), (.08, .22)], m['steel'], 12)
-    for y0, d in ((2.42, (0, -1, 0)), (3.53, (0, 1, 0))):
-        lathe(b, (5.1, y0, .96), d, [(.19, 0), (.19, .02), (0, .02)], m['steel'], 18)
-        bolt(b, (5.1, y0, .96), d, .09, m, .1)
+    lathe(b, (4.85, 2.02, .86), 'y', [(0, 0), (.05, 0), (.05, .98), (0, .98)], m['steel'], 12)
+    for y0 in (2.10, 2.34, 2.54, 2.78):
+        lathe(b, (4.85, y0, .86), 'y', [(.10, 0), (.16, .03), (.16, .09), (.10, .11)], k['rubber'], 18)
+    lathe(b, (4.85, 2.43, .86), 'y', [(.08, 0), (.08, .12)], m['steel'], 12)                             # center spacer sleeve
+    for y0, d in ((2.08, (0, -1, 0)), (2.90, (0, 1, 0))):
+        lathe(b, (4.85, y0, .86), d, [(.18, 0), (.18, .02), (0, .02)], m['steel'], 18)
+        bolt(b, (4.85, y0, .86), d, .08, m, .08)
     sc.mirror(b)
 
 

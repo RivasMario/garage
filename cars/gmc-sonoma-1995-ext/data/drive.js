@@ -28,7 +28,7 @@ export default {
     { nodes: ['lower_control_arm'], from: [3.65, 2.66, 0], to: [5.85, 2.55, 0] },
     { nodes: ['upper_control_arm'], from: [4.25, 5.72, 0], to: [5.65, 5.20, -0.05] },
     { nodes: ['coil_spring', 'front_shock'], from: [4.85, 5.30, 0], to: [4.85, 2.62, 0], end: 0.60 },
-    { nodes: ['front_sway_link'], from: [5.10, 3.40, 0.96], start: 'bar', to: [5.10, 2.42, 0.96], end: 0.55 },
+    { nodes: ['front_sway_link'], from: [4.85, 2.28, 0.86], start: 'bar', to: [4.85, 2.78, 0.86], end: 0.55 },
     { nodes: ['driveshaft'], by: 'shaft', times: -1, from: [0, 4.42, -11.75], to: [0, 3.44, -29.0], end: 'axle' },
     { nodes: ['rear_shock'], from: [4.65, 5.10, -29.5], to: [4.65, 3.10, -31.0], end: 'axle' },
   ],
