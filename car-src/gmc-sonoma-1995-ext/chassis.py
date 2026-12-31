@@ -459,8 +459,10 @@ def tank(sc, m, k, L, cfg):
             beam(a, [(x0, y0, z), (x1, y1, z)], (.32, .04), m['steel'], .015, 5, up=(0, 1, 0) if abs(x1 - x0) > abs(y1 - y0) else (1, 0, 0))
         bolt(a, (3.0, 2.90, z), (0, -1, 0), .08, m)
     lathe(a, (2.1, 5.38, L + 9.2), 'y', [(.62, 0), (.62, .1), (.5, .14), (0, .14)], m['steel'], 28)
-    hose(a, [(3.4, 4.9, L + 6.0), (4.2, 5.75, L + 6.0), (5.6, 6.6, L + 6.0), (6.8, 7.4, L + 6.0)], .2, k['rubber'], 16, 30)
-    hose(a, [(3.4, 5.15, L + 6.5), (4.2, 5.95, L + 6.4), (5.6, 6.9, L + 6.3), (6.8, 7.6, L + 6.2)], .08, k['rubber'], 10, 30)
+    # Fuel filler & vent hoses stay strictly BELOW bed floor/cross-sills (y<=5.48) out past inner bed wall (x>7.2),
+    # then turn up inside the hollow double-wall left bedside cavity (x=7.45..7.85) to the fuel filler door — ZERO bed clipping!
+    hose(a, [(3.4, 4.90, L + 6.0), (4.8, 5.28, L + 6.0), (6.5, 5.42, L + 6.0), (7.48, 5.62, L + 6.0), (7.72, 6.55, L + 6.0), (7.88, 7.55, L + 6.0)], .19, k['rubber'], 16, 40)
+    hose(a, [(3.4, 5.15, L + 6.5), (4.8, 5.46, L + 6.4), (6.5, 5.56, L + 6.3), (7.48, 5.82, L + 6.2), (7.72, 6.72, L + 6.2), (7.88, 7.72, L + 6.2)], .08, k['rubber'], 10, 40)
 
 
 def exhaust(sc, m, k, L):
