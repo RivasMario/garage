@@ -17,6 +17,9 @@ Run them from the top of the repo. `./update.py check` runs what has to pass, an
 | `test-*.mjs FOLDER` | One part of the app each: several cars (also on GitHub), what is on the car, saving, mouse and keys, the tool list. Pictures go to the folder |
 | `check-geometry.py` | Parts outside the body, below the ground or of an impossible size. Compares outer boxes only |
 | `check-overlap.py --car ext\|reg [--part NODE]` | Lists parts of the Sonomas that run through each other, how deep and where. Run it after moving or adding a part, about 1.5 minutes per truck |
+| `joins.mjs CAR_FOLDER [WORD]` | Lists parts that hang on nothing, joined parts more than 5 mm apart, and objects that float |
+| `moves.mjs CAR_FOLDER [--job JOB]` | Lists what a part runs into when a step takes it off or puts it on |
+| `shapes.mjs` | Reads the shapes out of the 3D files for `joins.mjs` and `moves.mjs` |
 | `serve.mjs` | Opens the app in Chrome for the others |
 | `dev-server.py [--lan] [PORT]` | Threaded no-cache local HTTP server (`127.0.0.1:8000`, or `--lan` for Tailscale/phone access) |
 | `fedora.sh setup\|run\|service\|check` | Fedora helper: installs `dnf` deps, runs the server, or installs a `systemd --user` service |

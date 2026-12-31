@@ -32,7 +32,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 
 ## 1995 GMC Sonoma SLS Ext Cab (Kinger) (`gmc-sonoma-1995-ext`)
 
-- **Parts modeled:** 206
+- **Parts modeled:** 208
 - **Jobs / diagnostic trees:** 20 (4 interactive fault-finders)
 - **Routed 3D wiring circuits:** 20
 
@@ -155,7 +155,8 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Parking brake connector, equalizer and adjuster:** OEM: `GM 15714664` | Pedal travel: 9–13 clicks
 - **Parking brake left rear cable:** OEM: `GM 15710047`
 - **Parking brake right rear cable:** OEM: `GM 15710048`
-- **Parking brake pedal and switch:** OEM: `GM 22545055 (switch)`
+- **Parking brake pedal, ratchet and switch:** OEM: `GM 22545055 (switch)` | Two bolts and one nut: 18 ft-lb (25 N·m), from the 1998 S10 2WD manual
+- **Parking brake release handle and cable:** OEM: `Dorman 74510 (confirm fit for 1995)`
 - **Audio head unit (Kenwood DPX502BT):** Speaker rating: 4–8 ohms (4 channels, 10 A harness fuse) | Adapter harness: Metra 70-1858 (never cut truck plug)
 - **Dash corner speaker (capped, parallel with door):** Size: 4x6 in *(verify on vehicle)* | Inline capacitor: 2.2–10 uF non-polarized (NP/BP) on + lead *(verify on vehicle)*
 - **Front door speaker:** Impedance: 3–4 ohms (check with meter)
@@ -176,7 +177,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Headlamp and panel dimmer switch:** OEM: `GM 19245091` | Location: Left dash bezel above fuse block
 - **SIR Airbag DERM (Diagnostic & Energy Reserve Module):** Location: Center floor tunnel under console/seat (Fig. 56)
 - **Overhead cab dome lamp:** Bulb: 212-2
-- **Engine-to-I/P bulkhead connector (C100):** Pins: Black 15-pin, left engine bay above wheelhouse
+- **Firewall bulkhead connector, engine bay to fuse block (C100):** Location: Left firewall, just outboard of the brake booster (Queenie bay scans) | Held by: One middle bolt; the cabin half sits on the back of the fuse block | C number: The locator calls C100 a black 15-pin above the left wheelhouse; that this is the same connector is not confirmed *(verify on vehicle)*
 - **Right engine-bay harness connector (C101):** Pins: Medium gray 5-pin, right engine bay near wheelhouse
 - **Forward lamp & horn connector (C104):** Pins: Black 15-pin, left engine bay above wheelhouse (Pin A DK GRN -> S145 -> both horns)
 - **Upper left-rear engine bay connector (C105):** Pins: 4-pin, upper left rear of engine compartment
@@ -207,7 +208,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Horn button ground-trigger wire (A3 -> C206 A11):** Runs from: Relay center A3 | Runs to: Steering wheel horn pad | Carries: Switched ground
 - **Horn relay output wire (A4 -> S145 -> horns):** Runs from: Relay center A4 | Runs to: Left & right horns | Carries: 12 V while horn pressed
 - **Headlamp low/high beam & DRL wires (Figs. 35–37):** Runs from: Headlamp & dimmer switch via C100 | Runs to: Left & right headlamps | Carries: TAN low beam / LT GRN high beam
-- **Turn signal flasher feed & output wire:** Runs from: Fuse 16 TURN-B/U -> Convenience center | Runs to: Column C206 A2 | Carries: Flashing 12 V in RUN
+- **Turn signal flasher feed & output wires:** Runs from: Fuse 16 TURN-B/U -> Convenience center -> Column C206 A2 | Front lamps: LT BLU (A7) left, DK BLU (A6) right | Rear lamps: YEL (E7) left, DK GRN (E6) right | Through firewall: Only in the bulkhead connector beside the brake booster | Carries: Flashing 12 V in RUN
 - **Wiper power & control wires (Fuse 17 -> firewall):** Runs from: Fuse 17 WIPER 25 A & column switch | Runs to: Wiper motor module C/E/D | Carries: 12 V in ACC/RUN
 - **Courtesy, dome, footwells, ashtray, glovebox & underhood lamp harness:** Runs from: Fuse 2 -> C208 left A-pillar & dash crossbar | Runs to: Dome lamp, LH/RH footwell lamps, ashtray lamp, glovebox lamp & underhood lamp (GM 13586114) | Carries: Constant 12 V ORG + door-switched WHT + underhood BLK ground
 - **Left & right sun visor vanity lamp wires (Fig. 41):** Runs from: C208 left A-pillar across front windshield header | Runs to: Left & right sun visor mounts (Pin A ORG / Pin B BLK) | Carries: Fuse 2 constant 12 V ORG + shared BLK ground
@@ -255,7 +256,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 
 ## 1995 GMC Sonoma SL Reg Cab (Queenie) (`gmc-sonoma-1995-reg`)
 
-- **Parts modeled:** 199
+- **Parts modeled:** 200
 - **Jobs / diagnostic trees:** 15 (3 interactive fault-finders)
 - **Routed 3D wiring circuits:** 18
 
@@ -372,7 +373,8 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Parking brake connector, equalizer and adjuster:** OEM: `GM 15714664` | Pedal travel: 9–13 clicks
 - **Parking brake left rear cable:** OEM: `GM 15710047`
 - **Parking brake right rear cable:** OEM: `GM 15710048`
-- **Parking brake pedal and switch:** OEM: `GM 22545055 (switch)`
+- **Parking brake pedal, ratchet and switch:** OEM: `GM 22545055 (switch)` | Two bolts and one nut: 18 ft-lb (25 N·m), from the 1998 S10 2WD manual
+- **Parking brake release handle and cable:** OEM: `Dorman 74510 (confirm fit for 1995)`
 - **Upgraded head unit (Kenwood DMX8710S):** Adapter harness: Metra 70-1858 (never cut truck plug) | Audio build: Upgraded Oct 2026 with 6 1/2 in door + 4 3/4 in dash speakers & remote start *(verify on vehicle)*
 - **Upgraded dash corner speaker (4 3/4 in):** Size: 4 3/4 in (upgraded Oct 2026 alongside head unit)
 - **Upgraded front door speaker (6 1/2 in):** Size: 6 1/2 in (upgraded Oct 2026 alongside head unit)
@@ -390,7 +392,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Headlamp and panel dimmer switch:** OEM: `GM 19245091` | Location: Left dash bezel above fuse block
 - **SIR Airbag DERM (Diagnostic & Energy Reserve Module):** Location: Center floor tunnel under console/seat (Fig. 56)
 - **Overhead cab dome lamp:** Bulb: 212-2
-- **Engine-to-I/P bulkhead connector (C100):** Pins: Black 15-pin, left engine bay above wheelhouse
+- **Firewall bulkhead connector, engine bay to fuse block (C100):** Location: Left firewall, just outboard of the brake booster (Queenie bay scans) | Held by: One middle bolt; the cabin half sits on the back of the fuse block | C number: The locator calls C100 a black 15-pin above the left wheelhouse; that this is the same connector is not confirmed *(verify on vehicle)*
 - **Right engine-bay harness connector (C101):** Pins: Medium gray 5-pin, right engine bay near wheelhouse
 - **Forward lamp & horn connector (C104):** Pins: Black 15-pin, left engine bay above wheelhouse (Pin A DK GRN -> S145 -> both horns — check after front-left crash!)
 - **Upper left-rear engine bay connector (C105):** Pins: 4-pin, upper left rear of engine compartment
@@ -421,7 +423,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Horn button ground-trigger wire (A3 -> C206 A11):** Runs from: Relay center A3 | Runs to: Steering wheel horn pad | Carries: Switched ground
 - **Horn relay output wire (A4 -> S145 -> horns):** Runs from: Relay center A4 | Runs to: Left & right horns | Carries: 12 V while horn pressed
 - **Headlamp low/high beam & DRL wires (Figs. 35–37):** Runs from: Headlamp & dimmer switch via C100 | Runs to: Left & right headlamps | Carries: TAN low beam / LT GRN high beam
-- **Turn signal flasher feed & output wire:** Runs from: Fuse 16 TURN-B/U -> Convenience center | Runs to: Column C206 A2 | Carries: Flashing 12 V in RUN
+- **Turn signal flasher feed & output wires:** Runs from: Fuse 16 TURN-B/U -> Convenience center -> Column C206 A2 | Front lamps: LT BLU (A7) left, DK BLU (A6) right | Rear lamps: YEL (E7) left, DK GRN (E6) right | Through firewall: Only in the bulkhead connector beside the brake booster | Carries: Flashing 12 V in RUN
 - **Wiper power & control wires (Fuse 17 -> firewall):** Runs from: Fuse 17 WIPER 25 A & column switch | Runs to: Wiper motor module C/E/D | Carries: 12 V in ACC/RUN
 - **Courtesy, dome, footwells, ashtray, glovebox & underhood lamp harness:** Runs from: Fuse 2 -> C208 left A-pillar & dash crossbar | Runs to: Dome lamp, LH/RH footwell lamps, ashtray lamp, glovebox lamp & underhood lamp (GM 13586114) | Carries: Constant 12 V ORG + door-switched WHT + underhood BLK ground
 - **Red BRAKE warning lamp harness (Fig. 39):** Runs from: Cluster BRAKE lamp -> Diode module | Runs to: Park brake switch, pressure switch & ABS BPMV H | Carries: TAN/WHT ground-switched indicator
