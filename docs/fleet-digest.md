@@ -1,6 +1,6 @@
 # Garage Fleet Sync Digest
 
-Auto-generated on 2026-12-30 from live validated 3D repair-guide data in `cars/`.
+Auto-generated on 2026-12-31 from live validated 3D repair-guide data in `cars/`.
 Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home paths, zero copyrighted manual files).
 
 ## Vehicles
@@ -32,7 +32,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 
 ## 1995 GMC Sonoma SLS Ext Cab (Kinger) (`gmc-sonoma-1995-ext`)
 
-- **Parts modeled:** 184
+- **Parts modeled:** 206
 - **Jobs / diagnostic trees:** 20 (4 interactive fault-finders)
 - **Routed 3D wiring circuits:** 20
 
@@ -118,6 +118,26 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **A/C condenser core (in front of radiator):** OEM: `GM 52474647` | Refrigerant: R-134a (1995 factory)
 - **Radiator and hoses:** OEM: `GM 52462548 (rad) / 15661068 (upper hose)` | Lower hose / Thermostat: GM 15149147 / GM 10190925 (195 °F) | Fan shroud: GM 15133506 (upper) / 15736666 (lower) | Coolant capacity: 12.1 qt (50/50 green ethylene glycol)
 - **Radiator pressure cap:** OEM: `GM 15075565` | Pressure rating: 15 psi
+- **Ignition coil (4.3L VIN Z TBI):** OEM: `GM 19418995` | Location: Rear passenger-side intake bracket; coil wire to distributor center tower | Do not use: GM 19418996 (1996+ only)
+- **Manifold Absolute Pressure (MAP) sensor:** OEM: `GM 12569240 (bracket 10068571 · hose 10118721)` | Fitment: LB4 3-terminal MAP sensor (do not use L35 17112715)
+- **EGR valve & vacuum regulator solenoid:** OEM: `GM 12578040 (gasket 12555896 · solenoid 10137639)` | Location: Top front of intake manifold ahead of TBI unit
+- **Engine Coolant Temp (ECT) sensor & gauge sender:** OEM: `GM 15326386 (PCM 2-wire) / GM 25037332 (gauge sender)` | Location: PCM 2-wire ECT on top-front intake; 3/8-18 gauge sender in left head
+- **Heated Oxygen Sensor (HO2S, pre-converter):** OEM: `GM 19178959 (3-way pigtail 12126012)` | Fitment: LB4 3-wire heated O2 in exhaust downpipe (do not use L35 19178930)
+- **Oil pressure / fuel pump backup switch:** Location: Top rear of 4.3L block beside distributor (Component Locator VIN Z p.4)
+- **PCV valve & vacuum hose:** OEM: `GM 8995284` | Location: Driver-side valve cover grommet routed to front TBI vacuum port
+- **Engine knock sensor:** Location: Lower right side of 4.3L block above oil pan rail (verify OEM # on sensor)
+- **EVAP charcoal vapor canister & purge line:** Location: Lower front-left inner fender below washer reservoir
+- **Inline steel fuel filter:** OEM: `GM 25171792 (ACDelco GF652)` | Location: Clipped inside left frame rail beneath driver seat
+- **Mechanical water pump & pulley (4.3L LB4):** Location: Front of 4.3L timing cover (verify flat back-plate casting before ordering)
+- **Thermal fan clutch & 5-blade mechanical cooling fan:** Location: Bolted to water pump hub inside upper/lower fan shroud
+- **Thermostat housing & 195 °F thermostat:** OEM: `GM 10190925 (195 °F w/ seal)` | Fitment: LB4 water neck (do not use L35 24506986)
+- **HVAC heater core & firewall tubes:** Location: Inside passenger firewall HVAC housing (C60 A/C & heater module)
+- **Vehicle Speed Sensor (VSS — 4L60-E tailhousing):** Location: Left rear of 4L60-E extension housing (feeds DRAC/VSS Buffer)
+- **Brake pedal assembly & stoplamp switch:** Location: Driver footwell; booster pushrod & stoplamp switch on pedal bracket (Chilton 12-41)
+- **Accelerator pedal & throttle cable:** Location: Driver footwell; mechanical cable through firewall to TBI throttle lever
+- **Door jamb courtesy light plunger switch (LH & RH):** Location: Front A-pillar door jambs; grounds WHT courtesy circuit when door opens
+- **Lower-column ignition & headlamp dimmer switches:** Location: Top of lower steering column jacket, rod-actuated from lock cylinder & turn stalk
+- **Park/Neutral Safety & Backup Light switch (A/T):** Location: Top of steering column below mounting bracket (1995 A/T Component Locator p.4)
 - **4L60-E 4-speed automatic transmission (RPO M30):** RPO: M30 (4-speed auto w/ overdrive) | Fluid: Dexron III (or GM Dexron VI) | Pan service fill: 3.5–5 qt (start at 3.5 qt, check hot in Park; Chilton 1-37: 5 qt) | P/N switch & lever nut (1995): 20 ft-lb (27 N·m) | Mount / Crossmember: To trans 18 ft-lb (24 N·m) · To crossmember 38 ft-lb (52 N·m) · Crossmember 35 ft-lb (47 N·m)
 - **4L60-E transmission pan bolts:** Quantity: 16 (4L60-E metric pan) | Torque: 8–10 ft-lb (11–14 N·m)
 - **Vacuum brake booster:** Mounting nuts: 27 ft-lb (37 N·m)
@@ -147,6 +167,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Powertrain Control Module (PCM):** Location: Behind right side of dash (4.3L VIN Z A/T)
 - **Brake warning Diode Module:** Location: On harness above left dash fuse block (Fig. 39)
 - **Daytime Running Lamps (DRL) Module (RPO T61):** OEM: `GM 12088547` | Location: Above left dash fuse block
+- **Vehicle Speed Sensor (VSS) Buffer / DRAC (A/T):** Location: Under right side of dash next to PCM (Component Locator VIN Z p.4, 4L60-E A/T) | Output (Chilton 12-43): 4000 pulses/mile speed signal to cluster, PCM, 4WAL ABS & K34 cruise
 - **Fuel pump relay:** OEM: `GM 13500126` | Location: Behind glove box (Fuse 9 ECM BATT ORG feed -> GRY pump out)
 - **Starter motor and solenoid:** Location: Lower right side of 4.3L V6 engine
 - **4WAL ABS Brake Pressure Modulator Valve:** Location: Left inner fender near master cylinder; pin H feeds BRAKE lamp
@@ -174,6 +195,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Left dash column-area connector (C221):** Pins: Black 8-pin, left side of dash near steering column
 - **Right under-dash connector (C224):** Pins: Black 23-pin, behind right side of dash
 - **Driver seat-area harness connector (C310):** Location: Near driver seat / floor harness
+- **Ground G404 (left rear frame rail — rear lamps & license lights):** Circuit (Mitchell Fig. 30 / Chilton 12-42): CKT 150 BLK (3.0 mm² main -> 0.8 mm² branches): Left/Right Tail/Stop/Turn, Backup, Rear Markers & LH/RH Step-Bumper License Lamps
 - **Battery-to-alternator cable (fusible link G):** Runs from: Battery + | Runs to: Alternator BAT | Carries: 12 V always on, 12 ga fusible link G
 - **Alternator-to-junction block feed (fusible link F):** Runs from: Alternator BAT | Runs to: Junction block | Carries: 12 V always on, 12 ga blue fusible link F
 - **Battery-to-starter heavy cable:** Runs from: Battery + | Runs to: Starter solenoid B | Carries: Unfused cranking current
@@ -187,7 +209,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Headlamp low/high beam & DRL wires (Figs. 35–37):** Runs from: Headlamp & dimmer switch via C100 | Runs to: Left & right headlamps | Carries: TAN low beam / LT GRN high beam
 - **Turn signal flasher feed & output wire:** Runs from: Fuse 16 TURN-B/U -> Convenience center | Runs to: Column C206 A2 | Carries: Flashing 12 V in RUN
 - **Wiper power & control wires (Fuse 17 -> firewall):** Runs from: Fuse 17 WIPER 25 A & column switch | Runs to: Wiper motor module C/E/D | Carries: 12 V in ACC/RUN
-- **Dome lamp power & ground-switched A-pillar harness:** Runs from: Fuse 2 -> C208 left A-pillar | Runs to: Overhead dome lamp (D ORG / C WHT) | Carries: 12 V ORG + ground-switched WHT
+- **Courtesy, dome, footwells, ashtray, glovebox & underhood lamp harness:** Runs from: Fuse 2 -> C208 left A-pillar & dash crossbar | Runs to: Dome lamp, LH/RH footwell lamps, ashtray lamp, glovebox lamp & underhood lamp (GM 13586114) | Carries: Constant 12 V ORG + door-switched WHT + underhood BLK ground
 - **Left & right sun visor vanity lamp wires (Fig. 41):** Runs from: C208 left A-pillar across front windshield header | Runs to: Left & right sun visor mounts (Pin A ORG / Pin B BLK) | Carries: Fuse 2 constant 12 V ORG + shared BLK ground
 - **Inside rearview mirror map-lamp & auto-dim wires (Fig. 41):** Runs from: Fuse 2 ORG, Fuse 11 YEL, courtesy WHT & BLK ground via A-pillar header | Runs to: Inside rearview mirror 4-pin plug (C/D/A/B) | Carries: Map lamps, courtesy sync & solid-state auto-dim
 - **Red BRAKE warning lamp harness (Fig. 39):** Runs from: Cluster BRAKE lamp -> Diode module | Runs to: Park brake switch, pressure switch & ABS BPMV H | Carries: TAN/WHT ground-switched indicator
@@ -204,7 +226,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Added dash corner speaker wires:** Runs from: T-taps on the Kenwood harness front wires | Runs to: Both dash corner speakers, capacitor on each + lead
 - **Extended-cab rear pillar speaker wires (Fig. 53):** Runs from: Radio C2 pins G/H (YEL/BRN LR) & E/F (LT BLU/DK BLU RR) | Runs to: Both door sills & up extended-cab rear pillars | Carries: Rear left & right extended-cab speaker audio
 - **Master dash, PCM & horn ground harness:** Runs from: Dash bus, wiper, PCM & horns | Runs to: G117, G114, G108, G109 | Carries: Chassis ground return
-- **Left rear frame lighting harness to G402:** Runs from: C100 bulkhead along left frame rail | Runs to: Rear taillamps & G402 | Carries: Tail, stop, turn & backup lamps
+- **Rear frame lighting, step-bumper license lamps & CHMSL harness to G404:** Runs from: Headlight switch Fuse 3 (CKT 9 BRN), column C206 (CKT 18 YEL / CKT 19 DK GRN), P/N switch (LT GRN) & brake switch (CKT 17 WHT) | Runs to: Left/Right Tail/Stop/Turn, Backup, LH & RH Step-Bumper License Lamps (194 bulbs), cab-roof CHMSL & G404 | Carries: Mitchell Fig. 30 / Chilton 12-42: 0.8–1.0 mm² BRN (CKT 9) + 0.8 mm² BLK (CKT 150) to both bumper license lamps
 
 ### 3D Wiring Circuits
 
@@ -233,7 +255,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 
 ## 1995 GMC Sonoma SL Reg Cab (Queenie) (`gmc-sonoma-1995-reg`)
 
-- **Parts modeled:** 179
+- **Parts modeled:** 199
 - **Jobs / diagnostic trees:** 15 (3 interactive fault-finders)
 - **Routed 3D wiring circuits:** 18
 
@@ -311,6 +333,26 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Hood latch:** OEM: `GM 15732160 (support)` | Grease: White lithium
 - **Radiator and hoses:** OEM: `GM 52462548 (rad) / 15661068 (upper hose)` | Lower hose / Thermostat: GM 15149147 / GM 10190925 (195 °F) | Fan shroud: GM 15133506 (upper) / 15736666 (lower) | Coolant capacity: 12.1 qt (50/50 green ethylene glycol)
 - **Radiator pressure cap:** OEM: `GM 15075565` | Pressure rating: 15 psi
+- **Ignition coil (4.3L VIN Z TBI):** OEM: `GM 19418995` | Location: Rear passenger-side intake bracket; coil wire to distributor center tower | Do not use: GM 19418996 (1996+ only)
+- **Manifold Absolute Pressure (MAP) sensor:** OEM: `GM 12569240 (bracket 10068571 · hose 10118721)` | Fitment: LB4 3-terminal MAP sensor (do not use L35 17112715)
+- **EGR valve & vacuum regulator solenoid:** OEM: `GM 12578040 (gasket 12555896 · solenoid 10137639)` | Location: Top front of intake manifold ahead of TBI unit
+- **Engine Coolant Temp (ECT) sensor & gauge sender:** OEM: `GM 15326386 (PCM 2-wire) / GM 25037332 (gauge sender)` | Location: PCM 2-wire ECT on top-front intake; 3/8-18 gauge sender in left head
+- **Heated Oxygen Sensor (HO2S, pre-converter):** OEM: `GM 19178959 (3-way pigtail 12126012)` | Fitment: LB4 3-wire heated O2 in exhaust downpipe (do not use L35 19178930)
+- **Oil pressure / fuel pump backup switch:** Location: Top rear of 4.3L block beside distributor (Component Locator VIN Z p.4)
+- **PCV valve & vacuum hose:** OEM: `GM 8995284` | Location: Driver-side valve cover grommet routed to front TBI vacuum port
+- **Engine knock sensor:** Location: Lower right side of 4.3L block above oil pan rail (verify OEM # on sensor)
+- **EVAP charcoal vapor canister & purge line:** Location: Lower front-left inner fender below washer reservoir
+- **Inline steel fuel filter:** OEM: `GM 25171792 (ACDelco GF652)` | Location: Clipped inside left frame rail beneath driver seat
+- **Mechanical water pump & pulley (4.3L LB4):** Location: Front of 4.3L timing cover (verify flat back-plate casting before ordering)
+- **Thermal fan clutch & 5-blade mechanical cooling fan:** Location: Bolted to water pump hub inside upper/lower fan shroud
+- **Thermostat housing & 195 °F thermostat:** OEM: `GM 10190925 (195 °F w/ seal)` | Fitment: LB4 water neck (do not use L35 24506986)
+- **Heater core & firewall tubes (C42 heat-only):** Location: Inside passenger firewall heater-only housing (RPO C42)
+- **Vehicle Speed Sensor (VSS — 4L60-E tailhousing):** Location: Left rear of 4L60-E extension housing (feeds DRAC/VSS Buffer)
+- **Brake pedal assembly & stoplamp switch:** Location: Driver footwell; booster pushrod & stoplamp switch on pedal bracket (Chilton 12-41)
+- **Accelerator pedal & throttle cable:** Location: Driver footwell; mechanical cable through firewall to TBI throttle lever
+- **Door jamb courtesy light plunger switch (LH & RH):** Location: Front A-pillar door jambs; grounds WHT courtesy circuit when door opens
+- **Lower-column ignition & headlamp dimmer switches:** Location: Top of lower steering column jacket, rod-actuated from lock cylinder & turn stalk
+- **Park/Neutral Safety & Backup Light switch (A/T):** Location: Top of steering column below mounting bracket (1995 A/T Component Locator p.4)
 - **4L60-E 4-speed automatic transmission (RPO M30):** RPO: M30 (4-speed auto w/ overdrive) | Fluid: Dexron III (or GM Dexron VI) | Pan service fill: 3.5–5 qt (start at 3.5 qt, check hot in Park; Chilton 1-37: 5 qt) | P/N switch & lever nut (1995): 20 ft-lb (27 N·m) | Mount / Crossmember: To trans 18 ft-lb (24 N·m) · To crossmember 38 ft-lb (52 N·m) · Crossmember 35 ft-lb (47 N·m)
 - **4L60-E transmission pan bolts:** Quantity: 16 (4L60-E metric pan) | Torque: 8–10 ft-lb (11–14 N·m)
 - **Vacuum brake booster:** Mounting nuts: 27 ft-lb (37 N·m)
@@ -339,7 +381,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Manual inside rearview mirror mount (unpowered SL fleet trim):** OEM: `GM 13524917`
 - **Powertrain Control Module (PCM):** Location: Behind right side of dash (4.3L VIN Z A/T)
 - **Brake warning Diode Module:** Location: On harness above left dash fuse block (Fig. 39)
-- **Daytime Running Lamps (DRL) Module (verify if fitted — no T61 on RPO):** Location: Above left dash fuse block (no T61 on RPO sticker — check on truck) *(verify on vehicle)*
+- **Vehicle Speed Sensor (VSS) Buffer / DRAC (A/T):** Location: Under right side of dash next to PCM (Component Locator VIN Z p.4, 4L60-E A/T) | Output (Chilton 12-43): 4000 pulses/mile speed signal to cluster, PCM & 4WAL ABS
 - **Fuel pump relay:** OEM: `GM 13500126` | Location: Behind glove box (Fuse 9 ECM BATT ORG feed -> GRY pump out)
 - **Starter motor and solenoid:** Location: Lower right side of 4.3L V6 engine
 - **4WAL ABS Brake Pressure Modulator Valve:** Location: Left inner fender near master cylinder; pin H feeds BRAKE lamp
@@ -367,6 +409,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Left dash column-area connector (C221):** Pins: Black 8-pin, left side of dash near steering column
 - **Right under-dash connector (C224):** Pins: Black 23-pin, behind right side of dash
 - **Driver seat-area harness connector (C310):** Location: Near driver seat / floor harness
+- **Ground G404 (left rear frame rail — rear lamps & license lights):** Circuit (Mitchell Fig. 30 / Chilton 12-42): CKT 150 BLK (3.0 mm² main -> 0.8 mm² branches): Left/Right Tail/Stop/Turn, Backup, Rear Markers & LH/RH Step-Bumper License Lamps
 - **Battery-to-alternator cable (fusible link G):** Runs from: Battery + | Runs to: Alternator BAT | Carries: 12 V always on, 12 ga fusible link G
 - **Alternator-to-junction block feed (fusible link F):** Runs from: Alternator BAT | Runs to: Junction block | Carries: 12 V always on, 12 ga blue fusible link F
 - **Battery-to-starter heavy cable:** Runs from: Battery + | Runs to: Starter solenoid B | Carries: Unfused cranking current
@@ -380,7 +423,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Headlamp low/high beam & DRL wires (Figs. 35–37):** Runs from: Headlamp & dimmer switch via C100 | Runs to: Left & right headlamps | Carries: TAN low beam / LT GRN high beam
 - **Turn signal flasher feed & output wire:** Runs from: Fuse 16 TURN-B/U -> Convenience center | Runs to: Column C206 A2 | Carries: Flashing 12 V in RUN
 - **Wiper power & control wires (Fuse 17 -> firewall):** Runs from: Fuse 17 WIPER 25 A & column switch | Runs to: Wiper motor module C/E/D | Carries: 12 V in ACC/RUN
-- **Dome lamp power & ground-switched A-pillar harness:** Runs from: Fuse 2 -> C208 left A-pillar | Runs to: Overhead dome lamp | Carries: 12 V ORG + ground-switched WHT
+- **Courtesy, dome, footwells, ashtray, glovebox & underhood lamp harness:** Runs from: Fuse 2 -> C208 left A-pillar & dash crossbar | Runs to: Dome lamp, LH/RH footwell lamps, ashtray lamp, glovebox lamp & underhood lamp (GM 13586114) | Carries: Constant 12 V ORG + door-switched WHT + underhood BLK ground
 - **Red BRAKE warning lamp harness (Fig. 39):** Runs from: Cluster BRAKE lamp -> Diode module | Runs to: Park brake switch, pressure switch & ABS BPMV H | Carries: TAN/WHT ground-switched indicator
 - **4WAL ABS front wheel speed sensor wires (Fig. 11):** Runs from: 4WAL ABS BPMV | Runs to: Left & right front wheel speed sensors | Carries: AC wheel-speed pulse signal
 - **Heater blower motor & resistor wires (Fig. 7 — heat-only, no A/C):** Runs from: Dash heater fan switch & fuse block | Runs to: Firewall blower motor & speed resistor pack | Carries: Heater blower fan speeds (no A/C clutch on Queenie)
@@ -392,9 +435,8 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **OBD1 ALDL 16-pin DLC power & data harness:** Runs from: Fuse 7 & PCM F9/A14 | Runs to: 16-pin ALDL DLC | Carries: Pin 16 +12 V, Pin 9 TAN 8192-baud data, Pin 6 WHT/BLK diag
 - **Radio constant & switched power wires:** Runs from: Fuses 11 & 13 | Runs to: Radio C1 plug | Carries: 12 V switched YEL + constant ORG
 - **Front door speaker wires (Fig. 53 — 6 1/2 in door pair):** Runs from: Radio harness (GRY/TAN LF, DK GRN/LT GRN RF) | Runs to: Upgraded 6 1/2 in door speakers via C209/C214 boots | Carries: Front left & right door speaker audio
-- **Dash corner speaker wires (Fig. 53 — 4 3/4 in dash pair):** Runs from: Kenwood DMX8710S harness | Runs to: Upgraded 4 3/4 in dash corner speakers | Carries: Dash corner speaker audio
 - **Master dash, PCM & horn ground harness:** Runs from: Dash bus, wiper, PCM & horns | Runs to: G117, G114, G108, G109 | Carries: Chassis ground return
-- **Left rear frame lighting harness to G402:** Runs from: C100 bulkhead along left frame rail | Runs to: Rear taillamps & G402 | Carries: Tail, stop, turn & backup lamps
+- **Rear frame lighting, step-bumper license lamps & CHMSL harness to G404:** Runs from: Headlight switch Fuse 3 (CKT 9 BRN), column C206 (CKT 18 YEL / CKT 19 DK GRN), P/N switch (LT GRN) & brake switch (CKT 17 WHT) | Runs to: Left/Right Tail/Stop/Turn, Backup, LH & RH Step-Bumper License Lamps (194 bulbs), cab-roof CHMSL & G404 | Carries: Mitchell Fig. 30 / Chilton 12-42: 0.8–1.0 mm² BRN (CKT 9) + 0.8 mm² BLK (CKT 150) to both bumper license lamps
 
 ### 3D Wiring Circuits
 
