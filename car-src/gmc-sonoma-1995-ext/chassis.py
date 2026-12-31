@@ -310,20 +310,26 @@ def sway(sc, m, k):
 
 def steering(sc, m, k):
     b, c = sc.part('steering_box'), k['cast']
-    lathe(b, (4.72, 3.55, 2.65), 'y', [(0, 0), (.24, 0), (.26, .3), (.44, .4), (.46, 1.0), (.5, 1.05), (.5, 1.2), (.3, 1.26), (0, 1.26)], c, 32)
+    # Saginaw power steering gear box bolted to inner left frame rail, sector shaft dropping cleanly below rail
+    lathe(b, (4.72, 3.42, 2.65), 'y', [(0, 0), (.16, 0), (.16, .16), (.26, .20), (.28, .42), (.44, .52), (.46, 1.12), (.5, 1.18), (.5, 1.32), (.3, 1.38), (0, 1.38)], c, 32)
     lathe(b, (4.52, 4.95, 3.75), (0, 0, -1), [(0, 0), (.3, 0), (.36, .08), (.36, .3), (.32, .34), (.34, 1.4), (.24, 1.5), (.2, 1.7), (0, 1.7)], c, 32)
     soft(b, (4.15, 3.95, 2.0), (4.7, 4.85, 3.4), .1, c)
     for i in range(4):
-        bolt(b, (4.72 + .38 * math.cos(i * 1.57 + .8), 4.76, 2.65 + .38 * math.sin(i * 1.57 + .8)), 'y', .07, m)
-    lathe(b, (4.52, 4.95, 2.1), (0, 0, -1), [(.1, 0), (.1, .1), (.3, .1), (.3, .2), (.1, .2), (.1, .4), (0, .4)], k['rubber'], 20)
-    hose(b, [(4.52, 4.95, 1.8), (4.36, 5.42, 0), (4.1, 6.2, -3.5)], .11, m['steel'], 12, 20)
+        bolt(b, (4.72 + .38 * math.cos(i * 1.57 + .8), 4.88, 2.65 + .38 * math.sin(i * 1.57 + .8)), 'y', .07, m)
+    # 3 mounting-ear bolts through outer left frame rail (55 ft-lb Saginaw box bolts)
+    for bz, by in ((2.15, 4.10), (2.70, 4.55), (3.18, 4.05)):
+        bolt(b, (4.92, by, bz), 'x', .08, m, .08)
+    # Rag-joint rubber steering coupler disc & steel flange on rear input shaft (mates directly to column_shaft_joint)
+    lathe(b, (4.52, 4.95, 2.08), (0, 0, -1), [(.12, 0), (.12, .08), (.34, .08), (.34, .22), (.12, .22), (.12, .32), (0, .32)], k['rubber'], 20)
+    lathe(b, (4.52, 4.95, 2.02), (0, 0, -1), [(.12, 0), (.35, 0), (.35, .05), (.12, .05)], m['steel'], 20)
     for d in (0, .3):
         hose(b, [(4.42 + d * .3, 5.2, 2.9 - d), (4.1, 5.75, 2.9 - d), (3.4, 5.95, 2.6 - d * .5), (2.9, 6.3, 2.0 + d * .4)], .075, k['rubber'], 10, 30)
     p = sc.part('pitman_arm')
-    lathe(p, (4.72, 3.26, 2.65), 'y', [(0, 0), (.25, 0), (.25, .28), (0, .28)], c, 20)
-    # Clears above sway bar (y=2.68 at z=2.30) and forward of front LCA ear & crossmember
-    beam(p, [(4.72, 3.40, 2.65), (4.32, 3.36, 2.22), (3.85, 3.16, 1.74)], [(.38, .20), (.28, .18), (.30, .18)], c, .07, .15)
-    bolt(p, (4.72, 3.26, 2.65), (0, -1, 0), .15, m, .12)
+    # Forged splined Pitman arm boss clamped on exposed sector shaft below box, with 185 ft-lb sector nut & ball-stud joint into relay rod
+    lathe(p, (4.72, 3.16, 2.65), 'y', [(0, 0), (.28, 0), (.28, .28), (0, .28)], c, 20)
+    beam(p, [(4.72, 3.30, 2.65), (4.32, 3.26, 2.20), (3.85, 3.14, 1.74)], [(.36, .20), (.26, .18), (.28, .18)], c, .07, .15)
+    bolt(p, (4.72, 3.14, 2.65), (0, -1, 0), .17, m, .14)                                # 185 ft-lb sector-shaft nut & lock washer
+    lathe(p, (3.85, 2.96, 1.74), 'y', [(0, 0), (.11, 0), (.11, .16), (.22, .16), (.22, .26), (0, .26)], k['rubber'], 16)  # ball-stud dust boot into relay rod
     t = sc.part('tie_rod')
     hose(t, [(0, 2.98, 1.76), (2.4, 2.98, 1.76), (3.2, 3.02, 1.75), (3.95, 3.04, 1.74)], .12, c, 14, 24)
     joint(t, (3.85, 3.06, 1.74), m, k)

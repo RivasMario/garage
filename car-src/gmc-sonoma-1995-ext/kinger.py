@@ -1109,9 +1109,19 @@ def bay(sc, m, variant='ext'):
                  'convenience_center', 'aldl_dlc', 'parking_brake_pedal', 'radio_unit', 'radio_harness'):
         if name in parts:
             shift(parts[name], 1.85)
+    # Complete intermediate steering shaft: bolted firewall seal flange & rubber boot -> upper U-joint yoke ->
+    # telescoping steel shaft -> lower splined yoke & pinch bolt mating directly into the Saginaw box rag joint.
     sjoint = new('column_shaft_joint')
-    sjoint.cyl((4.1, 6.2, -3.5), (3.7, 7.8, -4.15), .18, .18, m['steel'], segs=12)
-    sjoint.bevel_box(3.85, 5.95, -3.75, 4.35, 6.45, -3.25, .06, m['chrome'])
+    # Bolted steel firewall mounting flange + rubber column seal boot at z=-3.55
+    sjoint.bevel_box(3.32, 7.02, -3.66, 4.24, 7.92, -3.48, .05, m['steel'])
+    sjoint.cyl((3.72, 7.72, -4.15), (3.84, 7.36, -3.32), .36, .24, m['tire'], segs=16)
+    # Upper U-joint yoke + pinch bolt just outside firewall
+    sjoint.bevel_box(3.68, 7.02, -3.34, 4.06, 7.42, -2.96, .04, m['chrome'])
+    # Telescoping intermediate shaft (thick outer sleeve + inner steel shaft) running straight to Saginaw rag joint
+    sjoint.cyl((3.88, 7.18, -3.10), (4.22, 6.00, -.45), .15, .15, m['trim'], segs=14)
+    sjoint.cyl((4.22, 6.00, -.45), (4.52, 4.95, 1.82), .11, .11, m['steel'], segs=14)
+    # Lower rag-joint coupler flange + pinch bolt mating directly onto steering_box input shaft
+    sjoint.bevel_box(4.32, 4.76, 1.66, 4.72, 5.14, 1.96, .04, m['chrome'])
 
     # The cab's upper parts, moved in to the real pillars, and a trim cowl lip bridging dash top (-4.15) to windshield base (-3.55)
     belt = new('seatbelt_upper_anchor')
