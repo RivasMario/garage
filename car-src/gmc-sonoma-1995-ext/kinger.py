@@ -428,10 +428,10 @@ def body(sc, m, variant='ext'):
         cab.bevel_box(sx * 6.3, 3.45, cab_back, sx * 7.85, 4.3, -4.9, .10, paint)
         sheet(cab, span(cab_back, -16.53, .4), 3.6, 10.3, 24, way(side), paint, inside, .5)
         rearward = lambda u, v: (lambda w: (UPPER(v), v, w))(u + (max(0, v - 10.3) * .16 * max(0, (cab_back + 1.26 - u) / 1.26)))
-        windowed(cab, cab_back, -16.02, 10.3, edge, [] if short else [(-20.45, -16.62, 10.42, 14.72, .38)], way(rearward), m, paint, inner=inside)
+        windowed(cab, cab_back, -16.53, 10.3, edge, [] if short else [(-20.45, -16.82, 10.42, 14.72, .38)], way(rearward), m, paint, inner=inside)
         if not short:
             sheet(cab, span(cab_back + .1, -16.6, .5), 5.30, 5.55, 1, way(off(side, .035)), stripe)
-        sheet(cab, span(-16.02, -10.9, .4), 14.86, edge, 1, way(lambda z, y: (UPPER(y), y, z)), paint, inside)
+        sheet(cab, span(-16.53, -10.9, .4), 14.86, edge, 1, way(lambda z, y: (UPPER(y), y, z)), paint, inside)
 
         def pillar(t, w, sx=sx):                                                # windshield post, from the cowl to the roof
             y = 10.30 + (edge - 10.30) * t
@@ -455,10 +455,10 @@ def body(sc, m, variant='ext'):
     aft = lambda p: (0, 0, -1)
     # Narrower rear window (-0.74..0.74) keeps solid wrap-around white C-pillars visible from the side like Kinger's real cab
     windowed(cab, -1, 1, 3.6, edge + .02, [(-.74, .74, 10.95, 14.55, .08)], back, m, paint, .1, inside, out=aft, pane_of=sc.part('rear_window'))
-    # Smoothly curved top-rear cab roof header blending up into the roof crown (no dark seam or hole)
+    # Crisp top-rear cab roof header blending cleanly into the roof crown (no rearward puff/bulge)
     def cab_hdr(q, t):
         a, b = back(q, edge), roof(leave(15.2), q)
-        mid = ((a[0] + b[0]) * .5, b[1] - .06 * (1 - t), (a[2] + b[2]) * .5 - .06)
+        mid = ((a[0] + b[0]) * .5, b[1] - .02 * (1 - t), (a[2] + b[2]) * .5 + .02)
         return bez(a, mid, b, t)
     sheet(cab, qs, 0, 1, 6, cab_hdr, paint, inside, .12, lambda p: (0, 1.0, -.55))
     # Center high-mounted red third brake lamp (CHMSL) on top-rear edge of cab roof
@@ -510,6 +510,8 @@ def body(sc, m, variant='ext'):
     sheet(door, [-16.32, -16.2, -15.5, -14.8, -14.68], 8.62, 9.36, 2, off(side, .03), trim)
     sheet(door, span(-16.15, -14.85, .3), 8.80, 9.12, 2, off(side, .12), m['molding'], trim, .06)
     door.tube([side(z, 10.29) for z in span(-15.98, -6.1, .6)], .07, trim, segs=6)
+    # Painted outer rear door window-frame post aligning cleanly with the -16.45 lower door shut-line
+    sheet(door, [-16.45, -16.28], 10.27, 14.86, 8, lambda z, y: (UPPER(y), y, z), paint, inside, .16)
     sc.mirror(door)
     badge_mat = trim if short else m['plastic_w']
     letters(door, 'SONOMA', -5.8, 5.33, .34, .19, .022, 0, -1, badge_mat, lambda u, y, _: off(side, .05)(u, y))
@@ -517,7 +519,7 @@ def body(sc, m, variant='ext'):
 
     dg = sc.part('door_glass')
     slope = lambda u: min(14.84, 10.40 + (-6.25 - u) * .945)
-    us = sorted(set(span(-15.95, -11, .5) + span(-11, -6.3, .3)))
+    us = sorted(set(span(-16.36, -11, .5) + span(-11, -6.3, .3)))
     glazing(dg, us, lambda u: 10.33, slope, lambda z, y: (UPPER(y) - .03, y, z), m, 'glass', r=.10)
     if short:
         # Smoked acrylic vent-visor rain guard along upper window edge (confirmed on Queenie exterior scans)
