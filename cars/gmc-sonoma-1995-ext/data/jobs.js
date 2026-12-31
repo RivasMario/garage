@@ -172,7 +172,7 @@ export default {
     area: 'under',
     files: ['base', 'body'],
     part: 'parkingBrakeEqualizer',
-    parts: ['parkingBrakePedal', 'parkingBrakeFrontCable', 'parkingBrakeEqualizer', 'parkingBrakeLeftCable', 'parkingBrakeRightCable'],
+    parts: ['parkingBrakePedal', 'parkingBrakeRelease', 'parkingBrakeFrontCable', 'parkingBrakeEqualizer', 'parkingBrakeLeftCable', 'parkingBrakeRightCable'],
     procedures: ['findSeizedParkingBrake', 'replaceParkingBrakeCables', 'adjustParkingBrake'],
     related: [['brakeSafety', 'Rule out low fluid and check the pedal switch first.']],
     view: { from: [13, 3.2, -11], at: [4.6, 3.1, -16.5] },

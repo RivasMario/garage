@@ -1019,7 +1019,7 @@ def bay(sc, m, variant='ext'):
         latch.cyl((sx * 5.85, 8.62, 6.15), (sx * 5.85, 8.92, 6.15), .18, .16, m['tire'], segs=14)
     # Hood release cable, firewall grommet, retaining clips & 2-bolt interior T-handle lever (Chilton 11-7 Sec. 10)
     pull = sc.part('hood_release_cable')
-    pull.tube([(1.4, 8.66, 6.6), (3.6, 8.62, 6.0), (6.3, 8.55, 5.0), (6.78, 9.15, 3.4), (6.78, 9.58, -1.2), (6.74, 9.1, -2.3), (6.62, 8.15, -2.85), (6.62, 8.1, -3.5), (6.72, 7.5, -5.2), (6.68, 7.05, -7.10)], .05, m['trim'], segs=8)
+    pull.tube([(1.4, 8.66, 6.6), (3.6, 8.62, 6.0), (6.3, 8.55, 5.0), (6.78, 9.15, 3.4), (6.78, 9.58, -1.2), (6.74, 9.1, -2.3), (6.62, 8.15, -2.85), (6.62, 8.1, -3.5), (6.32, 7.28, -4.05), (6.10, 7.15, -5.2), (6.05, 7.00, -6.3), (6.40, 6.98, -6.90), (6.68, 7.05, -7.10)], .05, m['trim'], segs=8)
     pull.cyl((6.62, 8.12, -2.98), (6.62, 8.12, -3.20), .16, .13, m['tire'], segs=12)           # rubber firewall grommet (Sec. 10.6), beside the bulkhead connector
     for cx, cy, cz in ((3.6, 8.62, 6.0), (6.78, 9.35, 1.5), (6.78, 9.56, -1.2)):
         pull.cyl((cx, cy, cz - .08), (cx, cy, cz + .08), .10, .10, m['steel'], segs=8)          # retaining clips (Sec. 10.4)
@@ -1031,7 +1031,15 @@ def bay(sc, m, variant='ext'):
 
     # Parking brake cables & outside-left-rail 1995+ equalizer (Chilton 9-18..9-20 Figs. 11.4b, 11.4c, 12.6, 12.10, 12.12)
     front = sc.part('parking_brake_front_cable')
-    front.tube([(6.52, 7.05, -5.95), (6.45, 5.4, -6.2), (5.75, 4.4, -7.4), (5.45, 3.9, -9.2), (5.32, 3.5, -11.0), (5.30, 3.1, -13.0), (5.30, 3.1, -15.0)], .07, m['steel'], segs=10)
+    # From the lug on the pedal cam down through the bracket flange, through a floor grommet, then along the rail. The sheath ends in a
+    # bracket on the frame and the bare cable goes on to the connector. The place of the grommet and of the frame bracket are estimates.
+    front.cyl((6.66, 6.66, -5.55), (6.66, 6.54, -5.55), .06, .06, m['chrome'], segs=10)          # end plug in the cam (Fig. 12.4)
+    front.tube([(6.66, 6.56, -5.55), (6.68, 5.80, -5.55)], .03, m['steel'], segs=8)
+    front.cyl((6.68, 5.95, -5.55), (6.68, 5.60, -5.55), .085, .10, m['chrome'], segs=12)          # fingered ferrule in the flange (Fig. 12.5)
+    front.tube([(6.68, 5.65, -5.55), (6.62, 5.35, -5.85), (6.30, 5.05, -6.45), (6.04, 4.81, -6.81), (5.75, 4.4, -7.4), (5.45, 3.9, -9.2), (5.33, 3.5, -11.0), (5.30, 3.2, -12.6)], .07, m['tire'], segs=10)
+    front.cyl((6.10, 4.87, -6.73), (5.98, 4.75, -6.89), .16, .13, m['tire'], segs=14)             # floor grommet, flat side up
+    front.bevel_box(5.02, 3.00, -12.66, 5.46, 3.38, -12.60, .02, m['frame'])                      # bracket on the frame rail
+    front.tube([(5.30, 3.2, -12.6), (5.30, 3.1, -13.4), (5.30, 3.1, -15.0)], .03, m['steel'], segs=8)
     # 1995+ equalizer mounted just OUTSIDE the left frame rail under driver's side (Fig. 11.4b)
     eq = sc.part('parking_brake_equalizer')
     eq.bevel_box(5.12, 2.95, -15.38, 5.48, 3.25, -14.98, .05, m['steel'])                       # front-to-left connector (Fig. 12.6)
@@ -1197,7 +1205,7 @@ def bay(sc, m, variant='ext'):
     # gives a realistic ~42 cm dash depth, proper kick-panel pedal/handle placement, and real legroom to the seat.
     for name in ('dashboard', 'instrument_cluster', 'steering_column', 'airbag_cpa_connector',
                  'steering_wheel', 'multifunction_switch', 'fuse_block', 'relay_center',
-                 'convenience_center', 'aldl_dlc', 'parking_brake_pedal', 'radio_unit', 'radio_harness'):
+                 'convenience_center', 'aldl_dlc', 'parking_brake_pedal', 'parking_brake_release', 'radio_unit', 'radio_harness'):
         if name in parts:
             shift(parts[name], 1.85)
     # Complete intermediate steering shaft matched to Chilton 10-18..10-19 (Figs. 18.3a & 18.3b):

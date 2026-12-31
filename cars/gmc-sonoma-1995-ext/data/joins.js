@@ -26,6 +26,7 @@ export default {
   beltTensioner: { on: ['engineBlock'] },
   batteryAddedFuse: { on: ['battery'] },
   hoodReleaseCable: { on: ['hoodLatch'] },
+  parkingBrakeRelease: { on: ['parkingBrakePedal'] },
   parkingBrakeFrontCable: { on: ['parkingBrakePedal', 'parkingBrakeEqualizer'] },
   parkingBrakeLeftCable: { on: ['parkingBrakeEqualizer', 'rearDrum'] },
   parkingBrakeRightCable: { on: ['parkingBrakeEqualizer', 'rearDrum'] },

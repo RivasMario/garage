@@ -907,32 +907,43 @@ def build_base(variant, out_path):
     dlc.bevel_box(4.8, 6.45, -9.45, 5.7, 6.85, -8.95, 0.05, m['trim'])
     dlc.box(4.9, 6.50, -9.50, 5.6, 6.80, -9.40, m['blue'])
 
-    # Complete Parking Brake Pedal Assembly (Chilton 9-19 Figs. 12.3-12.5 + Component Locator p.4):
-    # 3-bolt stamped kick-panel bracket, ratcheting sector cam, pedal arm & ribbed rubber pad,
-    # under-dash pull release handle + release rod, and GM 22545055 parking brake warning switch.
+    # Parking brake lever assembly on the left kick panel, drawn released (pad up toward the driver).
+    # Layout from GM service document 166412 (1998 S10 2WD), Chilton 9-19 Figs. 12.3-12.5 and photos of the 1994-2004 assembly:
+    # a stud with nut at the top, two bolts below, the front cable straight down out of the bottom flange,
+    # and the release cable across the inboard side to the pawl. Sizes are scaled from those pictures, not measured.
     pbrk = sc.part('parking_brake_pedal')
-    # 3-bolt stamped steel mounting frame on left kick panel (Fig. 12.3)
-    pbrk.bevel_box(6.72, 6.25, -8.35, 6.92, 7.65, -7.25, 0.04, m['steel'])
-    for py, pz in ((7.45, -7.45), (7.45, -8.15), (6.45, -7.80)):
-        pbrk.cyl((6.66, py, pz), (6.95, py, pz), 0.08, 0.08, m['chrome'], segs=6)
-    # Ratcheting toothed sector cam (Fig. 12.4) & pivot pin
-    pbrk.cyl((6.45, 7.05, -7.80), (6.72, 7.05, -7.80), 0.44, 0.44, m['steel'], segs=16)
-    pbrk.cyl((6.40, 7.05, -7.80), (6.76, 7.05, -7.80), 0.11, 0.11, m['chrome'], segs=10)
-    # Pedal arm & ribbed rubber foot pad
-    pbrk.tube([(6.52, 7.05, -7.80), (6.50, 5.35, -8.70)], 0.11, m['steel'], segs=8)
-    pbrk.bevel_box(6.10, 5.02, -9.02, 6.90, 5.52, -8.50, 0.06, m['tire'])
-    # Under-dash BRAKE RELEASE pull handle sticking cleanly out of the lower-left dash knee bolster (z=-9.98..-9.52),
-    # with sheathed release cable routing forward & down to the swaged ball-end + pivoting bottom release latch/pawl.
-    pbrk.bevel_box(5.48, 7.54, -9.68, 6.42, 7.92, -9.48, 0.04, m['trim'])          # bezel recess on lower-left dash face
-    pbrk.bevel_box(5.58, 7.60, -10.02, 6.32, 7.86, -9.66, 0.04, m['tire'])         # pull-out T-handle grip facing driver
-    pbrk.box(5.72, 7.69, -10.04, 6.18, 7.77, -10.01, m['red_badge'])               # BRAKE RELEASE indicator stripe on handle
-    pbrk.tube([(5.95, 7.73, -9.66), (6.15, 7.65, -9.10), (6.38, 7.20, -8.45), (6.44, 6.72, -8.12), (6.48, 6.42, -7.92)], 0.042, m['trim'], segs=6)
-    # Swaged metal ball-end at bottom of release cable + pivoting release latch lever engaging the ratchet cam
-    pbrk.cyl((6.42, 6.38, -7.92), (6.56, 6.38, -7.92), 0.075, 0.075, m['chrome'], segs=10)
-    pbrk.bevel_box(6.46, 6.34, -8.02, 6.66, 6.68, -7.68, 0.025, m['steel'])
-    pbrk.cyl((6.44, 6.58, -7.76), (6.72, 6.58, -7.76), 0.055, 0.055, m['chrome'], segs=8)
-    # Parking brake indicator switch (GM 22545055) on base of pedal bracket (Component Locator p.4)
-    pbrk.bevel_box(6.48, 6.45, -7.55, 6.74, 6.72, -7.28, 0.03, m['copper'])
+    pbrk.prism_x([(7.74, -7.32), (7.74, -6.98), (6.95, -6.92), (6.30, -6.90), (5.98, -7.05), (5.86, -7.35), (6.05, -8.20), (6.20, -8.50),
+                  (7.30, -8.60), (7.55, -8.20)], 6.82, 6.87, m['steel'])                        # back plate against the kick panel
+    pbrk.prism_x([(7.70, -7.30), (7.70, -7.00), (7.10, -6.98), (6.80, -7.25), (6.62, -7.62), (6.55, -8.05), (6.80, -8.45), (7.28, -8.55),
+                  (7.50, -8.15)], 6.46, 6.50, m['steel'])                                         # front plate over the lever
+    pbrk.bevel_box(6.46, 7.56, -7.34, 6.87, 7.74, -6.98, 0.03, m['steel'])                        # top tab that joins both plates
+    pbrk.bevel_box(6.50, 5.82, -7.58, 6.87, 5.87, -7.22, 0.02, m['steel'])                        # bottom flange that holds the cable ferrule
+    pbrk.cyl((6.40, 7.54, -7.15), (6.95, 7.54, -7.15), 0.05, 0.05, m['chrome'], segs=8)           # stud
+    pbrk.cyl((6.38, 7.54, -7.15), (6.46, 7.54, -7.15), 0.10, 0.10, m['chrome'], segs=6)           # nut
+    for py, pz in ((6.18, -7.05), (6.24, -8.36)):
+        pbrk.cyl((6.74, py, pz), (6.95, py, pz), 0.09, 0.09, m['chrome'], segs=6)                 # two lower bolts
+    pbrk.cyl((6.40, 6.85, -7.80), (6.46, 6.85, -7.80), 0.20, 0.25, m['steel'], segs=20)           # raised pivot boss
+    pbrk.cyl((6.36, 6.85, -7.80), (6.84, 6.85, -7.80), 0.10, 0.10, m['chrome'], segs=12)          # pivot rivet
+    pbrk.cyl((6.60, 6.85, -7.80), (6.66, 6.85, -7.80), 0.44, 0.44, m['frame'], segs=28)           # ratcheting cam
+    pbrk.tube([(6.63, 6.85, -7.42), (6.63, 6.62, -7.40)], 0.06, m['frame'], segs=6)               # its lug for the cable end plug
+    pbrk.bevel_box(6.55, 6.40, -7.16, 6.74, 6.72, -7.02, 0.02, m['chrome'])                       # pawl, its ear takes the release cable
+    pbrk.tube([(6.63, 6.85, -7.80), (6.60, 6.30, -8.42), (6.50, 5.72, -9.02)], 0.11, m['frame'], segs=8)   # pedal arm
+    pbrk.bevel_box(6.10, 5.46, -9.30, 6.80, 5.92, -9.02, 0.06, m['tire'])                         # ribbed pad
+    for i in range(4):
+        pbrk.box(6.16, 5.53 + i * .10, -9.33, 6.74, 5.57 + i * .10, -9.29, m['tire'])
+    pbrk.bevel_box(6.50, 7.30, -8.68, 6.76, 7.52, -8.42, 0.03, m['copper'])                       # BRAKE light switch, GM 22545055
+
+    # Release handle in the lower left corner of the knee bolster, and its cable (same sources)
+    rel = sc.part('parking_brake_release')
+    rel.bevel_box(6.28, 7.46, -9.70, 7.16, 7.84, -9.56, 0.04, m['trim'])
+    rel.bevel_box(6.36, 7.52, -9.88, 7.08, 7.78, -9.68, 0.04, m['tire'])
+    rel.box(6.44, 7.61, -9.90, 6.70, 7.69, -9.87, m['alum'])                                     # BRAKE
+    rel.box(6.74, 7.61, -9.90, 7.00, 7.69, -9.87, m['alum'])                                     # RELEASE
+    rel.tube([(6.60, 7.60, -9.60), (6.45, 7.35, -9.35), (6.30, 7.34, -8.95), (6.28, 7.10, -8.40), (6.32, 6.78, -7.95), (6.38, 6.62, -7.52)],
+             0.045, m['tire'], segs=8)                                                            # sheath
+    rel.cyl((6.37, 6.63, -7.56), (6.40, 6.60, -7.40), 0.09, 0.09, m['tire'], segs=12)             # grommet in the slot of the bracket
+    rel.tube([(6.40, 6.60, -7.40), (6.52, 6.56, -7.02)], 0.015, m['chrome'], segs=6)              # bare wire
+    rel.cyl((6.50, 6.56, -7.02), (6.56, 6.55, -6.92), 0.045, 0.045, m['chrome'], segs=8)          # end that hooks on the pawl ear
 
     rad_u = sc.part('radio_unit')
     rad_u.bevel_box(-1.2, 8.2, -9.75, 1.0, 9.4, -8.5, 0.08, m['trim'])
@@ -1371,7 +1382,7 @@ def build_wiring(variant, out_path):
     # 7. Red BRAKE warning lamp (Fig. 39 — factory TAN/WHT striped wire!) & 4WAL ABS (Fig. 11)
     w = sc.part('wire_brake_warn')
     w.tube([(3.7, 9.4, -9.3), (3.7, 8.50, -7.52), (6.6, 8.50, -7.52), (6.6, 9.4, -8.4)], r_w, w_tan, segs=6, stripe=w_wht)
-    w.tube([(6.6, 9.4, -8.4), (7.1, 8.45, -7.52), (6.5, 6.5, -8.1)], r_w, w_tan, segs=6, stripe=w_wht)
+    w.tube([(6.6, 9.4, -8.4), (7.1, 8.45, -7.52), (6.63, 7.50, -8.55)], r_w, w_tan, segs=6, stripe=w_wht)
     w.tube([(6.6, 9.4, -8.4), (5.8, 8.8, -5.5), (5.25, 7.8, -2.4), (3.5, 8.1, -3.7)], r_w, w_tan, segs=6, stripe=w_wht)
 
     w = sc.part('wire_abs_sensors')
