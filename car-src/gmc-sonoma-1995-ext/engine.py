@@ -444,14 +444,20 @@ def brake_unit(ab, m, k):
         # Primary & secondary supply lines from master cylinder brass ports (stay outboard & below plastic reservoir)
         [(5.30, 9.12, .45), (5.30, 9.34, .34), (5.02, 9.16, .06), (4.68, 8.70, -.20), (4.40, 8.42, -.35)],
         [(5.55, 9.12, .45), (5.55, 9.36, .30), (5.16, 9.14, -.18), (4.74, 8.62, -.92), (4.64, 8.44, -1.36), (4.40, 8.42, -1.45)],
-        # LF, RF & rear wheel lines drop cleanly behind the ABS unit & spring tower to the left frame rail
-        [(5.80, 9.12, .45), (5.80, 9.36, .32), (5.68, 9.20, -.05), (5.25, 8.35, -.65), (4.65, 6.80, -1.25), (4.22, 5.45, -1.55)],
-        [(6.05, 9.12, .45), (6.05, 9.36, .30), (5.90, 9.16, -.12), (5.42, 8.28, -.78), (4.78, 6.75, -1.42), (4.26, 5.40, -1.75)],
-        [(6.30, 9.12, .45), (6.30, 9.34, .28), (6.12, 9.10, -.20), (5.58, 8.20, -.92), (4.90, 6.70, -1.58), (4.30, 5.35, -1.95)],
+        # LF wheel line: wraps neatly over left rail to the outer LF brake-hose bracket (4.35, 4.90, -1.70) with clip
+        [(5.80, 9.12, .45), (5.80, 9.36, .32), (5.68, 9.20, -.05), (5.30, 8.30, -.68), (4.82, 6.75, -1.30), (4.48, 5.28, -1.62), (4.35, 4.92, -1.70)],
+        # RF wheel line: wraps cleanly around the INNER face of left rail (x=3.14, clears rail 3.25..4.35!) to crossmember
+        [(6.05, 9.12, .45), (6.05, 9.36, .30), (5.90, 9.16, -.12), (5.42, 8.20, -.82), (4.72, 6.60, -1.52), (3.55, 5.38, -1.85), (3.14, 5.05, -1.92), (3.14, 4.68, -2.15), (1.80, 4.62, -2.20)],
+        # Rear brake line: wraps cleanly around INNER face of left frame rail (x=3.14) and runs aft along inner rail
+        [(6.30, 9.12, .45), (6.30, 9.34, .28), (6.12, 9.10, -.20), (5.55, 8.12, -.98), (4.80, 6.50, -1.72), (3.60, 5.30, -2.08), (3.14, 4.92, -2.18), (3.14, 4.48, -2.65), (3.14, 4.25, -4.40)],
     ]
     for x, route in zip((5.30, 5.55, 5.80, 6.05, 6.30), mc_routes):
         lathe(ab, (x, 0, .45), 'y', [(.095, 8.90), (.095, 9.08), (.05, 9.10), (.05, 9.2)], k['brass'], 6)
         hose(ab, route, .046, m['steel'], 10, 42)
+    # Factory frame-rail steel brake-line retaining clips & LF flex-hose mounting bracket
+    soft(ab, (4.26, 4.82, -1.80), (4.46, 5.04, -1.60), .02, k['black'], None, 2)       # LF frame-rail hose bracket
+    for cx, cy, cz in ((3.12, 4.96, -2.05), (3.12, 4.52, -2.55), (3.12, 4.30, -3.85)):
+        soft(ab, (cx - .06, cy - .10, cz - .08), (cx + .14, cy + .10, cz + .08), .02, k['black'], None, 2)
 
 
 def tilt(sx):
