@@ -1204,7 +1204,7 @@ def build_wiring(variant, out_path):
     spine_apillar_l = [(7.2, 8.5, -7.5), (7.25, 10.1, -7.0), (7.05, 12.4, -8.55), (6.6, 14.9, -10.55), (6.5, 14.95, -14.8), (0.0, 14.92, -14.8)]
     # Rear chassis loom goes down the engine side of the firewall and toe board, then over the top of the front rail into the open INWARD-facing C-channel cavity (x=3.95 -> 3.65),
     # hugging the inner web all the way back with ZERO pass-through of the solid steel rail wall!
-    spine_frame_l = [(5.8, 8.5, -5.5), (5.55, 7.2, -4.24), (5.25, 6.0, -3.45), (4.9, 4.9, -4.45), (4.2, 4.2, -5.10), (3.75, 4.0, -5.38), (3.8, 3.4, -6.8), (3.95, 3.35, -7.8), (3.95, 3.35, -12.0), (3.95, 3.35, rear_z + 9.0), (3.68, 3.65, rear_z + 6.4), (3.68, 5.25, rear_z + 1.0), (3.68, 5.25, rear_z - 1.5), (3.68, 4.65, bed_r + 1.35)]
+    spine_frame_l = [(5.8, 8.5, -5.5), (5.55, 7.2, -4.24), (5.25, 6.0, -3.45), (4.9, 4.9, -4.45), (4.2, 4.2, -5.10), (3.75, 4.0, -5.38), (3.8, 3.4, -6.8), (3.95, 3.35, -7.8), (3.95, 3.35, -12.0), (3.95, 3.35, rear_z + 9.0), (3.68, 3.65, rear_z + 6.4), (3.68, 5.25, rear_z + 1.0), (3.68, 5.25, rear_z - 1.5), (3.68, 5.44, rear_z - 3.3), (3.68, 5.44, rear_z - 4.5), (3.68, 4.65, bed_r + 1.35)]
     spine_rear_x = [(3.68, 4.65, bed_r + 1.35), (7.25, 4.65, bed_r + 1.35), (7.25, 7.25, bed_r + 0.85)]
     spine_rear_xr = [(3.68, 4.65, bed_r + 1.35), (-7.25, 4.65, bed_r + 1.35), (-7.25, 7.25, bed_r + 0.85)]
     spine_sill_l = [(7.15, 8.3, -7.5), (7.25, 4.7, -7.3), (7.25, 4.7, cab_r + 1.6)]

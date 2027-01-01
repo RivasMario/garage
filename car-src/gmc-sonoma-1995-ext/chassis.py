@@ -68,15 +68,30 @@ def joint(part, p, m, k, up=1, r=.2):
     lathe(part, p, d, [(.065, .2), (.065, .5), (0, .5)], m['steel'], 12)
 
 
+def coil(part, a, b, r, wire, turns, mat):
+    """Small coil spring from a to b with straight ends."""
+    d = unit(plus(b, a, -1))
+    u = unit(cross(d, (1, 0, 0) if abs(d[0]) < .9 else (0, 1, 0)))
+    v, n, far = cross(d, u), int(turns * 10), math.dist(a, b)
+    line = [a]
+    for i in range(n + 1):
+        t = TAU * turns * i / n
+        line.append(plus(plus(plus(a, d, far * (.15 + .7 * i / n)), u, r * math.cos(t)), v, r * math.sin(t)))
+    hose(part, line + [b], wire, mat, 6, n + 8)
+
+
 def paints(sc):
     mat = sc.mat
-    return dict(frame=mat('frame_steel', (.050, .043, .038, 1.0), .25, .78), cast=mat('cast_iron', (.115, .095, .082, 1.0), .35, .78), pipe=mat('pipe', (.20, .135, .095, 1.0), .35, .75),
+    return dict(lining=mat('brake_lining', (.19, .15, .115, 1.0), 0, .95), frame=mat('frame_steel', (.050, .043, .038, 1.0), .25, .78), cast=mat('cast_iron', (.115, .095, .082, 1.0), .35, .78), pipe=mat('pipe', (.20, .135, .095, 1.0), .35, .75),
                 muffler=mat('muffler', (.27, .245, .22, 1.0), .45, .6), case=mat('case', (.36, .36, .35, 1.0), .4, .6), rubber=mat('rubber', (.022, .022, .024, 1.0), 0, .8),
                 hole=mat('hole', (.008, .008, .009, 1.0), 0, .95), spring=mat('spring_steel', (.075, .07, .066, 1.0), .4, .6), tank=mat('tank_black', (.034, .035, .037, 1.0), 0, .6),
                 disc=mat('brake_disc', (.42, .40, .38, 1.0), .7, .38), line=mat('line', (.30, .29, .27, 1.0), .6, .45), shock=mat('shock_body', (.40, .41, .42, 1.0), .3, .5))
 
 
 # ---- Frame ----
+
+SHOCK = lambda L: ((3.62, 2.62, L - .10), (3.15, 5.50, L - 2.90))                # rear shock: middle of the lower and of the upper eye
+
 
 def rail(L, end):
     """Middle, width and height of the left rail at any z. L: rear axle."""
@@ -107,6 +122,10 @@ def frame(sc, m, k, L, cfg):
             lathe(fr, (s * 5.55, yy + .06, z), 'y', [(.3, 0), (.34, .12), (.27, .22), (.34, .32), (.3, .44), (0, .44)], k['rubber'], 24)
             lathe(fr, (s * 5.55, yy - .06, z), (0, -1, 0), [(.3, 0), (.3, .14), (.2, .16), (0, .16)], k['rubber'], 24)
             bolt(fr, (s * 5.55, yy - .22, z), (0, -1, 0), .1, m)
+        q = SHOCK(L)[1]                                                         # shelf for the top of the rear shock
+        soft(fr, (min(s * 2.75, s * 4.02), q[1] + .16, q[2] - .34), (max(s * 2.75, s * 4.02), q[1] + .23, q[2] + .34), .03, f)
+        for z in (-.30, .30):
+            beam(fr, [(s * 3.99, q[1] - .12, q[2] + z), (s * 2.90, q[1] + .17, q[2] + z)], (.05, .10), f, .02)
         for z in (cfg['bed_front'] - 1.4, L - 3.3):                              # bed mounts
             xx = s * (x(z) + .3)
             beam(fr, [(xx, y(z), z), (xx + s * .35, y(z) + .3, z), (xx + s * .45, 5.6, z)], (.55, .1), f, .03)
@@ -201,7 +220,9 @@ def lower_arm(sc, m, k):
     for z in (1.3, -1.3):
         beam(a, [(4.35, 2.78, z * .96), (4.0, 2.79, z), (3.62, 2.80, z)], [(.62, .34), (.56, .34), (.5, .4)], f, .08)
         bush(a, (3.6, 2.80, z), 'z', .22, .33, m, k)
-    joint(a, (5.74, 2.62, 0), m, k)
+    j = sc.part('lower_ball_joint')                                             # pressed into the arm
+    joint(j, (5.74, 2.62, 0), m, k)
+    sc.mirror(j)
     bolt(a, (4.7, 2.52, .3), (0, -1, 0), .06, m)
     bolt(a, (4.7, 2.52, -.3), (0, -1, 0), .06, m)
     sc.mirror(a)
@@ -215,14 +236,20 @@ def upper_arm(sc, m, k):
         bolt(a, (4.3, 6.08, s * .62), 'y', .1, m, .14)
     beam(a, [(4.3, 5.96, -.95), (4.3, 5.96, .95)], (.2, .2), k['cast'], .08)
     soft(a, (5.3, 5.14, -.3), (5.82, 5.26, .3), .06, f)
-    joint(a, (5.6, 5.16, 0), m, k, -1, .19)
+    j = sc.part('upper_ball_joint')
+    joint(j, (5.6, 5.16, 0), m, k, -1, .19)
+    soft(j, (5.33, 5.26, -.26), (5.79, 5.31, .26), .05, k['cast'])              # flange, held by four rivets from the factory (Chilton 10-6)
+    for x0 in (5.40, 5.72):
+        for z in (-.19, .19):
+            lathe(j, (x0, 5.31, z), 'y', [(.055, 0), (.045, .03), (0, .04)], m['steel'], 10)
+    sc.mirror(j)
     sc.mirror(a)
 
 
 def knuckle(sc, m, k):
     kn, c = sc.part('front_spindle'), k['cast']
     beam(kn, [(5.74, 2.95, 0), (5.82, 3.2, 0), (5.84, 3.6, 0), (5.72, 4.3, 0), (5.6, 4.85, 0)], [(.36, .3), (.6, .36), (.62, .36), (.38, .28), (.34, .3)], c, .1, .15, up=(1, 0, 0))
-    lathe(kn, (5.7, 3.44, 0), 'x', [(0, 0), (.42, 0), (.46, .1), (.4, .24), (.24, .34), (.2, .9), (0, .9)], c, 28)
+    lathe(kn, (5.7, 3.44, 0), 'x', [(0, 0), (.42, 0), (.46, .1), (.4, .24), (.24, .34), (.215, .44), (.20, .98), (.125, 1.38), (.125, 1.76), (0, 1.76)], c, 28)
     beam(kn, [(5.84, 3.25, .12), (5.78, 3.12, .5), (5.66, 3.06, 1.2)], [(.3, .3), (.24, .3), (.3, .22)], c, .08, .12)
     lathe(kn, (5.96, 3.44, 0), 'x', [(.4, 0), (1.22, 0), (1.28, .05), (1.28, .10), (1.22, .06), (.4, .06)], k['frame'], 44)       # splash shield
     for t in (2.6, 3.7):
@@ -243,9 +270,30 @@ def rotor(sc, m, k):
             n = (0, -s * (1 if w > 0 else -1), c * (1 if w > 0 else -1))
             lay(a, [[q(1.16, 6.2), q(1.16, 6.3)], [q(1.325, 6.2), q(1.325, 6.3)]], [[n, n]] * 2, k['disc'])
     lathe(a, (6.38, y, 0), 'x', [(.82, 0), (.82, .5), (.78, .58), (.42, .6), (.40, .95), (.34, 1.0), (.33, 1.2), (.26, 1.28), (0, 1.28)], k['cast'], 44)
+    lathe(a, (6.32, y, 0), 'x', [(.33, .66), (.33, 0), (.42, 0), (.42, .66)], k['cast'], 36)       # hub barrel around the inner bearing
     for i in range(5):
         t = TAU * (i + .5) / 5
         lathe(a, (6.95, y + .6 * math.cos(t), .6 * math.sin(t)), 'x', [(.075, 0), (.075, .6), (.05, .64), (0, .64)], m['steel'], 10)
+    sc.mirror(a)
+
+
+def bearings(sc, m, k):
+    """Inner and outer tapered roller bearings of the front hub, grease seal, washer, nut, lock and cotter pin (Chilton 1-27)."""
+    a, y = sc.part('front_wheel_bearing'), 3.44
+    lathe(a, (6.33, y, 0), 'x', [(.215, 0), (.325, 0), (.325, .06), (.215, .06), (.215, 0)], k['rubber'], 32)       # seal, toward the truck
+    for x, d, bore, out, wide in ((6.42, 1, .205, .295, .18), (7.28, -1, .128, .226, .16)):                 # both small ends face each other
+        lathe(a, (x, y, 0), (d, 0, 0), [(bore, 0), (bore + .045, 0), (bore + .02, wide), (bore, wide), (bore, 0)], m['steel'], 32)
+        lathe(a, (x, y, 0), (d, 0, 0), [(out - .012, .01), (out, .01), (out, wide), (out - .035, wide), (out - .012, .01)], m['steel'], 32)
+        for i in range(16):
+            t = TAU * i / 16
+            c, s = math.cos(t), math.sin(t)
+            p, q = (bore + .058, out - .020), (bore + .030, out - .040)
+            a0 = (x + d * .015, y + sum(p) / 2 * c, sum(p) / 2 * s)
+            a1 = (x + d * (wide - .015), y + sum(q) / 2 * c, sum(q) / 2 * s)
+            a.cyl(a0, a1, .020, .016, m['chrome'], segs=8)
+    lathe(a, (7.285, y, 0), 'x', [(.128, 0), (.20, 0), (.20, .025), (.128, .025)], m['steel'], 24)
+    bolt(a, (7.315, y, 0), 'x', .17, m, .10)
+    a.cyl((7.44, y - .17, 0), (7.44, y + .17, 0), .018, .018, m['steel'], segs=6)                              # cotter pin
     sc.mirror(a)
 
 
@@ -264,10 +312,19 @@ def caliper(sc, m, k):
     for y0 in (2.82, 4.06):
         lathe(a, f(5.62, y0, -1.05), 'x', [(0, 0), (.13, 0), (.13, .4), (0, .4)], k['cast'], 14)
         bolt(a, f(5.62, y0, -1.05), (-1, 0, 0), .085, m)
-    for x0 in (6.06, 6.39):
-        soft(a, (x0, 3.02, -1.3), (x0 + .06, 3.86, -.75), .02, k['frame'], f)     # pads
-    p = f(5.5, 3.6, -1.1)
-    hose(a, [p, plus(p, (-.25, .3, -.15)), (4.95, 4.75, -1.55), (4.35, 4.9, -1.7)], .055, k['rubber'], 10, 30)
+    b = sc.part('front_brake_pads')
+    for x0, d in ((6.06, -1), (6.39, 1)):
+        soft(b, (x0, 3.02, -1.3), (x0 + .06, 3.86, -.75), .02, k['lining'], f)
+        back = sorted((x0 + (0 if d < 0 else .06), x0 + (0 if d < 0 else .06) + d * .045))
+        soft(b, (back[0], 2.96, -1.33), (back[1], 3.92, -.73), .015, k['frame'], f)                            # steel backing
+    sc.mirror(b)
+    h, p = sc.part('front_brake_hose'), f(5.5, 3.6, -1.1)
+    top = (4.70, 5.50, -2.0)                                                     # above the rail, beside the upper arm (video of the hose job)
+    lathe(h, f(5.58, 3.6, -1.1), (-1, 0, 0), [(0, 0), (.11, 0), (.11, .14), (0, .14)], m['copper'], 16)        # banjo and its bolt
+    bolt(h, f(5.44, 3.6, -1.1), (-1, 0, 0), .075, m)
+    hose(h, [p, plus(p, (-.25, .3, -.15)), (5.12, 4.85, -1.70), top], .055, k['rubber'], 10, 30)
+    lathe(h, plus(top, (.12, -.03, .03)), unit((-.6, .15, -.15)), [(0, 0), (.075, 0), (.075, .22), (0, .22)], m['steel'], 12)
+    soft(h, (4.02, 5.05, -2.09), (4.73, 5.65, -2.05), .02, k['frame'])                                        # bracket at the frame
     sc.mirror(a)
 
 
@@ -343,10 +400,12 @@ def steering(sc, m, k):
         bolt(t, (x0, 2.74, 1.58), 'x', .05, m)
     joint(t, (5.66, 2.98, 1.38), m, k, 1, .17)
     sc.mirror(t)
-    idler = next(p for p in sc.parts if p.name == 'tie_rod_r')
+    idler = sc.part('idler_arm')                                                # passenger's side, mirrors the pitman arm
     beam(idler, [(-3.85, 3.16, 1.74), (-4.28, 3.36, 2.22), (-4.5, 3.45, 2.6)], (.28, .18), c, .07, .15)
     lathe(idler, (-4.5, 3.35, 2.6), 'y', [(0, 0), (.22, 0), (.22, .7), (0, .7)], c, 18)
     soft(idler, (-4.62, 3.5, 2.3), (-4.17, 4.4, 2.9), .08, c)
+    for y0 in (3.75, 4.2):
+        bolt(idler, (-4.17, y0, 2.6), 'x', .08, m)
 
 
 # ---- Rear axle, springs, driveshaft ----
@@ -371,9 +430,14 @@ def axle(sc, m, k, L, seat=True):
             bolt(a, (s * 5.36, y + .45 * math.cos(t), L + .45 * math.sin(t)), (-s, 0, 0), .07, m)
         if seat:
             soft(a, (s * 4.72, 2.86, L - .45), (s * 5.38, 3.2, L + .45), .06, k['frame'])                                             # spring seat
-        hose(a, [(0, 4.75, L - .1), (s * .5, 4.6, L - .15), (s * 1.6, 3.92, L - .28), (s * 3.4, 3.72, L - .28), (s * 5.0, 3.72, L - .28), (s * 5.4, 4.1, L - .3)], .035, k['line'], 8, 50)
-    lathe(a, (0, 4.62, L - .1), 'y', [(0, 0), (.1, 0), (.1, .24), (0, .24)], m['copper'], 10)
-    hose(a, [(0, 4.8, L - .1), (.5, 5.25, L + .8), (1.6, 5.5, L + 2.4)], .06, k['rubber'], 10, 24)
+        hose(a, [(0, 4.75, L - .1), (s * .5, 4.6, L - .15), (s * 1.6, 3.92, L - .28), (s * 3.4, 3.72, L - .28), (s * 5.0, 3.74, L - .28), (s * 5.30, 4.08, L - .16), (s * 5.36, 4.27, L)], .035, k['line'], 8, 50)
+    for s in (1, -1):                                                           # axle shaft flange that carries the drum
+        lathe(a, (s * 5.5, y, L), (s, 0, 0), [(.20, 0), (.20, .60), (.72, .62), (.72, .69), (0, .69)], c, 36)
+    h = sc.part('rear_brake_hose')
+    lathe(h, (0, 4.62, L - .1), 'y', [(0, 0), (.1, 0), (.1, .24), (0, .24)], m['copper'], 10)
+    hose(h, [(0, 4.8, L - .1), (.5, 5.25, L + .8), (1.6, 5.5, L + 2.4)], .06, k['rubber'], 10, 24)
+    lathe(h, (1.5, 5.48, L + 2.25), unit((1.1, .25, 1.6)), [(0, 0), (.085, 0), (.085, .24), (0, .24)], m['steel'], 12)
+    drum_brake(sc, m, k, L)
     d = sc.part('rear_drum')
     lathe(d, (5.6, y, L), 'x', [(1.2, 0), (1.3, 0), (1.3, .08), (1.25, .1), (1.25, .5), (1.2, .6), (.5, .64), (.42, .68), (.42, 1.7), (.36, 1.75), (0, 1.75)], c, 52)
     for i in range(3):
@@ -382,6 +446,67 @@ def axle(sc, m, k, L, seat=True):
         t = TAU * (i + .5) / 5
         lathe(d, (6.2, y + .6 * math.cos(t), L + .6 * math.sin(t)), 'x', [(.075, 0), (.075, 1.3), (0, 1.3)], m['steel'], 10)
     sc.mirror(d)
+
+
+def drum_brake(sc, m, k, L):
+    """What the drum hides, laid out as in Chilton 9-10 to 9-14: anchor pin and wheel cylinder on top, star adjuster below, shorter lining in front."""
+    a, y = sc.part('rear_brake_shoes'), 3.44
+    at = lambda r, deg, s: (y + r * math.cos(math.radians(deg)), L + s * r * math.sin(math.radians(deg)))      # degrees from the top, s=1 front
+    X0, X1 = 5.66, 6.14
+
+    def arc(r0, r1, x0, x1, d0, d1, s, mat):
+        n = max(6, round((d1 - d0) / 5))
+        rings = []
+        for i in range(n + 1):
+            d = d0 + (d1 - d0) * i / n
+            rings.append([(x, *at(r, d, s)) for x, r in ((x0, r0), (x0, r1), (x1, r1), (x1, r0), (x0, r0))])
+        for e in range(4):
+            P, N = [], []
+            for i, q in enumerate(rings):
+                d = d0 + (d1 - d0) * i / n
+                o = (0, math.cos(math.radians(d)), s * math.sin(math.radians(d)))
+                v = ((-1, 0, 0), o, (1, 0, 0), tuple(-c for c in o))[e]
+                P.append([q[e], q[e + 1]])
+                N.append([v, v])
+            lay(a, P, N, mat)
+        for q, w in ((rings[0], -1), (rings[-1], 1)):
+            d = math.radians(d0 if w < 0 else d1)
+            v = (0, -w * math.sin(d), w * s * math.cos(d))
+            lay(a, [[q[0], q[1]], [q[3], q[2]]], [[v, v]] * 2, mat)
+    for s, l0, l1 in ((1, 42, 132), (-1, 30, 150)):
+        arc(1.13, 1.185, X0, X1, l0, l1, s, k['lining'])
+        arc(1.10, 1.13, X0, X1, 22, 157, s, k['cast'])                          # table
+        arc(.84, 1.10, 5.885, 5.925, 20, 157, s, k['cast'])                     # web
+        yy, zz = at(.97, 90, s)                                                 # hold-down spring and cup
+        coil(a, (5.94, yy, zz), (6.10, yy, zz), .06, .012, 4, m['steel'])
+        lathe(a, (6.10, yy, zz), 'x', [(.085, 0), (.085, .025), (0, .025)], m['steel'], 16)
+        yy, zz = at(.93, 42, s)                                                 # return spring up to the anchor pin
+        coil(a, (6.0, y + 1.03, L + s * .05), (5.96, yy, zz), .055, .013, 9, m['steel'])
+    lathe(a, (5.43, y + 1.03, L), 'x', [(0, 0), (.075, 0), (.075, .58), (.10, .58), (.10, .63), (0, .63)], m['steel'], 16)          # anchor pin
+    yb = y - .90                                                                # star adjuster and the spring across it
+    a.cyl((5.905, yb, L - .36), (5.905, yb, L + .36), .05, .05, m['steel'], segs=12)
+    lathe(a, (5.905, yb, L + .05), 'z', [(0, 0), (.11, 0), (.11, .06), (0, .06)], m['steel'], 18)
+    for i in range(18):
+        t = TAU * i / 18
+        bx, by = 5.905 + .115 * math.cos(t), yb + .115 * math.sin(t)
+        a.cyl((bx, by, L + .05), (bx, by, L + .11), .012, .012, m['steel'], segs=5)
+    coil(a, (5.98, yb + .12, L - .42), (5.98, yb + .12, L + .42), .05, .012, 10, m['steel'])
+    beam(a, [(5.80, y + .62, L - .74), (5.80, y + .62, L + .74)], (.03, .13), k['frame'], .01, up=(0, 1, 0))        # parking brake strut
+    beam(a, [(5.84, *at(.96, 28, -1)), (5.84, *at(.88, 75, -1)), (5.84, *at(.93, 140, -1))], (.03, .15), k['frame'], .01, up=(1, 0, 0))    # parking brake lever
+    beam(a, [(5.96, *at(.99, 62, -1)), (5.96, *at(.95, 105, -1)), (5.96, *at(.93, 160, -1))], (.14, .03), m['steel'], .01, up=(1, 0, 0))    # actuator lever
+    a.cyl((5.97, y + 1.0, L - .05), (5.97, *at(.99, 62, -1)), .014, .014, m['steel'], segs=6)                  # actuator link
+    sc.mirror(a)
+
+    w, yc = sc.part('wheel_cylinder'), y + .83
+    lathe(w, (5.70, yc, L), 'z', [(0, -.27), (.13, -.27), (.13, .27), (0, .27)], k['cast'], 24)
+    for s in (1, -1):
+        lathe(w, (5.70, yc, L + s * .25), (0, 0, s), [(.14, 0), (.14, .05), (.07, .10), (0, .10)], k['rubber'], 20)              # dust boot
+        w.cyl((5.72, yc, L + s * .33), (5.89, yc - .02, L + s * .47), .03, .03, m['steel'], segs=8)                          # push rod to the shoe
+        bolt(w, (5.38, yc + .05, L + s * .16), (-1, 0, 0), .05, m)
+    soft(w, (5.43, yc - .12, L - .2), (5.62, yc + .12, L + .2), .03, k['cast'])
+    lathe(w, (5.43, yc, L), (-1, 0, 0), [(.05, 0), (.05, .08), (0, .08)], m['steel'], 10)                         # brake line port
+    lathe(w, (5.43, yc + .16, L), (-1, 0, 0), [(.035, 0), (.035, .12), (.02, .17), (0, .17)], m['steel'], 10)     # bleeder
+    sc.mirror(w)
 
 
 def leaves(sc, m, k, L):
@@ -401,6 +526,9 @@ def leaves(sc, m, k, L):
     for z in (-1.9, 1.9):
         soft(a, (x - .36, y(z) - .34, L + z - .1), (x + .36, y(z) + .06, L + z + .1), .02, k['frame'])
     soft(a, (4.66, 2.28, L - .55), (5.44, 2.40, L + .55), .05, k['frame'])
+    lo = SHOCK(L)[0]                                                            # ear and stud for the shock
+    soft(a, (4.56, 2.30, lo[2] - .22), (4.68, lo[1] + .2, lo[2] + .22), .03, k['frame'])
+    a.cyl((4.60, lo[1], lo[2]), (lo[0] - .12, lo[1], lo[2]), .07, .07, m['steel'], segs=12)
     for z in (-.36, .36):                                                       # U-bolts over the tube
         for xx in (4.70, 5.40):
             lathe(a, (xx, 2.2, L + z), 'y', [(0, 0), (.055, 0), (.055, 1.3), (0, 1.3)], m['steel'], 10)
@@ -408,14 +536,22 @@ def leaves(sc, m, k, L):
         hose(a, [(4.70, 3.48, L + z), (4.76, 3.76, L + z * .7), (5.05, 3.84, L + z * .55), (5.34, 3.76, L + z * .7), (5.40, 3.48, L + z)], .055, m['steel'], 10, 24)
     sc.mirror(a)
     s = sc.part('rear_shock')
-    lo, hi = (4.45, 2.62, L + .55), (3.55, 5.45, L + 2.7)
+    # Bottom stud points inward off the spring's anchor plate, top bolts to a shelf inside the rail:
+    # GM 1994 rear suspension Fig. 2 and the photos in Chilton 10-3 and 10-13, looked at only.
+    # Videos of a 1995 S10 from below put the top near the bed floor, ahead of the sway bar link. The exact spot is an estimate.
+    lo, hi = SHOCK(L)
     d, n = unit(plus(hi, lo, -1)), math.dist(lo, hi)
-    lathe(s, lo, d, [(0, .1), (.2, .12), (.23, .2), (.23, n * .52), (.18, n * .54)], k['shock'], 24)
-    lathe(s, lo, d, [(.27, n * .42), (.27, n - .3), (.2, n - .22), (0, n - .2)], k['shock'], 24)
+    lathe(s, lo, d, [(0, .1), (.17, .12), (.20, .2), (.20, n * .55), (.16, n * .57)], k['shock'], 24)
+    lathe(s, lo, d, [(.235, n * .46), (.235, n - .3), (.17, n - .22), (0, n - .2)], k['shock'], 24)
     for p in (lo, hi):
-        lathe(s, p, 'z', [(0, -.18), (.17, -.18), (.17, .18), (0, .18)], k['rubber'], 18)
-        bolt(s, plus(p, (0, 0, .18)), 'z', .09, m)
-    soft(s, (4.35, 2.42, L + .3), (4.75, 2.54, L + .8), .04, k['frame'])
+        lathe(s, p, 'x', [(0, -.15), (.15, -.15), (.15, .15), (0, .15)], k['rubber'], 18)
+    lathe(s, plus(lo, (-.15, 0, 0)), (-1, 0, 0), [(.15, 0), (.15, .03), (0, .03)], m['steel'], 18)
+    bolt(s, plus(lo, (-.18, 0, 0)), (-1, 0, 0), .1, m)
+    s.cyl(plus(hi, (-.34, 0, 0)), plus(hi, (.34, 0, 0)), .05, .05, m['steel'], segs=10)
+    for x0 in (-.27, .27):                                                      # two bolts up into the shelf
+        soft(s, plus(hi, (x0 - .08, -.06, -.1)), plus(hi, (x0 + .08, .06, .1)), .02, m['steel'])
+        s.cyl(plus(hi, (x0, 0, 0)), plus(hi, (x0, .30, 0)), .035, .035, m['steel'], segs=8)
+        bolt(s, plus(hi, (x0, -.06, 0)), (0, -1, 0), .07, m)
     sc.mirror(s)
 
 
@@ -480,8 +616,8 @@ def exhaust(sc, m, k, L):
     for z in (lo[2] + .5, hi[2] - .5):
         beam(a, [((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, z + s * .04) for s in (-1, 1)], (hi[0] - lo[0] + .05, hi[1] - lo[1] + .05), p, .62, 1)
     end = L - 5.4
-    hose(a, [(-2.2, 3.4, lo[2] + .1), (-2.25, 3.65, L + 2.5), (-2.35, 4.5, L + 1.4), (-2.45, 4.72, L), (-2.7, 4.5, L - 1.4), (-3.4, 3.85, L - 2.9), (-4.9, 3.45, L - 4.4), (-6.85, 3.25, end)], .22, p, 20, 80)
-    for x0, y0, z in ((-2.2, 3.5, -16.4), (-2.6, 4.6, L - 1.2), (-4.4, 3.65, L - 4.0)):   # hangers
+    hose(a, [(-2.2, 3.4, lo[2] + .1), (-2.25, 3.65, L + 2.5), (-2.35, 4.5, L + 1.4), (-2.45, 4.72, L), (-2.7, 4.5, L - 1.4), (-2.95, 4.1, L - 2.7), (-3.1, 3.7, L - 3.6), (-3.65, 3.3, L - 4.5), (-4.9, 3.12, L - 5.0), (-6.85, 3.1, end)], .22, p, 20, 80)
+    for x0, y0, z in ((-2.2, 3.5, -16.4), (-2.6, 4.6, L - 1.2), (-3.1, 3.72, L - 3.55)):   # hangers
         lathe(a, (x0, y0 - .32, z), 'z', [(.27, -.06), (.31, -.06), (.31, .06), (.27, .06)], m['steel'], 20)
         soft(a, (x0 - .14, y0, z - .05), (x0 + .14, y0 + .7, z + .05), .03, k['rubber'])
 
@@ -565,6 +701,7 @@ def build(sc, m, cfg):
     frame(sc, m, k, L, cfg)
     cradle(sc, m, k)
     rotor(sc, m, k)
+    bearings(sc, m, k)
     caliper(sc, m, k)
     axle(sc, m, k, L)
     leaves(sc, m, k, L)

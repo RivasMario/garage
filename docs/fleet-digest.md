@@ -1,6 +1,6 @@
 # Garage Fleet Sync Digest
 
-Auto-generated on 2026-12-31 from live validated 3D repair-guide data in `cars/`.
+Auto-generated on 2027-01-01 from live validated 3D repair-guide data in `cars/`.
 Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home paths, zero copyrighted manual files).
 
 ## Vehicles
@@ -32,7 +32,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 
 ## 1995 GMC Sonoma SLS Ext Cab (Kinger) (`gmc-sonoma-1995-ext`)
 
-- **Parts modeled:** 208
+- **Parts modeled:** 231
 - **Jobs / diagnostic trees:** 20 (4 interactive fault-finders)
 - **Routed 3D wiring circuits:** 20
 
@@ -79,22 +79,31 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Front wheel and tire:** OEM: `GM 9591890 (trim ring 15661035)` | Wheel / Tire (RPO PH1 / P06 / QCE): 15 x 7 in steel rally wheels w/ bright trim rings, P205/75R15 (confirmed on glove box RPO sticker) | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
 - **Rear wheel and tire:** OEM: `GM 9591890 (trim ring 15661035)` | Wheel / Tire (RPO PH1 / P06 / QCE): 15 x 7 in steel rally wheels w/ bright trim rings, P205/75R15 | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
 - **Under-bed spare tire and cable hoist:** Size: P205/75R15 on black steel spare rim | Location: Winched horizontally under rear bed floor behind rear axle
-- **Front brake rotor:** OEM: `GM 19202728` | Max lateral runout: 0.003 in (Chilton 9-23) | Min pad lining: 1/8 in (3.2 mm, Chilton 1-36)
-- **Front disc brake caliper:** OEM: `GM 18060134 (LH) / 18060135 (RH)` | Front pads: GM 19152030 | Guide pin torque (single-piston): 37 ft-lb (50 N·m) | Banjo bolt: 32 ft-lb (43 N·m)
+- **Front brake rotor:** OEM: `GM 19202728` | Max lateral runout: 0.003 in (Chilton 9-23)
+- **Front disc brake caliper:** OEM: `GM 18060134 (LH) / 18060135 (RH)` | Guide pin torque (single-piston): 37 ft-lb (50 N·m) | Banjo bolt: 32 ft-lb (43 N·m)
+- **Front brake pads:** OEM: `GM 19152030` | Min pad lining: 1/8 in (3.2 mm, Chilton 1-36) | Replace: Both front wheels together
+- **Front brake hose:** Bolt at the caliper: 32 ft-lb (43 N·m) | Washers: New copper washers every time (Chilton 9-8) | Part number: Listings disagree: match the old hose or look it up by VIN *(verify on vehicle)*
+- **Front wheel bearings, seal & spindle nut:** 2WD bearing preload: 12 ft-lb (16 N·m) while spinning wheel forward -> back off just loose -> finger-tight snug -> NEW cotter pin (Mitchell) | Order from the truck out: Grease seal, inner bearing, hub, outer bearing, washer, nut, lock, cotter pin | Races: Bearing and race are a matched set. Never mix old and new (Chilton 1-27)
 - **Rear axle (GM 7.5 / 7.625 10-bolt, RPO GU4 3.08):** Ratio (RPO GU4): 3.08:1 open differential (no G80 locker — confirmed on glove box RPO sticker) | Lubricant: 80W-90 GL-5, ~2.0 qt | Pinion shaft lock bolt: 25 ft-lb (34 N·m)
-- **Rear brake drum:** OEM: `GM 19152704 (shoes) / 19213357 (cyl)` | Wheel cylinder bolts: 115 in-lb (13 N·m) | Min shoe lining: 1/8 in (3.2 mm)
-- **Rear leaf spring pack (RPO Z83):** OEM: `GM 15153863` | Front bracket & shackle nuts: 89 ft-lb (121 N·m) | Axle U-bolt nuts: 73 ft-lb (99 N·m) | Rear sway bar (Blazer 23 mm): Clamp U-bolts 44 ft-lb (60 N·m) · End links 25–50 ft-lb (34–68 N·m)
-- **Rear shock absorber:** OEM: `GM 22064858` | Lower nut (1994–95): 73 ft-lb (99 N·m) | Upper nut: 22 ft-lb (30 N·m)
+- **Rear brake drum:** Largest safe size: Cast into the drum: past that, replace it (Chilton 9-23) | Will not come off: Back off the star adjuster through the hole in the backing plate (Chilton 9-10)
+- **Rear brake shoes, springs & star adjuster:** OEM: `GM 19152704` | Min shoe lining: 1/8 in (3.2 mm) | Which shoe goes where: Shorter lining faces the front of the truck | Replace: Both rear wheels together, one side at a time | Dust: Do not blow it out or breathe it. Use brake cleaner
+- **Rear wheel cylinder:** OEM: `GM 19213357` | Mounting bolts: 115 in-lb (13 N·m) | Leak check: Peel back a rubber boot: wet inside means it leaks | After: Bleed the brakes
+- **Rear brake hose (frame to axle):** Feeds: Both rear wheels, through the block on top of the axle | Check: Cracks, bulges and rubbing *(verify on vehicle)*
+- **Rear leaf spring pack (RPO Z83):** OEM: `GM 15153863` | Front bracket & shackle nuts: 89 ft-lb (121 N·m) | Axle U-bolt nuts: 73 ft-lb (99 N·m) | Rear sway bar (Blazer 23 mm): Clamp U-bolts 44 ft-lb (60 N·m) · Pickup links: upper 25 ft-lb (35 N·m), lower 50 ft-lb (68 N·m)
+- **Rear shock absorber:** OEM: `GM 22064858` | Lower nut (1994–95): 73 ft-lb (99 N·m) | Upper nut: 22 ft-lb (30 N·m) | Leans: Back: the top bolts to a shelf on the inner side of the frame, ahead of the shackle
 - **Driveshaft:** U-joint strap bolts (V6): 33 ft-lb (45 N·m) | Center support bearing (thru 1998): 25 ft-lb (34 N·m)
-- **Front lower control arm (2WD):** OEM: `GM 15777767 / 15777768` | Lower ball joint: GM 88967425 / 19416896 | Front pivot bolt: 85 ft-lb (115 N·m) | Rear pivot bolt: 72 ft-lb (98 N·m) | Lower ball joint nut: 79 ft-lb (107 N·m)
-- **Front upper control arm (2WD):** OEM: `GM 19416902 (LH) / 19416899 (RH)` | Upper ball joint: GM 19133669 | Frame nuts: 65 ft-lb (88 N·m) | Shaft nuts: 85 ft-lb (115 N·m) | Upper ball joint nut: 61 ft-lb (83 N·m)
-- **Front steering knuckle / spindle:** OEM: `GM 18060563 (LH) / 18060564 (RH)` | 2WD bearing preload: 12 ft-lb (16 N·m) while spinning wheel forward -> back off just loose -> finger-tight snug -> NEW cotter pin (Mitchell)
+- **Front lower control arm (2WD):** OEM: `GM 15777767 / 15777768` | Front pivot bolt: 85 ft-lb (115 N·m) | Rear pivot bolt: 72 ft-lb (98 N·m)
+- **Front upper control arm (2WD):** OEM: `GM 19416902 (LH) / 19416899 (RH)` | Frame nuts: 65 ft-lb (88 N·m) | Shaft nuts: 85 ft-lb (115 N·m)
+- **Front lower ball joint (2WD):** OEM: `GM 88967425 / 19416896` | Nut: 79 ft-lb (107 N·m), then only tighter to line up a new cotter pin | Replace: Pressed in: the arm goes to a shop with a press (Chilton 10-6)
+- **Front upper ball joint (2WD):** OEM: `GM 19133669` | Nut: 61 ft-lb (83 N·m), then only tighter to line up a new cotter pin | Most play allowed: 0.125 in at the wheel rim (Chilton 10-6) | Replace: Drill out 4 factory rivets. The new one bolts in
+- **Front steering knuckle / spindle:** OEM: `GM 18060563 (LH) / 18060564 (RH)` | Keep with it: Dust shield, caliper bracket and steering arm
 - **Front coil spring (2WD, RPO Z83 / 6MR & 7MR):** OEM: `GM 15058961` | Factory spring codes: 6MR (LH) / 7MR (RH), Z83 Smooth Ride 2WD (3,976 lb catalog load — not Queenie 15058960)
 - **Front shock absorber:** OEM: `GM 22064445` | Upper stem nut: 132 in-lb (14.9 N·m) | Lower bolts: 20 ft-lb (27 N·m)
 - **Front stabilizer bar (25 mm, RPO Z83):** OEM: `GM 15677614` | Bushing / Clamp: GM 3927019 / GM 334671 | Frame clamp bolts: 26 ft-lb (35 N·m)
 - **Front stabilizer end link:** OEM: `GM 15991383` | Link nut: 150 in-lb (17.0 N·m)
 - **Steering gear box:** Pitman shaft seal kit: GM 26002516 | Frame bolts: 55 ft-lb (75 N·m) | Intermediate shaft pinch bolt: 26 ft-lb (35 N·m) | P/S line fittings / clamps: 21 ft-lb (28 N·m) / 17 in-lb (1.9 N·m) | Airbag caution: Buckle seatbelt through steering wheel rim when shaft is disconnected so clockspring cannot spin (Chilton 10-19)
-- **Pitman arm:** OEM: `GM 26041014` | Idler arm (1994–95): GM 26041013 · Frame bolts 60 ft-lb (81 N·m) · Relay rod 35 ft-lb (47 N·m) | Gear shaft nut: 185 ft-lb (251 N·m) | Relay rod nut: 35 ft-lb (47 N·m)
+- **Pitman arm:** OEM: `GM 26041014` | Gear shaft nut: 185 ft-lb (251 N·m) | Relay rod nut: 35 ft-lb (47 N·m)
+- **Idler arm:** OEM: `GM 26041013` | Frame bolts: 60 ft-lb (81 N·m) | Relay rod nut: 35 ft-lb (47 N·m)
 - **Steering tie rod and relay rod:** OEM: `GM 26041018 (outer) / 26041016 (inner)` | Relay rod: GM 12386615 (1994–95 outer tie rod — do not mix with 1996+ 26054936) | Knuckle nut (1995+): 39 ft-lb (53 N·m) | Relay rod nut: 35 ft-lb (47 N·m) | Adjuster sleeve clamp bolts (1994–95): 168 in-lb (19 N·m)
 - **Fuel tank:** Capacity: 20 gal (76 L) | Rear fuel lines (Ext Cab): GM 15978938 (feed) / 15978937 (return)
 - **Exhaust system:** OEM: `GM 15994357 (Ext Cab muffler)` | O2 sensor (LB4): GM 19178959 (3-way; not L35 19178930) | Manifold pipe (LB4/M30): GM 15964507 | Pipe-to-manifold nuts: 15–22 ft-lb (20–30 N·m)
@@ -108,12 +117,25 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Engine oil filter:** OEM: `GM 19210286 / ACDelco PF52E` | Install: 3/4 turn after gasket contacts base
 - **Ignition distributor:** OEM: `GM 12598210 (cap 10452458 / coil 19418995)` | ICM / Pick-up coil: GM 19435461 / GM 10495089 | Note: 1995 transition year: check vertical (10477182) vs side-terminal (10452458) cap before buying *(verify on vehicle)*
 - **Spark plugs (set of 6):** OEM: `GM 19302741 / 19542395 (ACDelco CR43TSM / CR43TS)` | Plug wires: GM 19154583 (90-deg LB4) | Torque: 11 ft-lb (15 N·m) | Gap: 0.045 in (1.14 mm, Chilton 1-37 — VECI supersedes if different)
-- **A/C compressor & clutch (RPO C60, rusted / missing bracket):** OEM: `GM 88964862 (ACDelco 15-20189)` | Factory option: RPO C60 factory front A/C (Harrison HR110-MD / R4 4-cyl, confirmed on glove box RPO sticker & Mitchell A/C specs) | Charge / Oil: 32 oz R-134a · 8 oz PAG oil (GM 12345923) · 70°F pressures: Low 20.5 psi / High 259 psi (Mitchell) | Brackets / Braces: GM 10184901 (main), 10141982 (rear), 10239317 (rear lower brace), 10118761 (tensioner brace) | Donor bracket: 1994–1995 4.3L VIN Z S10/Sonoma ONLY (grab bracket + all bolts + rear brace; never 1996+ Vortec) | Rebuild rule: Do not reuse rusty/open compressor — buy new/reman compressor + accumulator + orifice tube (GM 3033879) + green R-134a O-rings
+- **A/C compressor & clutch (RPO C60, rusted / missing bracket):** OEM: `GM 88964862 (ACDelco 15-20189)` | Factory option: RPO C60 factory front A/C (Harrison HR110-MD / R4 4-cyl, confirmed on glove box RPO sticker & Mitchell A/C specs) | Charge / Oil: 32 oz R-134a · 8 oz PAG oil (GM 12345923) · 70°F pressures: Low 20.5 psi / High 259 psi (Mitchell) | Brackets / Braces: GM 10118751 (casting for compressor and tensioner), 10118748 and 10118761 (its two braces). Not 10184901, 10141982 or 10239317: GM lists those for the 2.2L | Donor bracket: 1994–1995 4.3L VIN Z S10/Sonoma ONLY (grab bracket + all bolts + rear brace; never 1996+ Vortec) | Rebuild rule: Do not reuse rusty/open compressor — buy new/reman compressor + accumulator + orifice tube (GM 3033879) + green R-134a O-rings
 - **A/C clutch plug (on the compressor):** Wires: Dark green = feed, black = ground *(verify on vehicle)* | Rule: Feed comes from the factory A/C circuit, never straight from the battery
 - **Added red wire with inline fuse (not factory):** Runs from: Battery positive | Runs to: Over coolant tank to passenger fender (not canopy or stereo — likely old alarm, aux lights, trailer charge, or abandoned wire; pull fuse to ID) *(verify on vehicle)*
 - **Belt tensioner and accessory bracket (RPO C60):** OEM: `GM 10229114 (tensioner) / 10129560 (C60 idler)` | Identity: C60 with-A/C idler pulley 10129560 (not Queenie C42 10118713) *(verify on vehicle)*
 - **Electronic cruise control servo & cable (RPO K34):** OEM: `GM 25163349 (module) / 15954045 (cable)` | Factory option: RPO K34 cruise control (confirmed on glove box RPO sticker & bay scan) | Location: Left inner fender between brake master cylinder and ABS BPMV
 - **Hood latch:** OEM: `GM 15732160 (support)` | Grease: White lithium
+- **A/C compressor (Harrison R4):** OEM: `GM 88964862 (ACDelco 15-20189)` | Type: R4: four pistons in a short round drum, about 18 cm across (both bay scans) | Oil: 8 oz PAG in the whole system (Mitchell) | Place: Pulley in line with the belt. How far out and up it sits is an estimate *(verify on vehicle)*
+- **A/C clutch coil:** Wires: Dark green = feed, black = ground *(verify on vehicle)*
+- **A/C clutch plate & hub:** Air gap: 0.020-0.040 in is usual for this type *(verify on vehicle)*
+- **A/C compressor & tensioner bracket:** OEM: `GM 10118751` | Fits: 1992-95 4.3L (GM catalog) | Shape: Estimated from photos, not measured *(verify on vehicle)*
+- **A/C bracket braces:** OEM: `GM 10118748, 10118761` | Shape and ends: Estimated *(verify on vehicle)*
+- **A/C accumulator, hoses & port block:** Rule: New accumulator whenever the system has been open to air
+- **A/C clutch plug, connected:** Wires: Dark green = feed, black = ground *(verify on vehicle)* | Rule: Feed comes from the factory A/C circuit, never straight from the battery
+- **Serpentine belt, A/C length:** Length: Longer than the belt on it now. Buy by "4.3L VIN Z with A/C" *(verify on vehicle)* | Route: Follow the sticker on the fan shroud *(verify on vehicle)*
+- **Rear sway bar (from a Blazer, mockup):** Fits: 4-door Blazer bar: an eye at each end, arms pointing back | Not this one: 2-door Blazer bar: its links have a stud pointing down, not a second eye (Chilton Blazer 8-29) | Hole to hole: About 31.5 in (80 cm) in this mockup, estimated from a video. Measure the real bar *(verify on vehicle)* | Thickness: 23 mm in this mockup. Measure before buying bushings *(verify on vehicle)*
+- **Rear sway bar axle clamps, bushings & U-bolts:** U-bolt nuts: 44 ft-lb (60 N·m) | U-bolts: One per side, from the front of the axle tube | Check: Must not pinch the brake line on top of the axle *(verify on vehicle)*
+- **Rear sway bar end links:** OEM: `Moog K700036 / Mevotech MK700036` | Lower nut (pickup): 50 ft-lb (68 N·m) | Upper nut (pickup): 25 ft-lb (35 N·m) | Length: About 6.7 in (170 mm) between the eyes, from one catalog listing *(verify on vehicle)* | Tighten: With the weight of the truck on its wheels | Clearance: The ends and links sit outside the two rear shocks and inside the leaf springs. Check room to the spring, and the tailpipe on the passenger side *(verify on vehicle)*
+- **Rear sway bar frame brackets (ZQ8/Xtreme style):** Bolts: 3 per side: 2 through the end of the crossmember, 1 up through the bottom lip of the frame | 1982-95 frames: Holes have to be drilled (kit seller) | Place and size: Estimated from photos. Mark holes from the real bracket, never from this model *(verify on vehicle)*
+- **Crossmember end at the sway bar bracket:** Seen on: The kit's photos of another truck, not on Kinger yet *(verify on vehicle)*
 - **A/C accumulator / receiver-drier & lines:** Rule: Replace new whenever A/C system has been open to air; cap open lines tightly in the meantime
 - **A/C condenser core (in front of radiator):** OEM: `GM 52474647` | Refrigerant: R-134a (1995 factory)
 - **Radiator and hoses:** OEM: `GM 52462548 (rad) / 15661068 (upper hose)` | Lower hose / Thermostat: GM 15149147 / GM 10190925 (195 °F) | Fan shroud: GM 15133506 (upper) / 15736666 (lower) | Coolant capacity: 12.1 qt (50/50 green ethylene glycol)
@@ -256,7 +278,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 
 ## 1995 GMC Sonoma SL Reg Cab (Queenie) (`gmc-sonoma-1995-reg`)
 
-- **Parts modeled:** 200
+- **Parts modeled:** 209
 - **Jobs / diagnostic trees:** 15 (3 interactive fault-finders)
 - **Routed 3D wiring circuits:** 18
 
@@ -300,22 +322,31 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Front wheel and tire, left one pushed back:** Crash status: CONFIRMED DAMAGED — original front-left tire/wheel blown; bed spare bolted on to roll | Crash shift: Left front wheel shoved ~3.5 cm rearward and ~6° negative camber from concrete median hit *(verify on vehicle)* | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
 - **Rear wheel and tire:** OEM: `GM 9591890` | Wheel / Tire (RPO PH1 / QCE): 15 x 7 in styled steel, P205/75R15 | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
 - **Under-bed spare tire and cable hoist:** Size: P205/75R15 on black steel spare rim | Location: Winched horizontally under rear bed floor behind rear axle
-- **Front brake rotor / disc:** OEM: `GM 19202728` | Crash status: INSPECT / CHECK BEARINGS — verify runout & wheel bearings after median hit (4.3L 19202728 only; do NOT use 2.2L 18060242) *(verify on vehicle)* | Max lateral runout: 0.003 in (Chilton 9-23) | Min pad lining: 1/8 in (3.2 mm, Chilton 1-36)
-- **Front disc brake caliper:** OEM: `GM 18060134 (LH) / 18060135 (RH)` | Crash status: INSPECT HOSE & PINS — check left rubber brake hose for stretch/cracks; keep single-piston matched L/R *(verify on vehicle)* | Front pads: GM 19152030 | Guide pin torque (single-piston): 37 ft-lb (50 N·m) | Guide pin torque (dual-piston donor): 85 ft-lb (115 N·m) | Banjo bolt: 32 ft-lb (43 N·m)
+- **Front brake rotor / disc:** OEM: `GM 19202728` | Crash status: INSPECT / CHECK BEARINGS — verify runout & wheel bearings after median hit (4.3L 19202728 only; do NOT use 2.2L 18060242) *(verify on vehicle)* | Max lateral runout: 0.003 in (Chilton 9-23)
+- **Front disc brake caliper:** OEM: `GM 18060134 (LH) / 18060135 (RH)` | Crash status: INSPECT HOSE & PINS — check left rubber brake hose for stretch/cracks; keep single-piston matched L/R *(verify on vehicle)* | Guide pin torque (single-piston): 37 ft-lb (50 N·m) | Guide pin torque (dual-piston donor): 85 ft-lb (115 N·m) | Banjo bolt: 32 ft-lb (43 N·m)
+- **Front brake pads:** OEM: `GM 19152030` | Min pad lining: 1/8 in (3.2 mm, Chilton 1-36) | Replace: Both front wheels together
+- **Front brake hose:** Crash status: INSPECT LEFT HOSE — look for stretch, cracks and a pulled bracket *(verify on vehicle)* | Bolt at the caliper: 32 ft-lb (43 N·m) | Washers: New copper washers every time (Chilton 9-8) | Part number: Listings disagree: match the old hose or look it up by VIN *(verify on vehicle)*
+- **Front wheel bearings, seal & spindle nut:** Crash status: INSPECT LEFT — check both bearings and races for dents from the hit *(verify on vehicle)* | 2WD bearing preload: 12 ft-lb (16 N·m) while spinning wheel forward -> back off just loose -> finger-tight snug -> NEW cotter pin (Mitchell) | Order from the truck out: Grease seal, inner bearing, hub, outer bearing, washer, nut, lock, cotter pin | Races: Bearing and race are a matched set. Never mix old and new (Chilton 1-27)
 - **Rear axle (GM 7.5 / 7.625 10-bolt, RPO GU4 3.08):** Ratio (RPO GU4): 3.08:1 open differential (no G80 locker) | Lubricant: 80W-90 GL-5, ~2.0 qt | Pinion shaft lock bolt: 25 ft-lb (34 N·m)
-- **Rear brake drum:** OEM: `GM 19152704 (shoes) / 19213357 (cyl)` | Wheel cylinder bolts: 115 in-lb (13 N·m) | Min shoe lining: 1/8 in (3.2 mm)
+- **Rear brake drum:** Largest safe size: Cast into the drum: past that, replace it (Chilton 9-23) | Will not come off: Back off the star adjuster through the hole in the backing plate (Chilton 9-10)
+- **Rear brake shoes, springs & star adjuster:** OEM: `GM 19152704` | Min shoe lining: 1/8 in (3.2 mm) | Which shoe goes where: Shorter lining faces the front of the truck | Replace: Both rear wheels together, one side at a time | Dust: Do not blow it out or breathe it. Use brake cleaner
+- **Rear wheel cylinder:** OEM: `GM 19213357` | Mounting bolts: 115 in-lb (13 N·m) | Leak check: Peel back a rubber boot: wet inside means it leaks | After: Bleed the brakes
+- **Rear brake hose (frame to axle):** Feeds: Both rear wheels, through the block on top of the axle | Check: Cracks, bulges and rubbing *(verify on vehicle)*
 - **Rear leaf spring pack (RPO Z83):** OEM: `GM 15153863` | Front bracket & shackle nuts: 89 ft-lb (121 N·m) | Axle U-bolt nuts: 73 ft-lb (99 N·m)
-- **Rear shock absorber:** OEM: `GM 22064858` | Lower nut (1994–95): 73 ft-lb (99 N·m) | Upper nut: 22 ft-lb (30 N·m)
+- **Rear shock absorber:** OEM: `GM 22064858` | Lower nut (1994–95): 73 ft-lb (99 N·m) | Upper nut: 22 ft-lb (30 N·m) | Leans: Back: the top bolts to a shelf on the inner side of the frame, ahead of the shackle
 - **Driveshaft:** U-joint strap bolts (V6): 33 ft-lb (45 N·m)
-- **Front lower control arm (2WD):** OEM: `GM 15777767 / 15777768` | Crash status: CONFIRMED / HIGH RISK (LEFT) — used replacement LCA in hand; still need new lower ball joint | Lower ball joint: GM 88967425 / 19416896 | Front pivot bolt: 85 ft-lb (115 N·m) | Rear pivot bolt: 72 ft-lb (98 N·m) | Lower ball joint nut: 79 ft-lb (107 N·m)
-- **Front upper control arm (2WD):** OEM: `GM 19416902 (LH) / 19416899 (RH)` | Crash status: HIGH RISK (LEFT) — still need replacement UCA after frame clears; count & save shims first *(verify on vehicle)* | Upper ball joint: GM 19133669 | Frame nuts: 65 ft-lb (88 N·m) | Shaft nuts: 85 ft-lb (115 N·m) | Upper ball joint nut: 61 ft-lb (83 N·m)
-- **Front steering knuckle / spindle:** OEM: `GM 18060563 (LH) / 18060564 (RH)` | Crash status: HIGH RISK (LEFT) — ~6° negative camber; still need 1994–95 2WD single-piston spindle (verify Included Angle) *(verify on vehicle)* | 2WD bearing preload: 12 ft-lb (16 N·m) while spinning wheel forward -> back off just loose -> finger-tight snug -> NEW cotter pin (Mitchell)
+- **Front lower control arm (2WD):** OEM: `GM 15777767 / 15777768` | Crash status: CONFIRMED / HIGH RISK (LEFT) — used replacement LCA in hand; still need new lower ball joint | Front pivot bolt: 85 ft-lb (115 N·m) | Rear pivot bolt: 72 ft-lb (98 N·m)
+- **Front upper control arm (2WD):** OEM: `GM 19416902 (LH) / 19416899 (RH)` | Crash status: HIGH RISK (LEFT) — still need replacement UCA after frame clears; count & save shims first *(verify on vehicle)* | Frame nuts: 65 ft-lb (88 N·m) | Shaft nuts: 85 ft-lb (115 N·m)
+- **Front lower ball joint (2WD):** OEM: `GM 88967425 / 19416896` | Crash status: STILL NEEDED (LEFT) — new joint for the used lower arm *(verify on vehicle)* | Nut: 79 ft-lb (107 N·m), then only tighter to line up a new cotter pin | Replace: Pressed in: the arm goes to a shop with a press (Chilton 10-6)
+- **Front upper ball joint (2WD):** OEM: `GM 19133669` | Crash status: HIGH RISK (LEFT) — check with the upper arm *(verify on vehicle)* | Nut: 61 ft-lb (83 N·m), then only tighter to line up a new cotter pin | Most play allowed: 0.125 in at the wheel rim (Chilton 10-6) | Replace: Drill out 4 factory rivets. The new one bolts in
+- **Front steering knuckle / spindle:** OEM: `GM 18060563 (LH) / 18060564 (RH)` | Crash status: HIGH RISK (LEFT) — ~6° negative camber; still need 1994–95 2WD single-piston spindle (verify Included Angle) *(verify on vehicle)* | Keep with it: Dust shield, caliper bracket and steering arm
 - **Front coil spring (2WD, RPO Z83 / 6MP / 7MP):** OEM: `GM 15058960` | Crash status: REPLACEMENT IN HAND — verify tag matches 6MP/7MP (GM 15058960) & free height vs right side *(verify on vehicle)* | Factory spring codes: Z83 Smooth Ride, 6MP (L) / 7MP (R) on glove box RPO sticker (3,549 lb catalog load — not Kinger 15058961)
 - **Front shock absorber:** OEM: `GM 22064445` | Crash status: CONFIRMED LEAKING (Firestone 10/05/26) — replace as a matched front pair | Upper stem nut: 132 in-lb (14.9 N·m) | Lower bolts: 20 ft-lb (27 N·m)
 - **Front stabilizer bar (25 mm, RPO Z83):** OEM: `GM 15677614` | Bushing / Clamp: GM 3927019 / GM 334671 | Frame clamp bolts: 26 ft-lb (35 N·m)
 - **Front stabilizer end link:** OEM: `GM 15991383` | Crash status: REPLACEMENT IN HAND (left end link) | Link nut: 150 in-lb (17.0 N·m)
 - **Steering gear box:** Crash status: HIGH RISK — tire hit concrete while steered left; inspect 3 ears, 3 rail holes & sector splines (plan on reman box) *(verify on vehicle)* | Pitman shaft seal kit: GM 26002516 | Frame bolts: 55 ft-lb (75 N·m) | Intermediate shaft pinch bolt: 26 ft-lb (35 N·m) | P/S line fittings / clamps: 21 ft-lb (28 N·m) / 17 in-lb (1.9 N·m) | Airbag caution: Buckle seatbelt through steering wheel rim when shaft is disconnected so clockspring cannot spin (Chilton 10-19)
-- **Pitman arm:** OEM: `GM 26041014` | Crash status: REPLACEMENT IN HAND — check splines & align matchmarks (never hammer on) | Idler arm (1994–95): GM 26041013 · Frame bolts 60 ft-lb (81 N·m) · Relay rod 35 ft-lb (47 N·m) | Gear shaft nut: 185 ft-lb (251 N·m) | Relay rod nut: 35 ft-lb (47 N·m)
+- **Pitman arm:** OEM: `GM 26041014` | Crash status: REPLACEMENT IN HAND — check splines & align matchmarks (never hammer on) | Gear shaft nut: 185 ft-lb (251 N·m) | Relay rod nut: 35 ft-lb (47 N·m)
+- **Idler arm:** OEM: `GM 26041013` | Crash status: INSPECT — passenger side, check for play after the hit *(verify on vehicle)* | Frame bolts: 60 ft-lb (81 N·m) | Relay rod nut: 35 ft-lb (47 N·m)
 - **Steering tie rod and relay rod:** OEM: `GM 26041018 (outer) / 26041016 (inner)` | Crash status: REPLACEMENT IN HAND (left tie rod + sleeve) — verify 5/8" 1995 thread & test taper in any 1996+ spindle *(verify on vehicle)* | Relay rod: GM 12386615 (1994–95 outer tie rod — do not mix with 1996+ 26054936) | Knuckle nut (1995+): 39 ft-lb (53 N·m) | Relay rod nut: 35 ft-lb (47 N·m) | Adjuster sleeve clamp bolts (1994–95): 168 in-lb (19 N·m)
 - **Fuel tank:** Capacity: 20 gal (76 L) | Rear return hose (Reg Cab): GM 15978935
 - **Exhaust system:** OEM: `GM 15994355 (Reg Cab muffler)` | O2 sensor (LB4): GM 19178959 (3-way; not L35 19178930) | Manifold pipe (LB4/M30): GM 15964507 | Pipe-to-manifold nuts: 15–22 ft-lb (20–30 N·m)
@@ -330,7 +361,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Ignition distributor:** OEM: `GM 12598210 (cap 10452458 / coil 19418995)` | ICM / Pick-up coil: GM 19435461 / GM 10495089 | Note: 1995 transition year: check vertical (10477182) vs side-terminal (10452458) cap before buying *(verify on vehicle)*
 - **Spark plugs (set of 6):** OEM: `GM 19302741 / 19542395 (ACDelco CR43TSM / CR43TS)` | Plug wires: GM 19154583 (90-deg LB4) | Torque: 11 ft-lb (15 N·m) | Gap: 0.045 in (1.14 mm, Chilton 1-37 — VECI supersedes if different)
 - **Serpentine drive belt (no A/C):** OEM: `GM 10230729 (verify length on truck)`
-- **Belt tensioner & factory A/C-delete idler bracket:** OEM: `GM 10118713 (C42 idler) / 10184901 (main bracket)` | Configuration: Heat-only A/C-delete idler pulley 10118713 (confirmed on Queenie engine bay scan — not Kinger C60 10129560)
+- **Belt tensioner & factory A/C-delete idler bracket:** OEM: `GM 10118713 (C42 idler)` | Configuration: Heat-only A/C-delete idler pulley 10118713 (confirmed on Queenie engine bay scan — not Kinger C60 10129560)
 - **Hood latch:** OEM: `GM 15732160 (support)` | Grease: White lithium
 - **Radiator and hoses:** OEM: `GM 52462548 (rad) / 15661068 (upper hose)` | Lower hose / Thermostat: GM 15149147 / GM 10190925 (195 °F) | Fan shroud: GM 15133506 (upper) / 15736666 (lower) | Coolant capacity: 12.1 qt (50/50 green ethylene glycol)
 - **Radiator pressure cap:** OEM: `GM 15075565` | Pressure rating: 15 psi

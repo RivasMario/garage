@@ -13,16 +13,24 @@ const span = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LOOP = 5.4, panels = new Set(bodyPanels); // sheet metal: a tap or a look goes past it to what it carries
 
+function bySoftware() {
+  const ask = o => document.createElement('canvas').getContext('webgl2', o), quick = ask({ failIfMajorPerformanceCaveat: true }), gl = quick || ask();
+  if (!gl) return false;
+  const info = gl.getExtension('WEBGL_debug_renderer_info'), name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); gl.getExtension('WEBGL_lose_context')?.loseContext();
+  return !quick || /swiftshader|basic render|llvmpipe|softpipe|software/i.test(name);
+}
 export async function createViewer(canvas, { paths, parts, areas, files, inside, onFrame, onMoved, onPick, onHover, onPeel, absent = () => false, resting = () => ({}) }) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  const sharp = () => Math.min(devicePixelRatio, 2); renderer.setPixelRatio(sharp());
+  // no graphics card, such as on a remote desktop: the processor draws every pixel, so draw fewer of them while something moves
+  const soft = bySoftware();
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !soft, alpha: true });
+  const sharp = () => Math.min(devicePixelRatio, soft ? 1 : 2); renderer.setPixelRatio(sharp());
   const scene = setup(renderer); scene.background = null;
   const camera = new THREE.PerspectiveCamera(32, 1, .05, 320);
   camera.position.set(0, 9, 12);
   const controls = new OrbitControls(camera, canvas);
-  Object.assign(controls, { enableDamping: true, dampingFactor: .09, minDistance: .25, maxDistance: 80, zoomToCursor: true }); controls.mouseButtons.MIDDLE = THREE.MOUSE.PAN;
+  Object.assign(controls, { enableDamping: true, dampingFactor: soft ? .4 : .09, minDistance: .25, maxDistance: 80, zoomToCursor: true }); controls.mouseButtons.MIDDLE = THREE.MOUSE.PAN;
   controls.target.set(0, -1, 0);
-  let fly = null, turned = false, turnedAt = -9, pace = 0, slow = false, loading = 0, dirty = 3, moved = false, roamed = false, look = true, stale = true;
+  let busyAt = 0, fly = null, turned = false, turnedAt = -9, pace = 0, slow = false, loading = 0, dirty = 3, moved = false, roamed = false, look = true, stale = true;
   controls.addEventListener('start', () => { fly = null; moved = true; if (sel) sel.back = null; if (pre) { pre.back = null; pre.free = true; } });
   controls.addEventListener('change', () => { dirty = 2; look = turned = true; if (moved) { roamed = true; onMoved?.(); } });
   // turning goes around the selected part, wherever it is on screen: OrbitControls turns around its target, the rest of the arc is added here
@@ -335,9 +343,10 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
     if (look && !fly && (force || now - swept > .1 || now < swept)) { camera.updateMatrixWorld(); sweep(camera, now); } fading(now, force);
     // on a device that can't keep up, the car is a little less sharp while it turns, and sharp again once it rests. `pace`: seconds from picture to picture while someone turns it and nothing is loading
     if (turned) { if (moved && !fly && !loading && now > turnedAt) pace += (Math.min(.05, now - turnedAt) - pace) * (now - turnedAt < .5 ? .1 : 0); if (pace > .028 && beat() && pace > beat() * 1.3) slow = true; turnedAt = now; } turned = false;
-    const ratio = brisk && slow && !force && now >= turnedAt && now - turnedAt < .15 ? Math.min(1.5, sharp()) : sharp();
+    if (dirty || fly) busyAt = now;
+    const ratio = soft && !force ? (now - busyAt < .8 ? .5 : sharp()) : brisk && slow && !force && now >= turnedAt && now - turnedAt < .15 ? Math.min(1.5, sharp()) : sharp();
     if (renderer.getPixelRatio() !== ratio) { renderer.setPixelRatio(ratio); dirty ||= 1; }
-    const lively = lit.length > 0 && !still; tick++;
+    const lively = lit.length > 0 && !still && !soft; tick++;
     if (!dirty && !lively && !force) return; if (dirty) dirty--;
     const t = still ? 3 : Math.max(0, now - t0) % LOOP, shift = sel ? new THREE.Vector3() : animate(t), pulse = .32 + .2 * Math.sin(now * 4.2);
     // a big part marks itself, then lets its own surface show again

@@ -247,10 +247,11 @@ def drier(dry, m, k):
 
 
 def tensioner(ten, m, k, variant='ext'):
-    lathe(ten, (-.46, 9.08, 0), 'z', [(0, 1.90), (.40, 1.90), (.44, 1.96), (.45, 2.60), (.42, 2.78), (.36, 2.88), (.18, 2.92), (.16, 2.86), (0, 2.86)], k['cast'], 40)
+    can = (-.46, 9.08, 0) if variant == 'reg' else (-.48, 9.26, 0)               # Kinger: round shape measured on both of its bay scans
+    lathe(ten, can, 'z', [(0, 1.90), (.40, 1.90), (.44, 1.96), (.45, 2.60), (.42, 2.78), (.36, 2.88), (.18, 2.92), (.16, 2.86), (0, 2.86)], k['cast'], 40)
     for i in range(5):
         a = TAU * i / 5 + .3
-        p = around((-.46, 9.08, 0), 'z')[0](.45, 0, a)
+        p = around(can, 'z')[0](.45, 0, a)
         soft(ten, (p[0] - .05, p[1] - .05, 1.98), (p[0] + .05, p[1] + .05, 2.62), .05, k['cast'])
     if variant == 'reg':                                                        # open-bridged cast aluminum A/C-delete bracket + single idler (Queenie scan)
         soft(ten, (-3.05, 8.58, 1.50), (-1.28, 9.02, 1.98), .10, k['cast'], None, 3)
@@ -265,11 +266,12 @@ def tensioner(ten, m, k, variant='ext'):
     soft(ten, (-2.78, 7.70, 1.66), (-1.05, 8.42, 2.18), .16, k['cast'], None, 3)
     for x, y in ((-1.18, 9.22), (-1.18, 8.6), (-2.55, 8.05)):
         bolt(ten, (x, y, 2.12), 'z', .07, m)
-    c = (-2.02, 8.05, 0)
-    lathe(ten, c, 'z', [(.12, 2.18), (.70, 2.24), (.74, 2.28), (.70, 2.36), (.74, 2.46), (.72, 2.62), (.64, 2.66), (.60, 2.44), (.22, 2.40), (.20, 2.60), (0, 2.60)], k['black'], 48)
-    bolt(ten, (-2.02, 8.05, 2.6), 'z', .08, m)
+    soft(ten, (-2.10, 8.30, 1.80), (-1.54, 9.02, 2.30), .12, k['cast'], None, 3)
+    c = (-1.82, 8.76, 0)                                                        # idler: middle, size and depth from the scans
+    lathe(ten, c, 'z', [(.20, 2.28), (.20, 2.56), (.50, 2.58), (.53, 2.61), (.53, 2.87), (.50, 2.90), (.46, 2.76), (.22, 2.72), (.20, 2.88), (0, 2.88)], k['black'], 48)
+    bolt(ten, (c[0], c[1], 2.88), 'z', .08, m)
     for i in range(6):
-        band(ten, c, 'z', (.54, .30), 2.446, 2.420, TAU * i / 6, TAU * i / 6 + .55, k['hole'], 4)
+        band(ten, c, 'z', (.43, .27), 2.759, 2.733, TAU * i / 6, TAU * i / 6 + .55, k['hole'], 4)
 
 
 def radiator(rad, m, k):
@@ -522,5 +524,10 @@ def fit(sc, m, new, variant='ext'):
         if name in names:
             make(new(name), m, k)
     fan(next(p for p in sc.parts if p.name == 'engine_block'), m, k)
+    if variant == 'ext':                                                        # wheels of the belt, in one plane
+        from ac import CRANK, PUMP, STEER
+        block = next(p for p in sc.parts if p.name == 'engine_block')
+        for (x, y, r), p in ((CRANK, block), (PUMP, block), (STEER, next(p for p in sc.parts if p.name == 'power_steering_pump'))):
+            lathe(p, (x, y, 0), 'z', [(0, 2.38), (.20, 2.38), (.20, 2.58), (r - .03, 2.58), (r, 2.60), (r, 2.88), (r - .03, 2.90), (r - .07, 2.70), (.2, 2.70), (.2, 2.80), (0, 2.80)], k['black'], 56)
     valve_cover(new('valve_cover'), m, k, 1)
     valve_cover(new('valve_cover_r'), m, k, -1)

@@ -5,7 +5,8 @@ const running = [
   'wheelFront', 'wheelRear', 'frontRotor', 'frontCaliper', 'frontSpindle',
   'lowerControlArm', 'upperControlArm', 'coilSpring', 'frontShock', 'frontSwayBar', 'frontSwayLink',
   'steeringBox', 'pitmanArm', 'tieRod', 'steeringWheel', 'steeringColumn',
-  'rearAxle', 'leafSpring', 'rearShock', 'driveshaft', 'trans4l60e',
+  'frontBrakePads', 'frontBrakeHose', 'frontWheelBearing', 'lowerBallJoint', 'upperBallJoint', 'idlerArm',
+  'rearDrum', 'rearBrakeShoes', 'wheelCylinder', 'rearAxle', 'leafSpring', 'rearShock', 'driveshaft', 'trans4l60e',
 ];
 export default {
   // 4L60-E 4-speed automatic + RPO GU4 3.08:1 rear axle; 4.3L LB4 TBI V6 (165 hp @ 4000, 319 N·m @ 2400)
@@ -17,20 +18,22 @@ export default {
   pivot: { low: [5.85, 2.55, 0], high: [5.65, 5.20, -0.05] }, axis: [0, 3.40, -31.2], bar: 0.55,
   moves: [
     { nodes: ['wheel_front', 'front_rotor'], by: 'front', at: hub, axis: [1, 0, 0], on: 'hub' },
-    { nodes: ['front_spindle', 'front_caliper'], on: 'hub' },
+    { nodes: ['front_spindle', 'front_caliper', 'front_brake_pads', 'front_wheel_bearing'], on: 'hub' },
     { nodes: ['pitman_arm'], by: 'steering', times: 0.06, at: [4.72, 3.40, 2.65], axis: [0, 1, 0] },
     { nodes: ['front_sway_bar'], by: 'bar', times: -0.25, at: [0, 2.45, 3.0], axis: [1, 0, 0] },
-    { nodes: ['wheel_rear'], by: 'rear', at: rear, axis: [1, 0, 0], on: 'axle' },
-    { nodes: ['rear_axle'], on: 'axle' },
+    { nodes: ['wheel_rear', 'rear_drum'], by: 'rear', at: rear, axis: [1, 0, 0], on: 'axle' },
+    { nodes: ['rear_axle', 'rear_brake_shoes', 'wheel_cylinder'], on: 'axle' },
     { nodes: ['steering_wheel'], by: 'steering', at: [3.70, 9.65, -10.15], axis: column },
   ],
   links: [
-    { nodes: ['lower_control_arm'], from: [3.65, 2.66, 0], to: [5.85, 2.55, 0] },
-    { nodes: ['upper_control_arm'], from: [4.25, 5.72, 0], to: [5.65, 5.20, -0.05] },
+    { nodes: ['lower_control_arm', 'lower_ball_joint'], from: [3.65, 2.66, 0], to: [5.85, 2.55, 0] },
+    { nodes: ['upper_control_arm', 'upper_ball_joint'], from: [4.25, 5.72, 0], to: [5.65, 5.20, -0.05] },
     { nodes: ['coil_spring', 'front_shock'], from: [4.85, 5.30, 0], to: [4.85, 2.62, 0], end: 0.60 },
     { nodes: ['front_sway_link'], from: [4.85, 2.28, 0.86], start: 'bar', to: [4.85, 2.78, 0.86], end: 0.55 },
     { nodes: ['driveshaft'], by: 'shaft', times: -1, from: [0, 4.42, -11.75], to: [0, 3.44, -29.0], end: 'axle' },
-    { nodes: ['rear_shock'], from: [4.65, 5.10, -29.5], to: [4.65, 3.10, -31.0], end: 'axle' },
+    { nodes: ['rear_shock'], from: [3.15, 5.50, -34.1], to: [3.62, 2.62, -31.3], end: 'axle' },
+    { nodes: ['front_brake_hose'], from: [4.70, 5.50, -2.00], to: [5.50, 4.00, -0.96] },
+    { nodes: ['rear_brake_hose'], from: [1.60, 5.50, -28.80], to: [0, 4.70, -31.3], end: 'axle' },
   ],
   lamps: [
     { nodes: ['headlight'], on: ['headlight', 'chrome'], by: 'low', color: 0xfff5dc, power: 2.2, at: [6.0, 7.68, 7.3], faces: [0.1, 0, 1], size: 3.4 },

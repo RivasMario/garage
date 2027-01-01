@@ -1,7 +1,9 @@
 """Build 3D GLB files for the 1995 GMC Sonoma Extended Cab (2WD, 4.3L VIN Z TBI).
 
 Run from the repo root:
-    python3 car-src/gmc-sonoma-1995-ext/build.py
+    python3 car-src/gmc-sonoma-1995-ext/build.py            # everything
+    python3 car-src/gmc-sonoma-1995-ext/build.py ac         # only the complete A/C, a few seconds
+    python3 car-src/gmc-sonoma-1995-ext/build.py sway       # only the rear sway bar mockup
 """
 import os
 import shutil
@@ -12,6 +14,8 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
+import ac  # noqa: E402
+import sway  # noqa: E402
 from sonoma_model import build_truck  # noqa: E402
 
 KEY = 'gmc-sonoma-1995-ext'
@@ -33,8 +37,13 @@ def optimize_glb(path):
 
 def main():
     with tempfile.TemporaryDirectory() as tmp:
-        base_glb, body_glb, wiring_glb = build_truck('ext', tmp)
-        for name, path in (('base', base_glb), ('body', body_glb), ('wiring', wiring_glb)):
+        extra, asked, made = {'ac': ac, 'sway': sway}, sys.argv[1:], []
+        for name in [n for n in extra if n in asked or not asked]:
+            made.append((name, os.path.join(tmp, name + '.glb')))
+            extra[name].build(made[-1][1])
+        if not asked:
+            made = list(zip(('base', 'body', 'wiring'), build_truck('ext', tmp))) + made
+        for name, path in made:
             subprocess.run([sys.executable, os.path.join(ROOT, 'car-src', 'tools', 'finish.py'), path, path], check=True)   # shade and grain
             optimize_glb(path)
             subprocess.run(['node', os.path.join(ROOT, 'scripts', 'put-model.mjs'), KEY, name, path], check=True)

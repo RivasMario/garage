@@ -980,18 +980,22 @@ def bay(sc, m, variant='ext'):
 
     # Scan-aligned serpentine belt wrapping crank, P/S pump, alternator, water pump & tensioner/idler (bypassing Kinger's unbelted A/C compressor)
     sbelt = new('serpentine_belt')
-    idler = (-2.28, 8.38, 2.40) if variant == 'reg' else (-2.02, 8.05, 2.48)
-    sbelt.tube([
-        (0.0, 4.45, 2.55),
-        (2.55, 5.95, 2.55),
-        (3.05, 6.50, 2.55),
-        (2.38, 9.05, 2.75),
-        (1.70, 9.25, 2.75),
-        (0.0, 7.38, 2.58),
-        (idler[0] - .55, idler[1] + .35, idler[2]),
-        (idler[0] - .65, idler[1] - .25, idler[2]),
-        (0.0, 4.45, 2.55),
-    ], .085, m['tire'], segs=8)
+    if variant == 'ext':
+        import ac
+        ac.belt(sbelt, ac.WITHOUT, m['tire'])
+    else:
+        idler = (-2.28, 8.38, 2.40)
+        sbelt.tube([
+            (0.0, 4.45, 2.55),
+            (2.55, 5.95, 2.55),
+            (3.05, 6.50, 2.55),
+            (2.38, 9.05, 2.75),
+            (1.70, 9.25, 2.75),
+            (0.0, 7.38, 2.58),
+            (idler[0] - .55, idler[1] + .35, idler[2]),
+            (idler[0] - .65, idler[1] - .25, idler[2]),
+            (0.0, 4.45, 2.55),
+        ], .085, m['tire'], segs=8)
 
     if variant == 'ext':
         # Electronic cruise control servo module (RPO K34 confirmed on Kinger RPO sticker & bay scan) + throttle cable to TBI
@@ -1008,10 +1012,12 @@ def bay(sc, m, variant='ext'):
             plug.box(-2.58, 10.02, z - .28, -2.50, 10.10, z - .24, m['copper'])
 
     if variant == 'ext':
-        fuse = sc.part('battery_added_fuse')                                        # not factory: battery + through an inline fuse, over the tank to the fender
-        fuse.tube([(-4.93, 8.42, 3.18), (-4.42, 8.65, 3.12), (-4.48, 8.95, 2.86), (-4.82, 9.25, 2.62), (-5.12, 9.30, 2.30)], .045, m['red'], segs=8)
-        fuse.cyl((-5.12, 9.30, 2.30), (-5.82, 9.15, 2.0), .15, .15, m['trim'], segs=14)
-        fuse.tube([(-5.82, 9.15, 2.0), (-6.32, 8.88, 2.0), (-6.74, 8.3, 2.1), (-6.78, 7.5, 2.2)], .035, m['trim'], segs=8)
+        fuse, k = sc.part('battery_added_fuse'), engine.paints(sc)                  # not factory. Its path, on both bay scans: battery cable, two yellow crimps, fuse holder across the coolant tank, thin wire down to the fender
+        engine.hose(fuse, [(-4.08, 8.13, 2.86), (-4.09, 8.24, 2.78), (-4.18, 8.55, 2.73), (-4.40, 9.02, 2.73), (-4.65, 9.24, 2.62), (-4.90, 9.25, 2.43), (-5.18, 9.19, 2.34)], .034, m['red'], 12, 60)
+        engine.hose(fuse, [(-4.35, 8.92, 2.77), (-4.40, 9.02, 2.73), (-4.47, 9.10, 2.70)], .055, m['yellow'], 14, 10)
+        engine.lathe(fuse, (-4.08, 8.12, 2.985), (0, .06, -1), [(0, 0), (.075, 0), (.075, .025), (.05, .03), (.05, .15), (0, .15)], m['yellow'], 16)
+        engine.lathe(fuse, (-5.13, 9.195, 2.352), (-.77, -.14, -.21), [(0, 0), (.075, 0), (.085, .03), (.12, .06), (.12, .36), (.105, .37), (.105, .40), (.12, .41), (.12, .72), (.08, .76), (.05, .83), (0, .83)], k['plastic'], 24)
+        engine.hose(fuse, [(-5.90, 9.055, 2.142), (-6.10, 8.95, 2.19), (-6.35, 8.87, 2.38), (-6.62, 8.70, 2.60), (-6.80, 8.42, 2.78), (-6.87, 8.22, 2.88)], .022, k['black'], 10, 50)
 
     # Hood latch assembly on upper radiator core support (Chilton 11-7 Figs. 9.6 & 9.7):
     # 2-bolt mounting plate, primary jaw/pawl + return spring, curved vertical secondary safety catch hook,
