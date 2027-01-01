@@ -1045,22 +1045,8 @@ def bay(sc, m, variant='ext'):
 
     # Scan-aligned serpentine belt wrapping crank, P/S pump, alternator, water pump & tensioner/idler (bypassing Kinger's unbelted A/C compressor)
     sbelt = new('serpentine_belt')
-    if variant == 'ext':
-        import ac
-        ac.belt(sbelt, ac.WITHOUT, m['tire'])
-    else:
-        idler = (-2.28, 8.38, 2.40)
-        sbelt.tube([
-            (0.0, 4.45, 2.55),
-            (2.55, 5.95, 2.55),
-            (3.05, 6.50, 2.55),
-            (2.38, 9.05, 2.75),
-            (1.70, 9.25, 2.75),
-            (0.0, 7.38, 2.58),
-            (idler[0] - .55, idler[1] + .35, idler[2]),
-            (idler[0] - .65, idler[1] - .25, idler[2]),
-            (0.0, 4.45, 2.55),
-        ], .085, m['tire'], segs=8)
+    import ac
+    ac.belt(sbelt, ac.WITHOUT if variant == 'ext' else ac.BARE, m['tire'])
 
     if variant == 'ext':
         # Electronic cruise control servo module (RPO K34 confirmed on Kinger RPO sticker & bay scan) + throttle cable to TBI
@@ -1209,29 +1195,14 @@ def bay(sc, m, variant='ext'):
     ff.cyl((3.55, 3.35, fz - .55), (3.55, 3.35, fz + .55), .24, .24, m['steel'], segs=16)
     ff.tube([(3.55, 3.35, fz - 2.2), (3.55, 3.35, fz - .55)], .045, m['steel'], segs=6)
     ff.tube([(3.55, 3.35, fz + .55), (3.55, 3.35, fz + 2.2)], .045, m['steel'], segs=6)
-    # 3. Mechanical water pump & pulley bolted to front of 4.3L timing cover
-    wp = sc.part('water_pump')
-    wp.cyl((0.0, 6.55, 3.22), (0.0, 6.55, 3.88), .62, .48, m['iron'], segs=18)
-    wp.cyl((0.0, 6.55, 3.88), (0.0, 6.55, 4.12), .68, .68, m['trim'], segs=20)
-    # 4. Thermal fan clutch + 5-blade mechanical cooling fan centered inside radiator shroud
-    cfan = sc.part('cooling_fan')
-    cfan.cyl((0.0, 6.55, 4.12), (0.0, 6.55, 4.58), .52, .46, m['alum'], segs=18)
-    for i in range(5):
-        a = 2 * math.pi * i / 5
-        ca, sa = math.cos(a), math.sin(a)
-        px0, py0 = .42 * ca, 6.55 + .42 * sa
-        px1, py1 = 1.82 * ca, 6.55 + 1.82 * sa
-        tx, ty = -.26 * sa, .26 * ca
-        cfan.quad((px0 - tx, py0 - ty, 4.32), (px0 + tx, py0 + ty, 4.46), (px1 + tx, py1 + ty, 4.48), (px1 - tx, py1 - ty, 4.30), m['trim'])
-    # 5. Thermostat housing / water neck (GM 10190925) at top-front center of intake manifold
-    tstat = sc.part('thermostat_housing')
-    tstat.cyl((0.0, 8.12, 1.38), (0.0, 8.48, 1.38), .34, .26, m['alum'], segs=14)
-    tstat.cyl((0.0, 8.45, 1.38), (0.0, 8.68, 1.82), .22, .20, m['alum'], segs=12)
-    # 6. Heater core + twin copper firewall coolant tubes inside passenger HVAC cowl box
-    hcore = sc.part('heater_core')
-    hcore.bevel_box(-5.55, 6.95, -4.18, -4.42, 8.05, -3.55, .06, m['alum'])
-    for hy in (7.32, 7.72):
-        hcore.cyl((-4.85, hy, -3.55), (-4.85, hy, -2.85), .09, .09, m['copper'], segs=10)
+    # 3. Water pump, fan, thermostat, heater hoses and heater core: service.py
+    import service
+    ek = engine.paints(sc)
+    service.water_pump(sc.part('water_pump'), m, ek)
+    service.fan(sc.part('cooling_fan'), m, ek)
+    service.thermostat(sc.part('thermostat_housing'), m, ek)
+    service.heater_hoses(sc.part('heater_hose_intake'), sc.part('heater_hose_pump'), m, ek)
+    service.heater_core(sc.part('heater_core'), m)
 
     # ---- Batch 3: 4L60-E VSS & Cab Pedals / Switches (real 1995 A/T 2WD hardware) ----
     # 1. Vehicle Speed Sensor (VSS) on left rear of 4L60-E extension housing (Component Locator p.2)

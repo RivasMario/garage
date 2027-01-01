@@ -1,4 +1,5 @@
 // Tools used by the 1995 GMC Sonoma Extended Cab (Kinger) repair procedures.
+import { shopTools } from './shop.js';
 import known from '../../../data/tools.js';
 
 const use = [
@@ -48,9 +49,11 @@ export default {
   wrench8: { name: '8 mm (5/16 in) wrench for GM side-terminal battery bolts' },
   socket7: { name: '7 mm socket' },
   socket13: { name: '13 mm socket' },
+  socket15: { name: '15 mm socket' },
   socket19: { name: '19 mm (3/4 in) socket' },
   torx25: { name: 'T25 Torx bit' },
   jumperWire: { name: 'Short jumper wire or paperclip (for ALDL flash codes)' },
   aaBattery: { name: 'AA 1.5 V battery (for speaker pop test)' },
   wheelWrench: { name: 'Wheel wrench with the chisel end (kept behind the seat)' },
+  ...shopTools,
 };

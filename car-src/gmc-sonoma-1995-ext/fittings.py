@@ -30,6 +30,8 @@ def door_panel(sc, m, k):
 
 
 def tailgate_lock(sc, m, k, back):
+    import doors
+    doors.tailgate_cables(sc, m, k, back)
     a, f = sc.part('tailgate_latch'), k['frame']
     z = back + .09
     soft(a, (-.66, 8.60, z - .09), (.66, 9.20, z - .04), .02, f)                 # plate behind the handle with its two levers

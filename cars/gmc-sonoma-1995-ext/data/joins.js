@@ -1,4 +1,6 @@
 // Key part relationships on the 1995 GMC Sonoma Extended Cab.
+import { shopJoins } from './shop.js';
+
 export default {
   oilDrainPlug: { on: ['oilPan'] },
   doorHandle: { on: ['door'] },
@@ -96,4 +98,5 @@ export default {
   parkingBrakeLeftCable: { on: ['parkingBrakeEqualizer', 'rearDrum'] },
   parkingBrakeRightCable: { on: ['parkingBrakeEqualizer', 'rearDrum'] },
   acCondenser: { on: ['radiator'] },
+  ...shopJoins,
 };

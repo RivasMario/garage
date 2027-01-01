@@ -1,5 +1,7 @@
 // Guided fault-finding checks tailored specifically to Queenie (1995 GMC Sonoma SL Regular Cab).
 // Queenie's actual issues: front-left crash horn/G108, broken left visor plug dome bridge, and cold-start long cranking.
+import { shopChecks } from './shop.js';
+
 export default {
   hornDiag: {
     start: 'fuse2',
@@ -198,4 +200,5 @@ export default {
       },
     },
   },
+  ...shopChecks,
 };

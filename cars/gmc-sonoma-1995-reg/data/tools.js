@@ -1,4 +1,5 @@
 // Tools used by the 1995 GMC Sonoma Regular Cab (Queenie) repair procedures.
+import { shopTools } from './shop.js';
 import known from '../../../data/tools.js';
 
 const use = [
@@ -17,6 +18,8 @@ const use = [
   'needlePliers',
   'clampPliers',
   'trimTool',
+  'scraper',
+  'flat',
   'paintMarker',
   'tape',
   'strongWire',
@@ -45,6 +48,7 @@ export default {
   wrench8: { name: '8 mm (5/16 in) wrench for GM side-terminal battery bolts' },
   socket7: { name: '7 mm socket' },
   socket13: { name: '13 mm socket' },
+  socket15: { name: '15 mm socket' },
   socket18: { name: '18 mm (or 3/4 in) socket for suspension/frame bolts' },
   socket19: { name: '19 mm (3/4 in) socket' },
   wrench18: { name: '18 mm wrench' },
@@ -57,4 +61,5 @@ export default {
   torx25: { name: 'T25 Torx bit' },
   jumperWire: { name: 'Short jumper wire or paperclip (for ALDL flash codes)' },
   wheelWrench: { name: 'Wheel wrench with the chisel end (kept behind the seat)' },
+  ...shopTools,
 };

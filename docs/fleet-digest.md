@@ -32,8 +32,8 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 
 ## 1995 GMC Sonoma SLS Ext Cab (Kinger) (`gmc-sonoma-1995-ext`)
 
-- **Parts modeled:** 273
-- **Jobs / diagnostic trees:** 22 (4 interactive fault-finders)
+- **Parts modeled:** 289
+- **Jobs / diagnostic trees:** 27 (5 interactive fault-finders)
 - **Routed 3D wiring circuits:** 20
 
 ### Jobs & Diagnostics
@@ -65,6 +65,15 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - A/C compressor pull, line cap & 1994–95 bracket swap
 - Fuel smell: check vapor hoses and replace the charcoal canister
 - Spare tire: lower it and raise it with the winch
+- Rear axle seal and bearing *(left/right)*
+
+**Cooling**
+- Find a coolant leak *(interactive fault-finder)*
+- Water pump
+- Thermostat
+
+**Doors and windows**
+- Window crank and regulator *(left/right)*
 
 ### Verified OEM Part Numbers, Specs, Torques & Rules
 
@@ -131,7 +140,6 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Idler arm:** OEM: `GM 26041013` | Frame bolts: 60 ft-lb (81 N·m) | Relay rod nut: 35 ft-lb (47 N·m) | LMC Truck: 29-5430, $17.55, or 29-5432, $20.95: match the old one
 - **Outer tie rod end:** OEM: `GM 26041018 / LMC 29-5420` | Relay rod: GM 12386615 (1994–95 outer tie rod — do not mix with 1996+ 26054936) | LMC price: $11.95 each (1982-95) | Knuckle nut (1995+): 39 ft-lb (53 N·m) | Relay rod nut: 35 ft-lb (47 N·m) | Adjuster sleeve clamp bolts (1994–95): 168 in-lb (19 N·m)
 - **Fuel tank:** Capacity: 20 gal (76 L) | Rear fuel lines (Ext Cab): GM 15978938 (feed) / 15978937 (return) | LMC Truck: Tank 29-3001, $89.95 · Sending unit 29-3126, $65.95
-- **Exhaust system:** OEM: `GM 15994357 (Ext Cab muffler)` | O2 sensor (LB4): GM 19178959 (3-way; not L35 19178930) | Manifold pipe (LB4/M30): GM 15964507 | Pipe-to-manifold nuts: 15–22 ft-lb (20–30 N·m)
 - **4.3L V6 engine block (VIN Z, RPO LB4):** RPO / Emissions: LB4 262 cu in 4.3L TBI V6, California Tier 1 emissions (RPO YF5 / NB6 / YA7 — important when ordering O2/EGR/cat parts) | Cylinders / Firing order: LH 1-3-5, RH 2-4-6 · Firing order 1-6-5-4-3-2 (Chilton 2B-21) | Oil capacity: 4.5 qt with filter (SAE 5W-30) | Rear main seal retainer: 132 in-lb (15 N·m)
 - **Valve cover:** Bolt torque: 90 in-lb (10.2 N·m)
 - **Intake manifold:** OEM: `GM 10172811 (gasket 12518285)` | MAP / ECT (PCM) / PCV: GM 12569240 / GM 15326386 / GM 8995284 | Bolts (1994–95 VIN Z): 35 ft-lb (47 N·m) · Bolt A: 41 ft-lb (56 N·m)
@@ -172,7 +180,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Velour dash cover, gray (LMC):** OEM: `LMC 29-8943-GR` | LMC price: $55.45 (catalog CST.97, to Jan 20, 2027) | Held by: Self-adhesive hook-and-loop tabs
 - **Instrument bezel cover, black (LMC):** OEM: `LMC 29-8786-BL` | LMC price: $149.95 (catalog CST.97, to Jan 20, 2027) | Listed for: 1994-97 | Radio: Check the opening against the Kenwood before gluing anything *(verify on vehicle)*
 - **Inside door handle (LMC):** OEM: `LMC 29-7332 (LH) / 29-7333 (RH)` | LMC price: $9.95 left, $8.95 right (catalog CST.97, to Jan 20, 2027)
-- **Window crank (LMC):** OEM: `LMC 29-7201` | LMC price: $5.95 each, 2 needed (catalog CST.97, to Jan 20, 2027) | Only for: Manual windows *(verify on vehicle)*
+- **Window crank (LMC):** OEM: `LMC 29-7201` | LMC price: $5.95 each, 2 needed (catalog CST.97, to Jan 20, 2027) | Only for: Manual windows, like this truck
 - **Stainless door sill plate (LMC):** OEM: `LMC 29-4997` | LMC price: $19.95 for the pair (catalog CST.97, to Jan 20, 2027)
 - **Door weatherstrip on the cab (LMC):** OEM: `LMC 29-7650` | LMC price: $22.95 each, 2 needed (catalog CST.97, to Jan 20, 2027) | Goes with: Drip weatherstrip LMC 29-7660, $14.95 each
 - **Dome light kit, clear lens and LED (LMC):** OEM: `LMC 29-8360` | LMC price: $18.95 (catalog CST.97, to Jan 20, 2027) | Kit has: Chrome housing, clear lens, white LED bulb
@@ -194,7 +202,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **EVAP canister purge solenoid:** Location: Top rear of the engine, driver side (1995 component locator, 4.3L VIN Z, automatic)
 - **Inline steel fuel filter:** OEM: `GM 25171792 (ACDelco GF652)` | Location: Clipped inside left frame rail beneath driver seat
 - **Mechanical water pump & pulley (4.3L LB4):** Location: Front of 4.3L timing cover (verify flat back-plate casting before ordering)
-- **Thermal fan clutch & 5-blade mechanical cooling fan:** Location: Bolted to water pump hub inside upper/lower fan shroud
+- **Fan clutch and cooling fan:** Location: Bolted to water pump hub inside upper/lower fan shroud
 - **Thermostat housing & 195 °F thermostat:** OEM: `GM 10190925 (195 °F w/ seal)` | Fitment: LB4 water neck (do not use L35 24506986)
 - **HVAC heater core & firewall tubes:** Location: Inside passenger firewall HVAC housing (C60 A/C & heater module)
 - **Vehicle Speed Sensor (VSS — 4L60-E tailhousing):** Location: Left rear of 4L60-E extension housing (feeds DRAC/VSS Buffer)
@@ -203,6 +211,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Door jamb courtesy light plunger switch (LH & RH):** Location: Front A-pillar door jambs; grounds WHT courtesy circuit when door opens
 - **Lower-column ignition & headlamp dimmer switches:** Location: Top of lower steering column jacket, rod-actuated from lock cylinder & turn stalk
 - **Park/Neutral Safety & Backup Light switch (A/T):** Location: Top of steering column below mounting bracket (1995 A/T Component Locator p.4)
+- **Coolant recovery reservoir:** Shape: Top measured on the bay scans. Underside from photos of the same part | Replacement: Dorman 603-111 *(verify on vehicle)* | Held by: A nut in the notch and a bolt at the front ear | Hose route to the radiator: Measured on the bay scans. Hidden only where it turns low beside the tank
 - **Windshield washer reservoir:** OEM: `LMC 29-8036` | LMC price: $16.95. Cap 36-4096 $3.95
 - **4L60-E 4-speed automatic transmission (RPO M30):** RPO: M30 (4-speed auto w/ overdrive) | Fluid: Dexron III (or GM Dexron VI) | Pan service fill: 3.5–5 qt (start at 3.5 qt, check hot in Park; Chilton 1-37: 5 qt) | P/N switch & lever nut (1995): 20 ft-lb (27 N·m) | Mount / Crossmember: To trans 18 ft-lb (24 N·m) · To crossmember 38 ft-lb (52 N·m) · Crossmember 35 ft-lb (47 N·m)
 - **4L60-E transmission pan bolts:** Quantity: 16 (4L60-E metric pan) | Torque: 8–10 ft-lb (11–14 N·m)
@@ -243,7 +252,8 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Front ABS wheel speed sensor (w/ brake shield):** OEM: `GM 15725355 (LH) / 15725356 (RH)` | Coil resistance (41–110°F): 1125–1700 ohms (920–1440 ohms <40°F, Chilton 9-23)
 - **HVAC blower motor, resistor & passenger-firewall A/C relay bracket:** OEM: `GM 15094285 (resistor) / 19118886 (relay)` | Location: Right engine-bay firewall cowl; A/C clutch relay & blower high-speed relay bracket mounted at passenger firewall corner (Mitchell 1995 VIN Z Locator & Kinger scan)
 - **Headlamp and panel dimmer switch:** OEM: `GM 19245091` | Location: Left dash bezel above fuse block
-- **SIR Airbag DERM (Diagnostic & Energy Reserve Module):** Location: Center floor tunnel under console/seat (Fig. 56)
+- **Passenger side kick panel:** Behind it: The airbag module (DERM) | Shape: From photos of the part. Size fitted to this model *(verify on vehicle)*
+- **SIR Airbag DERM (Diagnostic & Energy Reserve Module):** Location: Behind the passenger side kick panel (Haynes 12-28) | Part number: GM 16176557 on 1995 to 1997 S-10 Blazers *(verify on vehicle)* | Plug: Yellow, 24 pins, with an orange lock | Before you unplug it: Pull Fuse 22 (AIR BAG 10 A) and wait 10 min | How it sits: Screwed to the back of the trim, plug down, seal toward the body (photos of 1995 to 1997 parts) | Size: About 13 x 10 x 3 cm, scaled from its plug *(verify on vehicle)*
 - **Overhead cab dome lamp:** Bulb: 212-2
 - **Firewall bulkhead connector, engine bay to fuse block (C100):** Location: Left firewall, just outboard of the brake booster (Queenie bay scans) | Held by: One middle bolt; the cabin half sits on the back of the fuse block | C number: The locator calls C100 a black 15-pin above the left wheelhouse; that this is the same connector is not confirmed *(verify on vehicle)*
 - **Right engine-bay harness connector (C101):** Pins: Medium gray 5-pin, right engine bay near wheelhouse
@@ -284,7 +294,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Red BRAKE warning lamp harness (Fig. 39):** Runs from: Cluster BRAKE lamp -> Diode module | Runs to: Park brake switch, pressure switch & ABS BPMV H | Carries: TAN/WHT ground-switched indicator
 - **4WAL ABS front wheel speed sensor wires (Fig. 11):** Runs from: 4WAL ABS BPMV | Runs to: Left & right front wheel speed sensors | Carries: AC wheel-speed pulse signal
 - **HVAC blower motor, resistor & A/C clutch wires (Figs. 5 & 7):** Runs from: Dash HVAC switch & relay | Runs to: Firewall blower motor, resistor & A/C clutch | Carries: Blower speeds & A/C clutch 12 V
-- **SIR driver airbag yellow conduit (DERM -> CPA -> coil):** Runs from: Center floor SIR DERM | Runs to: Yellow CPA plug & column clockspring | Carries: Driver airbag deployment circuit — never probe
+- **SIR driver airbag yellow conduit (DERM -> CPA -> coil):** Runs from: DERM behind the passenger side kick panel | Runs to: Yellow CPA plug & column clockspring | Carries: Driver airbag deployment circuit — never probe
 - **Instrument cluster & dash illumination wires (Figs. 40 & 42):** Runs from: Headlamp dimmer & Fuse 4 GAUGES | Runs to: Instrument cluster & radio illumination | Carries: Dimmed backlight & gauge power
 - **Fuel pump relay & tank feed harness:** Runs from: Fuse 9 -> Fuel pump relay | Runs to: Tank fuel pump along left frame rail | Carries: 12 V pump power (GRY)
 - **PCM to TBI injectors & distributor harness:** Runs from: PCM behind right dash | Runs to: TBI injectors & rear distributor | Carries: Injector pulses & ignition timing
@@ -296,6 +306,18 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Extended-cab rear pillar speaker wires (Fig. 53):** Runs from: Radio C2 pins G/H (YEL/BRN LR) & E/F (LT BLU/DK BLU RR) | Runs to: Both door sills & up extended-cab rear pillars | Carries: Rear left & right extended-cab speaker audio
 - **Master dash, PCM & horn ground harness:** Runs from: Dash bus, wiper, PCM & horns | Runs to: G117, G114, G108, G109 | Carries: Chassis ground return
 - **Rear frame lighting, step-bumper license lamps & CHMSL harness to G404:** Runs from: Headlight switch Fuse 3 (CKT 9 BRN), column C206 (CKT 18 YEL / CKT 19 DK GRN), P/N switch (LT GRN) & brake switch (CKT 17 WHT) | Runs to: Left/Right Tail/Stop/Turn, Backup, LH & RH Step-Bumper License Lamps (194 bulbs), cab-roof CHMSL & G404 | Carries: Mitchell Fig. 30 / Chilton 12-42: 0.8–1.0 mm² BRN (CKT 9) + 0.8 mm² BLK (CKT 150) to both bumper license lamps
+- **Window crank:** Held by: A spring clip behind the handle | Replacement: LMC 29-7201, $5.95 (catalog CST.97) | Shape: General GM type. Look at yours *(verify on vehicle)*
+- **Manual window regulator:** Held by: Four 3/16 in rivets | Arms: Two crossed arms with three rollers and a spring that carries the glass | Place in the door: From drawings, not measured *(verify on vehicle)*
+- **Tailgate cables:** Shape and place: Estimate *(verify on vehicle)*
+- **Front seat belt and reel:** Check (Haynes 1-16): Webbing free of cuts, locks on a sharp pull, rewinds fully | Reel at the foot of the door post: Estimate *(verify on vehicle)*
+- **Heater hose from the intake manifold:** Route: Measured on the engine bay scans of both trucks | Connector: Quick connector beside the thermostat. 27 mm deep socket on a later S-10 *(verify on vehicle)*
+- **Heater hose to the water pump:** Route: Measured on the engine bay scans of both trucks
+- **Engine mounts:** Worn when: Rubber is split, or the engine jumps when put in gear | LMC 29-1710: Listed for the 4.3L to 1993 only *(verify on vehicle)*
+- **Transmission mount:** Test (Haynes 7B-5): Pry between transmission and crossmember. It should hardly move
+- **Exhaust front pipe:** OEM: `GM 15964507` | O2 sensor (LB4): GM 19178959 (3-way; not L35 19178930) | Pipe-to-manifold nuts: 15–22 ft-lb (20–30 N·m)
+- **Muffler:** OEM: `GM 15994357 (extended cab)`
+- **Rear axle shafts:** Held in by: A C-shaped clip inside the differential | Spline and length: 26 spline, 26 7/8 in (LMC 29-6810, listed for 1982–93 2WD) *(verify on vehicle)*
+- **Rear axle bearing and seal:** LMC seal / bearing: 29-5362 / 29-6720, listed to 1993 *(verify on vehicle)* | Seal depth: Flush with the end of the axle tube
 
 ### 3D Wiring Circuits
 
@@ -317,15 +339,15 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Cruise control K34 & steering column C206 (WITH cruise)** (Engine & 4L60-E): Kinger-only RPO K34: Fuse 18 (BRAKE) and the steering-column multifunction switch (GM 26100985 — turn/dimmer/wiper + cruise ON/SET/RESUME/COAST) route through column connector C206 and the brake-pedal cruise release switch (GM 15957987) to the electronic cruise servo (GM 25163349) and throttle cable (15954045) on the left inner fender. Queenie has no K34 cruise wires at C206.
 - **HVAC blower motor, resistor & A/C clutch (Figs. 5 & 7)** (HVAC): Dash blower switch routes power through the passenger firewall grommet to the cowl resistor pack, blower motor, accumulator pressure cycling switch, and the 2-wire A/C compressor clutch plug on the passenger side of the 4.3L V6.
 - **4WAL ABS BPMV & wheel speed sensors (Fig. 11)** (Brakes & safety): The 4-wheel ABS Brake Pressure Modulator Valve on the left inner fender reads both front magnetic wheel speed sensors and feeds the cluster BRAKE warning lamp on pin H.
-- **SIR driver airbag & DERM yellow conduit (Fig. 56)** (Brakes & safety): Fuse 22 (AIR BAG 10 A) powers the floor-mounted SIR DERM, which connects through dedicated yellow safety conduit and the yellow CPA plug at the base of the steering column to the driver airbag coil. Pull Fuse 22 and wait 10 min before unplugging.
+- **SIR driver airbag & DERM yellow conduit (Fig. 56)** (Brakes & safety): Fuse 22 (AIR BAG 10 A) powers the SIR DERM behind the passenger side kick panel, which connects through dedicated yellow safety conduit and the yellow CPA plug at the base of the steering column to the driver airbag coil. Pull Fuse 22 and wait 10 min before unplugging.
 - **Instrument cluster, dash switches, ashtray/lighter & illumination (Figs. 40 & 42)** (Interior): Fuse 4 (GAUGES 20 A) feeds cluster gauges and warning lamps while the headlamp dimmer outputs dimmed GRY illumination to the cluster, dash control buttons (headlamp, HVAC panel, hazard/cargo), radio, and cigarette ashtray lamp (lighter socket fed by Fuse 7 PWR AUX). All dash switch grounds tie into the main dash trunk to G117.
 
 ---
 
 ## 1995 GMC Sonoma SL Reg Cab (Queenie) (`gmc-sonoma-1995-reg`)
 
-- **Parts modeled:** 235
-- **Jobs / diagnostic trees:** 17 (3 interactive fault-finders)
+- **Parts modeled:** 251
+- **Jobs / diagnostic trees:** 22 (4 interactive fault-finders)
 - **Routed 3D wiring circuits:** 18
 
 ### Jobs & Diagnostics
@@ -352,6 +374,15 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - Tune-up: spark plugs, distributor & air filter (cold crank prep)
 - Fuel smell: check vapor hoses and replace the charcoal canister
 - Spare tire: lower it and raise it with the winch
+- Rear axle seal and bearing *(left/right)*
+
+**Cooling**
+- Find a coolant leak *(interactive fault-finder)*
+- Water pump
+- Thermostat
+
+**Doors and windows**
+- Window crank and regulator *(left/right)*
 
 ### Verified OEM Part Numbers, Specs, Torques & Rules
 
@@ -420,7 +451,6 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Idler arm:** OEM: `GM 26041013` | Crash status: INSPECT — passenger side, check for play after the hit *(verify on vehicle)* | Frame bolts: 60 ft-lb (81 N·m) | Relay rod nut: 35 ft-lb (47 N·m)
 - **Outer tie rod end:** OEM: `GM 26041018 / LMC 29-5420` | Crash status: REPLACEMENT IN HAND (left tie rod + sleeve) — verify 5/8" 1995 thread & test taper in any 1996+ spindle *(verify on vehicle)* | Relay rod: GM 12386615 (1994–95 outer tie rod — do not mix with 1996+ 26054936) | LMC price: $11.95 each (1982-95) | Knuckle nut (1995+): 39 ft-lb (53 N·m) | Relay rod nut: 35 ft-lb (47 N·m) | Adjuster sleeve clamp bolts (1994–95): 168 in-lb (19 N·m)
 - **Fuel tank:** Capacity: 20 gal (76 L) | Rear return hose (Reg Cab): GM 15978935
-- **Exhaust system:** OEM: `GM 15994355 (Reg Cab muffler)` | O2 sensor (LB4): GM 19178959 (3-way; not L35 19178930) | Manifold pipe (LB4/M30): GM 15964507 | Pipe-to-manifold nuts: 15–22 ft-lb (20–30 N·m)
 - **4.3L V6 engine block (RPO LB4, VIN Z, Federal FE9/NF2):** RPO / Engine: LB4 262 cu in 4.3L TBI V6, Federal Tier 1 emissions (FE9 / NF2), C42 heater-only (no factory A/C) | Cylinders / Firing order: LH 1-3-5, RH 2-4-6 · Firing order 1-6-5-4-3-2 (Chilton 2B-21) | Oil capacity: 4.5 qt with filter (SAE 5W-30) | Rear main seal retainer: 132 in-lb (15 N·m)
 - **Valve cover:** Bolt torque: 90 in-lb (10.2 N·m)
 - **Intake manifold:** OEM: `GM 10172811 (gasket 12518285)` | MAP / ECT (PCM) / PCV: GM 12569240 / GM 15326386 / GM 8995284 | Bolts (1994–95 VIN Z): 35 ft-lb (47 N·m) · Bolt A: 41 ft-lb (56 N·m)
@@ -449,7 +479,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **EVAP canister purge solenoid:** Location: Top rear of the engine, driver side (1995 component locator, 4.3L VIN Z, automatic)
 - **Inline steel fuel filter:** OEM: `GM 25171792 (ACDelco GF652)` | Location: Clipped inside left frame rail beneath driver seat
 - **Mechanical water pump & pulley (4.3L LB4):** Location: Front of 4.3L timing cover (verify flat back-plate casting before ordering)
-- **Thermal fan clutch & 5-blade mechanical cooling fan:** Location: Bolted to water pump hub inside upper/lower fan shroud
+- **Fan clutch and cooling fan:** Location: Bolted to water pump hub inside upper/lower fan shroud
 - **Thermostat housing & 195 °F thermostat:** OEM: `GM 10190925 (195 °F w/ seal)` | Fitment: LB4 water neck (do not use L35 24506986)
 - **Heater core & firewall tubes (C42 heat-only):** Location: Inside passenger firewall heater-only housing (RPO C42)
 - **Vehicle Speed Sensor (VSS — 4L60-E tailhousing):** Location: Left rear of 4L60-E extension housing (feeds DRAC/VSS Buffer)
@@ -458,6 +488,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Door jamb courtesy light plunger switch (LH & RH):** Location: Front A-pillar door jambs; grounds WHT courtesy circuit when door opens
 - **Lower-column ignition & headlamp dimmer switches:** Location: Top of lower steering column jacket, rod-actuated from lock cylinder & turn stalk
 - **Park/Neutral Safety & Backup Light switch (A/T):** Location: Top of steering column below mounting bracket (1995 A/T Component Locator p.4)
+- **Coolant recovery reservoir:** Shape: Top measured on the bay scans. Underside from photos of the same part | Replacement: Dorman 603-111 *(verify on vehicle)* | Held by: A nut in the notch and a bolt at the front ear | Hose route to the radiator: Measured on the bay scans. Hidden only where it turns low beside the tank
 - **Windshield washer reservoir:** OEM: `LMC 29-8036` | LMC price: $16.95. Cap 36-4096 $3.95
 - **4L60-E 4-speed automatic transmission (RPO M30):** RPO: M30 (4-speed auto w/ overdrive) | Fluid: Dexron III (or GM Dexron VI) | Pan service fill: 3.5–5 qt (start at 3.5 qt, check hot in Park; Chilton 1-37: 5 qt) | P/N switch & lever nut (1995): 20 ft-lb (27 N·m) | Mount / Crossmember: To trans 18 ft-lb (24 N·m) · To crossmember 38 ft-lb (52 N·m) · Crossmember 35 ft-lb (47 N·m)
 - **4L60-E transmission pan bolts:** Quantity: 16 (4L60-E metric pan) | Torque: 8–10 ft-lb (11–14 N·m)
@@ -496,7 +527,8 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Front ABS wheel speed sensor (w/ brake shield):** OEM: `GM 15725355 (LH) / 15725356 (RH)` | Crash check (41–110°F): 1125–1700 ohms (920–1440 ohms <40°F, Chilton 9-23 — ohm-test left sensor after median hit)
 - **Heater blower motor, resistor & firewall relay (heat-only, no A/C):** OEM: `GM 15094285 (resistor) / 19118886 (relay)` | Location: Right engine-bay firewall cowl (Fig. 7 Heater circuit — blower high-speed relay only, no factory A/C)
 - **Headlamp and panel dimmer switch:** OEM: `GM 19245091` | Location: Left dash bezel above fuse block
-- **SIR Airbag DERM (Diagnostic & Energy Reserve Module):** Location: Center floor tunnel under console/seat (Fig. 56)
+- **Passenger side kick panel:** Behind it: The airbag module (DERM) | Shape: From photos of the part. Size fitted to this model *(verify on vehicle)*
+- **SIR Airbag DERM (Diagnostic & Energy Reserve Module):** Location: Behind the passenger side kick panel (Haynes 12-28) | Part number: GM 16176557 on 1995 to 1997 S-10 Blazers *(verify on vehicle)* | Plug: Yellow, 24 pins, with an orange lock | Before you unplug it: Pull Fuse 22 (AIR BAG 10 A) and wait 10 min | How it sits: Screwed to the back of the trim, plug down, seal toward the body (photos of 1995 to 1997 parts) | Size: About 13 x 10 x 3 cm, scaled from its plug *(verify on vehicle)*
 - **Overhead cab dome lamp:** Bulb: 212-2
 - **Firewall bulkhead connector, engine bay to fuse block (C100):** Location: Left firewall, just outboard of the brake booster (Queenie bay scans) | Held by: One middle bolt; the cabin half sits on the back of the fuse block | C number: The locator calls C100 a black 15-pin above the left wheelhouse; that this is the same connector is not confirmed *(verify on vehicle)*
 - **Right engine-bay harness connector (C101):** Pins: Medium gray 5-pin, right engine bay near wheelhouse
@@ -535,7 +567,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Red BRAKE warning lamp harness (Fig. 39):** Runs from: Cluster BRAKE lamp -> Diode module | Runs to: Park brake switch, pressure switch & ABS BPMV H | Carries: TAN/WHT ground-switched indicator
 - **4WAL ABS front wheel speed sensor wires (Fig. 11):** Runs from: 4WAL ABS BPMV | Runs to: Left & right front wheel speed sensors | Carries: AC wheel-speed pulse signal
 - **Heater blower motor & resistor wires (Fig. 7 — heat-only, no A/C):** Runs from: Dash heater fan switch & fuse block | Runs to: Firewall blower motor & speed resistor pack | Carries: Heater blower fan speeds (no A/C clutch on Queenie)
-- **SIR driver airbag yellow conduit (DERM -> CPA -> coil):** Runs from: Center floor SIR DERM | Runs to: Yellow CPA plug & column clockspring | Carries: Driver airbag deployment circuit — never probe
+- **SIR driver airbag yellow conduit (DERM -> CPA -> coil):** Runs from: DERM behind the passenger side kick panel | Runs to: Yellow CPA plug & column clockspring | Carries: Driver airbag deployment circuit — never probe
 - **Instrument cluster & dash illumination wires (Figs. 40 & 42):** Runs from: Headlamp dimmer & Fuse 4 GAUGES | Runs to: Instrument cluster & radio illumination | Carries: Dimmed backlight & gauge power
 - **Fuel pump relay & tank feed harness:** Runs from: Fuse 9 -> Fuel pump relay | Runs to: Tank fuel pump along left frame rail | Carries: 12 V pump power (GRY)
 - **PCM to TBI injectors & distributor harness:** Runs from: PCM behind right dash | Runs to: TBI injectors & rear distributor | Carries: Injector pulses & ignition timing
@@ -545,6 +577,18 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Front door speaker wires (Fig. 53 — 6 1/2 in door pair):** Runs from: Radio harness (GRY/TAN LF, DK GRN/LT GRN RF) | Runs to: Upgraded 6 1/2 in door speakers via C209/C214 boots | Carries: Front left & right door speaker audio
 - **Master dash, PCM & horn ground harness:** Runs from: Dash bus, wiper, PCM & horns | Runs to: G117, G114, G108, G109 | Carries: Chassis ground return
 - **Rear frame lighting, step-bumper license lamps & CHMSL harness to G404:** Runs from: Headlight switch Fuse 3 (CKT 9 BRN), column C206 (CKT 18 YEL / CKT 19 DK GRN), P/N switch (LT GRN) & brake switch (CKT 17 WHT) | Runs to: Left/Right Tail/Stop/Turn, Backup, LH & RH Step-Bumper License Lamps (194 bulbs), cab-roof CHMSL & G404 | Carries: Mitchell Fig. 30 / Chilton 12-42: 0.8–1.0 mm² BRN (CKT 9) + 0.8 mm² BLK (CKT 150) to both bumper license lamps
+- **Window crank:** Held by: A spring clip behind the handle | Replacement: LMC 29-7201, $5.95 (catalog CST.97) | Shape: General GM type. Look at yours *(verify on vehicle)*
+- **Manual window regulator:** Held by: Four 3/16 in rivets | Arms: Two crossed arms with three rollers and a spring that carries the glass | Place in the door: From drawings, not measured *(verify on vehicle)*
+- **Tailgate cables:** Shape and place: Estimate *(verify on vehicle)*
+- **Front seat belt and reel:** Check (Haynes 1-16): Webbing free of cuts, locks on a sharp pull, rewinds fully | Reel at the foot of the door post: Estimate *(verify on vehicle)*
+- **Heater hose from the intake manifold:** Route: Measured on the engine bay scans of both trucks | Connector: Quick connector beside the thermostat. 27 mm deep socket on a later S-10 *(verify on vehicle)*
+- **Heater hose to the water pump:** Route: Measured on the engine bay scans of both trucks
+- **Engine mounts:** Worn when: Rubber is split, or the engine jumps when put in gear | LMC 29-1710: Listed for the 4.3L to 1993 only *(verify on vehicle)*
+- **Transmission mount:** Test (Haynes 7B-5): Pry between transmission and crossmember. It should hardly move
+- **Exhaust front pipe:** OEM: `GM 15964507` | O2 sensor (LB4): GM 19178959 (3-way; not L35 19178930) | Pipe-to-manifold nuts: 15–22 ft-lb (20–30 N·m)
+- **Muffler:** OEM: `GM 15994355 (regular cab)`
+- **Rear axle shafts:** Held in by: A C-shaped clip inside the differential | Spline and length: 26 spline, 26 7/8 in (LMC 29-6810, listed for 1982–93 2WD) *(verify on vehicle)*
+- **Rear axle bearing and seal:** LMC seal / bearing: 29-5362 / 29-6720, listed to 1993 *(verify on vehicle)* | Seal depth: Flush with the end of the axle tube
 
 ### 3D Wiring Circuits
 
@@ -564,7 +608,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Park, tail, stop, backup & UY7 trailer wiring (Fig. 30)** (Lights): Rear lighting feeds drop out of firewall connector C100 into the corrugated loom inside the left boxed frame rail (inspect carefully where it crosses Queenie's rail buckle!), branching across the rear crossmember to both taillights, the factory RPO UY7 trailer wiring harness, and ground G402.
 - **Heater blower motor & resistor — heat-only, no A/C (Fig. 7)** (Heater): Base SL fleet truck with heat only (no factory A/C). Dash blower switch routes power through the passenger firewall grommet to the cowl speed-resistor pack and blower motor.
 - **4WAL ABS BPMV & wheel speed sensors (Fig. 11)** (Brakes & safety): The 4-wheel ABS Brake Pressure Modulator Valve on the left inner fender reads both front magnetic wheel speed sensors (inspect left front lead carefully after Queenie front-left impact!) and feeds the cluster BRAKE lamp on pin H.
-- **SIR driver airbag, clockspring & column C206 — NO cruise (Fig. 56)** (Brakes & safety): Fuse 22 (AIR BAG 10 A) powers the floor-mounted SIR DERM through dedicated yellow conduit and the yellow CPA plug to the airbag clockspring (GM 26087273), which also carries the horn trigger (C206 A11). Queenie's column switch (GM 26100986 / BOXI) carries turn, dimmer, and wiper wires only — NO K34 cruise wires at C206 (unlike Kinger's GM 26100985). Pull Fuse 22 and wait 10 min before unplugging.
+- **SIR driver airbag, clockspring & column C206 — NO cruise (Fig. 56)** (Brakes & safety): Fuse 22 (AIR BAG 10 A) powers the SIR DERM behind the passenger side kick panel through dedicated yellow conduit and the yellow CPA plug to the airbag clockspring (GM 26087273), which also carries the horn trigger (C206 A11). Queenie's column switch (GM 26100986 / BOXI) carries turn, dimmer, and wiper wires only — NO K34 cruise wires at C206 (unlike Kinger's GM 26100985). Pull Fuse 22 and wait 10 min before unplugging.
 - **Instrument cluster, dash switches, ashtray/lighter & illumination (Figs. 40 & 42)** (Interior): Fuse 4 (GAUGES 20 A) feeds cluster gauges and warning lamps while the headlamp dimmer outputs dimmed GRY illumination to the cluster, dash control buttons (headlamp, heater blower/mode panel, hazard/cargo), radio, and cigarette ashtray lamp (lighter socket fed by Fuse 7 PWR AUX). All dash switch grounds tie into the main dash trunk to G117.
 
 ---

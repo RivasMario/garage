@@ -1,5 +1,7 @@
 // Reusable repair procedures for the 1995 GMC Sonoma Regular Cab (4.3L VIN Z TBI, 4L60-E, 2WD).
 // Facts from 1995 GMC Sonoma Owner's Manual, Haynes 24071, Chilton S-series 1994-04, and Mitchell 1995 diagrams.
+import { shopProcedures } from './shop.js';
+
 
 const hoodOpen = { parts: ['hood'], pivot: [0, 10.4, -5.65], axis: [1, 0, 0], deg: -50 };
 const hoodClosed = { parts: ['hood'], pivot: [0, 10.4, -5.65], axis: [1, 0, 0], deg: 0 };
@@ -349,11 +351,18 @@ export default {
 
   // ---- Queenie Job 4: Steering Column / Multifunction Switch ----
   swapSteeringColumn: {
-    name: 'Inspect multifunction switch and service 1995–97 non-tilt column',
+    name: 'Inspect multifunction switch and swap the 1995–97 column',
     safety: ['airbag'],
     steps: [
-      { part: 'multifunctionSwitch', do: 'Pull the lower dash panel and column covers (T25 Torx and small bolts). Inspect the BOXI / GM 26100986 multifunction switch and mounting threads before ordering a full column.', tools: ['torx25?', 'socket7?', 'ratchet', 'flashlight'], view: { from: [6, 11.5, -14.5], at: [4.2, 9.5, -11.1] } },
-      { part: 'columnShaftJoint', do: 'If removing the column, paint-mark the lower steering shaft joint, remove the pinch bolt, disconnect shift/park cables and plugs, and torque the pinch bolt on reassembly.', tools: ['paintMarker', 'socket12?', 'torqueFt'], specs: [['Torque', '26 ft-lb (35 N·m)']], motion: { kind: 'fit', out: [[0.13, 0.38, -1.0], [0.5, 4.0, -1.0]] }, view: { from: [10, 7.6, 4.2], at: [3.1, 5.5, 1.5] }, seeThrough: ['fenderFront', 'wheelFront', 'fenderFrontHurt', 'wheelFrontHurt'] },
+      { part: 'multifunctionSwitch', do: 'Pull the lower dash panel and column covers (T25 Torx and small screws). If only the multifunction switch is bad and its mounting holes are good, replace the switch and stop here.', tools: ['torx25?', 'socket7?', 'ratchet', 'flashlight'], specs: [['Donor column', '1995 to 1997 automatic with column shift. This truck has no tilt and no cruise, so compare every plug before you buy a tilt column'], ['Skip a donor if', 'Its airbag fired, the front was hit, or the shaft is loose or bent']], view: { from: [6, 11.5, -14.5], at: [4.2, 9.5, -11.1] } },
+      { part: 'steeringWheel', do: 'With the wheels straight, run the driver seat belt through the steering wheel rim and buckle it. The shaft must not turn while it is apart, or the airbag coil can break.', tools: [], view: { from: [2, 11.5, -16], at: [3.7, 9.6, -11.8] } },
+      { part: 'columnShaftJoint', do: 'Under the hood, find the joint where the column meets the steering shaft. Paint a mark across both halves, then remove its pinch bolt. Leave the shaft on the steering gear box.', tools: ['paintMarker', 'socket15?', 'ratchet', 'extension'], view: { from: [10.5, 10.4, 1.5], at: [3.5, 7.6, -3.2] }, seeThrough: ['fenderFront', 'wheelFront', 'hood', 'fenderFrontHurt', 'wheelFrontHurt'] },
+      { part: 'steeringColumn', do: 'Inside, unhook the shift cable and park-lock cable, then unplug all column connectors (including the 48-pin C206). Take photos first.', tools: ['flashlight'], view: { from: [7, 6.6, -14.5], at: [3.7, 8.4, -8.6] } },
+      { part: 'steeringColumn', do: 'Follow the column down to the firewall and remove the bolts that hold its base.', tools: ['socket10?', 'ratchet', 'extension'], specs: [['How many', 'Owners report 4 or 5. Count yours', 'check']], view: { from: [6.6, 6.8, -11.5], at: [3.5, 7.9, -4.6] } },
+      { part: 'steeringColumn', do: 'Have a helper hold the column. Remove the two nuts that hold it to the dash, lower it, and pull it straight out into the cab.', tools: ['socket15?', 'ratchet', 'extension'], stuck: ['If the shift cable blocks the right nut, unhook the cable.', 'Never hammer on the steering shaft. It is made to collapse.'], motion: { kind: 'pull', out: [[0, -1.0, -2.5], [0, -1.8, -5.0]] }, removes: ['steeringColumn'], with: ['steeringWheel', 'multifunctionSwitch'], view: { from: [7, 10.5, -15], at: [3.7, 8.8, -9.0] } },
+      { part: 'steeringColumn', do: 'Move your own good airbag to the new column and check that its airbag coil (GM 26087273) is centered. Slide the column in, start every bolt and nut by hand, then tighten. Reconnect the cables and plugs.', tools: ['socket15?', 'socket10?', 'torqueFt', 'extension'], specs: [['Torque', '22 ft-lb (30 N·m), two dash nuts'], ['Firewall bolts', 'No value found. Snug, by hand', 'check'], ['Steering wheel nut, if removed', '30 ft-lb (41 N·m)']], motion: { kind: 'fit', out: [[0, -1.0, -2.5], [0, -1.8, -5.0]] }, fits: ['steeringColumn'], with: ['steeringWheel', 'multifunctionSwitch'], view: { from: [7, 10.5, -15], at: [3.7, 8.8, -9.0] } },
+      { part: 'columnShaftJoint', do: 'Line up the paint marks, slide the joint together, and tighten the pinch bolt. Then unbuckle the belt from the steering wheel.', tools: ['socket15?', 'extension', 'torqueFt'], specs: [['Torque', '26 ft-lb (35 N·m)']], view: { from: [10.5, 10.4, 1.5], at: [3.5, 7.6, -3.2] }, seeThrough: ['fenderFront', 'wheelFront', 'hood', 'fenderFrontHurt', 'wheelFrontHurt'] },
+      { part: 'steeringWheel', do: 'After the airbag is connected again, test: starts only in Park or Neutral, steers fully both ways without binding, brake lights, turn signals, hazards, wipers and horn.', tools: ['key'], view: { from: [2, 11.5, -16], at: [3.7, 9.6, -11.8] } },
     ],
   },
 
@@ -383,7 +392,7 @@ export default {
     safety: ['spareCable'],
     steps: [
       { part: 'spareHoist', do: 'Keep all four wheels on the ground, never on a jack. Spray penetrating oil on the winch and down the guide tube if it has not been used in years.', tools: [], view: { from: [6.5, 1.6, -42.5], at: [0, 3.9, -33.4] }, seeThrough: ['bedOuter', 'bumperRear', 'tailgate', 'frameRails'] },
-      { part: 'bumperRear', do: 'Put the chisel end of the wheel wrench through the hole in the rear bumper, at an angle, until it catches in the winch shaft.', tools: ['wheelWrench'], specs: [['Side of the hole', 'The model is a guess. Look on the truck', 'check']], view: { from: [7, 7.0, -48.0], at: [1.0, 4.6, -38.0] } },
+      { part: 'bumperRear', do: 'Put the chisel end of the wheel wrench through the hole in the rear bumper, at an angle, until it catches in the winch shaft.', tools: ['wheelWrench'], specs: [['Hole', 'A little left of the middle, seen on the truck']], view: { from: [7, 7.0, -48.0], at: [1.0, 4.6, -38.0] } },
       { part: 'spareTire', do: 'Turn the wrench counterclockwise. The winch lets the cable out and the tire comes down flat. Keep turning until the cable hangs loose.', tools: ['wheelWrench'], stuck: ['More oil, then work it a little both ways. If the wrench turns but the tire stays up, the cable or winch is seized: put a jack under the tire before you touch the cable.'], pose: [{ parts: ['spareTire', 'spareCable'], move: [0, -2.5, 0] }, { parts: ['spareCableSlack'], move: [0, -1.25, 0] }], view: { from: [13, 4.5, -48.0], at: [0, 2.6, -32.4] }, seeThrough: ['bedOuter', 'bumperRear', 'tailgate', 'frameRails'] },
       { part: 'spareCable', do: 'Tilt the winged retainer at the end of the cable and push it up through the hole in the wheel.', tools: ['workGloves'], pose: [{ parts: ['spareCable'], move: [0, -0.5, 0] }, { parts: ['spareCableSlack'], move: [0, -0.25, 0] }], view: { from: [13, 4.5, -48.0], at: [0, 2.6, -32.4] }, seeThrough: ['bedOuter', 'bumperRear', 'tailgate', 'frameRails'] },
       { part: 'spareTire', do: 'Pull the tire out from under the bumper. Wind the cable back up before you drive.', tools: ['workGloves'], pose: [{ parts: ['spareTire'], move: [0, -2.5, -10] }], view: { from: [14, 7, -52.0], at: [0, 2.6, -39.0] } },
@@ -399,4 +408,5 @@ export default {
       { part: 'spareTire', do: 'Push and pull on the tire. If it moves, wind it up again.', tools: [], view: { from: [6.5, 1.6, -42.5], at: [0, 3.9, -33.4] }, seeThrough: ['bedOuter', 'bumperRear', 'tailgate', 'frameRails'] },
     ],
   },
+  ...shopProcedures(-27.5),
 };

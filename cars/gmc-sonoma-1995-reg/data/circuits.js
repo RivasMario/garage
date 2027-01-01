@@ -317,7 +317,7 @@ export default {
     name: 'SIR driver airbag, clockspring & column C206 — NO cruise (Fig. 56)',
     system: 'Brakes & safety',
     look: [0.8, 0.8, -0.8],
-    does: 'Fuse 22 (AIR BAG 10 A) powers the floor-mounted SIR DERM through dedicated yellow conduit and the yellow CPA plug to the airbag clockspring (GM 26087273), which also carries the horn trigger (C206 A11). Queenie\'s column switch (GM 26100986 / BOXI) carries turn, dimmer, and wiper wires only — NO K34 cruise wires at C206 (unlike Kinger\'s GM 26100985). Pull Fuse 22 and wait 10 min before unplugging.',
+    does: 'Fuse 22 (AIR BAG 10 A) powers the SIR DERM behind the passenger side kick panel through dedicated yellow conduit and the yellow CPA plug to the airbag clockspring (GM 26087273), which also carries the horn trigger (C206 A11). Queenie\'s column switch (GM 26100986 / BOXI) carries turn, dimmer, and wiper wires only — NO K34 cruise wires at C206 (unlike Kinger\'s GM 26100985). Pull Fuse 22 and wait 10 min before unplugging.',
     legs: [
       {
         name: 'SIR DERM -> Yellow conduit -> Column CPA -> Clockspring -> Driver airbag',

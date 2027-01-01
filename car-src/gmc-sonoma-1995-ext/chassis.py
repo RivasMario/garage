@@ -7,6 +7,7 @@ import math
 
 from engine import TAU, around, bolt, cross, hose, lathe, lay, plus, soft, unit
 import doors
+import service
 from kinger import curve, sheet, span
 
 
@@ -140,15 +141,11 @@ def frame(sc, m, k, L, cfg):
         beam(fr, [(s * 4.0, 3.9, 6.4), (s * 4.15, 5.4, 6.4)], (.5, .14), f, .04)
         soft(fr, (s * 2.35, 4.4, -1.0), (s * 3.5, 4.6, -.2), .06, f)             # engine mount brackets
         beam(fr, [(s * 3.5, 4.55, -.6), (s * 2.75, 5.0, -.6)], (.75, .3), f, .06)
-        lathe(fr, (s * 2.75, 5.0, -.6), (-s, .9, 0), [(.42, 0), (.45, .15), (.45, .4), (.34, .5), (0, .5)], k['rubber'], 20)
 
     # Transmission crossmember: humps over the exhaust, pad in the middle
     z = -10.3
     beam(fr, [(-4.4, 3.0, z), (-3.7, 3.25, z), (-3.0, 3.85, z), (-1.6, 3.85, z), (-.95, 3.35, z), (0, 3.3, z), (1.6, 3.3, z), (3.2, 3.15, z), (4.4, 2.95, z)], (.8, .42), f, .07, .2)
     soft(fr, (-.7, 3.5, z - .35), (.7, 3.62, z + .35), .05, f)
-    soft(fr, (-.45, 3.6, z - .3), (.45, 3.95, z + .3), .1, k['rubber'])
-    for x0 in (-.55, .55):
-        bolt(fr, (x0, 3.10, z), (0, -1, 0), .09, m)
     for x0 in (-2.7, -1.9, 2.0, 2.8):
         yy = 3.85 if x0 < 0 else 3.22
         for s in (1, -1):
@@ -549,7 +546,7 @@ def column_shaft(part, m, k):
 def axle(sc, m, k, L, seat=True):
     a, y, c = sc.part('rear_axle'), 3.44, k['cast']
     half = [(.36, 1.7), (.40, 1.5), (.62, 1.2), (1.0, .85), (1.15, .5), (1.18, 0)]
-    lathe(a, (0, y, L), 'x', [(0, -5.6), (.30, -5.6)] + [(.30, -1.9)] + [(r, -x) for r, x in half] + [(r, x) for r, x in half[-2::-1]] + [(.30, 1.9), (.30, 5.6), (0, 5.6)], c, 40)
+    lathe(a, (0, y, L), 'x', [(0, -5.1), (.24, -5.1), (.24, -5.6), (.30, -5.6)] + [(.30, -1.9)] + [(r, -x) for r, x in half] + [(r, x) for r, x in half[-2::-1]] + [(.30, 1.9), (.30, 5.6), (.24, 5.6), (.24, 5.1), (0, 5.1)], c, 40)
     lathe(a, (0, y, L - .55), (0, 0, -1), [(1.05, -.4), (1.27, 0), (1.27, .16)], c, 40)
     lathe(a, (0, y, L - .71), (0, 0, -1), [(1.27, 0), (1.27, .05), (1.1, .07), (1.02, .30), (.88, .42), (.4, .52), (0, .53)], k['frame'], 40)
     for i in range(10):
@@ -567,8 +564,6 @@ def axle(sc, m, k, L, seat=True):
         if seat:
             soft(a, (s * 4.72, 2.86, L - .45), (s * 5.38, 3.2, L + .45), .06, k['frame'])                                             # spring seat
         hose(a, [(0, 4.75, L - .1), (s * .5, 4.6, L - .15), (s * 1.6, 3.92, L - .28), (s * 3.4, 3.72, L - .28), (s * 5.0, 3.74, L - .28), (s * 5.30, 4.08, L - .16), (s * 5.36, 4.27, L)], .035, k['line'], 8, 50)
-    for s in (1, -1):                                                           # axle shaft flange that carries the drum
-        lathe(a, (s * 5.5, y, L), (s, 0, 0), [(.20, 0), (.20, .60), (.72, .62), (.72, .69), (0, .69)], c, 36)
     h = sc.part('rear_brake_hose')
     lathe(h, (0, 4.62, L - .1), 'y', [(0, 0), (.1, 0), (.1, .24), (0, .24)], m['copper'], 10)
     hose(h, [(0, 4.8, L - .1), (.5, 5.25, L + .8), (1.6, 5.5, L + 2.4)], .06, k['rubber'], 10, 24)
@@ -803,7 +798,7 @@ PURGE_UP = [(3.55, 4.55, -5.7), (2.75, 5.15, -4.9), (2.95, 6.3, -3.85), (2.98, 7
 
 def exhaust(sc, m, k, L, cat_back=None):
     """`cat_back`: radius and paint of another pipe and muffler behind the converter."""
-    a, p = sc.part('exhaust_system'), k['pipe']
+    a, p = sc.part('exhaust_front_pipe'), k['pipe']
     r, q = cat_back or (None, p)
     hose(a, [(2.85, 6.0, -2.85), (2.75, 5.2, -3.4), (2.45, 4.0, -4.4), (1.7, 3.12, -4.95), (.2, 3.0, -5.15), (-1.3, 3.0, -5.6), (-2.1, 3.02, -6.6)], .25, p, 20, 70)
     hose(a, [(-2.85, 6.0, -2.85), (-2.8, 5.2, -3.4), (-2.6, 4.0, -4.5), (-2.3, 3.15, -5.8), (-2.2, 3.02, -7.0), (-2.2, 3.0, -9.5), (-2.2, 3.1, -11.8)], .27, p, 20, 70)
@@ -811,15 +806,17 @@ def exhaust(sc, m, k, L, cat_back=None):
         soft(a, (s * 2.45, 5.98, -3.2), (s * 3.25, 6.1, -2.5), .05, p)
         bolt(a, (s * 2.56, 5.98, -2.85), (0, -1, 0), .08, m)
         bolt(a, (s * 3.14, 5.98, -2.85), (0, -1, 0), .08, m)
-    c = (-2.2, 3.15, -11.7)                                                     # converter
+    lathe(a, (-1.82, 3.1, -11.2), (.8, .6, 0), [(0, -.2), (.12, -.2), (.12, .15), (.09, .16), (.09, .5), (0, .5)], m['steel'], 12)   # oxygen sensor boss on the pipe
+    a, c = sc.part('catalytic_converter'), (-2.2, 3.15, -11.7)
     lathe(a, c, (0, 0, -1), [(.28, 0), (.32, .1), (.62, .65), (.64, .7), (.64, 3.0), (.62, 3.05), (.32, 3.6), (.27, 3.7)], k['muffler'], 32, lambda t: 1 - .16 * math.sin(t) ** 2)
     soft(a, (-3.0, 2.99, -15.0), (-1.4, 3.05, -12.2), .02, k['muffler'])
-    lathe(a, (-1.82, 3.1, -11.2), (.8, .6, 0), [(0, -.2), (.12, -.2), (.12, .15), (.09, .16), (.09, .5), (0, .5)], m['steel'], 12)   # oxygen sensor boss on the pipe
+    a = sc.part('muffler')
     lo, hi = (-3.15, 2.72, L + 3.4), (-1.3, 3.98, L + 9.2)
     hose(a, [(-2.2, 3.15, -15.3), (-2.2, 3.2, (hi[2] - 15.3) / 2), (-2.2, 3.3, hi[2] - .1)], r or .26, q, 20, 30)
     soft(a, lo, hi, .6, q if r else k['muffler'], n=5)
     for z in (lo[2] + .5, hi[2] - .5):
         beam(a, [((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, z + s * .04) for s in (-1, 1)], (hi[0] - lo[0] + .05, hi[1] - lo[1] + .05), q, .62, 1)
+    a = a if r else sc.part('tail_pipe')                                        # the one from the catalog comes as one piece
     end = L - 5.4
     hose(a, [(-2.2, 3.4, lo[2] + .1), (-2.25, 3.65, L + 2.5), (-2.35, 4.5, L + 1.4), (-2.45, 4.72, L), (-2.7, 4.5, L - 1.4), (-2.95, 4.1, L - 2.7), (-3.1, 3.7, L - 3.6), (-3.65, 3.3, L - 4.5), (-4.9, 3.12, L - 5.0), (-6.85, 3.1, end)], r or .22, q, 20, 80)
     for x0, y0, z in ((-2.2, 3.5, -16.4), (-2.6, 4.6, L - 1.2), (-3.1, 3.72, L - 3.55)):   # hangers
@@ -965,7 +962,11 @@ def build(sc, m, cfg):
     tank(sc, m, k, L, cfg)
     evap(sc, m, k, L, cfg)
     doors.build(sc, m, k)
+    service.seat_belts(sc, m, k)
     exhaust(sc, m, k, L)
     gearbox(sc, m, k)
     oil_pan(sc, m, k)
+    service.engine_mounts(sc, m, k)
+    service.trans_mount(sc, m, k)
+    service.axle_shafts(sc, m, k, L)
     spare_tire(sc, m, k, L, cfg)

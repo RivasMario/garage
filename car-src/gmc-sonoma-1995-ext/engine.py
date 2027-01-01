@@ -258,9 +258,9 @@ def tensioner(ten, m, k, variant='ext'):
         for x in (-2.95, -1.55):
             soft(ten, (x - .14, 8.05, 1.62), (x + .14, 9.02, 2.12), .08, k['cast'], None, 2)
             bolt(ten, (x, 8.88, 2.12), 'z', .065, m)
-        c = (-2.28, 8.38, 0)
-        lathe(ten, c, 'z', [(.12, 2.14), (.68, 2.20), (.72, 2.24), (.72, 2.58), (.64, 2.62), (.60, 2.40), (.20, 2.38), (0, 2.54)], k['black'], 48)
-        bolt(ten, (-2.28, 8.38, 2.54), 'z', .075, m)
+        c = (-2.28, 8.38, .29)                                                  # brought forward into the plane of the belt
+        lathe(ten, c, 'z', [(.12, 1.84), (.68, 2.20), (.72, 2.24), (.72, 2.58), (.64, 2.62), (.60, 2.40), (.20, 2.38), (0, 2.54)], k['black'], 48)
+        bolt(ten, (-2.28, 8.38, 2.83), 'z', .075, m)
         return
     soft(ten, (-1.42, 8.35, 1.72), (-.75, 9.42, 2.12), .14, k['cast'], None, 3)
     soft(ten, (-2.78, 7.70, 1.66), (-1.05, 8.42, 2.18), .16, k['cast'], None, 3)
@@ -310,17 +310,12 @@ def radiator(rad, m, k):
     rad.box(-2.3, 4.35, 3.9, 2.4, 4.68, 4.75, k['plastic'])
     for s in (1, -1):                                                           # lower pads
         soft(rad, (s * 2.4, 4.56, 4.66), (s * 3.9, 4.76, 5.18), .05, k['rubber'])
-    lathe(rad, (.08, 0, .98), 'y', [(.42, 8.05), (.42, 8.22), (.32, 8.30), (.27, 8.75), (.30, 8.82), (0, 8.82)], k['cast'], 28)      # water outlet on the intake
     line = [(.08, 8.62, .98), (.12, 9.12, 1.10), (.48, 9.52, 1.75), (1.0, 9.62, 2.5), (1.75, 9.50, 3.08), (2.6, 9.42, 3.30), (3.35, 9.22, 3.55), (3.62, 8.95, 4.15), (3.66, 8.70, 4.62)]
     way = hose(rad, line, .265, k['rubber'], 26, 100)
     hose(rad, [way[i] for i in (62, 64, 66, 68)], .272, m['plastic_w'], 26, 10, False)
     for i in (5, 96):
         hose(rad, [way[i - 1], way[i], way[i + 1]], .285, m['steel'], 26, 4)
-    hose(rad, [(-.8, 5.4, 2.1), (-1.6, 4.95, 2.9), (-2.6, 4.65, 3.8), (-3.62, 5.05, 4.75)], .24, k['rubber'], 20, 40)
-    # Passenger-side heater core supply/return hoses sweeping around right valve cover to firewall
-    # (estimated route: between the front of the head and the belt, then under the A/C compressor)
-    hose(rad, [(-1.0, 6.95, 2.1), (-2.55, 6.95, 2.1), (-2.95, 7.12, 1.5), (-3.05, 7.32, .4), (-3.5, 7.85, -.8), (-3.95, 8.2, -2.05), (-4.35, 8.45, -3.35)], .17, k['rubber'], 18, 60)
-    hose(rad, [(-1.0, 6.5, 2.1), (-2.55, 6.5, 2.1), (-2.93, 6.72, 1.5), (-3.10, 6.90, .4), (-3.75, 7.4, -.9), (-4.35, 7.85, -2.2), (-4.60, 8.05, -3.35)], .15, k['rubber'], 16, 55)
+    hose(rad, [(-1.42, 6.29, 2.36), (-1.95, 5.95, 2.24), (-2.5, 5.3, 2.5), (-3.05, 4.85, 3.5), (-3.62, 5.05, 4.75)], .24, k['rubber'], 20, 50)     # lower one, from the pump
 
 
 def radiator_cap(cap, m, k, variant='ext'):
@@ -376,21 +371,6 @@ def master(mc, m, k, variant='ext'):
     soft(mc, (3.56, 9.79, -1.20), (4.20, 9.835, -.30), .02, k['plastic'], None, 1)
     for z in (-1.40, -.36):
         soft(mc, (4.40, 9.36, z - .08), (4.50, 9.74, z + .08), .03, k['plastic'], None, 1)
-
-
-def coolant_tank(tank, m, k, variant='ext'):
-    sag = lambda x, y, z: (x, y - .10 * max(0, -.35 + (x + 6.75) * .5) - (.06 * math.sin(3 * x) * math.sin(2.6 * z) if y > 8.3 else 0), z)
-    for x, y in ((-6.80, 7.78), (-5.80, 6.7)):                                  # the outer half sits on top of the wheelhouse
-        soft(tank, (x, y, -.35), (-4.72, 8.72, 1.05), .22, k['tank'], sag, 4)
-        soft(tank, (x, y, .60), (-5.02, 8.72, 2.45), .22, k['tank'], sag, 4)
-    soft(tank, (-5.55, 6.7, 1.30), (-4.32, 8.55, 2.75), .20, k['tank'], None, 4)
-    soft(tank, (-5.80, 6.7, 2.10), (-4.55, 8.60, 3.02), .20, k['tank'], None, 4)
-    c = (-5.40, 0, 2.78)
-    lathe(tank, c, 'y', [(.36, 8.5), (.34, 8.78), (.30, 8.80)], k['tank'], 28)
-    lathe(tank, c, 'y', [(.36, 8.78), (.37, 8.98), (.33, 9.02), (0, 9.02)], k['plastic'], 32, lambda a: 1 + .02 * math.cos(16 * a))
-    if variant != 'reg':
-        lathe(tank, c, 'y', [(.28, 9.021), (.28, 9.028), (.22, 9.028), (.22, 9.021)], k['green'], 28)
-    hose(tank, [(-5.10, 8.75, 2.72), (-4.72, 8.80, 2.45), (-4.68, 8.70, 1.6), (-4.62, 8.3, 1.2)], .10, k['rubber'], 14, 24)
 
 
 def washer(wash, m, k, variant='ext'):
@@ -515,22 +495,21 @@ def oil_cap(oil, m, k, variant='ext'):
 
 def fit(sc, m, new, variant='ext'):
     """Puts every part above in place of the plainer one."""
+    import tank  # needs the shapes of this file
     k = paints(sc)
     names = {p.name for p in sc.parts}
     for name, make in (('air_cleaner', lambda p, m, k: air_cleaner(p, m, k, variant)), ('tbi_unit', throttle_body), ('alternator', alternator), ('radiator', radiator),
                        ('radiator_cap', lambda p, m, k: radiator_cap(p, m, k, variant)), ('battery', lambda p, m, k: battery(p, m, k, variant)),
                        ('brake_booster', booster), ('master_cylinder', lambda p, m, k: master(p, m, k, variant)),
-                       ('coolant_reservoir', lambda p, m, k: coolant_tank(p, m, k, variant)),
+                       ('coolant_reservoir', lambda p, m, k: tank.coolant_tank(p, m, k, variant)),
                        ('washer_reservoir', lambda p, m, k: washer(p, m, k, variant)), ('intake_manifold', intake),
                        ('oil_fill_cap', lambda p, m, k: oil_cap(p, m, k, variant)), ('belt_tensioner', lambda p, m, k: tensioner(p, m, k, variant)),
                        ('ac_compressor', compressor), ('ac_accumulator', drier)):
         if name in names:
             make(new(name), m, k)
-    fan(next(p for p in sc.parts if p.name == 'engine_block'), m, k)
-    if variant == 'ext':                                                        # wheels of the belt, in one plane
-        from ac import CRANK, PUMP, STEER
-        block = next(p for p in sc.parts if p.name == 'engine_block')
-        for (x, y, r), p in ((CRANK, block), (PUMP, block), (STEER, next(p for p in sc.parts if p.name == 'power_steering_pump'))):
-            lathe(p, (x, y, 0), 'z', [(0, 2.38), (.20, 2.38), (.20, 2.58), (r - .03, 2.58), (r, 2.60), (r, 2.88), (r - .03, 2.90), (r - .07, 2.70), (.2, 2.70), (.2, 2.80), (0, 2.80)], k['black'], 56)
+    from ac import CRANK, STEER                                                  # wheels of the belt, in one plane
+    from service import wheel
+    for (x, y, r), name in ((CRANK, 'engine_block'), (STEER, 'power_steering_pump')):
+        wheel(next(p for p in sc.parts if p.name == name), x, y, r, k['black'])
     valve_cover(new('valve_cover'), m, k, 1)
     valve_cover(new('valve_cover_r'), m, k, -1)

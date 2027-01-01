@@ -18,6 +18,7 @@ import struct
 import chassis
 import fittings
 import kinger  # Kinger's measured body and bay
+import tank
 
 
 # ---- Vector helpers ----
@@ -685,7 +686,6 @@ def build_base(variant, out_path):
     # Front timing cover, harmonic balancer, water pump pulley & cooling fan
     eng.bevel_box(-1.4, 4.8, 2.0, 1.4, 7.2, 2.35, 0.14, m['iron'])
     eng.cyl((0.0, 5.2, 2.1), (0.0, 5.2, 2.68), 0.78, 0.78, m['frame'], segs=22)
-    eng.cyl((0.0, 6.8, 2.1), (0.0, 6.8, 2.72), 0.58, 0.58, m['frame'], segs=20)
     vc = sc.part('valve_cover')
     vc.bevel_box(1.30, 7.52, -3.45, 2.68, 8.42, 1.72, 0.18, m['frame'])
     # Center-bolt valve cover bosses
@@ -1103,7 +1103,8 @@ def build_wiring(variant, out_path):
     hsw.bevel_box(5.7, 8.9, -9.6, 6.5, 9.6, -8.9, 0.06, m['trim'])
 
     derm = sc.part('sir_derm')
-    derm.bevel_box(-0.9, 4.5, -13.5, 0.9, 5.3, -11.9, 0.08, m['yellow'])
+    tank.kick_panel(sc.part('kick_panel'), m)
+    tank.derm(derm, m, sc.mat('w_org', (0.92, 0.45, 0.06, 1.0), metal=0.0, rough=0.45))
 
     dome = sc.part('dome_lamp')
     dome.bevel_box(-0.9, 14.75, -15.4, 0.9, 15.10, -14.2, 0.12, m['plastic_w'])
@@ -1112,7 +1113,7 @@ def build_wiring(variant, out_path):
     c100.bevel_box(5.4, 8.3, -5.9, 6.2, 9.0, -5.2, 0.06, m['trim'])
 
     c101 = sc.part('conn_c101')
-    c101.bevel_box(-6.45, 8.45, 0.55, -5.95, 8.85, 1.10, 0.05, m['alum'])
+    c101.bevel_box(-6.45, 8.05, -1.05, -5.95, 8.45, -0.55, 0.05, m['alum'])  # behind the coolant tank; the tank itself has nothing in it (bay scans)
 
     c104 = sc.part('conn_c104')
     c104.bevel_box(5.85, 8.35, 2.25, 6.45, 8.85, 2.90, 0.06, m['trim'])
@@ -1403,7 +1404,7 @@ def build_wiring(variant, out_path):
 
     # 9. SIR Driver Airbag & DERM Yellow Conduit (Fig. 56)
     w = sc.part('wire_sir_airbag')
-    w.tube([(0.0, 4.9, -13.5), (0.0, 5.5, -12.6), (0.0, 6.4, -11.0), (1.0, 6.95, -9.2), (2.6, 6.3, -8.0), (3.7, 7.25, -7.45), (3.7, 7.9, -8.4), (3.7, 9.4, -11.4)], 0.042, m['yellow'], segs=8)
+    w.tube([(-7.08, 5.56, -6.36), (-7.06, 5.38, -6.50), (-6.98, 5.42, -6.80), (-6.97, 7.40, -6.80), (-6.90, 8.20, -7.20), (-6.70, 8.70, -7.72), (-5.9, 8.87, -7.75), (0.0, 8.87, -7.75), (2.7, 8.75, -7.75), (3.5, 8.0, -7.5), (3.7, 7.25, -7.45), (3.7, 7.9, -8.4), (3.7, 9.4, -11.4)], 0.042, m['yellow'], segs=8)
 
     # 10. Instrument Cluster & Dash Illumination (Figs. 40 & 42)
     w = sc.part('wire_cluster_illum')

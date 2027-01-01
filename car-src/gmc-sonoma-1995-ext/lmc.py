@@ -50,7 +50,7 @@ def ride(sc, m, k):
 
 def exhaust(sc, m, k):
     shiny = sc.mat('aluminized', (.56, .56, .55, 1.0), .65, .42)
-    taken(sc, lambda: chassis.exhaust(sc, m, k, L, (.36, shiny)), {'exhaust_system': 'lmc_exhaust'})
+    taken(sc, lambda: chassis.exhaust(sc, m, k, L, (.36, shiny)), {'muffler': 'lmc_exhaust'})
 
 
 def cabin(sc, m, k):

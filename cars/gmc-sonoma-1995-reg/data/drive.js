@@ -6,7 +6,7 @@ const running = [
   'lowerControlArm', 'upperControlArm', 'coilSpring', 'frontShock', 'frontSwayBar', 'frontSwayLink',
   'steeringBox', 'pitmanArm', 'tieRod', 'tieRodInner', 'tieRodSleeve', 'centerLink', 'steeringWheel', 'steeringColumn',
   'frontBrakePads', 'frontBrakeHose', 'frontWheelBearing', 'lowerBallJoint', 'upperBallJoint', 'idlerArm',
-  'rearDrum', 'rearBrakeShoes', 'wheelCylinder', 'rearAxle', 'leafSpring', 'rearShock', 'driveshaft', 'trans4l60e',
+  'rearDrum', 'rearBrakeShoes', 'wheelCylinder', 'rearAxle', 'axleShaft', 'axleSeal', 'leafSpring', 'rearShock', 'driveshaft', 'trans4l60e',
 ];
 export default {
   // 4L60-E 4-speed automatic + RPO GU4 3.08:1 rear axle; 4.3L LB4 TBI V6 (165 hp @ 4000, 319 N·m @ 2400)
@@ -25,8 +25,8 @@ export default {
     { nodes: ['idler_arm'], by: 'steering', times: 0.078, at: [-2.55, 3.445, 3.10], axis: [0, 0.970, 0.242] },
     { nodes: ['center_link'], on: 'relay' },
     { nodes: ['front_sway_bar'], by: 'bar', times: -0.25, at: [0, 2.45, 3.0], axis: [1, 0, 0] },
-    { nodes: ['wheel_rear', 'rear_drum'], by: 'rear', at: rear, axis: [1, 0, 0], on: 'axle' },
-    { nodes: ['rear_axle', 'rear_brake_shoes', 'wheel_cylinder'], on: 'axle' },
+    { nodes: ['wheel_rear', 'rear_drum', 'axle_shaft'], by: 'rear', at: rear, axis: [1, 0, 0], on: 'axle' },
+    { nodes: ['rear_axle', 'axle_bearing', 'rear_brake_shoes', 'wheel_cylinder'], on: 'axle' },
     { nodes: ['steering_wheel'], by: 'steering', at: [3.70, 9.65, -10.15], axis: column },
   ],
   relay: { at: [2.55, 3.445, 3.10], end: [2.55, 3.43, 1.92], axis: [0, 0.970, 0.242], times: 0.078 },

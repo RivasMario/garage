@@ -70,6 +70,7 @@ def belt(part, wheels, mat, thick=.05):
 
 CRANK, PUMP, STEER, GEN = (0, 5.2, .78), (0, 6.8, .58), (2.55, 6.5, .60), (2.03, 9.0, .355)
 WITHOUT = [(*CRANK, 1), (*IDLER, 1), (*CAN, -1), (*GEN, 1), (*STEER, 1), (*PUMP, -1)]
+BARE = [(*CRANK, 1), (-2.28, 8.38, .72, 1), (-.46, 9.08, .45, -1), (*GEN, 1), (*STEER, 1), (*PUMP, -1)]                  # truck without A/C: bigger idler
 WITH = [(*CRANK, 1), (C[0], C[1], .60, 1), (*IDLER, -1), (*GEN, 1), (*STEER, 1), (*PUMP, -1)]
 
 

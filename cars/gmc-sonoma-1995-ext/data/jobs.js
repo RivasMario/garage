@@ -1,4 +1,6 @@
 // Repair jobs for the 1995 GMC Sonoma Extended Cab (Kinger — 2WD, 4.3L VIN Z TBI, 4L60-E).
+import { shopJobs } from './shop.js';
+
 export default {
   brakeSafety: {
     name: '1. Brake warning light and parking brake check',
@@ -204,4 +206,5 @@ export default {
     procedures: ['lowerSpareTire', 'raiseSpareTire'],
     view: { from: [13, 4.5, -51.7], at: [0, 2.6, -36.1] },
   },
+  ...shopJobs(-31.2),
 };

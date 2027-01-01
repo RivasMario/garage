@@ -1,4 +1,6 @@
 // Guided fault-finding checks for the 1995 GMC Sonoma Extended Cab (Mitchell 1995 wiring diagrams).
+import { shopChecks } from './shop.js';
+
 export default {
   hornDiag: {
     start: 'fuse2',
@@ -270,4 +272,5 @@ export default {
       },
     },
   },
+  ...shopChecks,
 };

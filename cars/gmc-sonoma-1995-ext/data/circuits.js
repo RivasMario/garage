@@ -370,7 +370,7 @@ export default {
     name: 'SIR driver airbag & DERM yellow conduit (Fig. 56)',
     system: 'Brakes & safety',
     look: [0.8, 0.8, -0.8],
-    does: 'Fuse 22 (AIR BAG 10 A) powers the floor-mounted SIR DERM, which connects through dedicated yellow safety conduit and the yellow CPA plug at the base of the steering column to the driver airbag coil. Pull Fuse 22 and wait 10 min before unplugging.',
+    does: 'Fuse 22 (AIR BAG 10 A) powers the SIR DERM behind the passenger side kick panel, which connects through dedicated yellow safety conduit and the yellow CPA plug at the base of the steering column to the driver airbag coil. Pull Fuse 22 and wait 10 min before unplugging.',
     legs: [
       {
         name: 'SIR DERM -> Yellow conduit -> Column CPA -> Driver airbag',

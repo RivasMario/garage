@@ -1,4 +1,6 @@
 // Key part relationships on the 1995 GMC Sonoma Regular Cab.
+import { shopJoins } from './shop.js';
+
 export default {
   oilDrainPlug: { on: ['oilPan'] },
   doorHandle: { on: ['door'] },
@@ -58,4 +60,5 @@ export default {
   pitmanArm: { on: ['steeringBox'] },
   upperControlArm: { on: ['frameRails', 'frontSpindle'] },
   lowerControlArm: { on: ['frontCrossmember', 'frontSpindle'] },
+  ...shopJoins,
 };
