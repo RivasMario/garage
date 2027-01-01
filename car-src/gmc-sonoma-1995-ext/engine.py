@@ -275,11 +275,12 @@ def tensioner(ten, m, k, variant='ext'):
 
 
 def radiator(rad, m, k):
-    rad.box(-4.0, 4.0, 4.75, 4.0, 8.75, 5.15, m['alum'])
+    # Core 26 1/4 x 15 x 1 in: LMC Truck CST.97 page 121 for the 4.3L of 1996-04. It lists none for 1994-95, so check the height on the truck
+    rad.box(-3.335, 4.94, 4.82, 3.335, 8.75, 5.075, m['alum'])
     for s in (1, -1):
-        soft(rad, (s * 3.88, 3.9, 4.62), (s * 4.34, 9.02, 5.22), .12, k['plastic'], None, 3)
-        for y in span(4.5, 8.5, .4):
-            soft(rad, (s * 3.86, y, 4.58), (s * 4.36, y + .07, 5.24), .03, k['plastic'], None, 1)
+        soft(rad, (s * 3.30, 4.72, 4.62), (s * 3.98, 9.02, 5.22), .12, k['plastic'], None, 3)
+        for y in span(5.0, 8.6, .4):
+            soft(rad, (s * 3.28, y, 4.58), (s * 4.00, y + .07, 5.24), .03, k['plastic'], None, 1)
     front = lambda x: 5.25 + .02 * x
     rear = lambda x: 5.25 - 1.15 - .72 * max(0, 1 - (abs(x - .1) / 2.35) ** 2.2) ** .6
 
@@ -305,15 +306,17 @@ def radiator(rad, m, k):
     for x in (-2.55, 3.1, .25):
         bolt(rad, (x, 9.24, 5.46), 'y', .07, m)
     for a, b in ((-3.3, -2.3), (2.4, 3.8)):
-        rad.box(a, 4.4, 3.9, b, 8.95, 4.75, k['plastic'])
-    rad.box(-2.3, 4.0, 3.9, 2.4, 4.7, 4.75, k['plastic'])
+        rad.box(a, 4.5, 3.9, b, 8.95, 4.75, k['plastic'])
+    rad.box(-2.3, 4.35, 3.9, 2.4, 4.68, 4.75, k['plastic'])
+    for s in (1, -1):                                                           # lower pads
+        soft(rad, (s * 2.4, 4.56, 4.66), (s * 3.9, 4.76, 5.18), .05, k['rubber'])
     lathe(rad, (.08, 0, .98), 'y', [(.42, 8.05), (.42, 8.22), (.32, 8.30), (.27, 8.75), (.30, 8.82), (0, 8.82)], k['cast'], 28)      # water outlet on the intake
-    line = [(.08, 8.62, .98), (.12, 9.12, 1.10), (.48, 9.52, 1.75), (1.0, 9.62, 2.5), (1.75, 9.50, 3.08), (2.6, 9.42, 3.30), (3.35, 9.22, 3.55), (3.95, 8.95, 4.15), (4.12, 8.75, 4.62)]
+    line = [(.08, 8.62, .98), (.12, 9.12, 1.10), (.48, 9.52, 1.75), (1.0, 9.62, 2.5), (1.75, 9.50, 3.08), (2.6, 9.42, 3.30), (3.35, 9.22, 3.55), (3.62, 8.95, 4.15), (3.66, 8.70, 4.62)]
     way = hose(rad, line, .265, k['rubber'], 26, 100)
     hose(rad, [way[i] for i in (62, 64, 66, 68)], .272, m['plastic_w'], 26, 10, False)
     for i in (5, 96):
         hose(rad, [way[i - 1], way[i], way[i + 1]], .285, m['steel'], 26, 4)
-    hose(rad, [(-.8, 5.4, 2.1), (-1.6, 4.95, 2.9), (-2.6, 4.65, 3.8), (-3.4, 4.6, 4.75)], .24, k['rubber'], 20, 40)
+    hose(rad, [(-.8, 5.4, 2.1), (-1.6, 4.95, 2.9), (-2.6, 4.65, 3.8), (-3.62, 5.05, 4.75)], .24, k['rubber'], 20, 40)
     # Passenger-side heater core supply/return hoses sweeping around right valve cover to firewall
     # (estimated route: between the front of the head and the belt, then under the A/C compressor)
     hose(rad, [(-1.0, 6.95, 2.1), (-2.55, 6.95, 2.1), (-2.95, 7.12, 1.5), (-3.05, 7.32, .4), (-3.5, 7.85, -.8), (-3.95, 8.2, -2.05), (-4.35, 8.45, -3.35)], .17, k['rubber'], 18, 60)

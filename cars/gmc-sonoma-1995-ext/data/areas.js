@@ -13,7 +13,8 @@ export const files = {
   body: { name: 'outer body', area: 'bay', model: 'model/body.glb.txt', shell: true },
   ac: { name: 'complete A/C', area: 'bay', model: 'model/ac.glb.txt' },
   sway: { name: 'rear sway bar mockup', area: 'under', model: 'model/sway.glb.txt' },
+  lmc: { name: 'LMC Truck try-on parts', area: 'cabin', model: 'model/lmc.glb.txt' },
   wiring: { name: 'electrical harnesses and modules', area: 'cabin', model: 'model/wiring.glb.txt' },
 };
 
-export const first = ['body', 'base', 'ac', 'sway', 'wiring'];
+export const first = ['body', 'base', 'ac', 'sway', 'lmc', 'wiring'];

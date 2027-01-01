@@ -4,7 +4,7 @@ const hub = [7.0, 3.40, 0], rear = [7.0, 3.40, -27.4], column = [0, -0.30, 0.954
 const running = [
   'wheelFront', 'wheelRear', 'frontRotor', 'frontCaliper', 'frontSpindle',
   'lowerControlArm', 'upperControlArm', 'coilSpring', 'frontShock', 'frontSwayBar', 'frontSwayLink',
-  'steeringBox', 'pitmanArm', 'tieRod', 'steeringWheel', 'steeringColumn',
+  'steeringBox', 'pitmanArm', 'tieRod', 'tieRodInner', 'tieRodSleeve', 'centerLink', 'steeringWheel', 'steeringColumn',
   'frontBrakePads', 'frontBrakeHose', 'frontWheelBearing', 'lowerBallJoint', 'upperBallJoint', 'idlerArm',
   'rearDrum', 'rearBrakeShoes', 'wheelCylinder', 'rearAxle', 'leafSpring', 'rearShock', 'driveshaft', 'trans4l60e',
 ];
@@ -21,13 +21,17 @@ export default {
   moves: [
     { nodes: ['wheel_front', 'wheel_front_hurt', 'front_rotor'], by: 'front', at: hub, axis: [1, 0, 0], on: 'hub' },
     { nodes: ['front_spindle', 'front_caliper', 'front_brake_pads', 'front_wheel_bearing'], on: 'hub' },
-    { nodes: ['pitman_arm'], by: 'steering', times: 0.06, at: [4.72, 3.40, 2.65], axis: [0, 1, 0] },
+    { nodes: ['pitman_arm'], by: 'steering', times: 0.078, at: [2.55, 3.445, 3.10], axis: [0, 0.970, 0.242] },
+    { nodes: ['idler_arm'], by: 'steering', times: 0.078, at: [-2.55, 3.445, 3.10], axis: [0, 0.970, 0.242] },
+    { nodes: ['center_link'], on: 'relay' },
     { nodes: ['front_sway_bar'], by: 'bar', times: -0.25, at: [0, 2.45, 3.0], axis: [1, 0, 0] },
     { nodes: ['wheel_rear', 'rear_drum'], by: 'rear', at: rear, axis: [1, 0, 0], on: 'axle' },
     { nodes: ['rear_axle', 'rear_brake_shoes', 'wheel_cylinder'], on: 'axle' },
     { nodes: ['steering_wheel'], by: 'steering', at: [3.70, 9.65, -10.15], axis: column },
   ],
+  relay: { at: [2.55, 3.445, 3.10], end: [2.55, 3.43, 1.92], axis: [0, 0.970, 0.242], times: 0.078 },
   links: [
+    { nodes: ['tie_rod_inner', 'tie_rod_sleeve', 'tie_rod'], from: [1.30, 2.78, 2.25], start: 'relay', to: [5.66, 2.70, 1.50] },
     { nodes: ['lower_control_arm', 'lower_ball_joint'], from: [3.65, 2.66, 0], to: [5.85, 2.55, 0] },
     { nodes: ['upper_control_arm', 'upper_ball_joint'], from: [4.25, 5.72, 0], to: [5.65, 5.20, -0.05] },
     { nodes: ['coil_spring', 'front_shock'], from: [4.85, 5.30, 0], to: [4.85, 2.62, 0], end: 0.60 },

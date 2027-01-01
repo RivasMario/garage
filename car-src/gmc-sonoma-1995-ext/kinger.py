@@ -87,6 +87,62 @@ def hood_y(x, z):
 
 # ---- Surfaces ----
 
+# Hood edge, black cowl panel and foot of the windshield, read off the outside scans of both trucks (they agree within about 1 cm).
+# The cowl is about 12 cm deep in the middle and wraps over the tops of the fenders to the door seam.
+def hood_back(x):
+    return -2.30 - .95 * (abs(x) / 7.0) ** 2.6
+
+
+def glass_foot(q):
+    return 7.36 * q, 11.18 - .66 * q * q, -3.50 - 1.67 * q ** 4
+
+
+def fender_top(x, z):
+    """Height of the front fender inboard of its side, at x 7.05 to 8."""
+    e, ys = HOOD_E(z), HOOD_E(z) - 1.15
+    a = side(z, ys)
+    return min((bez(a, (a[0] - .22, e - .06, z), (7.05, e, z), v / 60) for v in range(61)), key=lambda p: abs(p[0] - x))[1]
+
+
+def behind_glass(part):
+    """Draws back what would stick through the windshield or the cowl."""
+    for pos, _, _ in part.prims.values():
+        for i in range(0, len(pos), 3):
+            _, fy, fz = glass_foot(min(1.0, abs(pos[i]) / 7.36))
+            if pos[i + 1] > 9.6:
+                pos[i + 2] = min(pos[i + 2], fz - .12 - 1.5 * max(0.0, pos[i + 1] - fy + .12))
+
+
+COWL_X, COWL_Z = curve((.88, 7.02), (.94, 7.50), (.98, 7.78), (1, 7.86)), curve((.88, hood_back(7.02)), (.94, -3.80), (.98, -4.45), (1, -4.80))
+COWL_Q = curve((0, 0), (.5, .505), (.75, .75), (.88, .88), (.94, .945), (1, 1))
+
+
+def cowl(u, w):
+    """u: -1 to 1 across the truck, w: 0 at the hood to 1 at the glass."""
+    a, s = abs(u), math.copysign(1, u)
+    if a <= .88:
+        x = 7.02 * a / .88
+        o = (x, hood_y(x, hood_back(x)) - .16, hood_back(x) + .14)               # starts under the hood edge
+    else:
+        x, z = COWL_X(a), COWL_Z(a)
+        o = (x, fender_top(x, z) + .05, z)
+    g = glass_foot(COWL_Q(a))
+    p = mix(o, (g[0], g[1] - .03, g[2] + .04), w)
+    return s * p[0], p[1], p[2]
+
+
+def cab_floor(x, z):
+    """Floor pan with its tunnel, ribs and toe board. Heights are estimates."""
+    a = abs(x)
+    t = max(0.0, min(1.0, (z + 11.8) / 6.0))
+    w, h = .85 + 1.25 * t, .5 + 1.95 * t
+    q = max(0.0, min(1.0, (w + .45 - a) / .45))
+    rib = .07 * max(0.0, math.cos(2 * math.pi * a / .9)) ** 4 if 2.4 < a < 6.0 and z < -7.6 else 0
+    toe = max(0.0, -z * -1 + 7.0) ** 1.3 * 1.1 if z > -7.0 else 0
+    drop = .5 * max(0.0, min(1.0, (a - 6.2) / .3))
+    return x, 4.75 - rib - drop + max(h * q * q * (3 - 2 * q), toe), z
+
+
 def sheet(part, us, lo, hi, rows, f, mat, inner=None, thick=.12, out=None, rim=None):
     """A curved panel: columns `us`, each from lo(u) to hi(u) in `rows` steps on the surface f(u, v). With `inner` it gets a back side and edges."""
     out = out or (lambda p: (p[0], p[1] - 7.0, p[2] - min(3.0, max(-40.0, p[2]))))
@@ -207,7 +263,7 @@ def body(sc, m, variant='ext'):
 
     # Hood, up to the lamp panel in front and the wiper cowl behind
     hood = sc.part('hood')
-    rear = lambda x: -2.55 - .042 * x * x
+    rear = hood_back
     front = lambda x: HEAD_Z(abs(x)) - .10
 
     def skin(x, t):
@@ -287,9 +343,11 @@ def body(sc, m, variant='ext'):
     sheet(hood, span(-4.7, -2.3, .6), .85, .94, 2, lambda x, t: (skin(x, t)[0], skin(x, t)[1] - .24, skin(x, t)[2]), m['plastic_w'], out=down)
     sheet(hood, span(-4.5, -2.5, .5), .87, .90, 1, lambda x, t: (skin(x, t)[0], skin(x, t)[1] - .255, skin(x, t)[2]), m['yellow'], out=down)
     # Windshield washer supply hose + twin underhood nozzles near rear cowl edge
-    hood.tube([under(x, z, .27) for x, z in ((5.85, 1.8), (5.85, -1.9), (2.9, -2.35), (-2.9, -2.35))], .038, trim, segs=6)
-    for nx in (-2.9, 2.9):
-        p = under(nx, -2.35, .24)
+    hood.tube([under(x, z, .27) for x, z in ((5.85, 1.8), (5.85, -1.7), (2.55, -1.75), (-2.55, -1.75))], .038, trim, segs=6)
+    for nx in (-2.55, 2.55):                                                    # the nozzles stick out through the hood here on both scans
+        q = under(nx, -1.70, 0)
+        hood.bevel_box(q[0] - .08, q[1] - .02, q[2] - .11, q[0] + .08, q[1] + .10, q[2] + .11, .03, trim)
+        p = under(nx, -1.75, .24)
         hood.bevel_box(p[0] - .12, p[1] - .08, p[2] - .10, p[0] + .12, p[1] + .08, p[2] + .10, .03, trim)
 
     # Front fender: side, wheel opening and the round top edge in to the hood
@@ -300,8 +358,11 @@ def body(sc, m, variant='ext'):
         lo, ys, e = arch(z, 3.6 if z < 0 else 6.50), HOOD_E(z) - deep(z), HOOD_E(z)
         if v <= 3:
             return side(z, lo + (ys - lo) * v / 3)
-        a = side(z, ys)
-        return bez(a, (a[0] - .22, e - .06, z), (7.05, e, z), v - 3)
+        a, t = side(z, ys), v - 3
+        if z < COWL_Z(.88):                                                     # the cowl lies over the inner part back here
+            x = max(7.05, COWL_X(min((q / 400 for q in range(352, 401)), key=lambda q: abs(COWL_Z(q) - z))) - .07)
+            t *= min((q / 100 for q in range(101)), key=lambda q: abs(bez(a, (a[0] - .22, 0, 0), (7.05, 0, 0), q)[0] - x))
+        return bez(a, (a[0] - .22, e - .06, z), (7.05, e, z), t)
     zs = sorted(set(span(-4.75, 5.18, .14) + [ARCH_F[0] + s * ARCH_F[2] * q for s in (-1, 1) for q in (.9, .96, .99, .9999, 1.0001)]))
     sheet(fend, zs, 0, 4, 40, fender, paint, trim, .10)
     liner(fend, ARCH_F, m, 5.9)
@@ -311,9 +372,10 @@ def body(sc, m, variant='ext'):
     sc.mirror(fend)
     # Fixed mast radio antenna on passenger front fender ahead of cowl (RPO U73, confirmed on Kinger photos & Queenie RPO)
     rfend = sc.parts[-1]
-    rfend.cyl((-6.92, 10.22, -3.55), (-6.92, 10.52, -3.55), .14, .11, trim, segs=12)
-    rfend.cyl((-6.92, 10.52, -3.55), (-6.96, 15.85, -3.65), .04, .025, m['steel'], segs=8)
-    rfend.cyl((-6.96, 15.85, -3.65), (-6.96, 15.96, -3.65), .06, .06, m['steel'], segs=8)
+    ay = fender_top(7.25, -2.15)
+    rfend.cyl((-7.25, ay - .10, -2.15), (-7.25, ay + .14, -2.15), .14, .11, trim, segs=12)
+    rfend.cyl((-7.25, ay + .14, -2.15), (-7.29, 15.85, -2.25), .04, .025, m['steel'], segs=8)
+    rfend.cyl((-7.29, 15.85, -2.25), (-7.29, 15.96, -2.25), .06, .06, m['steel'], segs=8)
 
     # Lamp panel: one painted molding round the grille and both lamps
     gr = sc.part('grille')
@@ -396,18 +458,9 @@ def body(sc, m, variant='ext'):
     leave = lambda y: cab_back + max(0, y - 10.3) * .16
     edge = 14.95
 
-    # Floor pan with its tunnel, ribs, toe board and two cross sills. Heights are estimates
-    def floor(x, z):
-        a = abs(x)
-        t = max(0.0, min(1.0, (z + 11.8) / 6.0))
-        w, h = .85 + 1.25 * t, .5 + 1.95 * t
-        q = max(0.0, min(1.0, (w + .45 - a) / .45))
-        rib = .07 * max(0.0, math.cos(2 * math.pi * a / .9)) ** 4 if 2.4 < a < 6.0 and z < -7.6 else 0
-        toe = max(0.0, -z * -1 + 7.0) ** 1.3 * 1.1 if z > -7.0 else 0
-        drop = .5 * max(0.0, min(1.0, (a - 6.2) / .3))
-        return x, 4.75 - rib - drop + max(h * q * q * (3 - 2 * q), toe), z
+    # Floor pan and two cross sills
     pan = sc.mat('undercoat', (.075, .075, .078, 1.0), 0, .85)
-    sheet(cab, sorted(set(span(-6.5, 6.5, .15))), cab_back + .15, -5.6, 26, floor, m['interior'], pan, .06, out=up)
+    sheet(cab, sorted(set(span(-6.5, 6.5, .15))), cab_back + .15, -5.6, 26, cab_floor, m['interior'], pan, .06, out=up)
     for z in (-13.2, cab_back + 1.9):
         for sx in (1, -1):
             cab.bevel_box(sx * 1.45, 4.45, z - .3, sx * 6.3, 4.72, z + .3, .06, pan)
@@ -453,17 +506,15 @@ def body(sc, m, variant='ext'):
             return sx * p[0], p[1], p[2]
         sheet(cab, span(0, 1, .08), 0, 1, 6, pillar, paint, inside, .16, lambda p: (p[0], 2, 4))
 
-        def gusset(t, w, sx=sx):                                                # between hood, fender, door and post
-            a, b = (7.05, 10.60, -4.62 - .55 * t), (side(-4.80, 10.25)[0], 10.27, -4.80 - 1.25 * t)
-            p = bez(a, (a[0] + .55, 10.60, (a[2] + b[2]) / 2), b, w)
-            return sx * p[0], p[1], p[2]
+        def gusset(t, w, sx=sx):                                                # from the end of the cowl back to the foot of the post
+            p = mix(cowl(1, 1 - w), pillar(0, w, 1), t)
+            return sx * p[0], p[1] - .03 * (1 - t), p[2]
         sheet(cab, span(0, 1, .25), 0, 1, 6, gusset, paint, trim, .1, up)
 
-    sheet(cab, span(-7.3, 7.3, .5), 0, 1, 2, lambda x, t: (x, (hood_y(x, rear(x)) - .16) * (1 - t) + 10.92 * t - .008 * x * x * t, rear(x) - .06 - .45 * t), trim, trim, .12, up)
-    for x in span(-6.4, 6.4, .8):                                               # air intake slots in the cowl
-        for t in (.30, .48, .66):
-            p, q = [(u, (hood_y(u, rear(u)) - .16) * (1 - t) + 10.92 * t - .008 * u * u * t + .008, rear(u) - .06 - .45 * t) for u in (x + .06, x + .68)]
-            sheet(cab, [0, 1], -.022, .022, 1, lambda w, d, p=p, q=q: (p[0] + (q[0] - p[0]) * w, p[1] + (q[1] - p[1]) * w, p[2] + (q[2] - p[2]) * w + d), m['tire'], out=up)
+    sheet(cab, sorted(set(span(-1, 1, .04) + [s * q for s in (-1, 1) for q in (.86, .87, .89, .90, .92, .94, .96, .98)])), 0, 1, 6, cowl, trim, trim, .10, up)
+    for u in span(-.74, .66, .07):                                              # air intake slots
+        for w in (.14, .27, .40, .53):
+            sheet(cab, span(u + .008, u + .062, .018), w - .035, w + .035, 1, lambda a, b: (lambda p: (p[0], p[1] + .012, p[2]))(cowl(a, b)), m['tire'], out=up)
     back = lambda q, y: (q * (UPPER(y) if y > 10.3 else LOWER(y) - .1), y, leave(y) + .02)
     aft = lambda p: (0, 0, -1)
     # Narrower rear window (-0.74..0.74) keeps solid wrap-around white C-pillars visible from the side like Kinger's real cab
@@ -475,8 +526,9 @@ def body(sc, m, variant='ext'):
         return bez(a, mid, b, t)
     sheet(cab, qs, 0, 1, 6, cab_hdr, paint, inside, .12, lambda p: (0, 1.0, -.55))
     # Center high-mounted red third brake lamp (CHMSL) on top-rear edge of cab roof
-    cab.bevel_box(-1.15, 15.36, leave(15.2) - .06, 1.15, 15.56, leave(15.2) + .55, .06, m['taillight'])
-    cab.bevel_box(-1.22, 15.34, leave(15.2) - .04, 1.22, 15.46, leave(15.2) + .58, .04, trim)
+    lamp3 = sc.part('third_brake_lamp')
+    lamp3.bevel_box(-1.15, 15.36, leave(15.2) - .06, 1.15, 15.56, leave(15.2) + .55, .06, m['taillight'])
+    lamp3.bevel_box(-1.22, 15.34, leave(15.2) - .04, 1.22, 15.46, leave(15.2) + .58, .04, trim)
     # Kinger extended-cab SLS black-and-red C-pillar badges; Queenie regular-cab SL black B-pillar badges
     if not short:
         for sx in (1, -1):
@@ -492,16 +544,24 @@ def body(sc, m, variant='ext'):
     ws = sc.part('windshield')
 
     def shield(q, t):
-        a, b = (7.36 * q, 10.94 - .42 * q * q, -3.05 - 2.12 * q * q), (5.92 * q, 15.30 - .28 * q * q, -9.86 - .72 * q * q)
+        a, b = glass_foot(q), (5.92 * q, 15.30 - .28 * q * q, -9.86 - .72 * q * q)
         p = mix(a, b, t)
         return p[0], p[1] + .22 * math.sin(math.pi * t), p[2] + .10 * math.sin(math.pi * t)
     qs = span(-1, 1, .08)
     glazing(ws, qs, lambda q: 0, lambda q: 1, shield, m, 'glass', lambda p: (0, 1, 1), .09)
-    for x0, x1 in ((.40, -.12), (-.10, -.62)):
-        ws.tube([shield(x0 + (x1 - x0) * t, .02 + .10 * t) for t in (0, .25, .5, .75, 1)], .06, trim, segs=6)
+    # Wipers at rest: both point to the passenger side, pivots stand in the cowl (places from the scans)
+    for u, q0, q1 in ((.775, .58, -.10), (-.013, -.17, -.74)):
+        p, e = cowl(u, .55), shield(q0, .045)
+        ws.cyl((p[0], p[1] - .02, p[2]), (p[0], p[1] + .16, p[2]), .12, .09, trim, segs=14)
+        ws.tube([(p[0], p[1] + .13, p[2]), ((p[0] + e[0]) / 2, max(p[1], e[1]) + .17, (p[2] + e[2]) / 2), (e[0], e[1] + .16, e[2]),
+                 (lambda c: (c[0], c[1] + .14, c[2]))(shield((q0 + q1) / 2, .05))], .05, trim, segs=6)
+        ws.tube([(lambda c: (c[0], c[1] + .07, c[2] + .03))(shield(q0 + (q1 - q0) * t, .045)) for t in span(0, 1, .1)], .045, m['tire'], segs=6)
 
     seam = sc.part('rear_cab_seam')                                            # the leak: passenger side rear corner, below the back glass
     seam.tube([back(q, 10.62) for q in (-.70, -.8, -.9, -.985)] + [flip(side)(cab_back + .30, 10.42)], .10, m['red'], segs=8)
+
+    for s in (1, -1):                                                           # post that carries the door hinges. Width is an estimate
+        cab.box(min(s * 7.55, s * 7.63), 4.35, -5.40, max(s * 7.55, s * 7.63), 10.2, -4.20, paint)
 
     door = sc.part('door')
     sheet(door, span(-16.45, -4.83, .4), 3.6, 10.27, 24, side, paint, inside, .55)
@@ -520,8 +580,10 @@ def body(sc, m, variant='ext'):
             door.tube([off(side, .024)(zc - hw, yc + dy_bar), off(side, .024)(zc + hw, yc + dy_bar)], .030, decal_ink, segs=4)
         for y_ln, z0_ln, z1_ln, rad in ((8.68, -11.9, -9.25, .042), (8.22, -12.15, -9.25, .046), (7.68, -11.6, -9.55, .028)):
             door.tube([off(side, .024)(z, y_ln) for z in span(z0_ln, z1_ln, .45)], rad, decal_ink, segs=4)
-    sheet(door, [-16.32, -16.2, -15.5, -14.8, -14.68], 8.62, 9.36, 2, off(side, .03), trim)
-    sheet(door, span(-16.15, -14.85, .3), 8.80, 9.12, 2, off(side, .12), m['molding'], trim, .06)
+    handle = sc.part('door_handle')
+    sheet(handle, [-16.32, -16.2, -15.5, -14.8, -14.68], 8.62, 9.36, 2, off(side, .03), trim)
+    sheet(handle, span(-16.15, -14.85, .3), 8.80, 9.12, 2, off(side, .12), m['molding'], trim, .06)
+    sc.mirror(handle)
     door.tube([side(z, 10.29) for z in span(-15.98, -6.1, .6)], .07, trim, segs=6)
     # Painted outer rear door window-frame post aligning cleanly with the -16.45 lower door shut-line
     sheet(door, [-16.45, -16.28], 10.27, 14.86, 8, lambda z, y: (UPPER(y), y, z), paint, inside, .16)
@@ -1137,11 +1199,7 @@ def bay(sc, m, variant='ext'):
     ks.cyl((-3.48, 5.35, -1.15), (-3.62, 5.35, -1.15), .09, .08, m['trim'], segs=8)
 
     # ---- Batch 2: Fuel, EVAP & Cooling (real 1995 LB4 / M30 2WD hardware) ----
-    # 1. EVAP charcoal canister + purge solenoid on lower front-left inner fender (below washer tank)
-    evap = sc.part('evap_canister')
-    evap.cyl((5.35, 5.10, 3.65), (5.35, 6.45, 3.65), .48, .48, m['trim'], segs=18)
-    evap.cyl((5.15, 6.45, 3.65), (5.15, 6.72, 3.65), .12, .12, m['trim'], segs=8)
-    evap.tube([(5.15, 6.70, 3.65), (4.70, 7.5, 2.30), (3.75, 7.95, .95), (3.2, 8.45, .50), (2.6, 8.62, .0), (1.5, 8.62, -.25), (.65, 8.35, .35)], .042, m['tire'], segs=8)
+    # 1. EVAP canister, its lines and the purge solenoid: evap() in chassis.py
     # 2. Inline steel fuel filter (GM 25171792 / GF652) clipped inside left frame rail under driver's seat
     ff = sc.part('fuel_filter')
     fz = -15.2 + (SHORT if variant == 'reg' else 0)
@@ -1226,25 +1284,13 @@ def bay(sc, m, variant='ext'):
                  'convenience_center', 'aldl_dlc', 'parking_brake_pedal', 'parking_brake_release', 'radio_unit', 'radio_harness'):
         if name in parts:
             shift(parts[name], 1.85)
-    # Complete intermediate steering shaft matched to Chilton 10-18..10-19 (Figs. 18.3a & 18.3b):
-    # stays strictly INBOARD (x<=3.78 < UCA 4.11) & HIGH (y>=6.32 > UCA 6.22 & crossmember 5.86) until z=+1.58,
-    # completely clearing both the upper control arm (z<=1.46) and front crossmember (z<=1.57) before the lower U-joint!
     sjoint = new('column_shaft_joint')
     # Bolted steel firewall mounting flange + rubber column seal boot at z=-3.55
     sjoint.bevel_box(3.32, 7.02, -3.66, 4.24, 7.92, -3.48, .05, m['steel'])
     sjoint.cyl((3.72, 7.72, -4.15), (3.76, 7.36, -3.32), .36, .24, m['tire'], segs=16)
-    # Upper U-joint yoke & pinch bolt just outside firewall
-    sjoint.cyl((3.74, 7.26, -3.32), (3.74, 7.14, -2.96), .18, .18, m['steel'], segs=12)
-    sjoint.cyl((3.56, 7.20, -3.14), (3.92, 7.20, -3.14), .06, .06, m['chrome'], segs=6)
-    # Telescoping intermediate shaft clears UCA (x>=4.11, z<=1.46) & crossmember (y<=5.86, z<=1.57) with wide margin
-    sjoint.cyl((3.74, 7.14, -2.96), (3.74, 6.55, .35), .15, .15, m['trim'], segs=14)
-    sjoint.cyl((3.74, 6.55, .35), (3.78, 6.32, 1.56), .11, .11, m['steel'], segs=14)
-    # Round cylindrical vibration-damper bell ahead of crossmember (z>=1.58, Chilton Fig. 18.3b top)
-    sjoint.cyl((3.78, 6.32, 1.56), (4.22, 5.45, 1.78), .24, .22, m['steel'], segs=16)
-    # Lower U-joint yoke + cross-trunnion + split clamp & horizontal pinch bolt on steering gear input shaft (Fig. 18.3b)
-    sjoint.cyl((4.22, 5.45, 1.78), (4.52, 4.95, 1.94), .18, .17, m['iron'], segs=14)
-    sjoint.cyl((4.16, 5.20, 1.86), (4.56, 5.20, 1.86), .07, .07, m['steel'], segs=8)     # U-joint cross-trunnion pin
-    sjoint.cyl((4.30, 4.96, 1.92), (4.74, 4.96, 1.92), .065, .065, m['chrome'], segs=6)  # horizontal lower pinch bolt (26 ft-lb)
+    # From here one straight shaft to the gear box
+    import chassis
+    chassis.column_shaft(sjoint, m, chassis.paints(sc))
 
     # The cab's upper parts, moved in to the real pillars, and a trim cowl lip bridging dash top (-4.15) to windshield base (-3.55)
     belt = new('seatbelt_upper_anchor')
@@ -1252,7 +1298,12 @@ def bay(sc, m, variant='ext'):
     belt.cyl((6.05, 13.25, -16.25), (6.45, 13.25, -16.25), .16, .16, m['chrome'], segs=8)
     both('seatbelt_upper_anchor')
     dash = parts['dashboard']
-    sheet(dash, span(-7.0, 7.0, .7), 0, 1, 3, lambda x, t: (x, 10.55 + .05 * t - .003 * x * x, -4.25 + (.70 - .015 * x * x) * t), m['trim'], out=lambda p: (0, 1, 0))
+    behind_glass(dash)
+
+    def lip(x, t):                                                              # dash top forward to the foot of the windshield
+        _, fy, fz = glass_foot(x / 7.36)
+        return x, 10.62 + (min(10.66, fy - .16) - 10.62) * t, -5.9 + (fz - .06 + 5.9) * t
+    sheet(dash, span(-6.9, 6.9, .3), 0, 1, 6, lip, m['trim'], out=lambda p: (0, 1, 0))
     if variant == 'reg':                                                        # no dash speakers or jump seats; rear speakers stay behind the seat
         return
     dspk = new('dash_speaker')                                                  # an add-on: 4x6 in the dash corner; exact place is an estimate
@@ -1331,4 +1382,6 @@ def wiring(sc, m, variant='ext'):
                         w = max(0.0, (z + 14.5) / 2.9)
                     else:
                         w = 1.0
+                    if x > 6.4:                                                 # up the windshield post: that one did not move
+                        w *= min(1.0, max(0.0, (10.2 - y) / .7))
                     pos[i + 2] = z + 1.85 * w

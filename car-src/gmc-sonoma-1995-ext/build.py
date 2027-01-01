@@ -4,6 +4,7 @@ Run from the repo root:
     python3 car-src/gmc-sonoma-1995-ext/build.py            # everything
     python3 car-src/gmc-sonoma-1995-ext/build.py ac         # only the complete A/C, a few seconds
     python3 car-src/gmc-sonoma-1995-ext/build.py sway       # only the rear sway bar mockup
+    python3 car-src/gmc-sonoma-1995-ext/build.py lmc        # only the LMC Truck try-on parts
 """
 import os
 import shutil
@@ -15,6 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
 import ac  # noqa: E402
+import lmc  # noqa: E402
 import sway  # noqa: E402
 from sonoma_model import build_truck  # noqa: E402
 
@@ -37,7 +39,7 @@ def optimize_glb(path):
 
 def main():
     with tempfile.TemporaryDirectory() as tmp:
-        extra, asked, made = {'ac': ac, 'sway': sway}, sys.argv[1:], []
+        extra, asked, made = {'ac': ac, 'sway': sway, 'lmc': lmc}, sys.argv[1:], []
         for name in [n for n in extra if n in asked or not asked]:
             made.append((name, os.path.join(tmp, name + '.glb')))
             extra[name].build(made[-1][1])

@@ -18,4 +18,5 @@ export default {
   seamSealer: 'Use paintable automotive urethane seam sealer (such as 3M, SEM, or DAP AMP) — never household acetic-cure silicone, which causes rust on bare steel.',
   radioWiring: 'Never cut the factory truck radio plug; always use a Metra 70-1858 adapter. Never parallel dash speakers with door speakers without verified non-polarized inline capacitors.',
   leafTension: 'Rear leaf spring packs are under high tension. Clamp the pack tightly on both sides of the center bolt with C-clamps or a vise before removing the center bolt.',
+  fuelVapor: 'Fuel vapor lights easily. Work outside, keep sparks, heaters, cigarettes and bare bulbs away, and keep a fire extinguisher for fuel fires within reach. If liquid fuel drips, stop.',
 };

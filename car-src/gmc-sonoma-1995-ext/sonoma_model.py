@@ -16,6 +16,7 @@ import os
 import struct
 
 import chassis
+import fittings
 import kinger  # Kinger's measured body and bay
 
 
@@ -662,7 +663,8 @@ def build_base(variant, out_path):
     sc.outward = True
     m = _make_materials(sc, cfg['paint'])
 
-    chassis.build(sc, m, cfg)                                                   # everything under the truck
+    chassis.build(sc, m, cfg)
+    fittings.build(sc, m, chassis.paints(sc), cfg)                                                   # everything under the truck
 
     # ---- Detailed 5-spoke GMC Sonoma Wheels (P205/75R15) ----
     wf = sc.part('wheel_front')
@@ -680,8 +682,6 @@ def build_base(variant, out_path):
     for sx in (1, -1):
         # Cylinder head bank
         eng.bevel_box(sx * 1.15, 6.1, -3.6, sx * 2.65, 7.6, 1.9, 0.15, m['iron'])
-        # 3-port cast exhaust manifold
-        eng.tube([(sx * 2.75, 6.3, 1.2), (sx * 2.95, 6.3, -0.8), (sx * 2.85, 6.2, -2.8)], 0.28, m['exhaust'], segs=10)
     # Front timing cover, harmonic balancer, water pump pulley & cooling fan
     eng.bevel_box(-1.4, 4.8, 2.0, 1.4, 7.2, 2.35, 0.14, m['iron'])
     eng.cyl((0.0, 5.2, 2.1), (0.0, 5.2, 2.68), 0.78, 0.78, m['frame'], segs=22)
@@ -957,8 +957,9 @@ def build_base(variant, out_path):
     dspk.cyl((6.1, 10.25, -7.6), (6.1, 10.55, -7.6), 0.55, 0.55, m['trim'], segs=16)
     sc.mirror(dspk)
 
+    # Low at the front of the door: 1994-97 door panel drawing in LMC Truck CST.97, page 66
     drspk = sc.part('door_speaker')
-    drspk.cyl((7.55, 6.2, -10.2), (7.85, 6.2, -10.2), 0.72, 0.72, m['trim'], segs=18)
+    drspk.cyl((7.60, 5.6, -7.3), (7.80, 5.6, -7.3), 0.72, 0.72, m['trim'], segs=18)
     sc.mirror(drspk)
 
     sbu = sc.part('seatbelt_upper_anchor')
@@ -1150,7 +1151,7 @@ def build_wiring(variant, out_path):
     c207.bevel_box(4.25, 7.45, -8.70, 4.95, 8.05, -8.05, 0.06, m['trim'])
 
     c208 = sc.part('conn_c208')
-    c208.bevel_box(7.0, 9.8, -7.3, 7.6, 10.4, -6.7, 0.05, w_wht)
+    c208.bevel_box(6.95, 9.1, -8.0, 7.45, 9.65, -7.4, 0.05, w_wht)
 
     c209 = sc.part('conn_c209')
     c209.cyl((7.3, 6.7, -6.5), (8.0, 6.7, -6.5), 0.24, 0.22, m['tire'], segs=10)
@@ -1201,7 +1202,8 @@ def build_wiring(variant, out_path):
     spine_fend_l = [(5.8, 8.75, -5.5), (6.55, 8.65, -2.6), (6.55, 8.65, 1.5), (6.55, 8.75, 5.85)]
     spine_core = [(6.55, 8.75, 5.85), (5.5, 8.75, 5.85), (0.0, 8.80, 5.85), (-5.5, 8.75, 5.85), (-6.55, 8.75, 5.85)]
     spine_dash = [(7.1, 8.45, -7.5), (6.0, 8.45, -7.5), (3.7, 8.45, -7.5), (0.0, 8.45, -7.5), (-4.4, 8.45, -7.5), (-6.2, 8.3, -7.5)]
-    spine_apillar_l = [(7.2, 8.5, -7.5), (7.25, 10.1, -7.0), (7.05, 12.4, -8.55), (6.6, 14.9, -10.55), (6.5, 14.95, -14.8), (0.0, 14.92, -14.8)]
+    # Up inside the windshield post, then along the inside of the roof edge
+    spine_apillar_l = [(7.2, 8.5, -7.5), (7.2, 9.5, -7.75), (7.2, 10.25, -6.35), (7.17, 11.0, -6.40), (6.76, 12.35, -7.88), (5.96, 14.45, -10.36), (5.72, 14.72, -11.3), (5.72, 14.80, -14.8), (0.0, 14.92, -14.8)]
     # Rear chassis loom goes down the engine side of the firewall and toe board, then over the top of the front rail into the open INWARD-facing C-channel cavity (x=3.95 -> 3.65),
     # hugging the inner web all the way back with ZERO pass-through of the solid steel rail wall!
     spine_frame_l = [(5.8, 8.5, -5.5), (5.55, 7.2, -4.24), (5.25, 6.0, -3.45), (4.9, 4.9, -4.45), (4.2, 4.2, -5.10), (3.75, 4.0, -5.38), (3.8, 3.4, -6.8), (3.95, 3.35, -7.8), (3.95, 3.35, -12.0), (3.95, 3.35, rear_z + 9.0), (3.68, 3.65, rear_z + 6.4), (3.68, 5.25, rear_z + 1.0), (3.68, 5.25, rear_z - 1.5), (3.68, 5.44, rear_z - 3.3), (3.68, 5.44, rear_z - 4.5), (3.68, 4.65, bed_r + 1.35)]
@@ -1251,7 +1253,7 @@ def build_wiring(variant, out_path):
     lcab.tube(spine_apillar_l, 0.075, m_loom, segs=8)
     if variant == 'ext':
         # Kinger SLS has illuminated visors & powered auto-dim/map-lamp rearview mirror across windshield header
-        lcab.tube([(6.6, 14.9, -10.55), (5.65, 14.88, -10.45), (0.0, 14.88, -10.35), (-5.65, 14.88, -10.45)], 0.068, m_loom, segs=8)
+        lcab.tube([(5.96, 14.45, -10.36), (5.5, 14.72, -10.75), (0.0, 14.88, -10.35), (-5.65, 14.88, -10.45)], 0.068, m_loom, segs=8)
     lcab.tube(spine_sill_l, 0.085, m_loom, segs=8)
     lcab.tube(spine_sill_r, 0.085, m_loom, segs=8)
     for sx in (1, -1):
@@ -1364,7 +1366,7 @@ def build_wiring(variant, out_path):
 
     if variant == 'ext':
         # Left & Right Sun Visor Vanity Mirror wires (Pin A ORG Fuse 2 + Pin B BLK shared ground -> G112)
-        spine_visor = [(7.2, 8.5, -7.5), (7.25, 10.1, -7.0), (7.05, 12.4, -8.55), (6.6, 14.9, -10.55), (5.65, 14.88, -10.45), (-5.65, 14.88, -10.45)]
+        spine_visor = [(7.2, 8.5, -7.5), (7.2, 9.5, -7.75), (7.2, 10.25, -6.35), (7.17, 11.0, -6.40), (6.76, 12.35, -7.88), (5.96, 14.45, -10.36), (5.5, 14.72, -10.75), (-5.65, 14.88, -10.45)]
         w = sc.part('wire_sun_visor')
         w.tube(offset_pts(spine_visor, 0.0, 0.02, 0.02) + [(-5.65, 14.48, -10.45)], r_w, w_org, segs=6)
         w.tube([(5.65, 14.90, -10.43), (5.65, 14.48, -10.45)], r_w, w_org, segs=6)
@@ -1372,7 +1374,7 @@ def build_wiring(variant, out_path):
         w.tube([(5.65, 14.86, -10.47), (5.65, 14.48, -10.47)], r_w, w_blk, segs=6)
 
         # Inside Rearview Mirror wires (Pin C ORG Fuse 2, Pin D YEL Fuse 11 auto-dim, Pin A WHT courtesy, Pin B BLK ground)
-        spine_rvm = [(7.2, 8.5, -7.5), (7.25, 10.1, -7.0), (7.05, 12.4, -8.55), (6.6, 14.9, -10.55), (0.0, 14.88, -10.35), (0.0, 14.0, -10.2)]
+        spine_rvm = [(7.2, 8.5, -7.5), (7.2, 9.5, -7.75), (7.2, 10.25, -6.35), (7.17, 11.0, -6.40), (6.76, 12.35, -7.88), (5.96, 14.45, -10.36), (5.5, 14.72, -10.75), (0.0, 14.88, -10.35), (0.0, 14.0, -10.2)]
         w = sc.part('wire_rearview_mirror')
         w.tube(offset_pts(spine_rvm, 0.02, 0.02, 0.0), r_w, m['yellow'], segs=6)
         w.tube(offset_pts(spine_rvm, -0.02, 0.02, 0.0), r_w, w_org, segs=6)

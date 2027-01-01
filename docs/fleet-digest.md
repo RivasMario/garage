@@ -32,8 +32,8 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 
 ## 1995 GMC Sonoma SLS Ext Cab (Kinger) (`gmc-sonoma-1995-ext`)
 
-- **Parts modeled:** 231
-- **Jobs / diagnostic trees:** 20 (4 interactive fault-finders)
+- **Parts modeled:** 270
+- **Jobs / diagnostic trees:** 21 (4 interactive fault-finders)
 - **Routed 3D wiring circuits:** 20
 
 ### Jobs & Diagnostics
@@ -63,6 +63,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - Front shock absorbers (2WD) *(left/right)*
 - Rear squat check, rear shocks & sway bar prep
 - A/C compressor pull, line cap & 1994–95 bracket swap
+- Fuel smell: check vapor hoses and replace the charcoal canister
 
 ### Verified OEM Part Numbers, Specs, Torques & Rules
 
@@ -73,6 +74,26 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Composite headlamp and wrap-around amber corner lamp (RPO T61 DRL):** OEM: `GM 16525157 (LH) / 16525158 (RH)` | Low beam: 9006 (confirmed composite on Kinger scan) | High beam: 9005 (confirmed composite on Kinger scan) | Park / turn: 3157NA | DRL (RPO T61): Factory Daytime Running Lamps
 - **Extended cab shell (RPO 12U Summit White, SLS 1SC/YC3):** Paint (RPO 12U): GM Summit White (WA-U5111, BC/CC) w/ 41A black D88 accent stripe | Interior (RPO 13H/13I): Medium Gray cloth, B30 full carpet & B32 floor mats | Trim (RPO YC3 / 1SC): SLS Extended Cab (model TS10653)
 - **Rear cab corner seam (under back glass):** Sealer: Paintable automotive urethane seam sealer (never silicone)
+- **Outside door handle:** OEM: `LMC 29-7324 (LH) / 29-7325 (RH)` | LMC price: $23.95 each, smooth 1994-97 type | Held by: 2 bolts from inside the door
+- **Inside door handle:** OEM: `LMC 29-7332 (LH) / 29-7333 (RH)` | LMC price: $9.95 left, $8.95 right
+- **Door hinges, upper and lower:** OEM: `LMC 29-7720 (upper LH) / 29-7722 (lower LH)` | LMC price: $90.55 upper, $67.95 lower. Pin and bushing kit 29-7772, $8.95 | Sagging door: Try the pin kit first. Factory hinges are welded on, so a new hinge means drilling out welds | Place: Read off a drawing *(verify on vehicle)*
+- **Door striker:** Place: Estimate *(verify on vehicle)*
+- **Door latch:** OEM: `LMC 29-7749 (RH, manual locks)` | LMC price: $219.95 right side. 3 screws 29-0333 | Place: Read off a drawing *(verify on vehicle)*
+- **Door latch and lock rods:** OEM: `LMC 29-0876 (clips)` | LMC price: Clips $1.35 each. Guides 29-0877 $4.55 and 29-0879 $13.17 | Handle does nothing: A broken plastic clip is a common cause | Route: Estimate from a drawing *(verify on vehicle)*
+- **Inside door panel and armrest:** Layout: From a drawing of the 1994-97 panel: handle above the armrest, speaker low at the front | Panel clips: LMC 29-0582, $0.95 each
+- **Tailgate handle mechanism, rods and side latches:** OEM: `LMC 29-9526 (LH latch) / 29-9527 (RH latch)` | LMC price: $24.55 left, $22.95 right, each with its cable. Rod set 29-9528 $11.55 | Outside handle: LMC 29-9517, $16.95 | Opens on one side only: Look for a rod that slipped out of its clip first | Place: Estimate *(verify on vehicle)*
+- **Wiper linkage under the cowl:** OEM: `LMC 29-8071` | LMC price: $194.95. Bushing set 29-8072 $14.95 | Wipers sloppy: Worn bushings are the cheap first fix | Place: Estimate *(verify on vehicle)*
+- **Windshield washer pump:** OEM: `LMC 29-8042` | LMC price: $9.95. Rubber grommet 30-1286 $1.98 | Place: Estimate *(verify on vehicle)*
+- **Headlight bulb sockets:** OEM: `LMC 37-0405 (low beam) / 37-0406 (high beam)` | LMC price: $3.95 low, $2.95 high. Bulbs 37-0200 $3.75 and 37-0201 $4.15 | Place: Estimate *(verify on vehicle)*
+- **Tail lamp bulb sockets:** OEM: `LMC 29-8238 (stop and tail) / 36-0414 (backup)` | LMC price: $3.95 and $5.95. Bulb 37-0203 $1.65 | Order: Backup below is an estimate *(verify on vehicle)*
+- **Third brake light:** OEM: `LMC 29-8342 (lens)` | LMC price: $26.25. Bulb 36-0220 $1.95, 2 needed | Water leaks: Its seal is a known place for water to get into the cab
+- **Front bumper braces and bolts:** OEM: `LMC 29-0171 (bolt kit)` | LMC price: $64.95 | Place: Estimate *(verify on vehicle)*
+- **Brake proportioning valve:** OEM: `LMC 29-6333 (1994-96 4.3L)` | LMC price: $74.95. Plug 36-3778 $6.75 | Before buying: Compare with yours: trucks with rear ABS can have a different valve *(verify on vehicle)* | Place: Estimate *(verify on vehicle)*
+- **Exhaust manifolds:** OEM: `LMC 29-1960 (LH) / 29-1963 (RH)` | LMC price: $158.95 left, $156.95 right. Gasket set 30-4246 $7.95 | Ticking when cold: Often a leak from a broken bolt or a crack | Shape: Estimate from a drawing of the 1988-95 part *(verify on vehicle)*
+- **Center link (relay rod):** OEM: `LMC 29-5510` | LMC price: $32.95 | Nuts to pitman and idler arm: 35 ft-lb (47 N·m)
+- **Inner tie rod end:** OEM: `LMC 29-5422 (1982-95)` | LMC price: $10.95 each | Year: 1996 and later ends do not match
+- **Tie rod adjusting sleeve:** OEM: `LMC 29-5425 (1982-95)` | LMC price: $6.95 each | Clamp bolts: 168 in-lb (19 N·m) | After any change: Get a wheel alignment
+- **Fuel pump and gauge sending unit:** OEM: `LMC 29-3126 (sending unit)` | LMC price: $65.95. Two styles exist, so compare the pipes first | Reach it: From the top of the tank: lower the tank or lift the bed | Safety: Fuel vapor can ignite. Disconnect the battery and release fuel pressure first
 - **Manual side mirror (RPO D44):** OEM: `GM 15150849 (LH) / 15150850 (RH)`
 - **Tail / stop / backup lamp:** Tail / stop / backup: 3057
 - **Boxed ladder frame rails:** Wheelbase: 122.9 in (312 cm) | GVWR / Suspension: 4,400 lb (RPO C3A, Z83 Smooth Ride, 6MR/7MR front coils)
@@ -81,7 +102,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Under-bed spare tire and cable hoist:** Size: P205/75R15 on black steel spare rim | Location: Winched horizontally under rear bed floor behind rear axle
 - **Front brake rotor:** OEM: `GM 19202728` | Max lateral runout: 0.003 in (Chilton 9-23)
 - **Front disc brake caliper:** OEM: `GM 18060134 (LH) / 18060135 (RH)` | Guide pin torque (single-piston): 37 ft-lb (50 N·m) | Banjo bolt: 32 ft-lb (43 N·m)
-- **Front brake pads:** OEM: `GM 19152030` | Min pad lining: 1/8 in (3.2 mm, Chilton 1-36) | Replace: Both front wheels together
+- **Front brake pads:** OEM: `GM 19152030` | Min pad lining: 1/8 in (3.2 mm, Chilton 1-36) | Replace: Both front wheels together | LMC Truck: 29-6455, $37.95
 - **Front brake hose:** Bolt at the caliper: 32 ft-lb (43 N·m) | Washers: New copper washers every time (Chilton 9-8) | Part number: Listings disagree: match the old hose or look it up by VIN *(verify on vehicle)*
 - **Front wheel bearings, seal & spindle nut:** 2WD bearing preload: 12 ft-lb (16 N·m) while spinning wheel forward -> back off just loose -> finger-tight snug -> NEW cotter pin (Mitchell) | Order from the truck out: Grease seal, inner bearing, hub, outer bearing, washer, nut, lock, cotter pin | Races: Bearing and race are a matched set. Never mix old and new (Chilton 1-27)
 - **Rear axle (GM 7.5 / 7.625 10-bolt, RPO GU4 3.08):** Ratio (RPO GU4): 3.08:1 open differential (no G80 locker — confirmed on glove box RPO sticker) | Lubricant: 80W-90 GL-5, ~2.0 qt | Pinion shaft lock bolt: 25 ft-lb (34 N·m)
@@ -89,23 +110,24 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Rear brake shoes, springs & star adjuster:** OEM: `GM 19152704` | Min shoe lining: 1/8 in (3.2 mm) | Which shoe goes where: Shorter lining faces the front of the truck | Replace: Both rear wheels together, one side at a time | Dust: Do not blow it out or breathe it. Use brake cleaner
 - **Rear wheel cylinder:** OEM: `GM 19213357` | Mounting bolts: 115 in-lb (13 N·m) | Leak check: Peel back a rubber boot: wet inside means it leaks | After: Bleed the brakes
 - **Rear brake hose (frame to axle):** Feeds: Both rear wheels, through the block on top of the axle | Check: Cracks, bulges and rubbing *(verify on vehicle)*
-- **Rear leaf spring pack (RPO Z83):** OEM: `GM 15153863` | Front bracket & shackle nuts: 89 ft-lb (121 N·m) | Axle U-bolt nuts: 73 ft-lb (99 N·m) | Rear sway bar (Blazer 23 mm): Clamp U-bolts 44 ft-lb (60 N·m) · Pickup links: upper 25 ft-lb (35 N·m), lower 50 ft-lb (68 N·m)
+- **Rear leaf spring pack (RPO Z83):** OEM: `GM 15153863` | Front bracket & shackle nuts: 89 ft-lb (121 N·m) | Axle U-bolt nuts: 73 ft-lb (99 N·m) | Rear sway bar (Blazer 23 mm): Clamp U-bolts 44 ft-lb (60 N·m) · Pickup links: upper 25 ft-lb (35 N·m), lower 50 ft-lb (68 N·m) | LMC Truck: Shackles 29-5466, $24.45 each
 - **Rear shock absorber:** OEM: `GM 22064858` | Lower nut (1994–95): 73 ft-lb (99 N·m) | Upper nut: 22 ft-lb (30 N·m) | Leans: Back: the top bolts to a shelf on the inner side of the frame, ahead of the shackle
 - **Driveshaft:** U-joint strap bolts (V6): 33 ft-lb (45 N·m) | Center support bearing (thru 1998): 25 ft-lb (34 N·m)
 - **Front lower control arm (2WD):** OEM: `GM 15777767 / 15777768` | Front pivot bolt: 85 ft-lb (115 N·m) | Rear pivot bolt: 72 ft-lb (98 N·m)
 - **Front upper control arm (2WD):** OEM: `GM 19416902 (LH) / 19416899 (RH)` | Frame nuts: 65 ft-lb (88 N·m) | Shaft nuts: 85 ft-lb (115 N·m)
-- **Front lower ball joint (2WD):** OEM: `GM 88967425 / 19416896` | Nut: 79 ft-lb (107 N·m), then only tighter to line up a new cotter pin | Replace: Pressed in: the arm goes to a shop with a press (Chilton 10-6)
-- **Front upper ball joint (2WD):** OEM: `GM 19133669` | Nut: 61 ft-lb (83 N·m), then only tighter to line up a new cotter pin | Most play allowed: 0.125 in at the wheel rim (Chilton 10-6) | Replace: Drill out 4 factory rivets. The new one bolts in
+- **Front lower ball joint (2WD):** OEM: `GM 88967425 / 19416896` | Nut: 79 ft-lb (107 N·m), then only tighter to line up a new cotter pin | Replace: Pressed in: the arm goes to a shop with a press (Chilton 10-6) | LMC Truck: 29-5451, $12.45 each
+- **Upper control arm bolts & alignment shims:** Shims here: 2 front and 3 rear are only an example. Count your own *(verify on vehicle)* | Bolts: Heads on the wheel side, nuts on the engine side | Sizes seen in videos: Nut 18 mm, bolt head 15/16 in (24 mm) *(verify on vehicle)* | Frame nuts: 65 ft-lb (88 N·m) | Equal change front and rear: Changes camber | Different change: Changes caster
+- **Front upper ball joint (2WD):** OEM: `GM 19133669` | Nut: 61 ft-lb (83 N·m), then only tighter to line up a new cotter pin | Most play allowed: 0.125 in at the wheel rim (Chilton 10-6) | Replace: Drill out 4 factory rivets. The new one bolts in | LMC Truck: 29-5450, $14.25 each
 - **Front steering knuckle / spindle:** OEM: `GM 18060563 (LH) / 18060564 (RH)` | Keep with it: Dust shield, caliper bracket and steering arm
-- **Front coil spring (2WD, RPO Z83 / 6MR & 7MR):** OEM: `GM 15058961` | Factory spring codes: 6MR (LH) / 7MR (RH), Z83 Smooth Ride 2WD (3,976 lb catalog load — not Queenie 15058960)
+- **Front coil spring (2WD, RPO Z83 / 6MR & 7MR):** OEM: `GM 15058961` | Factory spring codes: 6MR (LH) / 7MR (RH), Z83 Smooth Ride 2WD (3,976 lb catalog load — not Queenie 15058960) | LMC Truck: 29-5946, extended cab set, $89.95
 - **Front shock absorber:** OEM: `GM 22064445` | Upper stem nut: 132 in-lb (14.9 N·m) | Lower bolts: 20 ft-lb (27 N·m)
 - **Front stabilizer bar (25 mm, RPO Z83):** OEM: `GM 15677614` | Bushing / Clamp: GM 3927019 / GM 334671 | Frame clamp bolts: 26 ft-lb (35 N·m)
 - **Front stabilizer end link:** OEM: `GM 15991383` | Link nut: 150 in-lb (17.0 N·m)
 - **Steering gear box:** Pitman shaft seal kit: GM 26002516 | Frame bolts: 55 ft-lb (75 N·m) | Intermediate shaft pinch bolt: 26 ft-lb (35 N·m) | P/S line fittings / clamps: 21 ft-lb (28 N·m) / 17 in-lb (1.9 N·m) | Airbag caution: Buckle seatbelt through steering wheel rim when shaft is disconnected so clockspring cannot spin (Chilton 10-19)
 - **Pitman arm:** OEM: `GM 26041014` | Gear shaft nut: 185 ft-lb (251 N·m) | Relay rod nut: 35 ft-lb (47 N·m)
-- **Idler arm:** OEM: `GM 26041013` | Frame bolts: 60 ft-lb (81 N·m) | Relay rod nut: 35 ft-lb (47 N·m)
-- **Steering tie rod and relay rod:** OEM: `GM 26041018 (outer) / 26041016 (inner)` | Relay rod: GM 12386615 (1994–95 outer tie rod — do not mix with 1996+ 26054936) | Knuckle nut (1995+): 39 ft-lb (53 N·m) | Relay rod nut: 35 ft-lb (47 N·m) | Adjuster sleeve clamp bolts (1994–95): 168 in-lb (19 N·m)
-- **Fuel tank:** Capacity: 20 gal (76 L) | Rear fuel lines (Ext Cab): GM 15978938 (feed) / 15978937 (return)
+- **Idler arm:** OEM: `GM 26041013` | Frame bolts: 60 ft-lb (81 N·m) | Relay rod nut: 35 ft-lb (47 N·m) | LMC Truck: 29-5430, $17.55, or 29-5432, $20.95: match the old one
+- **Outer tie rod end:** OEM: `GM 26041018 / LMC 29-5420` | Relay rod: GM 12386615 (1994–95 outer tie rod — do not mix with 1996+ 26054936) | LMC price: $11.95 each (1982-95) | Knuckle nut (1995+): 39 ft-lb (53 N·m) | Relay rod nut: 35 ft-lb (47 N·m) | Adjuster sleeve clamp bolts (1994–95): 168 in-lb (19 N·m)
+- **Fuel tank:** Capacity: 20 gal (76 L) | Rear fuel lines (Ext Cab): GM 15978938 (feed) / 15978937 (return) | LMC Truck: Tank 29-3001, $89.95 · Sending unit 29-3126, $65.95
 - **Exhaust system:** OEM: `GM 15994357 (Ext Cab muffler)` | O2 sensor (LB4): GM 19178959 (3-way; not L35 19178930) | Manifold pipe (LB4/M30): GM 15964507 | Pipe-to-manifold nuts: 15–22 ft-lb (20–30 N·m)
 - **4.3L V6 engine block (VIN Z, RPO LB4):** RPO / Emissions: LB4 262 cu in 4.3L TBI V6, California Tier 1 emissions (RPO YF5 / NB6 / YA7 — important when ordering O2/EGR/cat parts) | Cylinders / Firing order: LH 1-3-5, RH 2-4-6 · Firing order 1-6-5-4-3-2 (Chilton 2B-21) | Oil capacity: 4.5 qt with filter (SAE 5W-30) | Rear main seal retainer: 132 in-lb (15 N·m)
 - **Valve cover:** Bolt torque: 90 in-lb (10.2 N·m)
@@ -136,9 +158,25 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Rear sway bar end links:** OEM: `Moog K700036 / Mevotech MK700036` | Lower nut (pickup): 50 ft-lb (68 N·m) | Upper nut (pickup): 25 ft-lb (35 N·m) | Length: About 6.7 in (170 mm) between the eyes, from one catalog listing *(verify on vehicle)* | Tighten: With the weight of the truck on its wheels | Clearance: The ends and links sit outside the two rear shocks and inside the leaf springs. Check room to the spring, and the tailpipe on the passenger side *(verify on vehicle)*
 - **Rear sway bar frame brackets (ZQ8/Xtreme style):** Bolts: 3 per side: 2 through the end of the crossmember, 1 up through the bottom lip of the frame | 1982-95 frames: Holes have to be drilled (kit seller) | Place and size: Estimated from photos. Mark holes from the real bracket, never from this model *(verify on vehicle)*
 - **Crossmember end at the sway bar bracket:** Seen on: The kit's photos of another truck, not on Kinger yet *(verify on vehicle)*
+- **KYB Gas-a-Just front shock (LMC):** OEM: `LMC 29-5909` | LMC price: $67.28 each, 2 needed (catalog CST.97, to Jan 20, 2027)
+- **KYB Gas-a-Just rear shock (LMC):** OEM: `LMC 29-5910` | LMC price: $68.88 each, 2 needed (catalog CST.97, to Jan 20, 2027) | Not for: ZQ8 sport suspension
+- **Braided stainless front brake hose (LMC):** OEM: `LMC 29-6291` | LMC price: $119.95 for the set (catalog CST.97, to Jan 20, 2027) | Listed for: 2WD pickup 1991-98, second design: the hose clips to the frame
+- **Braided stainless rear brake hose (LMC):** OEM: `LMC 29-6291` | LMC price: Shown with the hose set | Ask LMC: Whether the set includes the rear hose *(verify on vehicle)*
+- **Polyurethane lower arm bushings (LMC):** OEM: `LMC 29-5250` | LMC price: $88.95 for the set (catalog CST.97, to Jan 20, 2027) | Comes with: Plated outer shells, already greased
+- **Polyurethane upper arm bushings (LMC):** OEM: `LMC 29-5250` | LMC price: In the same set as the lower ones
+- **3 in cat-back exhaust, V6 (LMC):** OEM: `LMC 29-1906` | LMC price: $257.75 plus oversize shipping (catalog CST.97, to Jan 20, 2027) | Pipe: 3 in aluminized steel with a turbo muffler, from the converter back | Fitting: Existing pipe gets cut to length, then clamps. No welding | Route here: Follows the stock pipe of this model, which is an estimate. Check room at the shock, the spare and a rear sway bar *(verify on vehicle)*
+- **Molded carpet, gray (LMC):** OEM: `LMC 29-8708-GR` | LMC price: $203.75 (catalog CST.97, to Jan 20, 2027) | Listed for: Extended cab 1994-97 | First: Fix the water leak and dry the floor | Cut by hand: Holes for the steering column are not pre-cut
+- **Velour dash cover, gray (LMC):** OEM: `LMC 29-8943-GR` | LMC price: $55.45 (catalog CST.97, to Jan 20, 2027) | Held by: Self-adhesive hook-and-loop tabs
+- **Instrument bezel cover, black (LMC):** OEM: `LMC 29-8786-BL` | LMC price: $149.95 (catalog CST.97, to Jan 20, 2027) | Listed for: 1994-97 | Radio: Check the opening against the Kenwood before gluing anything *(verify on vehicle)*
+- **Inside door handle (LMC):** OEM: `LMC 29-7332 (LH) / 29-7333 (RH)` | LMC price: $9.95 left, $8.95 right (catalog CST.97, to Jan 20, 2027)
+- **Window crank (LMC):** OEM: `LMC 29-7201` | LMC price: $5.95 each, 2 needed (catalog CST.97, to Jan 20, 2027) | Only for: Manual windows *(verify on vehicle)*
+- **Stainless door sill plate (LMC):** OEM: `LMC 29-4997` | LMC price: $19.95 for the pair (catalog CST.97, to Jan 20, 2027)
+- **Door weatherstrip on the cab (LMC):** OEM: `LMC 29-7650` | LMC price: $22.95 each, 2 needed (catalog CST.97, to Jan 20, 2027) | Goes with: Drip weatherstrip LMC 29-7660, $14.95 each
+- **Dome light kit, clear lens and LED (LMC):** OEM: `LMC 29-8360` | LMC price: $18.95 (catalog CST.97, to Jan 20, 2027) | Kit has: Chrome housing, clear lens, white LED bulb
+- **Brake and parking brake pedal pads (LMC):** OEM: `LMC 29-1550 / 29-1553` | LMC price: $4.75 and $4.95 (catalog CST.97, to Jan 20, 2027) | 29-1550: For the automatic
 - **A/C accumulator / receiver-drier & lines:** Rule: Replace new whenever A/C system has been open to air; cap open lines tightly in the meantime
 - **A/C condenser core (in front of radiator):** OEM: `GM 52474647` | Refrigerant: R-134a (1995 factory)
-- **Radiator and hoses:** OEM: `GM 52462548 (rad) / 15661068 (upper hose)` | Lower hose / Thermostat: GM 15149147 / GM 10190925 (195 °F) | Fan shroud: GM 15133506 (upper) / 15736666 (lower) | Coolant capacity: 12.1 qt (50/50 green ethylene glycol)
+- **Radiator and hoses:** OEM: `GM 52462548 (rad) / 15661068 (upper hose)` | Lower hose / Thermostat: GM 15149147 / GM 10190925 (195 °F) | Fan shroud: GM 15133506 (upper) / 15736666 (lower) | Core size: 26 1/4 in wide, 15 in tall for 1996-04 (LMC 29-2218). 1988-93 is 16 1/4 in tall. Measure yours *(verify on vehicle)* | Coolant capacity: 12.1 qt (50/50 green ethylene glycol)
 - **Radiator pressure cap:** OEM: `GM 15075565` | Pressure rating: 15 psi
 - **Ignition coil (4.3L VIN Z TBI):** OEM: `GM 19418995` | Location: Rear passenger-side intake bracket; coil wire to distributor center tower | Do not use: GM 19418996 (1996+ only)
 - **Manifold Absolute Pressure (MAP) sensor:** OEM: `GM 12569240 (bracket 10068571 · hose 10118721)` | Fitment: LB4 3-terminal MAP sensor (do not use L35 17112715)
@@ -148,7 +186,9 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Oil pressure / fuel pump backup switch:** Location: Top rear of 4.3L block beside distributor (Component Locator VIN Z p.4)
 - **PCV valve & vacuum hose:** OEM: `GM 8995284` | Location: Driver-side valve cover grommet routed to front TBI vacuum port
 - **Engine knock sensor:** Location: Lower right side of 4.3L block above oil pan rail (verify OEM # on sensor)
-- **EVAP charcoal vapor canister & purge line:** Location: Lower front-left inner fender below washer reservoir
+- **EVAP charcoal canister:** Location: Driver side, above the rear axle, right behind the fuel tank | Mounting: Steel tray, two bolts through the left frame rail from the tire side (13 mm on a 2003 Sonoma) *(verify on vehicle)* | Hoses: Three: from the tank, to the purge solenoid, and fresh air | Bad sign: Fuel smell, or charcoal grains in the hoses
+- **EVAP vapor hose and purge pipe:** Route: Tank to canister, then along the left frame rail up to the purge solenoid. The exact way is an estimate *(verify on vehicle)*
+- **EVAP canister purge solenoid:** Location: Top rear of the engine, driver side (1995 component locator, 4.3L VIN Z, automatic)
 - **Inline steel fuel filter:** OEM: `GM 25171792 (ACDelco GF652)` | Location: Clipped inside left frame rail beneath driver seat
 - **Mechanical water pump & pulley (4.3L LB4):** Location: Front of 4.3L timing cover (verify flat back-plate casting before ordering)
 - **Thermal fan clutch & 5-blade mechanical cooling fan:** Location: Bolted to water pump hub inside upper/lower fan shroud
@@ -160,14 +200,16 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Door jamb courtesy light plunger switch (LH & RH):** Location: Front A-pillar door jambs; grounds WHT courtesy circuit when door opens
 - **Lower-column ignition & headlamp dimmer switches:** Location: Top of lower steering column jacket, rod-actuated from lock cylinder & turn stalk
 - **Park/Neutral Safety & Backup Light switch (A/T):** Location: Top of steering column below mounting bracket (1995 A/T Component Locator p.4)
+- **Windshield washer reservoir:** OEM: `LMC 29-8036` | LMC price: $16.95. Cap 36-4096 $3.95
 - **4L60-E 4-speed automatic transmission (RPO M30):** RPO: M30 (4-speed auto w/ overdrive) | Fluid: Dexron III (or GM Dexron VI) | Pan service fill: 3.5–5 qt (start at 3.5 qt, check hot in Park; Chilton 1-37: 5 qt) | P/N switch & lever nut (1995): 20 ft-lb (27 N·m) | Mount / Crossmember: To trans 18 ft-lb (24 N·m) · To crossmember 38 ft-lb (52 N·m) · Crossmember 35 ft-lb (47 N·m)
 - **4L60-E transmission pan bolts:** Quantity: 16 (4L60-E metric pan) | Torque: 8–10 ft-lb (11–14 N·m)
 - **Vacuum brake booster:** Mounting nuts: 27 ft-lb (37 N·m)
 - **Brake master cylinder:** Fluid: DOT 3 | Mounting nuts (1995+): 27 ft-lb (37 N·m)
 - **12 V side-terminal battery:** Group: GM side-terminal (Group 75) *(verify on vehicle)* | Good resting voltage: 12.4 V or more
+- **Windshield wiper motor module:** OEM: `LMC 29-8024` | LMC price: $63.65 with circuit board and cover, for intermittent wipers | Wiper arms: LMC 29-8018 left $38.25, 29-8019 right $49.95 (1995-04)
 - **Steering column (1995–97 tilt & cruise, RPO N33 / K34 / ZQ3):** OEM: `GM 26050517 (coil 26087273)` | Factory RPOs: N33 tilt wheel, K34 cruise control, ZQ3 convenience package | Airbag coil (1995–97): GM 26087273 (replaces 26034560) | Support bracket nuts: 22 ft-lb (30 N·m) | Steering wheel nut: 30 ft-lb (41 N·m) | Switch / Lock / Shroud screws: Switch & lower shroud 53 in-lb (6.0 N·m) · Upper shroud & ign switch 12 in-lb (1.4 N·m)
 - **Yellow airbag CPA connector (base of column):** Rule: Pull Fuse 22 (AIR BAG 10 A), wait 10 min, unplug before column work | 2-pin SIR loom: Pin A WHT (ckt 347, DERM B9) · Pin B DK GRN (ckt 348, DERM B8) — separate from 48-pin C206
-- **Lower steering shaft pinch joint:** Pinch bolt torque: 26 ft-lb (35 N·m)
+- **Lower steering shaft and pinch joint:** Pinch bolt torque: 26 ft-lb (35 N·m) | Lower joint: Shown with a rubber disc (rag joint), as on other 1994-2004 trucks; the manual calls it a U-joint. Look under the plastic shield *(verify on vehicle)* | Play: Cracked or loose rubber disc feels like a loose steering box
 - **Turn signal / wiper / cruise multifunction switch (RPO K34):** OEM: `GM 26100985` | Connector: C206 (48-pin): A2 turn PPL, A11 horn BLK
 - **Interior fuse block (left side of dash, 1995 S-series):** Fuse 1 / 2 / 3: STOP-HAZ 20 A / HORN-DIM 20 A / T/L-CTSY 20 A | Fuse 4 / 5 / 7: GAUGES 20 A / ENG1 20 A / PWR AUX 25 A (DLC) | Fuse 9 / 10: ECM BATT 15 A (fuel pump) / ECM IGN 10 A (TBI) | Fuse 11 / 13 / 16 / 17: RADIO 20 A / RDO-BATT 15 A / TURN-B/U 15 A / WIPER 25 A | Fuse 18 / 22 / 23 / 24: BRAKE 15 A / AIR BAG 10 A / TRANS 10 A / PRNDL 10 A
 - **Relay center (behind glove box):** OEM: `GM 13500126 (replaces 12077866)` | Horn / Fuel / DRL relay: GM 13500126 (ACDelco D1780C)
@@ -278,8 +320,8 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 
 ## 1995 GMC Sonoma SL Reg Cab (Queenie) (`gmc-sonoma-1995-reg`)
 
-- **Parts modeled:** 209
-- **Jobs / diagnostic trees:** 15 (3 interactive fault-finders)
+- **Parts modeled:** 232
+- **Jobs / diagnostic trees:** 16 (3 interactive fault-finders)
 - **Routed 3D wiring circuits:** 18
 
 ### Jobs & Diagnostics
@@ -304,6 +346,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - Engine oil, filter & oil pan leak check (4.3L V6)
 - 4L60-E transmission fluid, filter & pan leak check
 - Tune-up: spark plugs, distributor & air filter (cold crank prep)
+- Fuel smell: check vapor hoses and replace the charcoal canister
 
 ### Verified OEM Part Numbers, Specs, Torques & Rules
 
@@ -313,6 +356,26 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Front grille (non-YC3 base):** OEM: `GM 15647631`
 - **Composite headlamp and park lamp:** OEM: `GM 16525157 (LH) / 16525158 (RH)` | Low beam: 9006 (confirmed composite on Queenie scan) | High beam: 9005 (confirmed composite on Queenie scan) | Park / turn: 3157NA
 - **Regular cab shell (RPO 12U Summit White, SL Fleet):** Paint (RPO 12U / ZY1): GM Summit White (WA-U5111, BC/CC), solid paint (no side stripe) | Interior (RPO A52 / BG9): Full bench seat, rubberized vinyl floor, D34 unpowered visors | Order (RPO FLT / VQ2): Ex-City fleet work truck
+- **Outside door handle:** OEM: `LMC 29-7324 (LH) / 29-7325 (RH)` | LMC price: $23.95 each, smooth 1994-97 type | Held by: 2 bolts from inside the door
+- **Inside door handle:** OEM: `LMC 29-7332 (LH) / 29-7333 (RH)` | LMC price: $9.95 left, $8.95 right
+- **Door hinges, upper and lower:** OEM: `LMC 29-7720 (upper LH) / 29-7722 (lower LH)` | LMC price: $90.55 upper, $67.95 lower. Pin and bushing kit 29-7772, $8.95 | Sagging door: Try the pin kit first. Factory hinges are welded on, so a new hinge means drilling out welds | Place: Read off a drawing *(verify on vehicle)*
+- **Door striker:** Place: Estimate *(verify on vehicle)*
+- **Door latch:** OEM: `LMC 29-7749 (RH, manual locks)` | LMC price: $219.95 right side. 3 screws 29-0333 | Place: Read off a drawing *(verify on vehicle)*
+- **Door latch and lock rods:** OEM: `LMC 29-0876 (clips)` | LMC price: Clips $1.35 each. Guides 29-0877 $4.55 and 29-0879 $13.17 | Handle does nothing: A broken plastic clip is a common cause | Route: Estimate from a drawing *(verify on vehicle)*
+- **Inside door panel and armrest:** Layout: From a drawing of the 1994-97 panel: handle above the armrest, speaker low at the front | Panel clips: LMC 29-0582, $0.95 each
+- **Tailgate handle mechanism, rods and side latches:** OEM: `LMC 29-9526 (LH latch) / 29-9527 (RH latch)` | LMC price: $24.55 left, $22.95 right, each with its cable. Rod set 29-9528 $11.55 | Outside handle: LMC 29-9517, $16.95 | Opens on one side only: Look for a rod that slipped out of its clip first | Place: Estimate *(verify on vehicle)*
+- **Wiper linkage under the cowl:** OEM: `LMC 29-8071` | LMC price: $194.95. Bushing set 29-8072 $14.95 | Wipers sloppy: Worn bushings are the cheap first fix | Place: Estimate *(verify on vehicle)*
+- **Windshield washer pump:** OEM: `LMC 29-8042` | LMC price: $9.95. Rubber grommet 30-1286 $1.98 | Place: Estimate *(verify on vehicle)*
+- **Headlight bulb sockets:** OEM: `LMC 37-0405 (low beam) / 37-0406 (high beam)` | LMC price: $3.95 low, $2.95 high. Bulbs 37-0200 $3.75 and 37-0201 $4.15 | Place: Estimate *(verify on vehicle)*
+- **Tail lamp bulb sockets:** OEM: `LMC 29-8238 (stop and tail) / 36-0414 (backup)` | LMC price: $3.95 and $5.95. Bulb 37-0203 $1.65 | Order: Backup below is an estimate *(verify on vehicle)*
+- **Third brake light:** OEM: `LMC 29-8340 (lens)` | LMC price: $27.95. Bulb 36-0220 $1.95, 2 needed | Water leaks: Its seal is a known place for water to get into the cab
+- **Front bumper braces and bolts:** OEM: `LMC 29-0171 (bolt kit)` | LMC price: $64.95 | Place: Estimate *(verify on vehicle)*
+- **Brake proportioning valve:** OEM: `LMC 29-6333 (1994-96 4.3L)` | LMC price: $74.95. Plug 36-3778 $6.75 | Before buying: Compare with yours: trucks with rear ABS can have a different valve *(verify on vehicle)* | Place: Estimate *(verify on vehicle)*
+- **Exhaust manifolds:** OEM: `LMC 29-1960 (LH) / 29-1963 (RH)` | LMC price: $158.95 left, $156.95 right. Gasket set 30-4246 $7.95 | Ticking when cold: Often a leak from a broken bolt or a crack | Shape: Estimate from a drawing of the 1988-95 part *(verify on vehicle)*
+- **Center link (relay rod):** OEM: `LMC 29-5510` | LMC price: $32.95 | Nuts to pitman and idler arm: 35 ft-lb (47 N·m)
+- **Inner tie rod end:** OEM: `LMC 29-5422 (1982-95)` | LMC price: $10.95 each | Year: 1996 and later ends do not match
+- **Tie rod adjusting sleeve:** OEM: `LMC 29-5425 (1982-95)` | LMC price: $6.95 each | Clamp bolts: 168 in-lb (19 N·m) | After any change: Get a wheel alignment
+- **Fuel pump and gauge sending unit:** OEM: `LMC 29-3126 (sending unit)` | LMC price: $65.95. Two styles exist, so compare the pipes first | Reach it: From the top of the tank: lower the tank or lift the bed | Safety: Fuel vapor can ignite. Disconnect the battery and release fuel pressure first
 - **Manual side mirror (RPO D44):** OEM: `GM 15150849 (LH) / 15150850 (RH)`
 - **Tail / stop / backup lamp:** Tail / stop / backup: 3057
 - **Boxed ladder frame rails:** Wheelbase: 108.3 in (275 cm) | GVWR / Trim: 4,200 lb (RPO C5T, Z83 Smooth Ride, FLT/VQ2 fleet order)
@@ -338,6 +401,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Front lower control arm (2WD):** OEM: `GM 15777767 / 15777768` | Crash status: CONFIRMED / HIGH RISK (LEFT) — used replacement LCA in hand; still need new lower ball joint | Front pivot bolt: 85 ft-lb (115 N·m) | Rear pivot bolt: 72 ft-lb (98 N·m)
 - **Front upper control arm (2WD):** OEM: `GM 19416902 (LH) / 19416899 (RH)` | Crash status: HIGH RISK (LEFT) — still need replacement UCA after frame clears; count & save shims first *(verify on vehicle)* | Frame nuts: 65 ft-lb (88 N·m) | Shaft nuts: 85 ft-lb (115 N·m)
 - **Front lower ball joint (2WD):** OEM: `GM 88967425 / 19416896` | Crash status: STILL NEEDED (LEFT) — new joint for the used lower arm *(verify on vehicle)* | Nut: 79 ft-lb (107 N·m), then only tighter to line up a new cotter pin | Replace: Pressed in: the arm goes to a shop with a press (Chilton 10-6)
+- **Upper control arm bolts & alignment shims:** Crash status: COUNT FIRST — write down and bag the left stacks, front and rear apart *(verify on vehicle)* | Shims here: 2 front and 3 rear are only an example. Count your own *(verify on vehicle)* | Bolts: Heads on the wheel side, nuts on the engine side | Sizes seen in videos: Nut 18 mm, bolt head 15/16 in (24 mm) *(verify on vehicle)* | Frame nuts: 65 ft-lb (88 N·m) | Equal change front and rear: Changes camber | Different change: Changes caster
 - **Front upper ball joint (2WD):** OEM: `GM 19133669` | Crash status: HIGH RISK (LEFT) — check with the upper arm *(verify on vehicle)* | Nut: 61 ft-lb (83 N·m), then only tighter to line up a new cotter pin | Most play allowed: 0.125 in at the wheel rim (Chilton 10-6) | Replace: Drill out 4 factory rivets. The new one bolts in
 - **Front steering knuckle / spindle:** OEM: `GM 18060563 (LH) / 18060564 (RH)` | Crash status: HIGH RISK (LEFT) — ~6° negative camber; still need 1994–95 2WD single-piston spindle (verify Included Angle) *(verify on vehicle)* | Keep with it: Dust shield, caliper bracket and steering arm
 - **Front coil spring (2WD, RPO Z83 / 6MP / 7MP):** OEM: `GM 15058960` | Crash status: REPLACEMENT IN HAND — verify tag matches 6MP/7MP (GM 15058960) & free height vs right side *(verify on vehicle)* | Factory spring codes: Z83 Smooth Ride, 6MP (L) / 7MP (R) on glove box RPO sticker (3,549 lb catalog load — not Kinger 15058961)
@@ -347,7 +411,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Steering gear box:** Crash status: HIGH RISK — tire hit concrete while steered left; inspect 3 ears, 3 rail holes & sector splines (plan on reman box) *(verify on vehicle)* | Pitman shaft seal kit: GM 26002516 | Frame bolts: 55 ft-lb (75 N·m) | Intermediate shaft pinch bolt: 26 ft-lb (35 N·m) | P/S line fittings / clamps: 21 ft-lb (28 N·m) / 17 in-lb (1.9 N·m) | Airbag caution: Buckle seatbelt through steering wheel rim when shaft is disconnected so clockspring cannot spin (Chilton 10-19)
 - **Pitman arm:** OEM: `GM 26041014` | Crash status: REPLACEMENT IN HAND — check splines & align matchmarks (never hammer on) | Gear shaft nut: 185 ft-lb (251 N·m) | Relay rod nut: 35 ft-lb (47 N·m)
 - **Idler arm:** OEM: `GM 26041013` | Crash status: INSPECT — passenger side, check for play after the hit *(verify on vehicle)* | Frame bolts: 60 ft-lb (81 N·m) | Relay rod nut: 35 ft-lb (47 N·m)
-- **Steering tie rod and relay rod:** OEM: `GM 26041018 (outer) / 26041016 (inner)` | Crash status: REPLACEMENT IN HAND (left tie rod + sleeve) — verify 5/8" 1995 thread & test taper in any 1996+ spindle *(verify on vehicle)* | Relay rod: GM 12386615 (1994–95 outer tie rod — do not mix with 1996+ 26054936) | Knuckle nut (1995+): 39 ft-lb (53 N·m) | Relay rod nut: 35 ft-lb (47 N·m) | Adjuster sleeve clamp bolts (1994–95): 168 in-lb (19 N·m)
+- **Outer tie rod end:** OEM: `GM 26041018 / LMC 29-5420` | Crash status: REPLACEMENT IN HAND (left tie rod + sleeve) — verify 5/8" 1995 thread & test taper in any 1996+ spindle *(verify on vehicle)* | Relay rod: GM 12386615 (1994–95 outer tie rod — do not mix with 1996+ 26054936) | LMC price: $11.95 each (1982-95) | Knuckle nut (1995+): 39 ft-lb (53 N·m) | Relay rod nut: 35 ft-lb (47 N·m) | Adjuster sleeve clamp bolts (1994–95): 168 in-lb (19 N·m)
 - **Fuel tank:** Capacity: 20 gal (76 L) | Rear return hose (Reg Cab): GM 15978935
 - **Exhaust system:** OEM: `GM 15994355 (Reg Cab muffler)` | O2 sensor (LB4): GM 19178959 (3-way; not L35 19178930) | Manifold pipe (LB4/M30): GM 15964507 | Pipe-to-manifold nuts: 15–22 ft-lb (20–30 N·m)
 - **4.3L V6 engine block (RPO LB4, VIN Z, Federal FE9/NF2):** RPO / Engine: LB4 262 cu in 4.3L TBI V6, Federal Tier 1 emissions (FE9 / NF2), C42 heater-only (no factory A/C) | Cylinders / Firing order: LH 1-3-5, RH 2-4-6 · Firing order 1-6-5-4-3-2 (Chilton 2B-21) | Oil capacity: 4.5 qt with filter (SAE 5W-30) | Rear main seal retainer: 132 in-lb (15 N·m)
@@ -363,7 +427,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Serpentine drive belt (no A/C):** OEM: `GM 10230729 (verify length on truck)`
 - **Belt tensioner & factory A/C-delete idler bracket:** OEM: `GM 10118713 (C42 idler)` | Configuration: Heat-only A/C-delete idler pulley 10118713 (confirmed on Queenie engine bay scan — not Kinger C60 10129560)
 - **Hood latch:** OEM: `GM 15732160 (support)` | Grease: White lithium
-- **Radiator and hoses:** OEM: `GM 52462548 (rad) / 15661068 (upper hose)` | Lower hose / Thermostat: GM 15149147 / GM 10190925 (195 °F) | Fan shroud: GM 15133506 (upper) / 15736666 (lower) | Coolant capacity: 12.1 qt (50/50 green ethylene glycol)
+- **Radiator and hoses:** OEM: `GM 52462548 (rad) / 15661068 (upper hose)` | Lower hose / Thermostat: GM 15149147 / GM 10190925 (195 °F) | Fan shroud: GM 15133506 (upper) / 15736666 (lower) | Core size: 26 1/4 in wide, 15 in tall for 1996-04 (LMC 29-2218). 1988-93 is 16 1/4 in tall. Measure yours *(verify on vehicle)* | Coolant capacity: 12.1 qt (50/50 green ethylene glycol)
 - **Radiator pressure cap:** OEM: `GM 15075565` | Pressure rating: 15 psi
 - **Ignition coil (4.3L VIN Z TBI):** OEM: `GM 19418995` | Location: Rear passenger-side intake bracket; coil wire to distributor center tower | Do not use: GM 19418996 (1996+ only)
 - **Manifold Absolute Pressure (MAP) sensor:** OEM: `GM 12569240 (bracket 10068571 · hose 10118721)` | Fitment: LB4 3-terminal MAP sensor (do not use L35 17112715)
@@ -373,7 +437,9 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Oil pressure / fuel pump backup switch:** Location: Top rear of 4.3L block beside distributor (Component Locator VIN Z p.4)
 - **PCV valve & vacuum hose:** OEM: `GM 8995284` | Location: Driver-side valve cover grommet routed to front TBI vacuum port
 - **Engine knock sensor:** Location: Lower right side of 4.3L block above oil pan rail (verify OEM # on sensor)
-- **EVAP charcoal vapor canister & purge line:** Location: Lower front-left inner fender below washer reservoir
+- **EVAP charcoal canister:** Location: Driver side, above the rear axle, right behind the fuel tank | Mounting: Steel tray, two bolts through the left frame rail from the tire side (13 mm on a 2003 Sonoma) *(verify on vehicle)* | Hoses: Three: from the tank, to the purge solenoid, and fresh air | Bad sign: Fuel smell, or charcoal grains in the hoses
+- **EVAP vapor hose and purge pipe:** Route: Tank to canister, then along the left frame rail up to the purge solenoid. The exact way is an estimate *(verify on vehicle)*
+- **EVAP canister purge solenoid:** Location: Top rear of the engine, driver side (1995 component locator, 4.3L VIN Z, automatic)
 - **Inline steel fuel filter:** OEM: `GM 25171792 (ACDelco GF652)` | Location: Clipped inside left frame rail beneath driver seat
 - **Mechanical water pump & pulley (4.3L LB4):** Location: Front of 4.3L timing cover (verify flat back-plate casting before ordering)
 - **Thermal fan clutch & 5-blade mechanical cooling fan:** Location: Bolted to water pump hub inside upper/lower fan shroud
@@ -385,16 +451,18 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Door jamb courtesy light plunger switch (LH & RH):** Location: Front A-pillar door jambs; grounds WHT courtesy circuit when door opens
 - **Lower-column ignition & headlamp dimmer switches:** Location: Top of lower steering column jacket, rod-actuated from lock cylinder & turn stalk
 - **Park/Neutral Safety & Backup Light switch (A/T):** Location: Top of steering column below mounting bracket (1995 A/T Component Locator p.4)
+- **Windshield washer reservoir:** OEM: `LMC 29-8036` | LMC price: $16.95. Cap 36-4096 $3.95
 - **4L60-E 4-speed automatic transmission (RPO M30):** RPO: M30 (4-speed auto w/ overdrive) | Fluid: Dexron III (or GM Dexron VI) | Pan service fill: 3.5–5 qt (start at 3.5 qt, check hot in Park; Chilton 1-37: 5 qt) | P/N switch & lever nut (1995): 20 ft-lb (27 N·m) | Mount / Crossmember: To trans 18 ft-lb (24 N·m) · To crossmember 38 ft-lb (52 N·m) · Crossmember 35 ft-lb (47 N·m)
 - **4L60-E transmission pan bolts:** Quantity: 16 (4L60-E metric pan) | Torque: 8–10 ft-lb (11–14 N·m)
 - **Vacuum brake booster:** Mounting nuts: 27 ft-lb (37 N·m)
 - **Brake master cylinder:** Fluid: DOT 3 | Mounting nuts (1995+): 27 ft-lb (37 N·m)
 - **12 V side-terminal battery (green-top Interstate):** Group: GM side-terminal (Group 75, green-top Interstate on Queenie scan) | Good resting voltage: 12.4 V or more
+- **Windshield wiper motor module:** OEM: `LMC 29-8024` | LMC price: $63.65 with circuit board and cover, for intermittent wipers | Wiper arms: LMC 29-8018 left $38.25, 29-8019 right $49.95 (1995-04)
 - **Horn:** Crash status: CONFIRMED DEAD — test relay click behind glove box, DK GRN 12 V wire & left core-support ground
 - **Ground G108 (left radiator support):** Crash status: IN IMPACT ZONE — clean to bare metal & voltage-drop test (< 0.1 V with headlamps on; 1995 locator: G125/G130/G180)
 - **Steering column (non-tilt, no cruise — confirmed):** OEM: `GM 26050516 (non-tilt) / coil 26087273` | Configuration: Fixed non-tilt column, no cruise (confirmed on truck & RPO sticker — no N33, no K34) | Airbag coil (1995–97): GM 26087273 (replaces 26034560) | Support bracket nuts: 22 ft-lb (30 N·m) | Steering wheel nut: 30 ft-lb (41 N·m) | Switch / Lock / Shroud screws: Switch & lower shroud 53 in-lb (6.0 N·m) · Upper shroud & ign switch 12 in-lb (1.4 N·m)
 - **Yellow airbag CPA connector (base of column):** Rule: Pull Fuse 22 (AIR BAG 10 A), wait 10 min, unplug before front-end/column work | 2-pin SIR loom: Pin A WHT (ckt 347, DERM B9) · Pin B DK GRN (ckt 348, DERM B8) — separate from 48-pin C206
-- **Lower steering shaft pinch joint:** Pinch bolt torque: 26 ft-lb (35 N·m)
+- **Lower steering shaft and pinch joint:** Pinch bolt torque: 26 ft-lb (35 N·m) | Lower joint: Shown with a rubber disc (rag joint), as on other 1994-2004 trucks; the manual calls it a U-joint. Look under the plastic shield *(verify on vehicle)* | Play: Cracked or loose rubber disc feels like a loose steering box
 - **Turn signal / wiper multifunction switch (no cruise):** OEM: `GM 26100986`
 - **Interior fuse block (left side of dash, 1995 S-series):** Fuse 1 / 2 / 3: STOP-HAZ 20 A / HORN-DIM 20 A / T/L-CTSY 20 A | Fuse 4 / 5 / 7: GAUGES 20 A / ENG1 20 A / PWR AUX 25 A (DLC) | Fuse 9 / 10: ECM BATT 15 A (fuel pump) / ECM IGN 10 A (TBI) | Fuse 11 / 13 / 16 / 17: RADIO 20 A / RDO-BATT 15 A / TURN-B/U 15 A / WIPER 25 A | Fuse 18 / 22 / 23 / 24: BRAKE 15 A / AIR BAG 10 A / TRANS 10 A / PRNDL 10 A
 - **Relay center (behind glove box):** OEM: `GM 13500126 (replaces 12077866)` | Horn / Fuel relay: GM 13500126 (ACDelco D1780C)

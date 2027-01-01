@@ -7,6 +7,9 @@ export default {
     options: { working: 'Complete and working' },
   },
   swayRear: { name: 'Rear sway bar', now: 'None (factory)', options: { blazer: 'Blazer bar on ZQ8-style brackets (mockup)' } },
+  lmcRide: { name: 'Shocks, brake hoses and arm bushings', now: 'Factory type', options: { kit: 'LMC: KYB shocks, braided hoses, polyurethane bushings' } },
+  lmcExhaust: { name: 'Exhaust', now: 'Factory type', options: { kit: 'LMC: 3 in cat-back' } },
+  lmcCabin: { name: 'Cab trim', now: 'As it is', options: { kit: 'LMC: carpet, dash and bezel covers, handles, seals' } },
   canopy: {
     name: 'Bed canopy',
     now: 'LEER canopy',

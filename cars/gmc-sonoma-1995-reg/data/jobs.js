@@ -139,4 +139,13 @@ export default {
     procedures: ['openHood', 'tuneUpService', 'closeHood'],
     view: { from: [12, 15, 7], at: [0, 8.4, -1.0] },
   },
+  evapCanisterSwap: {
+    name: 'Fuel smell: check vapor hoses and replace the charcoal canister',
+    area: 'under',
+    files: ['base', 'body'],
+    part: 'evapCanister',
+    parts: ['evapCanister', 'evapLines', 'purgeSolenoid'],
+    procedures: ['replaceEvapCanister'],
+    view: { from: [14, 6.5, -24.0], at: [2.9, 5.0, -25.7] },
+  },
 };

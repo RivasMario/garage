@@ -6,6 +6,7 @@ sale, looked at only. Rail heights, pipe and line routes: estimates by eye, not 
 import math
 
 from engine import TAU, around, bolt, cross, hose, lathe, lay, plus, soft, unit
+import doors
 from kinger import curve, sheet, span
 
 
@@ -82,7 +83,7 @@ def coil(part, a, b, r, wire, turns, mat):
 
 def paints(sc):
     mat = sc.mat
-    return dict(lining=mat('brake_lining', (.19, .15, .115, 1.0), 0, .95), frame=mat('frame_steel', (.050, .043, .038, 1.0), .25, .78), cast=mat('cast_iron', (.115, .095, .082, 1.0), .35, .78), pipe=mat('pipe', (.20, .135, .095, 1.0), .35, .75),
+    return dict(cover=mat('shaft_cover', (.55, .12, .07, 1.0), 0, .7), lining=mat('brake_lining', (.19, .15, .115, 1.0), 0, .95), frame=mat('frame_steel', (.050, .043, .038, 1.0), .25, .78), cast=mat('cast_iron', (.115, .095, .082, 1.0), .35, .78), pipe=mat('pipe', (.20, .135, .095, 1.0), .35, .75),
                 muffler=mat('muffler', (.27, .245, .22, 1.0), .45, .6), case=mat('case', (.36, .36, .35, 1.0), .4, .6), rubber=mat('rubber', (.022, .022, .024, 1.0), 0, .8),
                 hole=mat('hole', (.008, .008, .009, 1.0), 0, .95), spring=mat('spring_steel', (.075, .07, .066, 1.0), .4, .6), tank=mat('tank_black', (.034, .035, .037, 1.0), 0, .6),
                 disc=mat('brake_disc', (.42, .40, .38, 1.0), .7, .38), line=mat('line', (.30, .29, .27, 1.0), .6, .45), shock=mat('shock_body', (.40, .41, .42, 1.0), .3, .5))
@@ -181,7 +182,12 @@ def cradle(sc, m, k):
         soft(fc, (s * 3.9, 4.6, -.78), (s * 4.85, 5.2, .78), .12, f)
         for z in (-1.3, 1.3):
             beam(fc, [(s * 3.65, 4.4, z * .9), (s * 3.62, 3.4, z), (s * 3.65, 2.6, z)], (.55, .5), f, .06, up=(1, 0, 0))
-            soft(fc, (s * 4.1, 5.2, z * .72 - .2), (s * 4.5, 5.86, z * .72 + .2), .06, f)   # seats of the upper arm shaft
+        # Bracket of the upper arm shaft: an upright plate with two round ears, as in repair videos of 1994-2004 trucks
+        ear = lambda z: 5.98 + math.sqrt(max(0.0, .235 ** 2 - (abs(z) - .62) ** 2)) if abs(abs(z) - .62) < .235 else 5.70 if abs(z) < .62 else 5.98 - 6 * (abs(z) - .855)
+        sheet(fc, sorted(set(span(-.95, .95, .05) + [q * (.62 + d) for q in (-1, 1) for d in (-.234, -.21, .21, .234)])), 5.05, ear, 6,
+              lambda z, y, s=s: (s * 4.53, y, z), f, f, .07, out=lambda p, s=s: (s, 0, 0))
+        for z in (-.95, .95):
+            beam(fc, [(s * 4.49, 5.1, z), (s * 4.49, 5.42, z)], (.12, .08), f, .02)
         for x0, y0 in ((1.0, 2.38), (0, 2.37), (2.2, 2.78)):
             disc(fc, (s * x0, y0 - .02, 0), (0, -1, 0), .16, k['hole'], .012)
         beam(fc, [(s * 1.9, 3.0, -.9), (s * 2.2, 3.2, -2.0)], (.9, .08), f, .03)
@@ -233,7 +239,6 @@ def upper_arm(sc, m, k):
     for s in (1, -1):
         beam(a, [(4.3, 5.98, s * 1.12), (4.75, 5.82, s * .98), (5.2, 5.5, s * .42), (5.6, 5.25, s * .1)], [(.4, .34), (.34, .3), (.34, .2), (.36, .14)], f, .07, .12)
         bush(a, (4.3, 5.98, s * 1.12), 'z', .19, .2, m, k)
-        bolt(a, (4.3, 6.08, s * .62), 'y', .1, m, .14)
     beam(a, [(4.3, 5.96, -.95), (4.3, 5.96, .95)], (.2, .2), k['cast'], .08)
     soft(a, (5.3, 5.14, -.3), (5.82, 5.26, .3), .06, f)
     j = sc.part('upper_ball_joint')
@@ -244,13 +249,26 @@ def upper_arm(sc, m, k):
             lathe(j, (x0, 5.31, z), 'y', [(.055, 0), (.045, .03), (0, .04)], m['steel'], 10)
     sc.mirror(j)
     sc.mirror(a)
+    # Two bolts per side go in from the wheel side, nuts toward the engine; U-shaped shims sit between bracket and shaft.
+    # Seen in repair videos; three shims at the rear and two at the front are only an example, every truck has its own stack.
+    w = sc.part('alignment_shims')
+    for z, n in ((.62, 2), (-.62, 3)):
+        w.cyl((4.62, 5.98, z), (4.08, 5.98, z), .062, .062, m['steel'], segs=14)
+        bolt(w, (4.53, 5.98, z), 'x', .12, m, .09)
+        lathe(w, (4.545, 5.98, z), 'x', [(.21, 0), (.21, .012), (.12, .03)], m['steel'], 16)                        # lock clip that grips the bolt head
+        bolt(w, (4.20, 5.98, z), (-1, 0, 0), .11, m, .10)
+        for i in range(n):
+            x = 4.405 + i * .018
+            soft(w, (x, 5.80, z - .13), (x + .013, 6.20, z + .13), .004, k['line'])
+    sc.mirror(w)
 
 
 def knuckle(sc, m, k):
     kn, c = sc.part('front_spindle'), k['cast']
     beam(kn, [(5.74, 2.95, 0), (5.82, 3.2, 0), (5.84, 3.6, 0), (5.72, 4.3, 0), (5.6, 4.85, 0)], [(.36, .3), (.6, .36), (.62, .36), (.38, .28), (.34, .3)], c, .1, .15, up=(1, 0, 0))
     lathe(kn, (5.7, 3.44, 0), 'x', [(0, 0), (.42, 0), (.46, .1), (.4, .24), (.24, .34), (.215, .44), (.20, .98), (.125, 1.38), (.125, 1.76), (0, 1.76)], c, 28)
-    beam(kn, [(5.84, 3.25, .12), (5.78, 3.12, .5), (5.66, 3.06, 1.2)], [(.3, .3), (.24, .3), (.3, .22)], c, .08, .12)
+    beam(kn, [(5.84, 3.25, .12), (5.78, 3.12, .5), (5.67, 3.05, 1.2), (5.66, 3.05, 1.44)], [(.3, .3), (.24, .3), (.26, .22), (.28, .20)], c, .08, .12)
+    eye(kn, (5.66, 3.05, 1.50), .18, .22, c)                                    # takes the outer tie rod's stud
     lathe(kn, (5.96, 3.44, 0), 'x', [(.4, 0), (1.22, 0), (1.28, .05), (1.28, .10), (1.22, .06), (.4, .06)], k['frame'], 44)       # splash shield
     for t in (2.6, 3.7):
         soft(kn, (5.72, 3.44 + math.sin(t) * .75 - .15, math.cos(t) * .75 - .15), (5.96, 3.44 + math.sin(t) * .75 + .15, math.cos(t) * .75 + .15), .06, c)
@@ -367,45 +385,163 @@ def sway(sc, m, k):
     sc.mirror(b)
 
 
+# Steering linkage, 2WD, after the LMC drawing, Chilton chapter 10 and repair videos: every stud points up with its nut on top.
+# The gear box sits inside the left rail. The relay rod carries the studs for pitman and idler arm; the inner tie rods hang
+# under it, inboard of both arms. Joint places also drive the movement in cars/*/data/drive.js (relay, links).
+# The shaft from the column runs straight down to the box, as the bay scans show (14 to 21 degrees down). Its rubber disc
+# bends only a little, so the box leans the same way, and the pitman shaft, square to the worm, leans with it.
+COLUMN_END, RAG = (3.74, 7.36, -3.32), (3.05, 5.30, 2.02)   # where the shaft leaves the column; middle of the rubber disc
+LEAN = math.radians(14)
+WORM, UP = (0, -math.sin(LEAN), math.cos(LEAN)), (0, math.cos(LEAN), math.sin(LEAN))   # along the worm to the front; up the pitman shaft
+RELAY = (2.55, 3.10, 1.92)              # ball at the end of the relay rod
+ARM, DROP = 1.14, .30                   # pitman and idler arm: length, and how far the eye lies below the boss
+BOSS = tuple(RELAY[i] + (.33 if i == 1 else 0) + ARM * WORM[i] + DROP * UP[i] for i in range(3))   # middle of the boss; the idler's is its mirror image
+INNER, OUTER = (1.30, 2.78, 2.25), (5.66, 2.70, 1.50)
+
+
+def stud(part, p, m, k, r=.17, eye=.18):
+    """Rod end below an eye: cup, grease fitting, boot, and a stud through the eye (from .24 above p) with castle nut and cotter pin."""
+    x, y, z = p
+    lathe(part, p, 'y', [(0, -.2), (r * .8, -.18), (r, -.08), (r, .06)], k['cast'], 20)
+    lathe(part, p, 'y', [(.05, -.28), (.05, -.19)], m['steel'], 8)
+    lathe(part, (x, y - .28, z), 'y', [(0, 0), (.05, 0)], m['steel'], 8)
+    lathe(part, p, 'y', [(r, .06), (r * 1.02, .12), (r * .8, .2), (r * .62, .24)], k['rubber'], 20)
+    top = .24 + eye
+    lathe(part, p, 'y', [(.085, .2), (.07, top), (.06, top + .2), (0, top + .2)], m['steel'], 12)
+    lathe(part, (x, y + top, z), 'y', [(.13, 0), (.13, .02), (0, .02)], m['steel'], 18)
+    lathe(part, (x, y + top + .02, z), 'y', [(.115, 0), (.115, .09), (.085, .10), (.085, .14), (0, .14)], m['steel'], 6)
+    part.cyl((x - .13, y + top + .135, z), (x + .13, y + top + .135, z), .014, .014, m['steel'], segs=6)
+
+
+def eye(part, c, r, h, mat):
+    """Forged eye, c at the middle of its height."""
+    lathe(part, (c[0], c[1] - h / 2, c[2]), 'y', [(0, 0), (r - .02, 0), (r, .02), (r, h - .02), (r - .02, h), (0, h)], mat, 24)
+
+
+def swing_arm(part, side, k):
+    """Pitman or idler arm: from its boss to the eye on the relay rod's stud."""
+    at = lambda back, down: tuple((side if i == 0 else 1) * (BOSS[i] - back * WORM[i] - down * UP[i]) for i in range(3))
+    e = (side * RELAY[0], RELAY[1] + .33, RELAY[2])
+    beam(part, [at(.12, 0), at(.42, .03), at(.80, .22), plus(e, WORM, .08)], [(.40, .24), (.27, .22), (.25, .19), (.28, .17)], k['cast'], .07, .1)
+    eye(part, e, .19, .18, k['cast'])
+
+
 def steering(sc, m, k):
     b, c = sc.part('steering_box'), k['cast']
-    # Saginaw power steering gear box bolted to inner left frame rail, sector shaft dropping cleanly below rail
-    lathe(b, (4.72, 3.42, 2.65), 'y', [(0, 0), (.16, 0), (.16, .16), (.26, .20), (.28, .42), (.44, .52), (.46, 1.12), (.5, 1.18), (.5, 1.32), (.3, 1.38), (0, 1.38)], c, 32)
-    lathe(b, (4.52, 4.95, 3.75), (0, 0, -1), [(0, 0), (.3, 0), (.36, .08), (.36, .3), (.32, .34), (.34, 1.4), (.24, 1.5), (.2, 1.7), (0, 1.7)], c, 32)
-    soft(b, (4.15, 3.95, 2.0), (4.7, 4.85, 3.4), .1, c)
-    for i in range(4):
-        bolt(b, (4.72 + .38 * math.cos(i * 1.57 + .8), 4.88, 2.65 + .38 * math.sin(i * 1.57 + .8)), 'y', .07, m)
-    # 3 mounting-ear bolts through outer left frame rail (55 ft-lb Saginaw box bolts)
-    for bz, by in ((2.15, 4.10), (2.70, 4.55), (3.18, 4.05)):
-        bolt(b, (4.92, by, bz), 'x', .08, m, .08)
-    # Rag-joint rubber steering coupler disc & steel flange on rear input shaft (mates directly to column_shaft_joint)
-    lathe(b, (4.52, 4.95, 2.08), (0, 0, -1), [(.12, 0), (.12, .08), (.34, .08), (.34, .22), (.12, .22), (.12, .32), (0, .32)], k['rubber'], 20)
-    lathe(b, (4.52, 4.95, 2.02), (0, 0, -1), [(.12, 0), (.35, 0), (.35, .05), (.12, .05)], m['steel'], 20)
-    for d in (0, .3):
-        hose(b, [(4.42 + d * .3, 5.2, 2.9 - d), (4.1, 5.75, 2.9 - d), (3.4, 5.95, 2.6 - d * .5), (2.9, 6.3, 2.0 + d * .4)], .075, k['rubber'], 10, 30)
+    down = tuple(-q for q in UP)
+    worm = lambda q: plus(RAG, WORM, q)                                         # along the worm, from the rubber disc to the front
+    shaft = lambda h, x=0: plus(plus(BOSS, UP, h), (1, 0, 0), x)                # along the pitman shaft, from the boss up
+    dot = lambda a, d: sum(p * q for p, q in zip(a, d))
+    high, mid = dot(plus(RAG, BOSS, -1), UP), dot(plus(BOSS, RAG, -1), WORM)    # where worm and pitman shaft pass each other
+    b.cyl(worm(.06), worm(.50), .09, .09, m['steel'], segs=18)                                                  # splined input shaft
+    lathe(b, worm(.36), WORM, [(0, 0), (.15, 0), (.17, .02), (.17, .08), (.27, .10), (.33, .20), (.38, .28), (.38, 1.34), (.36, 1.37), (.29, 1.38), (0, 1.38)], c, 36)
+    lathe(b, worm(1.735), WORM, [(.28, 0), (.25, .02), (0, .03)], m['steel'], 28)                               # end plug in its snap ring
+    lathe(b, shaft(.22), UP, [(0, 0), (.20, 0), (.24, .04), (.25, .30), (.30, high - .62), (.31, high - .5), (.31, high + .08), (.345, high + .10), (.345, high + .18), (.22, high + .22), (0, high + .22)], c, 32)
+    place = lambda x, y, z: plus(plus(shaft(high + y), (1, 0, 0), x), WORM, z)
+    soft(b, (0, -.30, -.33), (RAG[0] - BOSS[0], .28, .19), .1, c, place)
+    top = high + .18
+    for i in range(4):                                                          # side cover
+        t = i * math.pi / 2 + .8
+        bolt(b, plus(plus(shaft(top, .275 * math.cos(t)), WORM, .275 * math.sin(t)), UP, 0), UP, .055, m)
+    bolt(b, shaft(top + .04), UP, .07, m)                                       # lash adjuster nut
+    b.cyl(shaft(.30), shaft(-.30), .125, .125, m['steel'], segs=20)             # pitman shaft
+    # Three ears reach down to the rail; the bolts go in from the wheel side, through the rail (55 ft-lb)
+    for z, y in ((2.60, 4.11), (2.42, 4.62), (3.12, 4.22)):
+        q = worm((z - RAG[2]) / WORM[2])
+        beam(b, [(3.12, q[1] - .24, z), (3.25, (q[1] - .24 + y) / 2, z), (3.32, y, z)], [(.34, .22), (.32, .20), (.30, .18)], c, .06, .08, up=(1, 0, 0))
+        lathe(b, (3.24, y, z), 'x', [(0, 0), (.15, 0), (.17, .03), (.17, .175), (0, .175)], c, 20)
+        b.cyl((3.24, y, z), (4.20, y, z), .065, .065, m['steel'], segs=12)
+        lathe(b, (4.185, y, z), 'x', [(.16, 0), (.16, .025), (0, .025)], m['steel'], 20)
+        bolt(b, (4.21, y, z), 'x', .10, m, .09)
+    for v, w in (((4.13, 2.56), (4.23, 3.16)), ((4.66, 2.40), (4.08, 2.63))):     # web between the ears
+        beam(b, [(3.31, *v), (3.31, *w)], [(.20, .14)] * 2, c, .04, .1, up=(1, 0, 0))
+    for q, x1, z1 in ((.78, 2.94, 1.86), (1.06, 2.74, 2.16)):                    # pressure and return line up to the pump
+        p = plus(plus(worm(q), UP, .36), (1, 0, 0), -.05)
+        lathe(b, p, UP, [(.10, 0), (.10, .12), (.075, .13), (0, .13)], m['steel'], 6)
+        hose(b, [plus(p, UP, .10), plus(p, UP, .28), (x1, 5.82, (p[2] + z1) / 2), (x1 - .08, 6.06, z1)], .07, k['rubber'], 10, 30)
     p = sc.part('pitman_arm')
-    # Forged splined Pitman arm boss clamped on exposed sector shaft below box, with 185 ft-lb sector nut & ball-stud joint into relay rod
-    lathe(p, (4.72, 3.16, 2.65), 'y', [(0, 0), (.28, 0), (.28, .28), (0, .28)], c, 20)
-    beam(p, [(4.72, 3.30, 2.65), (4.32, 3.26, 2.20), (3.85, 3.14, 1.74)], [(.36, .20), (.26, .18), (.28, .18)], c, .07, .15)
-    bolt(p, (4.72, 3.14, 2.65), (0, -1, 0), .17, m, .14)                                # 185 ft-lb sector-shaft nut & lock washer
-    lathe(p, (3.85, 2.96, 1.74), 'y', [(0, 0), (.11, 0), (.11, .16), (.22, .16), (.22, .26), (0, .26)], k['rubber'], 16)  # ball-stud dust boot into relay rod
-    t = sc.part('tie_rod')
-    hose(t, [(0, 2.98, 1.76), (2.4, 2.98, 1.76), (3.2, 3.02, 1.75), (3.95, 3.04, 1.74)], .12, c, 14, 24)
-    joint(t, (3.85, 3.06, 1.74), m, k)
-    joint(t, (3.05, 3.00, 1.75), m, k, -1, .17)
-    hose(t, [(3.05, 2.88, 1.75), (4.3, 2.96, 1.60), (5.66, 3.0, 1.38)], .085, c, 12, 20, True)
-    hose(t, [(3.9, 2.94, 1.65), (4.75, 2.97, 1.52)], .135, c, 14, 6)                # adjuster sleeve and its clamps
-    for x0 in (4.0, 4.65):
-        lathe(t, (x0, 2.945 + (x0 - 4) * .04, 1.63 - (x0 - 4) * .12), 'x', [(.13, -.06), (.175, -.06), (.175, .06), (.13, .06)], m['steel'], 18)
-        bolt(t, (x0, 2.74, 1.58), 'x', .05, m)
-    joint(t, (5.66, 2.98, 1.38), m, k, 1, .17)
+    lathe(p, shaft(-.17), UP, [(.125, 0), (.26, 0), (.28, .03), (.28, .31), (.26, .34), (.125, .34)], c, 28)
+    swing_arm(p, 1, k)
+    lathe(p, shaft(-.17), down, [(.23, 0), (.23, .035), (0, .035)], m['steel'], 24)                             # lock washer, 185 ft-lb nut
+    lathe(p, shaft(-.205), down, [(.20, 0), (.20, .13), (.17, .15), (0, .15)], m['steel'], 6)
+    t = sc.part('center_link')                                                  # also called relay rod
+    xi, zi, ye = INNER[0], INNER[2], INNER[1] + .34
+    beam(t, [(0, ye, zi), (xi - .25, ye, zi), (xi, ye, zi), (xi + .3, ye, zi), (RELAY[0] - .35, RELAY[1] - .02, RELAY[2] + .03), (RELAY[0], RELAY[1] - .04, RELAY[2])],
+         [(.22, .22), (.22, .20), (.30, .20), (.23, .20), (.22, .20), (.24, .18)], c, .09, .1, ends=False)
+    eye(t, (xi, ye, zi), .19, .20, c)
+    stud(t, RELAY, m, k, .19)
     sc.mirror(t)
-    idler = sc.part('idler_arm')                                                # passenger's side, mirrors the pitman arm
-    beam(idler, [(-3.85, 3.16, 1.74), (-4.28, 3.36, 2.22), (-4.5, 3.45, 2.6)], (.28, .18), c, .07, .15)
-    lathe(idler, (-4.5, 3.35, 2.6), 'y', [(0, 0), (.22, 0), (.22, .7), (0, .7)], c, 18)
-    soft(idler, (-4.62, 3.5, 2.3), (-4.17, 4.4, 2.9), .08, c)
-    for y0 in (3.75, 4.2):
-        bolt(idler, (-4.17, y0, 2.6), 'x', .08, m)
+    at = lambda x, dy=0: tuple(INNER[i] + (OUTER[i] - INNER[i]) * (x - xi) / (OUTER[0] - xi) + (dy if i == 1 else 0) for i in range(3))
+    t = sc.part('tie_rod_inner')
+    stud(t, INNER, m, k, .17, .20)
+    t.cyl(at(xi + .1, -.06), at(xi + .5, -.02), .12, .09, c, segs=16)
+    t.cyl(at(xi + .5, -.02), at(4.70, 0), .085, .085, c, segs=16)
+    sc.mirror(t)
+    t = sc.part('tie_rod_sleeve')                                               # its two clamps lock the toe setting
+    t.cyl(at(4.36), at(5.16), .125, .125, c, segs=20)
+    way = unit(plus(OUTER, INNER, -1))
+    for x0 in (4.47, 5.05):
+        lathe(t, at(x0), way, [(.125, -.06), (.17, -.06), (.17, .06), (.125, .06)], m['steel'], 20)
+        q = at(x0, -.19)
+        soft(t, (q[0] - .06, q[1] - .05, q[2] - .09), (q[0] + .06, q[1] + .09, q[2] + .09), .02, m['steel'])
+        t.cyl((q[0], q[1], q[2] - .16), (q[0], q[1], q[2] + .14), .035, .035, m['steel'], segs=10)
+        bolt(t, (q[0], q[1], q[2] + .09), 'z', .05, m)
+    sc.mirror(t)
+    t = sc.part('tie_rod')
+    stud(t, OUTER, m, k, .17, .22)
+    t.cyl(at(4.82), at(OUTER[0] - .45), .085, .085, c, segs=16)
+    t.cyl(at(OUTER[0] - .45), at(OUTER[0] - .1, -.05), .085, .12, c, segs=16)
+    sc.mirror(t)
+    idler = sc.part('idler_arm')                                                # passenger's side, swings along with the pitman arm
+    post = lambda h: plus((-BOSS[0], BOSS[1], BOSS[2]), UP, h)
+    lathe(idler, post(-.17), UP, [(0, 0), (.22, 0), (.24, .03), (.24, .31), (.22, .34), (0, .34)], c, 28)
+    swing_arm(idler, -1, k)
+    lathe(idler, post(-.17), down, [(.04, 0), (.04, .09), (0, .09)], m['steel'], 8)                             # grease fitting
+    f = sc.part('idler_bracket')                                                # stays on the rail; the arm turns on its post
+    lathe(f, post(.17), UP, [(0, 0), (.20, 0), (.20, .08), (.15, .10), (.15, .62), (.12, .66), (0, .66)], c, 24)
+    q = post(.56)
+    beam(f, [q, (-2.95, q[1] + .04, q[2]), (-3.36, q[1] + .08, q[2])], [(.30, .34), (.34, .30), (.60, .40)], c, .06, .12)
+    soft(f, (-3.42, q[1] - .25, q[2] - .48), (-3.30, q[1] + .38, q[2] + .44), .05, c)
+    for z in (q[2] - .33, q[2] + .29):
+        f.cyl((-3.18, q[1] + .07, z), (-4.20, q[1] + .07, z), .06, .06, m['steel'], segs=12)
+        bolt(f, (-3.30, q[1] + .07, z), 'x', .10, m, .09)
+        bolt(f, (-4.19, q[1] + .07, z), (-1, 0, 0), .10, m, .09)
+
+
+def column_shaft(part, m, k):
+    """Steering shaft between column and gear box, after scans of this truck's bay and two 1994-2004 replacement videos."""
+    d = unit(plus(RAG, COLUMN_END, -1))
+    long = math.dist(RAG, COLUMN_END)
+    at = lambda q: plus(COLUMN_END, d, q)
+    cover = k['cover']
+    part.cyl(at(0), at(1.1), .12, .12, m['steel'], segs=20)                     # end of the column shaft
+    lathe(part, at(.45), d, [(.12, 0), (.155, 0), (.155, .75), (.12, .75)], m['chrome'], 24)                     # tube slides over it
+    ribs = [(.12, 0)]
+    for i in range(11):                                                         # plastic cover: ribbed above, plain below
+        ribs += [(.145, .02 + i * .13), (.185, .05 + i * .13), (.185, .09 + i * .13), (.145, .12 + i * .13)]
+    lathe(part, at(1.05), d, ribs + [(.185, 1.46), (.185, 2.55), (.13, 2.57)], cover, 28)
+    lathe(part, at(3.55), d, [(.10, 0), (.155, .02), (.155, long - 4.42), (.10, long - 4.36), (.10, long - 3.70)], m['steel'], 28)   # steel tube, drawn in at its end
+    # Rag joint: a flange on the shaft, the rubber disc, the clamp hub on the box's splines; two pins each way
+    lathe(part, at(long - .22), d, [(.10, 0), (.15, 0), (.15, .10), (.30, .12), (.32, .14), (.32, .17), (0, .17)], k['cast'], 32)
+    lathe(part, plus(RAG, WORM, -.045), WORM, [(0, 0), (.335, 0), (.335, .09), (0, .09)], k['rubber'], 32)
+    e, f = (1, 0, 0), UP
+    for s in (1, -1):
+        p = plus(plus(RAG, e, s * .23), WORM, -.10)
+        part.cyl(p, plus(p, WORM, .22), .05, .05, m['steel'], segs=14)
+        bolt(part, plus(p, WORM, .16), WORM, .06, m, .06)
+        p = plus(plus(RAG, f, s * .23), WORM, -.14)
+        part.cyl(p, plus(p, WORM, .22), .05, .05, m['steel'], segs=14)
+        bolt(part, plus(p, WORM, .03), tuple(-q for q in WORM), .06, m, .06)
+    hub = plus(RAG, WORM, .045)
+    beam(part, [plus(hub, e, -.31), plus(hub, e, .31)], [(.07, .22)] * 2, k['cast'], .03, .1, up=UP)
+    lathe(part, hub, WORM, [(.09, 0), (.165, 0), (.165, .27), (.15, .29), (.09, .29)], k['cast'], 28)
+    lug = plus(plus(hub, WORM, .16), UP, .20)                                   # split clamp on top, pinch bolt across it
+    for s in (1, -1):
+        q = plus(lug, e, s * .075)
+        soft(part, (-.05, -.10, -.10), (.05, .09, .10), .02, k['cast'], lambda x, y, z, q=q: plus(plus(plus(q, e, x), UP, y), WORM, z))
+    part.cyl(plus(lug, e, -.20), plus(lug, e, .18), .04, .04, m['steel'], segs=12)
+    bolt(part, plus(lug, e, .125), 'x', .07, m, .07)
+    bolt(part, plus(lug, e, -.125), (-1, 0, 0), .065, m, .05)
 
 
 # ---- Rear axle, springs, driveshaft ----
@@ -580,26 +716,95 @@ def tank(sc, m, k, L, cfg):
     under = cfg['cab_rear'] + .1                                                # the front end is lower, below the cab floor
 
     soft(a, lo, (hi[0], hi[1], under - .3), .38, k['tank'], None, 4)
-    soft(a, (lo[0], lo[1], under - 1.4), (hi[0], 4.40, hi[2]), .38, k['tank'], None, 4)
+    soft(a, (lo[0], lo[1], under - 1.4), (hi[0], 4.34, hi[2]), .38, k['tank'], None, 4)
     for i in range(6):
         z = lo[2] + 1.0 + 1.56 * i
         beam(a, [(1.1, 2.99, z), (3.1, 2.99, z)], (.5, .09), k['tank'], .04, 1)
-    for z in (lo[2] + 2.4, hi[2] - 2.4):                                        # straps
-        w = [(.60, 5.45), (.60, 3.25), (.72, 3.0), (.95, 2.93), (3.25, 2.93), (3.48, 3.0), (3.61, 3.25), (3.61, 5.45)]
-        if z > under - .4:
-            w = [(x0, min(y0, 4.42)) for x0, y0 in w]
+    soft(a, (lo[0] - .07, 3.93, lo[2] - .07), (hi[0] + .07, 3.98, hi[2] + .07), .02, k['tank'])                  # seam of the two halves
+    lathe(a, (3.4, 4.90, L + 6.0), 'x', [(0, 0), (.25, 0), (.25, .34), (0, .34)], k['tank'], 20)                 # filler neck
+
+    def strap(z, w):
         for (x0, y0), (x1, y1) in zip(w, w[1:]):
             beam(a, [(x0, y0, z), (x1, y1, z)], (.32, .04), m['steel'], .015, 5, up=(0, 1, 0) if abs(x1 - x0) > abs(y1 - y0) else (1, 0, 0))
-        bolt(a, (3.0, 2.90, z), (0, -1, 0), .08, m)
-    lathe(a, (2.1, 5.38, L + 8.3), 'y', [(.62, 0), (.62, .1), (.5, .14), (0, .14)], m['steel'], 28)
+    # Shape of both straps and the bracket: 1994-2001 drawing in LMC Truck catalog CST.97, page 85, looked at only. Places are estimates.
+    z = hi[2] - 2.4                                                             # front strap loops over the top, its ends hold on to a bracket on the rail
+    strap(z, [(.52, 2.90), (.52, 4.20), (.68, 4.38), (3.52, 4.38), (3.68, 4.20), (3.68, 2.90)])
+    beam(a, [(.40, 2.78, z), (3.70, 2.78, z), (4.00, 3.30, z), (4.25, 3.42, z)], (.62, .10), k['frame'], .03)
+    soft(a, (4.20, 3.12, z - .42), (4.27, 3.74, z + .42), .02, k['frame'])
+    for dz in (-.30, .30):
+        for yy in (3.22, 3.64):
+            bolt(a, (4.20, yy, z + dz), (-1, 0, 0), .07, m)
+    for x0 in (.52, 3.68):
+        a.cyl((x0, 2.62, z), (x0, 2.95, z), .05, .05, m['steel'], segs=10)
+        bolt(a, (x0, 2.73, z), (0, -1, 0), .08, m)
+    z = lo[2] + 2.4                                                             # rear strap hangs under the tank from two bolts
+    strap(z, [(.30, 5.36), (.52, 5.36), (.52, 3.25), (.70, 2.93), (3.25, 2.93), (3.72, 3.25), (4.02, 3.72)])
+    bolt(a, (.38, 5.34, z), (0, -1, 0), .08, m)
+    soft(a, (.24, 5.38, z - .18), (.50, 5.47, z + .18), .02, k['frame'])
+    bolt(a, (3.96, 3.66, z), (-.8, .5, 0), .08, m)
+    s, c = sc.part('fuel_sender'), (2.1, 0, L + 8.3)                            # pump and gauge unit, hangs in the tank from a lock ring
+    lathe(s, (c[0], 5.38, c[2]), 'y', [(.62, 0), (.62, .05), (.5, .08), (.48, .09), (0, .09)], m['steel'], 28)
+    for dx, dz, r in ((-.22, .1, .06), (.02, .16, .05), (.22, .1, .035)):       # feed, return, vapor
+        hose(s, [(c[0] + dx, 5.30, c[2] + dz), (c[0] + dx, 5.43, c[2] + dz + .05), (c[0] + dx, 5.43, c[2] + dz + .75)], r, m['steel'], 10, 20)
+    hose(s, [(c[0] - .22, 5.38, c[2] + .05), (c[0] - .22, 4.7, c[2]), (c[0] - .05, 4.55, c[2])], .05, m['steel'], 10, 20)
+    hose(s, [(c[0] + .25, 5.38, c[2]), (c[0] + .25, 3.45, c[2]), (c[0], 3.38, c[2])], .05, m['steel'], 10, 30)
+    lathe(s, (c[0], 3.45, c[2]), 'y', [(0, 0), (.17, 0), (.17, .95), (.08, 1.02), (.08, 1.15), (0, 1.15)], m['alum'], 20)
+    soft(s, (c[0] - .55, 3.25, c[2] - .18), (c[0] + .15, 3.40, c[2] + .18), .05, k['rubber'])                    # strainer
+    hose(s, [(c[0] + .25, 4.1, c[2]), (c[0] + .32, 4.1, c[2] - .2), (c[0] + .32, 3.75, c[2] - 1.3)], .02, m['steel'], 6, 20)
+    lathe(s, (c[0] + .10, 3.75, c[2] - 1.35), 'x', [(0, 0), (.14, 0), (.14, .45), (0, .45)], k['rubber'], 16)    # float
     # Fuel filler & vent hoses stay strictly BELOW bed floor/cross-sills (y<=5.48) out past inner bed wall (x>7.2),
     # then turn up inside the hollow double-wall left bedside cavity (x=7.45..7.85) to the fuel filler door — ZERO bed clipping!
     hose(a, [(3.4, 4.90, L + 6.0), (4.8, 5.28, L + 6.0), (6.5, 5.42, L + 6.0), (7.48, 5.62, L + 6.0), (7.72, 6.55, L + 6.0), (7.88, 7.55, L + 6.0)], .19, k['rubber'], 16, 40)
     hose(a, [(3.4, 5.15, L + 6.5), (4.8, 5.46, L + 6.4), (6.5, 5.56, L + 6.3), (7.48, 5.82, L + 6.2), (7.72, 6.72, L + 6.2), (7.88, 7.72, L + 6.2)], .08, k['rubber'], 10, 40)
 
 
-def exhaust(sc, m, k, L):
+def evap(sc, m, k, L, cfg):
+    """Fuel vapor system of the pickup: charcoal canister on a tray above the rear axle behind the tank (Haynes chapter 1, three videos of
+    2000-2003 Sonomas), purge solenoid at the top rear of the engine, driver's side (1995 component locator, 4.3L VIN Z). Sizes and the way of the pipe are estimates."""
+    a, lo, hi = sc.part('evap_canister'), (1.96, 4.80, L + .95), (3.34, 5.46, L + 2.62)
+    soft(a, lo, hi, .14, k['plastic'] if 'plastic' in k else k['tank'], None, 3)
+    soft(a, (lo[0] - .05, lo[1] - .03, lo[2] - .10), (hi[0] + .05, hi[1] + .04, lo[2] + .06), .03, k['tank'])                # lid with its flange
+    soft(a, (lo[0] + .2, lo[1] + .12, lo[2] - .17), (hi[0] - .25, hi[1] - .12, lo[2] - .08), .04, k['tank'])
+    ports = ((2.18, 5.30, .085), (2.62, 5.12, .05), (3.10, 5.30, .085))                                                       # tank, purge, fresh air
+    for x0, y0, r in ports:
+        lathe(a, (x0, y0, lo[2] - .14), (0, 0, -1), [(r, 0), (r, .18), (r * 1.25, .20), (r, .30), (r * .6, .30), (r * .6, .1)], k['tank'], 16)
+    xr, yr, _ = rail(L, cfg['rear_bumper'] + .9)
+    inner = xr(L + 2) - .375
+    beam(a, [(2.64, 4.74, lo[2] + .15), (2.64, 4.74, hi[2] + .12)], (1.30, .05), k['frame'], .02)                              # steel tray, bolted to the rail from the tire side
+    beam(a, [(2.64, 4.74, hi[2] + .10), (2.64, 5.25, hi[2] + .12), (2.64, 5.50, hi[2] + .04), (2.64, 5.51, hi[2] - .30)], (.42, .05), k['frame'], .02, .1, up=(1, 0, 0))
+    for z in (L + 1.45, L + 2.25):
+        y = yr(z) - .34
+        beam(a, [(3.2, 4.74, z), (3.38, 4.72, z), (3.54, 4.58, z), (inner - .05, 4.56, z), (inner - .03, min(y - .14, 4.45), z)], (.34, .06), k['frame'], .02, .06, up=(0, 0, 1))
+        bolt(a, (inner - .06, y, z), (-1, 0, 0), .07, m)
+        a.cyl((inner - .05, y, z), (inner + .78, y, z), .05, .05, m['steel'], segs=10)
+        bolt(a, (inner + .76, y, z), 'x', .08, m)
+    hose(a, [(3.10, 5.30, lo[2] - .30), (3.10, 5.30, lo[2] - .48), (3.12, 5.05, lo[2] - .55), (3.12, 4.80, lo[2] - .50)], .09, k['rubber'], 12, 30)      # breathes through a hose that points down
+    t, under = sc.part('evap_lines'), cfg['cab_rear'] + .1
+    hose(t, [(2.18, 5.30, lo[2] - .28), (2.18, 5.32, lo[2] - .50), (1.86, 5.34, lo[2] - .46), (1.80, 5.34, lo[2] + .1), (1.80, 5.40, hi[2] + .3), (1.95, 5.50, L + 4.2), (2.32, 5.51, L + 6.5), (2.32, 5.47, L + 9.05)], .07, k['rubber'], 12, 90)
+    hose(t, [(2.62, 5.12, lo[2] - .28), (2.60, 5.10, lo[2] - .62), (1.90, 5.12, lo[2] - .62), (1.80, 5.14, lo[2] + .1), (1.80, 5.16, hi[2] + .35), (2.4, 5.16, L + 3.5), (3.3, 5.12, L + 3.62)], .055, k['rubber'], 12, 90)
+    side = lambda z: (xr(z) - .50, yr(z) + 1.0, z)                              # steel pipe, clipped inside the left rail near its top edge
+    zs = [L + 7.6 + (-6.6 - L - 7.6) * i / 9 for i in range(10)]
+    hose(t, [(3.2, 5.12, L + 3.61), (3.62, 5.08, L + 3.9), (3.80, 4.95, L + 4.9), (3.92, 4.55, L + 6.2)] + [side(z) for z in zs] + PURGE_UP, .04, k['line'], 8, 200)
+    p, (px, py, pz) = sc.part('purge_solenoid'), PURGE
+    lathe(p, (px, py, pz - .22), 'z', [(0, 0), (.15, 0), (.17, .02), (.17, .40), (.15, .42), (0, .42)], k['rubber'], 22)
+    for s in (-1, 1):
+        lathe(p, (px, py, pz + s * .20), (0, 0, s), [(.05, 0), (.05, .18), (.06, .19), (.045, .24), (0, .24)], k['rubber'], 12)
+    soft(p, (px - .10, py + .12, pz - .12), (px + .10, py + .30, pz + .12), .03, k['rubber'])                                  # plug
+    for s in (-1, 1):
+        hose(p, [(px + s * .03, py + .26, pz), (px + s * .03, py + .31, pz - .1), (px + s * .03 - .15, py + .24, pz - .45)], .018, k['rubber'], 6, 14)
+    beam(p, [(px, py - .17, pz - .15), (px, py - .17, pz + .15)], (.30, .04), m['steel'], .015, .1)
+    beam(p, [(px - .13, py - .17, pz), (px - .20, py - .35, pz), (px - .20, 7.98, pz)], (.20, .04), m['steel'], .015, .08, up=(0, 0, 1))
+    hose(p, [(px, py, pz + .40), (px - .02, py, pz + .60), (.75, 8.60, -1.42), (.40, 8.62, -1.30), (.12, 8.62, -1.20)], .05, k['rubber'], 10, 40)      # to the throttle body
+
+
+PURGE = (1.28, 8.54, -2.15)
+PURGE_UP = [(3.55, 4.55, -5.7), (2.75, 5.15, -4.9), (2.95, 6.3, -3.85), (2.98, 7.2, -3.46), (2.62, 8.05, -3.46), (2.05, 8.50, -3.40), (1.45, 8.56, -3.05), (1.28, 8.54, -2.57)]
+
+
+def exhaust(sc, m, k, L, cat_back=None):
+    """`cat_back`: radius and paint of another pipe and muffler behind the converter."""
     a, p = sc.part('exhaust_system'), k['pipe']
+    r, q = cat_back or (None, p)
     hose(a, [(2.85, 6.0, -2.85), (2.75, 5.2, -3.4), (2.45, 4.0, -4.4), (1.7, 3.12, -4.95), (.2, 3.0, -5.15), (-1.3, 3.0, -5.6), (-2.1, 3.02, -6.6)], .25, p, 20, 70)
     hose(a, [(-2.85, 6.0, -2.85), (-2.8, 5.2, -3.4), (-2.6, 4.0, -4.5), (-2.3, 3.15, -5.8), (-2.2, 3.02, -7.0), (-2.2, 3.0, -9.5), (-2.2, 3.1, -11.8)], .27, p, 20, 70)
     for s in (1, -1):
@@ -611,14 +816,14 @@ def exhaust(sc, m, k, L):
     soft(a, (-3.0, 2.99, -15.0), (-1.4, 3.05, -12.2), .02, k['muffler'])
     lathe(a, (-1.82, 3.1, -11.2), (.8, .6, 0), [(0, -.2), (.12, -.2), (.12, .15), (.09, .16), (.09, .5), (0, .5)], m['steel'], 12)   # oxygen sensor boss on the pipe
     lo, hi = (-3.15, 2.72, L + 3.4), (-1.3, 3.98, L + 9.2)
-    hose(a, [(-2.2, 3.15, -15.3), (-2.2, 3.2, (hi[2] - 15.3) / 2), (-2.2, 3.3, hi[2] - .1)], .26, p, 20, 30)
-    soft(a, lo, hi, .6, k['muffler'], n=5)
+    hose(a, [(-2.2, 3.15, -15.3), (-2.2, 3.2, (hi[2] - 15.3) / 2), (-2.2, 3.3, hi[2] - .1)], r or .26, q, 20, 30)
+    soft(a, lo, hi, .6, q if r else k['muffler'], n=5)
     for z in (lo[2] + .5, hi[2] - .5):
-        beam(a, [((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, z + s * .04) for s in (-1, 1)], (hi[0] - lo[0] + .05, hi[1] - lo[1] + .05), p, .62, 1)
+        beam(a, [((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, z + s * .04) for s in (-1, 1)], (hi[0] - lo[0] + .05, hi[1] - lo[1] + .05), q, .62, 1)
     end = L - 5.4
-    hose(a, [(-2.2, 3.4, lo[2] + .1), (-2.25, 3.65, L + 2.5), (-2.35, 4.5, L + 1.4), (-2.45, 4.72, L), (-2.7, 4.5, L - 1.4), (-2.95, 4.1, L - 2.7), (-3.1, 3.7, L - 3.6), (-3.65, 3.3, L - 4.5), (-4.9, 3.12, L - 5.0), (-6.85, 3.1, end)], .22, p, 20, 80)
+    hose(a, [(-2.2, 3.4, lo[2] + .1), (-2.25, 3.65, L + 2.5), (-2.35, 4.5, L + 1.4), (-2.45, 4.72, L), (-2.7, 4.5, L - 1.4), (-2.95, 4.1, L - 2.7), (-3.1, 3.7, L - 3.6), (-3.65, 3.3, L - 4.5), (-4.9, 3.12, L - 5.0), (-6.85, 3.1, end)], r or .22, q, 20, 80)
     for x0, y0, z in ((-2.2, 3.5, -16.4), (-2.6, 4.6, L - 1.2), (-3.1, 3.72, L - 3.55)):   # hangers
-        lathe(a, (x0, y0 - .32, z), 'z', [(.27, -.06), (.31, -.06), (.31, .06), (.27, .06)], m['steel'], 20)
+        lathe(a, (x0, y0 - .32, z), 'z', [((r or .22) + w, v) for w, v in ((.05, -.06), (.09, -.06), (.09, .06), (.05, .06))], m['steel'], 20)
         soft(a, (x0 - .14, y0, z - .05), (x0 + .14, y0 + .7, z + .05), .03, k['rubber'])
 
 
@@ -648,7 +853,7 @@ def gearbox(sc, m, k, lines=True):
     lathe(a, (1.5, 4.35, -8.0), 'x', [(.1, 0), (.1, .3), (0, .3)], m['steel'], 12)                                      # shift shaft and lever
     beam(a, [(1.72, 4.3, -8.0), (1.76, 4.75, -7.95), (1.76, 5.0, -7.9)], (.06, .2), m['steel'], .02, .2, up=(0, 0, 1))
     for i in (0, 1) if lines else ():                                           # cooler lines, right side
-        hose(a, [(-1.45, 4.85 + .3 * i, -6.2), (-1.95, 4.6 + .2 * i, -5.4), (-2.15, 4.1 + .2 * i, -3.6), (-2.2, 3.7 + .2 * i, -1.6), (-2.5, 4.3 + .16 * i, .9), (-3.1, 4.3 + .16 * i, 3.4), (-3.6, 4.35 + .5 * i, 4.7)], .045, k['line'], 8, 70)
+        hose(a, [(-1.45, 4.85 + .3 * i, -6.2), (-1.95, 4.6 + .2 * i, -5.4), (-2.15, 4.1 + .2 * i, -3.6), (-2.2, 3.7 + .2 * i, -1.6), (-2.5, 4.3 + .16 * i, .9), (-2.95, 4.72 + .16 * i, 3.3), (-3.6, 4.35 + .5 * i, 4.7)], .045, k['line'], 8, 70)
     q = sc.part('trans_pan')
     soft(q, (-1.62, 3.68, -9.62), (1.62, 3.76, -5.82), .03, k['frame'])
     soft(q, (-1.38, 3.12, -9.38), (1.38, 3.72, -6.06), .2, k['frame'], n=3)
@@ -713,6 +918,8 @@ def build(sc, m, cfg):
     sway(sc, m, k)
     steering(sc, m, k)
     tank(sc, m, k, L, cfg)
+    evap(sc, m, k, L, cfg)
+    doors.build(sc, m, k)
     exhaust(sc, m, k, L)
     gearbox(sc, m, k)
     oil_pan(sc, m, k)
