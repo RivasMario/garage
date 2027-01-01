@@ -884,21 +884,66 @@ def oil_pan(sc, m, k):
         hose(f, [(2.15 + .455 * math.cos(t), 3.76, -2.5 + .455 * math.sin(t)), (2.15 + .465 * math.cos(t), 4.05, -2.5 + .465 * math.sin(t))], .02, m['oil_filter'], 6, 2)
 
 
-def spare_tire(sc, m, k, L):
-    """Under-bed full-size spare tire (P205/75R15 on black steel rim) winched horizontally under the rear crossmember."""
-    sp = sc.part('spare_tire')
+def spare_tire(sc, m, k, L, cfg):
+    """Spare under the bed on its cable winch: owner's manual page 5-33 and a video of the winch on a 2002-03 truck. The tail crossmember carries a plate that reaches
+    forward to the winch (seen on the Rust Buster 1994-2004 repair part). Sizes and the side of the bumper hole are estimates."""
+    sp, R = sc.part('spare_tire'), cfg['rear_bumper']
     zc = L - 5.9
-    # Horizontal tire carcass (y = 2.65..4.55, outer radius 3.38)
-    lathe(sp, (0, 0, zc), 'y', [
-        (1.92, 2.72), (2.75, 2.66), (3.22, 2.78), (3.38, 3.10), (3.40, 3.60),
-        (3.38, 4.10), (3.22, 4.42), (2.75, 4.54), (1.92, 4.48),
-    ], k['rubber'], 40)
-    # Black stamped steel spare rim + center hoist retainer plate & cable
-    lathe(sp, (0, 0, zc), 'y', [
-        (0, 3.15), (1.55, 3.15), (1.94, 2.74), (1.94, 4.46), (1.55, 4.15), (0, 4.15),
-    ], k['frame'], 32)
-    lathe(sp, (0, 0, zc), 'y', [(0, 2.98), (.52, 2.98), (.52, 3.16), (0, 3.16)], m['steel'], 18)  # hoist T-bar retainer
-    sp.cyl((0, 4.15, zc), (0, 5.45, zc), .04, .04, m['steel'], segs=8)                            # winch cable up to hoist
+    at = lambda x, y, d: (x, y, zc + d)
+    lathe(sp, (0, 0, zc), 'y', [(1.92, 2.72), (2.75, 2.66), (3.22, 2.78), (3.38, 3.10), (3.40, 3.60), (3.38, 4.10), (3.22, 4.42), (2.75, 4.54), (1.92, 4.48)], k['rubber'], 40)
+    lathe(sp, (0, 0, zc), 'y', [(1.94, 2.74), (1.94, 4.46), (1.82, 4.46), (1.75, 3.52), (1.45, 3.32), (1.0, 3.50), (.36, 3.38), (.36, 3.31), (1.0, 3.43), (1.45, 3.24), (1.75, 3.36), (1.82, 2.74), (1.94, 2.74)], k['frame'], 40)
+    for i in range(5):
+        a = TAU * i / 5
+        for y, d in ((3.355, -1), (3.425, 1)):
+            disc(sp, at(.603 * math.sin(a), y, .603 * math.cos(a)), (0, d, 0), .08, k['hole'])
+    sp.cyl(at(0, 3.25, -1.5), at(0, 2.98, -1.56), .04, .04, k['rubber'], segs=10)                     # valve stem: down and to the rear
+
+    h, y0 = sc.part('spare_hoist'), 4.93
+    beam(h, [(0, 5.37, R + 1.55), (0, 5.37, zc + .45)], [(1.9, .07), (.75, .07)], k['frame'], .03)      # plate from the tail crossmember
+    for x in (-.8, .8):
+        beam(h, [(x, 4.66, R + 1.62), (x, 5.36, R + 1.62)], (.2, .1), k['frame'], .02, up=(0, 0, 1))
+    lathe(h, at(0, y0, -.15), 'z', [(0, 0), (.34, 0), (.40, .05), (.40, .25), (.34, .30), (0, .30)], m['steel'], 28)             # two pressed halves with the cable drum and gears
+    lathe(h, at(0, y0, .15), 'z', [(0, .04), (.13, .04), (.15, 0)], m['steel'], 16)
+    soft(h, at(-.36, 5.28, -.34), at(.36, 5.34, .34), .03, m['steel'])
+    for x in (-.25, .25):
+        for d in (-.25, .25):
+            bolt(h, at(x, 5.28, d), (0, -1, 0), .07, m)
+            bolt(h, at(x, 5.405, d), 'y', .05, m)
+    for x, y in ((-.27, 4.80), (.27, 4.80), (-.2, 5.14), (.2, 5.14)):
+        bolt(h, at(x * .9, y, -.15), (0, 0, -1), .035, m)
+    hole, a = (1.82, 5.27, R + .5), at(0, 5.0, -.15)
+    way = lambda t: tuple(p + (q - p) * t for p, q in zip(a, hole))
+    h.cyl(a, way(.85), .09, .09, m['steel'], segs=16)                                                  # guide tube for the wheel wrench
+    h.cyl(way(.83), way(.90), .09, .16, k['rubber'], segs=16)                                           # funnel
+    h.cyl(way(.895), way(.9), .12, .12, k['hole'], segs=16)
+    line = lambda part, y: part.cyl(at(0, 4.62, 0), at(0, y, 0), .03, .03, m['steel'], segs=8)
+    line(h, 3.32)
+    line(sc.part('spare_cable_slack'), 3.32)                                                          # all three lie in one line when the tire is up
+    c = sc.part('spare_cable')
+    line(c, 2.84)
+    beam(c, [at(-.72, 3.12, 0), at(-.34, 3.22, 0), at(.34, 3.22, 0), at(.72, 3.12, 0)], (.34, .07), m['steel'], .02, .08)        # winged retainer under the wheel
+    hose(c, [at(.11 * math.cos(i * TAU / 8), 2.86 + .32 * i / 48, .11 * math.sin(i * TAU / 8)) for i in range(49)], .02, k['spring'], 6, 150)
+    lathe(c, at(0, 2.78, 0), 'y', [(0, 0), (.14, 0), (.14, .06), (0, .06)], m['steel'], 16)
+
+
+def horns(h, m, k):
+    """Left horn: round drum with a crimped rim, mouth below, hung on a strap (video of a 1994-2004 S10). Two horns: wiring diagram, 1995 Sonoma, Fig. 38."""
+    x, y, z = HORN
+    lathe(h, (x, y, z), (0, 0, -1), [(0, -.20), (.36, -.20), (.42, -.14), (.43, .04), (.43, .08), (.36, .10), (.34, .16), (.24, .18), (.22, .24), (0, .24)], k['plastic'] if 'plastic' in k else k['rubber'], 36)
+    lathe(h, (x, y, z), (0, 0, -1), [(.43, .02), (.455, .03), (.455, .08), (.43, .09), (.40, .095)], m['steel'], 36)               # crimped rim
+    beam(h, [(x + .08, y - .24, z + .04), (x + .08, y - .42, z + .04), (x + .08, y - .52, z + .04), (x + .08, y - .60, z + .04)], [(.36, .30), (.44, .32), (.62, .35), (.84, .38)], k['rubber'], .05, .05, up=(0, 0, 1))
+    beam(h, [(x + .08, y - .590, z + .04), (x + .08, y - .606, z + .04)], (.72, .28), k['hole'], .04, up=(0, 0, 1))
+    beam(h, [(x, y - .06, z - .27), (x, y + .48, z - .27), (x, y + .565, z - .19), (x, y + .565, 5.55)], (.045, .24), k['frame'], .015, .05, up=(1, 0, 0))
+    bolt(h, (x, y, z - .29), (0, 0, -1), .07, m)
+    bolt(h, (x, y + .54, 5.38), (0, -1, 0), .07, m)
+    for dx in (-.24, -.08):
+        h.box(x + dx - .035, y + .20, z - .34, x + dx + .035, y + .22, z - .12, m['copper'] if 'copper' in m else m['steel'])
+    soft(h, (x - .30, y + .14, z - .50), (x - .02, y + .28, z - .26), .03, k['rubber'])                                          # plug
+    for dx in (-.11, .11):
+        bolt(h, (x + dx, y - .17, z - .22), (0, 0, -1), .03, m)
+
+
+HORN = (5.35, 5.58, 4.72)
 
 
 def build(sc, m, cfg):
@@ -923,4 +968,4 @@ def build(sc, m, cfg):
     exhaust(sc, m, k, L)
     gearbox(sc, m, k)
     oil_pan(sc, m, k)
-    spare_tire(sc, m, k, L)
+    spare_tire(sc, m, k, L, cfg)

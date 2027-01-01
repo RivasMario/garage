@@ -45,7 +45,7 @@ export default {
       },
       hornPower: {
         part: 'horn',
-        view: { from: [8, 11, 12], at: [5.6, 7.2, 5.75] },
+        view: { from: [10, 6.5, 0.5], at: [5.35, 5.7, 4.7] },
         seeThrough: ['hood', 'headlight', 'grille'],
         area: 'bay',
         do: 'Reinstall (or swap) the horn relay and probe the dark green wire at the horn plug — inspect closely for front-left crash damage to ground G108 and splice S145 at the left radiator support.',

@@ -32,8 +32,8 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 
 ## 1995 GMC Sonoma SLS Ext Cab (Kinger) (`gmc-sonoma-1995-ext`)
 
-- **Parts modeled:** 270
-- **Jobs / diagnostic trees:** 21 (4 interactive fault-finders)
+- **Parts modeled:** 273
+- **Jobs / diagnostic trees:** 22 (4 interactive fault-finders)
 - **Routed 3D wiring circuits:** 20
 
 ### Jobs & Diagnostics
@@ -64,6 +64,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - Rear squat check, rear shocks & sway bar prep
 - A/C compressor pull, line cap & 1994–95 bracket swap
 - Fuel smell: check vapor hoses and replace the charcoal canister
+- Spare tire: lower it and raise it with the winch
 
 ### Verified OEM Part Numbers, Specs, Torques & Rules
 
@@ -99,7 +100,9 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Boxed ladder frame rails:** Wheelbase: 122.9 in (312 cm) | GVWR / Suspension: 4,400 lb (RPO C3A, Z83 Smooth Ride, 6MR/7MR front coils)
 - **Front wheel and tire:** OEM: `GM 9591890 (trim ring 15661035)` | Wheel / Tire (RPO PH1 / P06 / QCE): 15 x 7 in steel rally wheels w/ bright trim rings, P205/75R15 (confirmed on glove box RPO sticker) | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
 - **Rear wheel and tire:** OEM: `GM 9591890 (trim ring 15661035)` | Wheel / Tire (RPO PH1 / P06 / QCE): 15 x 7 in steel rally wheels w/ bright trim rings, P205/75R15 | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
-- **Under-bed spare tire and cable hoist:** Size: P205/75R15 on black steel spare rim | Location: Winched horizontally under rear bed floor behind rear axle
+- **Spare tire under the bed:** Size: P205/75R15 on black steel spare rim | Location: Flat under the rear bed floor behind the rear axle
+- **Spare tire winch, plate and guide tube:** Turned with: Chisel end of the wheel wrench, through the hole in the rear bumper | Lower / raise: Counterclockwise / clockwise | Bolts: Four. 1/2 in socket and 10 mm wrench on a 2002-03 truck *(verify on vehicle)* | Shape and size: Estimated from a video and the owner's manual *(verify on vehicle)*
+- **Spare tire cable, retainer and spring:** Check: Replace the winch if the cable is frayed or badly rusted
 - **Front brake rotor:** OEM: `GM 19202728` | Max lateral runout: 0.003 in (Chilton 9-23)
 - **Front disc brake caliper:** OEM: `GM 18060134 (LH) / 18060135 (RH)` | Guide pin torque (single-piston): 37 ft-lb (50 N·m) | Banjo bolt: 32 ft-lb (43 N·m)
 - **Front brake pads:** OEM: `GM 19152030` | Min pad lining: 1/8 in (3.2 mm, Chilton 1-36) | Replace: Both front wheels together | LMC Truck: 29-6455, $37.95
@@ -207,6 +210,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Brake master cylinder:** Fluid: DOT 3 | Mounting nuts (1995+): 27 ft-lb (37 N·m)
 - **12 V side-terminal battery:** Group: GM side-terminal (Group 75) *(verify on vehicle)* | Good resting voltage: 12.4 V or more
 - **Windshield wiper motor module:** OEM: `LMC 29-8024` | LMC price: $63.65 with circuit board and cover, for intermittent wipers | Wiper arms: LMC 29-8018 left $38.25, 29-8019 right $49.95 (1995-04)
+- **Horn:** How many: Two, left and right (1995 Sonoma wiring diagram). Haynes says one, on the right, before 1999 *(verify on vehicle)* | Bolt: 13 mm (video of a 1994-2004 S10) *(verify on vehicle)*
 - **Steering column (1995–97 tilt & cruise, RPO N33 / K34 / ZQ3):** OEM: `GM 26050517 (coil 26087273)` | Factory RPOs: N33 tilt wheel, K34 cruise control, ZQ3 convenience package | Airbag coil (1995–97): GM 26087273 (replaces 26034560) | Support bracket nuts: 22 ft-lb (30 N·m) | Steering wheel nut: 30 ft-lb (41 N·m) | Switch / Lock / Shroud screws: Switch & lower shroud 53 in-lb (6.0 N·m) · Upper shroud & ign switch 12 in-lb (1.4 N·m)
 - **Yellow airbag CPA connector (base of column):** Rule: Pull Fuse 22 (AIR BAG 10 A), wait 10 min, unplug before column work | 2-pin SIR loom: Pin A WHT (ckt 347, DERM B9) · Pin B DK GRN (ckt 348, DERM B8) — separate from 48-pin C206
 - **Lower steering shaft and pinch joint:** Pinch bolt torque: 26 ft-lb (35 N·m) | Lower joint: Shown with a rubber disc (rag joint), as on other 1994-2004 trucks; the manual calls it a U-joint. Look under the plastic shield *(verify on vehicle)* | Play: Cracked or loose rubber disc feels like a loose steering box
@@ -320,8 +324,8 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 
 ## 1995 GMC Sonoma SL Reg Cab (Queenie) (`gmc-sonoma-1995-reg`)
 
-- **Parts modeled:** 232
-- **Jobs / diagnostic trees:** 16 (3 interactive fault-finders)
+- **Parts modeled:** 235
+- **Jobs / diagnostic trees:** 17 (3 interactive fault-finders)
 - **Routed 3D wiring circuits:** 18
 
 ### Jobs & Diagnostics
@@ -347,6 +351,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - 4L60-E transmission fluid, filter & pan leak check
 - Tune-up: spark plugs, distributor & air filter (cold crank prep)
 - Fuel smell: check vapor hoses and replace the charcoal canister
+- Spare tire: lower it and raise it with the winch
 
 ### Verified OEM Part Numbers, Specs, Torques & Rules
 
@@ -384,7 +389,9 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Front wheel and tire:** OEM: `GM 9591890` | Wheel / Tire (RPO PH1 / QCE): 15 x 7 in styled steel, P205/75R15 (confirmed on glove box RPO sticker) | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
 - **Front wheel and tire, left one pushed back:** Crash status: CONFIRMED DAMAGED — original front-left tire/wheel blown; bed spare bolted on to roll | Crash shift: Left front wheel shoved ~3.5 cm rearward and ~6° negative camber from concrete median hit *(verify on vehicle)* | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
 - **Rear wheel and tire:** OEM: `GM 9591890` | Wheel / Tire (RPO PH1 / QCE): 15 x 7 in styled steel, P205/75R15 | Bolt pattern: 5 x 4.75 in | Lug nut torque: 95 ft-lb (129 N·m)
-- **Under-bed spare tire and cable hoist:** Size: P205/75R15 on black steel spare rim | Location: Winched horizontally under rear bed floor behind rear axle
+- **Spare tire under the bed:** Size: P205/75R15 on black steel spare rim | Location: Flat under the rear bed floor behind the rear axle | On this truck: Bolted on the front left since the crash, so the place under the bed should be empty *(verify on vehicle)*
+- **Spare tire winch, plate and guide tube:** Turned with: Chisel end of the wheel wrench, through the hole in the rear bumper | Lower / raise: Counterclockwise / clockwise | Bolts: Four. 1/2 in socket and 10 mm wrench on a 2002-03 truck *(verify on vehicle)* | Shape and size: Estimated from a video and the owner's manual *(verify on vehicle)*
+- **Spare tire cable, retainer and spring:** Check: Replace the winch if the cable is frayed or badly rusted
 - **Front brake rotor / disc:** OEM: `GM 19202728` | Crash status: INSPECT / CHECK BEARINGS — verify runout & wheel bearings after median hit (4.3L 19202728 only; do NOT use 2.2L 18060242) *(verify on vehicle)* | Max lateral runout: 0.003 in (Chilton 9-23)
 - **Front disc brake caliper:** OEM: `GM 18060134 (LH) / 18060135 (RH)` | Crash status: INSPECT HOSE & PINS — check left rubber brake hose for stretch/cracks; keep single-piston matched L/R *(verify on vehicle)* | Guide pin torque (single-piston): 37 ft-lb (50 N·m) | Guide pin torque (dual-piston donor): 85 ft-lb (115 N·m) | Banjo bolt: 32 ft-lb (43 N·m)
 - **Front brake pads:** OEM: `GM 19152030` | Min pad lining: 1/8 in (3.2 mm, Chilton 1-36) | Replace: Both front wheels together
@@ -458,7 +465,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Brake master cylinder:** Fluid: DOT 3 | Mounting nuts (1995+): 27 ft-lb (37 N·m)
 - **12 V side-terminal battery (green-top Interstate):** Group: GM side-terminal (Group 75, green-top Interstate on Queenie scan) | Good resting voltage: 12.4 V or more
 - **Windshield wiper motor module:** OEM: `LMC 29-8024` | LMC price: $63.65 with circuit board and cover, for intermittent wipers | Wiper arms: LMC 29-8018 left $38.25, 29-8019 right $49.95 (1995-04)
-- **Horn:** Crash status: CONFIRMED DEAD — test relay click behind glove box, DK GRN 12 V wire & left core-support ground
+- **Horn:** How many: Two, left and right (1995 Sonoma wiring diagram). Haynes says one, on the right, before 1999 *(verify on vehicle)* | Bolt: 13 mm (video of a 1994-2004 S10) *(verify on vehicle)* | Crash status: CONFIRMED DEAD — test relay click behind glove box, DK GRN 12 V wire & left core-support ground
 - **Ground G108 (left radiator support):** Crash status: IN IMPACT ZONE — clean to bare metal & voltage-drop test (< 0.1 V with headlamps on; 1995 locator: G125/G130/G180)
 - **Steering column (non-tilt, no cruise — confirmed):** OEM: `GM 26050516 (non-tilt) / coil 26087273` | Configuration: Fixed non-tilt column, no cruise (confirmed on truck & RPO sticker — no N33, no K34) | Airbag coil (1995–97): GM 26087273 (replaces 26034560) | Support bracket nuts: 22 ft-lb (30 N·m) | Steering wheel nut: 30 ft-lb (41 N·m) | Switch / Lock / Shroud screws: Switch & lower shroud 53 in-lb (6.0 N·m) · Upper shroud & ign switch 12 in-lb (1.4 N·m)
 - **Yellow airbag CPA connector (base of column):** Rule: Pull Fuse 22 (AIR BAG 10 A), wait 10 min, unplug before front-end/column work | 2-pin SIR loom: Pin A WHT (ckt 347, DERM B9) · Pin B DK GRN (ckt 348, DERM B8) — separate from 48-pin C206

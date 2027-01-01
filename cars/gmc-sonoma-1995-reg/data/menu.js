@@ -2,5 +2,5 @@
 export default [
   ['Queenie front-left crash rebuild', ['crashDamageTour', 'frontCornerRebuild', 'steeringBoxSwap', 'freeDoor', 'frontFenderDoor', 'frontShocks']],
   ['Queenie electrical & cold-start checks', ['hornDiag', 'domeDiag', 'coldCrankDiag', 'columnSwap', 'aldlRead', 'battery']],
-  ['Leaks, fluids & tune-up', ['oilChange', 'transService', 'tuneUp', 'evapCanisterSwap']],
+  ['Leaks, fluids & tune-up', ['oilChange', 'transService', 'tuneUp', 'evapCanisterSwap', 'spareTireWinch']],
 ];

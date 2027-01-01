@@ -725,6 +725,9 @@ def body(sc, m, variant='ext'):
         rb.bevel_box(min(sx * 2.75, sx * 6.55), 4.78, -42.76, max(sx * 2.75, sx * 6.55), 4.96, -42.66, .03, trim)
     # Recessed upright license-plate backing dropping down into the bottom clearance/drain slot
     rb.bevel_box(-1.50, 4.24, -42.22, 1.50, 5.40, -42.12, .02, trim)
+    # Hole for the wheel wrench that turns the spare tire winch (owner's manual 5-25; which side is an estimate)
+    rb.cyl((1.82, 5.27, -42.27), (1.82, 5.27, -42.05), .17, .17, trim, segs=20)
+    rb.cyl((1.82, 5.27, -42.275), (1.82, 5.27, -42.26), .125, .125, m['frame'], segs=20)
     # Dual hooded GM step-bumper rear license-plate lamps on the left/right side cheeks of the step cutout, aimed inward at the plate
     for sx in (1, -1):
         rb.bevel_box(min(sx * 2.16, sx * 2.50), 4.86, -42.64, max(sx * 2.16, sx * 2.50), 5.18, -42.34, .04, trim)
@@ -1267,8 +1270,8 @@ def bay(sc, m, variant='ext'):
     for name, z in (('ground_g108', 5.80), ):
         g = new(name)
         g.cyl((6.1, 8.2, 5.42), (6.1, 8.2, 5.62), .14, .14, m['copper'], segs=8)
-    horn = new('horn')
-    horn.cyl((5.6, 7.0, 5.55), (5.6, 7.0, 5.95), .45, .45, m['trim'], segs=20)
+    import chassis
+    chassis.horns(new('horn'), m, chassis.paints(sc))
     both('horn')
     for name, x in (('ground_g117', -2.0),):
         g = new(name)

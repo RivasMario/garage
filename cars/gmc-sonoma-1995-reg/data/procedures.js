@@ -133,7 +133,7 @@ export default {
     name: 'Clean radiator support grounds G108 and G109',
     steps: [
       { part: 'groundG108', do: 'Unbolt the left radiator support ground (Mitchell G108; component locator lists G125/G130/G180 — go by location on the left core support) and right ground G109, wire-brush the ring terminals and sheet metal to bright bare metal, and tighten.', tools: ['socket10?', 'ratchet', 'wireBrush'], specs: [['Crash check', 'Also inspect S145 splice and the loom crossing the left frame buckle'], ['Torque', 'No value given. Snug, by hand']], motion: { kind: 'turn', deg: 360 }, view: { from: [8, 13, 1], at: [6.1, 8.2, 5.5] } },
-      { part: 'horn', do: 'Press the horn pad on the steering wheel to confirm both horns sound cleanly.', tools: [], view: { from: [8, 11, 12], at: [5.6, 7.2, 5.75] } },
+      { part: 'horn', do: 'Press the horn pad on the steering wheel to confirm both horns sound cleanly.', tools: [], view: { from: [10, 6.5, 0.5], at: [5.35, 5.7, 4.7] } },
     ],
   },
 
@@ -374,6 +374,29 @@ export default {
       { part: 'evapCanister', do: 'Compare the new canister with the old one. Push the three hoses onto the same ports, lift the canister into place, and tighten the tray bolts and front bracket.', tools: ['socket13?', 'ratchet', 'extension'], specs: [['Torque', 'No value found. Snug, by hand']], motion: { kind: 'fit', out: [[-0.2, -0.5, 0], [-0.2, -3.2, 0.3]] }, fits: ['evapCanister'], view: { from: [1.0, 1.6, -21.3], at: [2.6, 4.9, -25.9] }, seeThrough: ['wheelRear', 'bedOuter', 'fuelTank', 'rearAxle'] },
       { part: 'wheelRear', do: 'Put the wheel back on and snug the lug nuts in a star pattern.', tools: ['socket19?', 'ratchet'], motion: { kind: 'fit', out: [[2, 0, 0], [6, 0, 0]] }, fits: ['wheelRear'], view: { from: [24, 6, -24.5], at: [7, 3.5, -27.5] } },
       { part: 'rearAxle', do: 'Lift the axle a little, remove the stands and lower the truck. Torque the lug nuts in a star pattern, then remove the chocks. Start the engine and check that the fuel smell is gone.', tools: ['jack', 'stands', 'torqueFt', 'socket19?', 'chocks2', 'key'], specs: [['Lug nuts', '95 ft-lb (129 N·m)']], view: { from: [17, 4.5, -32.5], at: [0, 3.5, -27.5] }, seeThrough: ['wheelRear'] },
+    ],
+  },
+
+  // ---- Spare tire winch (GMC Sonoma owner's manual 1997, pages 5-25, 5-26 and 5-33; winch bolts from a video of a 2002-03 truck) ----
+  lowerSpareTire: {
+    name: 'Lower the spare tire',
+    safety: ['spareCable'],
+    steps: [
+      { part: 'spareHoist', do: 'Keep all four wheels on the ground, never on a jack. Spray penetrating oil on the winch and down the guide tube if it has not been used in years.', tools: [], view: { from: [6.5, 1.6, -42.5], at: [0, 3.9, -33.4] }, seeThrough: ['bedOuter', 'bumperRear', 'tailgate', 'frameRails'] },
+      { part: 'bumperRear', do: 'Put the chisel end of the wheel wrench through the hole in the rear bumper, at an angle, until it catches in the winch shaft.', tools: ['wheelWrench'], specs: [['Side of the hole', 'The model is a guess. Look on the truck', 'check']], view: { from: [7, 7.0, -48.0], at: [1.0, 4.6, -38.0] } },
+      { part: 'spareTire', do: 'Turn the wrench counterclockwise. The winch lets the cable out and the tire comes down flat. Keep turning until the cable hangs loose.', tools: ['wheelWrench'], stuck: ['More oil, then work it a little both ways. If the wrench turns but the tire stays up, the cable or winch is seized: put a jack under the tire before you touch the cable.'], pose: [{ parts: ['spareTire', 'spareCable'], move: [0, -2.5, 0] }, { parts: ['spareCableSlack'], move: [0, -1.25, 0] }], view: { from: [13, 4.5, -48.0], at: [0, 2.6, -32.4] }, seeThrough: ['bedOuter', 'bumperRear', 'tailgate', 'frameRails'] },
+      { part: 'spareCable', do: 'Tilt the winged retainer at the end of the cable and push it up through the hole in the wheel.', tools: ['workGloves'], pose: [{ parts: ['spareCable'], move: [0, -0.5, 0] }, { parts: ['spareCableSlack'], move: [0, -0.25, 0] }], view: { from: [13, 4.5, -48.0], at: [0, 2.6, -32.4] }, seeThrough: ['bedOuter', 'bumperRear', 'tailgate', 'frameRails'] },
+      { part: 'spareTire', do: 'Pull the tire out from under the bumper. Wind the cable back up before you drive.', tools: ['workGloves'], pose: [{ parts: ['spareTire'], move: [0, -2.5, -10] }], view: { from: [14, 7, -52.0], at: [0, 2.6, -39.0] } },
+    ],
+  },
+  raiseSpareTire: {
+    name: 'Raise the spare tire',
+    safety: ['spareCable'],
+    steps: [
+      { part: 'spareTire', do: 'Lay the tire flat behind the truck with the valve stem down and toward the rear, and slide it under. Do not hang an aluminum wheel on this winch, because it can damage the wheel.', tools: ['workGloves'], pose: [{ parts: ['spareTire'], move: [0, -2.5, 0] }], view: { from: [14, 7, -52.0], at: [0, 2.6, -39.0] } },
+      { part: 'spareCable', do: 'Tilt the retainer, feed it down through the hole in the wheel, and let it sit flat under the wheel with the spring below it.', tools: ['workGloves'], pose: [{ parts: ['spareCable'], move: [0, -2.5, 0] }, { parts: ['spareCableSlack'], move: [0, -1.25, 0] }], view: { from: [13, 4.5, -48.0], at: [0, 2.6, -32.4] }, seeThrough: ['bedOuter', 'bumperRear', 'tailgate', 'frameRails'] },
+      { part: 'spareTire', do: 'Turn the wheel wrench clockwise until the tire is up against the underside. Two clicks tell you that it is tight.', tools: ['wheelWrench'], pose: [{ parts: ['spareTire', 'spareCable', 'spareCableSlack'], move: [0, 0, 0] }], view: { from: [13, 4.5, -48.0], at: [0, 2.6, -32.4] }, seeThrough: ['bedOuter', 'bumperRear', 'tailgate', 'frameRails'] },
+      { part: 'spareTire', do: 'Push and pull on the tire. If it moves, wind it up again.', tools: [], view: { from: [6.5, 1.6, -42.5], at: [0, 3.9, -33.4] }, seeThrough: ['bedOuter', 'bumperRear', 'tailgate', 'frameRails'] },
     ],
   },
 };

@@ -52,4 +52,5 @@ export default {
   torx25: { name: 'T25 Torx bit' },
   jumperWire: { name: 'Short jumper wire or paperclip (for ALDL flash codes)' },
   aaBattery: { name: 'AA 1.5 V battery (for speaker pop test)' },
+  wheelWrench: { name: 'Wheel wrench with the chisel end (kept behind the seat)' },
 };

@@ -65,7 +65,7 @@ export default {
     part: 'horn',
     parts: ['horn', 'groundG108', 'relayCenter'],
     procedures: [],
-    view: { from: [14, 12, 12], at: [5.0, 7.5, 5.5] },
+    view: { from: [10, 6.5, 0.5], at: [5.35, 5.7, 4.7] },
   },
   domeDiag: {
     name: 'Dome & interior light out (Fig. 41 — SL fleet cab)',
@@ -147,5 +147,14 @@ export default {
     parts: ['evapCanister', 'evapLines', 'purgeSolenoid'],
     procedures: ['replaceEvapCanister'],
     view: { from: [14, 6.5, -24.0], at: [2.9, 5.0, -25.7] },
+  },
+  spareTireWinch: {
+    name: 'Spare tire: lower it and raise it with the winch',
+    area: 'bed',
+    files: ['base', 'body'],
+    part: 'spareTire',
+    parts: ['spareTire', 'spareHoist', 'spareCable'],
+    procedures: ['lowerSpareTire', 'raiseSpareTire'],
+    view: { from: [13, 4.5, -48.0], at: [0, 2.6, -32.4] },
   },
 };

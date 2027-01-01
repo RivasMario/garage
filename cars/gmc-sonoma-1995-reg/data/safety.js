@@ -15,4 +15,5 @@ export default {
   steeringSafety: 'Never hammer a pitman arm onto the steering box shaft, never loosen a castle nut to align a cotter pin (always tighten to the next slot and fit a new cotter pin), and get a professional alignment after front-end work.',
   rideHeightTorque: 'Final-torque lower control arm pivot bolts ONLY with the truck resting at normal ride height so the rubber bushings do not tear.',
   fuelVapor: 'Fuel vapor lights easily. Work outside, keep sparks, heaters, cigarettes and bare bulbs away, and keep a fire extinguisher for fuel fires within reach. If liquid fuel drips, stop.',
+  spareCable: 'Keep your head, hands and feet out from under the spare. A rusty cable can snap and drop the tire.',
 };
