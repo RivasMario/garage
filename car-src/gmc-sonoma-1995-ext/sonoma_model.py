@@ -685,7 +685,6 @@ def build_base(variant, out_path):
         eng.bevel_box(sx * 1.15, 6.1, -3.6, sx * 2.65, 7.6, 1.9, 0.15, m['iron'])
     # Front timing cover, harmonic balancer, water pump pulley & cooling fan
     eng.bevel_box(-1.4, 4.8, 2.0, 1.4, 7.2, 2.35, 0.14, m['iron'])
-    eng.cyl((0.0, 5.2, 2.1), (0.0, 5.2, 2.68), 0.78, 0.78, m['frame'], segs=22)
     vc = sc.part('valve_cover')
     vc.bevel_box(1.30, 7.52, -3.45, 2.68, 8.42, 1.72, 0.18, m['frame'])
     # Center-bolt valve cover bosses
@@ -1310,13 +1309,13 @@ def build_wiring(variant, out_path):
 
     # 3. Horn circuit (Fig. 38)
     w = sc.part('wire_horn_feed')
-    w.tube(offset_pts(spine_dash, 0.0, 0.04, 0.04)[:-1] + [(-4.8, 8.3, -7.8)], r_w, w_org, segs=6)
+    w.tube(offset_pts(spine_dash, 0.0, 0.04, 0.04)[:-1] + [(-2.50, 8.75, -7.95), (-2.50, 9.36, -8.22)], r_w, w_org, segs=6)
 
     w = sc.part('wire_horn_trigger')
-    w.tube([(-4.8, 8.25, -7.9), (-6.1, 8.25, -8.2), (-6.1, 8.38, -7.54), (3.82, 8.38, -7.54), (3.82, 7.56, -8.35), (3.82, 9.5, -11.5)], r_w, w_blk, segs=6)  # A11 BLK
+    w.tube([(-2.62, 9.36, -8.22), (-2.62, 8.70, -7.95), (-4.0, 8.35, -7.6), (-6.1, 8.25, -8.2), (-6.1, 8.38, -7.54), (3.82, 8.38, -7.54), (3.82, 7.56, -8.35), (3.82, 9.5, -11.5)], r_w, w_blk, segs=6)  # A11 BLK
 
     w = sc.part('wire_horn_out')
-    w.tube([(-4.8, 8.4, -7.9), (-6.1, 8.4, -8.2), (-6.1, 8.48, -7.46), (5.8, 8.48, -7.46), (5.8, 8.75, -5.5)]
+    w.tube([(-2.56, 9.40, -8.22), (-2.56, 8.80, -7.90), (-4.0, 8.48, -7.6), (-6.1, 8.4, -8.2), (-6.1, 8.48, -7.46), (5.8, 8.48, -7.46), (5.8, 8.75, -5.5)]
            + offset_pts(spine_fend_l[1:], -0.04, -0.02, 0.0)
            + [(5.5, 8.65, 5.10), (5.19, 7.5, 5.08), (5.19, 6.3, 5.06), (5.19, 5.95, 4.35), (5.19, 5.79, 4.25)], r_w, w_grn, segs=6)
     w.tube([(5.5, 8.65, 5.10), (5.5, 8.65, 5.38), (-4.07, 8.65, 5.38), (-4.07, 8.4, 5.08), (-4.07, 6.2, 5.0), (-4.3, 5.92, 4.8), (-5.0, 5.95, 4.35), (-5.19, 5.79, 4.25)], r_w, w_grn, segs=6)
@@ -1330,14 +1329,14 @@ def build_wiring(variant, out_path):
 
     # 5. Turn signals & hazard (Fig. 30 — individual color-coded wires fanned into C206 A2/A6/A7/E2/E6/E7/E8 + Kinger K34 A12-A15)
     w = sc.part('wire_turn_flash')
-    w.tube([(7.1, 8.38, -7.55), (0.3, 8.38, -7.55), (0.3, 7.6, -7.9)], r_w, w_pnk, segs=6)                                        # Fuse 16 -> Turn flasher
-    w.tube([(0.3, 7.6, -7.9), (0.3, 8.36, -7.46), (3.34, 8.36, -7.46), (3.34, 7.56, -8.35), (3.95, 9.38, -10.9)], r_w, w_ppl, segs=6)   # A2 PPL (Turn IN)
+    w.tube([(7.1, 8.38, -7.55), (1.14, 8.38, -7.55), (1.14, 7.72, -7.92)], r_w, w_pnk, segs=6)                                        # Fuse 16 -> Turn flasher
+    w.tube([(1.26, 7.72, -7.92), (1.26, 8.36, -7.46), (3.34, 8.36, -7.46), (3.34, 7.56, -8.35), (3.95, 9.38, -10.9)], r_w, w_ppl, segs=6)   # A2 PPL (Turn IN)
     w.tube([(3.52, 7.56, -8.35), (3.52, 8.46, -7.44), (5.72, 8.46, -7.44), (5.72, 8.72, -5.5)] + offset_pts(spine_fend_l[1:], 0.03, -0.04, 0.0) + offset_pts(spine_core[1:], 0.0, -0.04, 0.0) + [(-6.55, 8.0, 6.4)], r_w, m['blue'], segs=6)                 # A6 DK BLU (RF turn) -> right front lamp
     w.tube([(3.58, 7.56, -8.35), (3.58, 8.50, -7.44), (5.68, 8.50, -7.44), (5.68, 8.76, -5.5)] + offset_pts(spine_fend_l[1:], -0.03, -0.04, 0.0) + [(6.55, 8.0, 6.4)], r_w, w_lbl, segs=6)                     # A7 LT BLU (LF turn) -> left front lamp
     w.tube([(3.38, 8.08, -8.35), (3.38, 8.30, -7.44), (4.65, 7.60, -7.85)], r_w, w_wht, segs=6)                                         # E2 WHT (Brake switch IN)
     w.tube([(3.66, 8.08, -8.35), (3.66, 8.42, -7.42), (5.64, 8.42, -7.42)] + offset_pts(spine_frame_l, -0.03, 0.03, 0.0), r_w, w_grn, segs=6)                     # E6 DK GRN (RR turn/stop)
     w.tube([(3.72, 8.08, -8.35), (3.72, 8.44, -7.40), (5.60, 8.44, -7.40)] + offset_pts(spine_frame_l, -0.06, 0.0, 0.0), r_w, m['yellow'], segs=6)               # E7 YEL (LR turn/stop)
-    w.tube([(0.4, 7.6, -7.9), (0.4, 8.32, -7.42), (3.78, 8.32, -7.42), (3.78, 8.08, -8.35)], r_w, w_brn, segs=6)                        # E8 BRN (Hazard IN)
+    w.tube([(0.78, 7.72, -7.92), (0.78, 8.32, -7.42), (3.78, 8.32, -7.42), (3.78, 8.08, -8.35)], r_w, w_brn, segs=6)                        # E8 BRN (Hazard IN)
     if variant == 'ext':
         # Kinger RPO K34 cruise stalk wires individually fanned into C206 A12-A15 (A15 GRY/BLK striped!)
         for cx, mat, st in ((3.88, w_gry, None), (3.94, w_brn, None), (4.00, m['blue'], None), (4.06, w_gry, w_blk)):
@@ -1404,7 +1403,7 @@ def build_wiring(variant, out_path):
 
     # 9. SIR Driver Airbag & DERM Yellow Conduit (Fig. 56)
     w = sc.part('wire_sir_airbag')
-    w.tube([(-7.08, 5.56, -6.36), (-7.06, 5.38, -6.50), (-6.98, 5.42, -6.80), (-6.97, 7.40, -6.80), (-6.90, 8.20, -7.20), (-6.70, 8.70, -7.72), (-5.9, 8.87, -7.75), (0.0, 8.87, -7.75), (2.7, 8.75, -7.75), (3.5, 8.0, -7.5), (3.7, 7.25, -7.45), (3.7, 7.9, -8.4), (3.7, 9.4, -11.4)], 0.042, m['yellow'], segs=8)
+    w.tube([(-7.08, 5.56, -6.36), (-7.06, 5.38, -6.50), (-6.98, 5.42, -6.80), (-6.97, 7.40, -6.80), (-6.90, 8.20, -7.20), (-6.70, 8.70, -7.72), (-5.9, 8.87, -7.75), (0.0, 8.87, -7.75), (2.7, 8.75, -7.75), (3.05, 7.9, -7.3), (3.4, 7.15, -6.95), (3.7, 7.14, -7.06)], 0.042, m['yellow'], segs=8)
 
     # 10. Instrument Cluster & Dash Illumination (Figs. 40 & 42)
     w = sc.part('wire_cluster_illum')
@@ -1413,9 +1412,9 @@ def build_wiring(variant, out_path):
 
     # 11. 4.3L VIN Z TBI Fuel, Spark & PCM (Figs. 26-27)
     w = sc.part('wire_fuel_pump')
-    w.tube([(7.1, 8.38, -7.48), (-4.4, 8.38, -7.48), (-4.2, 9.1, -7.9)], r_w, w_org, segs=6)
-    w.tube([(-4.2, 9.1, -7.9), (-6.0, 8.3, -7.5), (-5.8, 7.6, -7.2)], r_w, w_grn, segs=6)
-    w.tube([(-4.2, 9.0, -7.9), (-4.2, 8.46, -7.5), (5.8, 8.46, -7.5)]
+    w.tube([(7.1, 8.38, -7.48), (-2.9, 8.38, -7.48), (-3.16, 9.40, -8.22)], r_w, w_org, segs=6)
+    w.tube([(-3.20, 9.36, -8.22), (-3.6, 8.9, -7.7), (-6.0, 8.3, -7.5), (-5.8, 7.6, -7.2)], r_w, w_grn, segs=6)
+    w.tube([(-3.12, 9.36, -8.22), (-3.12, 8.46, -7.5), (5.8, 8.46, -7.5)]
            + offset_pts(spine_frame_l[:9], 0.04, 0.02, 0.0)
            + [(4.16, 3.47, rear_z + 9.0), (2.2, 5.2, rear_z + 9.0)], r_w, w_gry, segs=6)
 
@@ -1482,6 +1481,10 @@ def build_wiring(variant, out_path):
     for p in sc.parts:
         p.warp = None
     kinger.wiring(sc, m, variant)
+    import cabin
+    cabin.lamp_switch(next(p for p in sc.parts if p.name == 'headlamp_switch'), sc, m)
+    cabin.follow_column(sc)
+    cabin.harness_plug(next(p for p in sc.parts if p.name == 'wire_sir_airbag'), sc, m)
     sc.export_glb(out_path)
 
 

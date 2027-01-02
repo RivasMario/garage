@@ -27,7 +27,7 @@ export function engine(D, hurt = false) {
     const damp = DM && front && side > 0 ? (DM.dampLeft ?? 0.35) : 1;
     return { end, side, front, x: side * half, z: front ? a : -b, load, own, k: held * f * f, c: 2 * C.damping * damp * held * f, bar: C.bar[end], center: C.center[end], y: 0, vy: 0, on: load, turned: 0, went: 0, was: 0, rolls: 0 };
   });
-  const s = { gas: 0, brake: 0, steer: 0, gear: 'D', waits: '', step: 1, mean: 0, foot: 0, slows: 0, v: 0, u: 0, w: 0, yaw: 0, rpm: D.idle, x: 0, z: 0, heading: 0, since: 9, bumps: 0, saves: 0, side: 0, crank: 0, shaft: 0, fore: 0, body: { y: 0, pitch: 0, roll: 0 }, travel: { front: { 1: 0, [-1]: 0 }, rear: { 1: 0, [-1]: 0 } }, shown: { front: { 1: 0, [-1]: 0 }, rear: { 1: 0, [-1]: 0 }, shaft: 0, fore: 0, crank: 0 }, wheels }, body = { y: 0, pitch: 0, roll: 0, vy: 0, vp: 0, vr: 0 }; let part = 0;
+  const s = { gas: 0, brake: 0, steer: 0, gear: 'D', waits: '', step: 1, mean: 0, foot: 0, slows: 0, v: 0, u: 0, w: 0, yaw: 0, rpm: D.idle, x: 0, z: 0, heading: 0, since: 9, bumps: 0, saves: 0, side: 0, crank: 0, shaft: 0, fore: 0, input: 0, pace: 1, body: { y: 0, pitch: 0, roll: 0 }, travel: { front: { 1: 0, [-1]: 0 }, rear: { 1: 0, [-1]: 0 } }, shown: { front: { 1: 0, [-1]: 0 }, rear: { 1: 0, [-1]: 0 }, shaft: 0, fore: 0, crank: 0, input: 0 }, wheels }, body = { y: 0, pitch: 0, roll: 0, vy: 0, vp: 0, vr: 0 }; let part = 0;
   s.angle = () => (s.steer + (DM?.pull || 0) * Math.min(1, Math.abs(s.u) / 4)) * D.lock * RAD;
   const ratio = () => s.gear === 'R' ? D.reverse : D.gears[s.step - 1], turbine = (k = ratio()) => Math.abs(s.u) / R * 30 / Math.PI * D.axle * k;
   s.fits = () => { let k = 1; while (k < D.gears.length && turbine(D.gears[k - 1]) > 1900) k++; return k; }; // the gear for this speed
@@ -88,8 +88,10 @@ export function engine(D, hurt = false) {
     const from = wheels.map(q => q.turned), n = Math.max(1, Math.ceil(dt / STEP - 1e-6)), before = s.rpm; for (let i = 0; i < n; i++) tick(dt / n, want);
     s.v = Math.hypot(s.u, s.w) * (s.u < 0 ? -1 : 1); s.slows = (Math.abs(u0) - Math.abs(s.u)) / dt;
     // what turns a long way from picture to picture would seem to stand still or run backwards, like on film. It is shown at any moment of that time instead
-    part = (part + .618034) % 1; const seen = (total, by) => total - by * part * Math.min(1, Math.max(0, Math.abs(by) / RAD / 15 - 1)), spins = (s.rpm + before) / 2 * Math.PI / 30 * dt, shaft = i => (wheels[i].turned + wheels[i + 1].turned - from[i] - from[i + 1]) / 2 * D.axle, rear = shaft(2), fore = shaft(0); s.crank += spins; s.shaft += rear; s.fore += fore;
-    wheels.forEach((q, i) => { s.shown[q.end][q.side] = seen(q.turned, q.turned - from[i]); s.travel[q.end][q.side] = hold((q.y - body.y - body.pitch * q.z - body.roll * q.x) * 10, -1.3, 1.3); }); s.shown.shaft = seen(s.shaft, rear); s.shown.fore = seen(s.fore, fore); s.shown.crank = seen(s.crank, spins);
+    // `pace` under 1 shows all that turns slower than it is, while the truck drives as fast as ever
+    for (const [i, q] of wheels.entries()) q.turned = from[i] + (q.turned - from[i]) * s.pace;
+    part = (part + .618034) % 1; const seen = (total, by) => total - by * part * Math.min(1, Math.max(0, Math.abs(by) / RAD / 15 - 1)), spins = (s.rpm + before) / 2 * Math.PI / 30 * dt * s.pace, shaft = i => (wheels[i].turned + wheels[i + 1].turned - from[i] - from[i + 1]) / 2 * D.axle, rear = shaft(2), fore = shaft(0), input = s.gear === 'N' || s.gear === 'P' ? spins : rear * (s.gear === 'R' ? -1 : 1) * ratio(); s.input += input; s.crank += spins; s.shaft += rear; s.fore += fore;
+    wheels.forEach((q, i) => { s.shown[q.end][q.side] = seen(q.turned, q.turned - from[i]); s.travel[q.end][q.side] = hold((q.y - body.y - body.pitch * q.z - body.roll * q.x) * 10, -1.3, 1.3); }); s.shown.shaft = seen(s.shaft, rear); s.shown.fore = seen(s.fore, fore); s.shown.crank = seen(s.crank, spins); s.shown.input = seen(s.input, input);
     s.body = { y: (body.y + body.pitch * (a - b) / 2) * 10, pitch: body.pitch, roll: body.roll }; // seen from the middle between the axles, in model units
   };
   return s;
@@ -104,7 +106,7 @@ export function rig(D, has, hurt = false) {
   const knuckle = (side, a) => { if (Math.abs(a) < 1e-5) return new THREE.Matrix4(); const r = D.base / Math.tan(a), b = Math.atan(D.base / (r - side * D.track / 2)), l = side < 0 ? mirror(low) : low, h = side < 0 ? mirror(high) : high; return about(l, h.clone().sub(l).normalize(), b); };
   const rod = (c, turn) => { const q = c.throw * RAD - turn, up = new THREE.Vector3(Math.cos(c.bank * RAD), Math.sin(c.bank * RAD), 0), pin = new THREE.Vector3(Math.cos(q), Math.sin(q), 0).multiplyScalar(E.stroke / 2), along = pin.dot(up), top = up.clone().multiplyScalar(along + Math.sqrt(E.rod ** 2 - pin.lengthSq() + along ** 2)); pin.z = top.z = c.z; return { pin, top }; };
   return s => {
-    const out = {}, put = (list, m) => { for (const n of list) out[n] = m; }, by = { shaft: -s.shown.shaft, fore: -s.shown.fore, crank: -s.shown.crank, cam: -s.shown.crank / 2, fan: -s.shown.crank * 1.3, steering: -s.steer * D.turns * Math.PI, bar: (s.travel.front[1] + s.travel.front[-1]) / 2, gas: s.gas * RAD, brake: s.brake * RAD, rpm: s.rpm * RAD, mph: Math.abs(s.v) * 2.23694 * RAD }, a = s.angle(), { front, rear } = s.travel, up = y => new THREE.Matrix4().makeTranslation(0, y, 0), turned = { 1: up(front[1]).multiply(knuckle(1, a)), [-1]: up(front[-1]).multiply(knuckle(-1, a)) };
+    const out = {}, put = (list, m) => { for (const n of list) out[n] = m; }, by = { shaft: -s.shown.shaft, fore: -s.shown.fore, crank: -s.shown.crank, cam: -s.shown.crank / 2, input: -(s.shown.input || 0), fan: -s.shown.crank * 1.3, steering: -s.steer * D.turns * Math.PI, bar: (s.travel.front[1] + s.travel.front[-1]) / 2, gas: s.gas * RAD, brake: s.brake * RAD, rpm: s.rpm * RAD, mph: Math.abs(s.v) * 2.23694 * RAD }, a = s.angle(), { front, rear } = s.travel, up = y => new THREE.Matrix4().makeTranslation(0, y, 0), turned = { 1: up(front[1]).multiply(knuckle(1, a)), [-1]: up(front[-1]).multiply(knuckle(-1, a)) };
     // the relay rod stays level while the pitman arm swings its end around
     const swung = D.relay && V(D.relay.end), relay = swung ? move(swung.clone().applyMatrix4(about(V(D.relay.at), V(D.relay.axis || [0, 1, 0]).normalize(), by.steering * D.relay.times)).sub(swung)) : null;
     // what a part or one end of it goes along with: a front wheel, the rear axle, the stabilizer bar, the relay rod, or a place on the front arm, from 0 at the frame to 1 at the wheel
@@ -218,14 +220,16 @@ export function drive(D, view, place, onClose, hurt = false) {
   };
   const pick = (label, options, get, set) => { const g = el('div', { className: 'pick', role: 'group', ariaLabel: label }, ...options.map(([value, text, name]) => { const b = el('button', { type: 'button', textContent: text, ariaLabel: name || text, onclick: () => { set(value); wake(); } }); b.value = value; return b; })); g.paint = () => { for (const b of g.children) b.setAttribute('aria-pressed', String(get(b.value))); }; return g; };
   const speed = el('b', {}), rpm = el('span', {}), note = el('span', { role: 'status' }), wheel = el('input', { type: 'range', min: -1, max: 1, step: .01, value: 0, ariaLabel: 'Steering' }), gas = press('gas', 'Gas', '↑'), brake = press('brake', 'Brake', '↓');
-  wheel.oninput = () => { want.steer = Math.abs(wheel.value) < .05 ? 0 : -wheel.value; wake(); }; wheel.onpointerup = () => wheel.blur(); wheel.ondblclick = () => { wheel.value = want.steer = 0; wake(); };
+  wheel.oninput = () => { auto = -1; want.steer = Math.abs(wheel.value) < .05 ? 0 : -wheel.value; wake(); }; wheel.onpointerup = () => wheel.blur(); wheel.ondblclick = () => { wheel.value = want.steer = 0; wake(); };
   const gears = pick('Gear', ['P', 'R', 'N', 'D'].map(g => [g, g]), g => s.gear === g, g => s.ask(g)), NAMES = { P: 'Park', R: 'Reverse', N: 'Neutral', D: 'Drive' };
   const beams = pick('Headlights', [[0, 'Off'], [1, 'Low'], [2, 'High']], b => light.beam === +b, b => { light.beam = b; });
   const more = pick('More lights', [['left', '◀', 'Left turn signal'], ['both', 'Hazard'], ['right', '▶', 'Right turn signal'], ['fog', 'Fog'], ['night', 'Night']], b => light.turn === b || !!light[b], b => { if (b === 'fog' || b === 'night') light[b] = !light[b]; else { light.turn = light.turn === b ? '' : b; lit = 0; } });
-  const how = pick('Road and time', [['bumps', 'Speed bumps'], ['slow', 'Slow motion']], b => b === 'slow' ? slow : want.bumps, b => { if (b === 'slow') slow = !slow; else want.bumps = !want.bumps; });
-  const looks = pick('Look at', D.views.map((v, i) => [i, v.name]), i => looking === +i, i => { looking = i; show(D.views[i]); }), close = el('button', { type: 'button', className: 'shut', textContent: 'Close', onclick: () => stop() });
-  const says = hurt && D.damage?.note ? D.damage.note : 'The road and all parts move at their real speed. Slow motion lets you see how they work.';
-  const panel = el('section', { id: 'drive', ariaLabel: 'Drive' }, el('div', { className: 'dash' }, el('p', {}, speed, rpm, note), close), gears, el('label', { className: 'steer' }, el('span', { textContent: 'Steering' }), wheel), el('div', { className: 'pedals' }, brake, gas), el('div', { className: 'lights' }, beams, more, how), looks, el('small', { textContent: says }));
+  const how = pick('Road and time', [['auto', 'Drives itself'], ['bumps', 'Speed bumps'], ['slow', 'Slow motion'], ...D.views.some(v => v.spin) ? [['spin', 'Slow spin', 'Show what turns slower than it is']] : []], b => b === 'slow' ? slow : b === 'auto' ? auto >= 0 : b === 'spin' ? s.pace < 1 : want.bumps,
+    b => { if (b === 'slow') slow = !slow; else if (b === 'auto') { if (auto >= 0) { auto = -1; want.steer = 0; } else { auto = 0; s.ask('D'); } } else if (b === 'spin') spin(s.pace === 1); else want.bumps = !want.bumps; });
+  const looks = pick('Look at', D.views.map((v, i) => [i, v.name]), i => looking === +i, i => { looking = i; spin(!!D.views[i].spin); show(D.views[i]); }), close = el('button', { type: 'button', className: 'shut', textContent: 'Close', onclick: () => stop() });
+  const says = hurt && D.damage?.note ? D.damage.note : 'The road and all parts move at their real speed. Slow motion lets you see how they work.', small = el('small', { textContent: says });
+  const spin = on => { s.pace = on ? 1 / 15 : 1; small.textContent = on ? 'What turns is shown 15 times slower than it is, so you can follow it. Steering, springs and the road keep their real speed.' : says; };
+  const panel = el('section', { id: 'drive', ariaLabel: 'Drive' }, el('div', { className: 'dash' }, el('p', {}, speed, rpm, note), close), gears, el('label', { className: 'steer' }, el('span', { textContent: 'Steering' }), wheel), el('div', { className: 'pedals' }, brake, gas), el('div', { className: 'lights' }, beams, more, how), looks, small);
   place.append(panel);
   // the panel covers a side of the picture, or the bottom on a phone. The car goes to the middle of what is left
   function show(v) {
@@ -233,6 +237,12 @@ export function drive(D, view, place, onClose, hurt = false) {
     const at = V(v.at).add(low ? up.multiplyScalar(-tall * panel.offsetHeight / h / 2) : side.multiplyScalar(-tall * w / h * (panel.offsetLeft + panel.offsetWidth) / w / 2)); view.look({ ...v, from: v.inside ? v.from : at.clone().sub(d).toArray(), at: at.toArray() }); // inside, only the head turns
   }
   // ---- every picture
+  // the truck drives itself: off to 25 mph, a bend each way, a stop, and again. Any pedal or the steering ends it. `auto` is the time into it, -1 is off
+  const LAP = 26; let auto = -1;
+  function self(dt) {
+    if (held.size) { auto = -1; want.steer = 0; return; }
+    auto = (auto + dt) % LAP; const to = auto < 18 ? 11 : 0, k = to - s.u; want.gas = to ? Math.min(.6, Math.max(0, k * .3)) : 0; want.brake = to ? 0 : .3; want.steer = auto > 8 && auto < 11.5 ? .4 : auto > 12.5 && auto < 16 ? -.4 : 0;
+  }
   let slow = false, last = 0, asked = 0, lit = 0, ended = false, looking = -1, most = 0;
   function paint(now) {
     const flash = light.turn && Math.floor(lit * 3) % 2 === 0, turn = side => !!flash && (light.turn === 'both' || light.turn === (side > 0 ? 'left' : 'right')), signals = side => light.turn === 'both' || light.turn === (side > 0 ? 'left' : 'right');
@@ -248,6 +258,7 @@ export function drive(D, view, place, onClose, hurt = false) {
   function frame(now) {
     asked = 0; if (ended) return; const dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now; want.gas = held.has('gas') ? 1 : 0; want.brake = held.has('brake') ? 1 : 0;
     const keys = (held.has('left') ? 1 : 0) - (held.has('right') ? 1 : 0); if (keys) { want.steer = keys; steered = true; } else if (steered) { want.steer = 0; steered = false; } // with the arrow keys the wheel comes back by itself
+    if (auto >= 0) self(slow ? dt / 10 : dt);
     if (light.turn) lit += dt; const side = { left: 1, right: -1 }[light.turn]; if (side) { most = Math.max(most, s.steer * side); if (most > .35 && s.steer * side < .08) { light.turn = ''; most = 0; } } else most = 0; // the signal switches itself off after the turn
     s.next(slow ? dt / 10 : dt, want); paint(now); asked = requestAnimationFrame(frame); // the engine idles, so something always moves
   }
@@ -259,5 +270,5 @@ export function drive(D, view, place, onClose, hurt = false) {
     if (ended) return; ended = true; cancelAnimationFrame(asked); removeEventListener('keydown', key, true); removeEventListener('keyup', key, true); removeEventListener('blur', let_go); panel.remove(); place.classList.remove('night'); scene.remove(floor, ...belts.map(b => b.m), ...halos.map(h => h.s));
     for (const m of [floor, ...belts.map(b => b.m)]) { m.geometry.dispose(); m.material.dispose(); } for (const h of halos) h.s.material.dispose(); sun.intensity = day; view.dim(false); view.drive({}, []); if (looking >= 0) view.look(null); onClose?.();
   }
-  looking = 0; show(D.views[0]); wake(); return { stop, state: s, want, held, light, paint: () => paint(performance.now()), step(dt, n = 1) { for (let i = 0; i < n; i++) { want.gas = held.has('gas') ? 1 : 0; want.brake = held.has('brake') ? 1 : 0; if (light.turn) lit += dt; s.next(dt, want); } paint(0); }, freeze() { cancelAnimationFrame(asked); asked = 1; }, look: i => looks.children[i].click() };
+  looking = 0; show(D.views[0]); wake(); return { stop, state: s, want, held, light, paint: () => paint(performance.now()), step(dt, n = 1) { for (let i = 0; i < n; i++) { want.gas = held.has('gas') ? 1 : 0; want.brake = held.has('brake') ? 1 : 0; if (auto >= 0) self(dt); if (light.turn) lit += dt; s.next(dt, want); } paint(0); }, freeze() { cancelAnimationFrame(asked); asked = 1; }, look: i => looks.children[i].click() };
 }

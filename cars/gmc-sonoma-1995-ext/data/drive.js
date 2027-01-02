@@ -1,10 +1,13 @@
 // Interactive Drive mode config for Kinger (1995 GMC Sonoma SLS Ext Cab 2WD, 4.3L LB4 TBI V6, 4L60-E, RPO GU4 3.08).
 // Coordinates in model units (1 = 10 cm), driver's side (+X); right-hand twins (_r) are mirrored automatically.
-const hub = [7.0, 3.40, 0], rear = [7.0, 3.40, -31.2], column = [0, -0.30, 0.954];
+import { engine, insideBelts, insideMoves, insideViews } from './inside.js';
+
+const hub = [7.0, 3.40, 0], rear = [7.0, 3.40, -31.2], column = [0, -0.2605, 0.9655];
+const wheels = [[['water_pump_pulley', 'cooling_fan'], 0, 6.8, .58, -1], ['steering_pump_pulley', 2.55, 6.5, .6, 1], ['alternator_pulley', 2.03, 9, .355, 1], ['tensioner_pulley', -.48, 9.26, .45, -1], ['idler_pulley', -1.82, 8.76, .53, 1], ['crank_pulley', 0, 5.2, .78, 1]];
 const running = [
   'wheelFront', 'wheelRear', 'frontRotor', 'frontCaliper', 'frontSpindle',
   'lowerControlArm', 'upperControlArm', 'coilSpring', 'frontShock', 'frontSwayBar', 'frontSwayLink',
-  'steeringBox', 'pitmanArm', 'tieRod', 'tieRodInner', 'tieRodSleeve', 'centerLink', 'steeringWheel', 'steeringColumn',
+  'steeringBox', 'pitmanArm', 'tieRod', 'tieRodInner', 'tieRodSleeve', 'centerLink', 'steeringWheel', 'airbagModule', 'steeringWheelNut', 'steeringColumn',
   'frontBrakePads', 'frontBrakeHose', 'frontWheelBearing', 'lowerBallJoint', 'upperBallJoint', 'idlerArm',
   'rearDrum', 'rearBrakeShoes', 'wheelCylinder', 'rearAxle', 'axleShaft', 'axleSeal', 'leafSpring', 'rearShock', 'driveshaft', 'trans4l60e',
 ];
@@ -17,16 +20,20 @@ export default {
   tires: { grip: 0.90, side: 0.82, fades: 0.10, peak: 10, rear: 0.85, shape: 1.35, spring: 220000, damper: 360, roll: 0.013, air: 0.82 },
   pivot: { low: [5.85, 2.55, 0], high: [5.65, 5.20, -0.05] }, axis: [0, 3.40, -31.2], bar: 0.55,
   moves: [
-    { nodes: ['wheel_front', 'front_rotor'], by: 'front', at: hub, axis: [1, 0, 0], on: 'hub' },
+    { nodes: ['wheel_front'], by: 'front', at: hub, axis: [1, 0, 0], on: 'hub' },
+    { nodes: ['front_rotor'], by: 'front', at: [7.0, 3.44, 0], axis: [1, 0, 0], on: 'hub' },
     { nodes: ['front_spindle', 'front_caliper', 'front_brake_pads', 'front_wheel_bearing'], on: 'hub' },
     { nodes: ['pitman_arm'], by: 'steering', times: 0.078, at: [2.55, 3.445, 3.10], axis: [0, 0.970, 0.242] },
     { nodes: ['idler_arm'], by: 'steering', times: 0.078, at: [-2.55, 3.445, 3.10], axis: [0, 0.970, 0.242] },
     { nodes: ['center_link'], on: 'relay' },
     { nodes: ['front_sway_bar'], by: 'bar', times: -0.25, at: [0, 2.45, 3.0], axis: [1, 0, 0] },
-    { nodes: ['wheel_rear', 'rear_drum', 'axle_shaft'], by: 'rear', at: rear, axis: [1, 0, 0], on: 'axle' },
+    { nodes: ['wheel_rear'], by: 'rear', at: rear, axis: [1, 0, 0], on: 'axle' },
+    { nodes: ['rear_drum', 'axle_shaft'], by: 'rear', at: [7.0, 3.44, rear[2]], axis: [1, 0, 0], on: 'axle' },
     { nodes: ['rear_axle', 'axle_bearing', 'rear_brake_shoes', 'wheel_cylinder'], on: 'axle' },
-    { nodes: ['steering_wheel'], by: 'steering', at: [3.70, 9.65, -10.15], axis: column },
+    { nodes: ['steering_wheel', 'airbag_module', 'steering_wheel_nut'], by: 'steering', at: [3.70, 9.243, -9.996], axis: column },
+    ...insideMoves(rear[2], wheels),
   ],
+  engine, belts: insideBelts(wheels),
   relay: { at: [2.55, 3.445, 3.10], end: [2.55, 3.43, 1.92], axis: [0, 0.970, 0.242], times: 0.078 },
   links: [
     { nodes: ['tie_rod_inner', 'tie_rod_sleeve', 'tie_rod'], from: [1.30, 2.78, 2.25], start: 'relay', to: [5.66, 2.70, 1.50] },
@@ -50,6 +57,7 @@ export default {
   ],
   views: [
     { name: 'Truck', from: [38, 19, 34], at: [0, 6.5, -15] },
+    ...insideViews(rear[2]),
     { name: 'Front wheel', from: [20, 8.5, 14], at: [6.0, 3.8, 0] },
     { name: 'Behind', from: [22, 16, -72], at: [0, 7.0, -32] },
     { name: 'Driver’s seat', inside: true, from: [3.7, 13.4, -15.5], at: [3.6, 10.6, -7.0] },

@@ -1,6 +1,6 @@
 # Garage Fleet Sync Digest
 
-Auto-generated on 2027-01-01 from live validated 3D repair-guide data in `cars/`.
+Auto-generated on 2027-01-02 from live validated 3D repair-guide data in `cars/`.
 Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home paths, zero copyrighted manual files).
 
 ## Vehicles
@@ -32,8 +32,8 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 
 ## 1995 GMC Sonoma SLS Ext Cab (Kinger) (`gmc-sonoma-1995-ext`)
 
-- **Parts modeled:** 289
-- **Jobs / diagnostic trees:** 27 (5 interactive fault-finders)
+- **Parts modeled:** 323
+- **Jobs / diagnostic trees:** 31 (5 interactive fault-finders)
 - **Routed 3D wiring circuits:** 20
 
 ### Jobs & Diagnostics
@@ -44,7 +44,11 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - Hood only opens when pushed down: free or adjust the latch
 - 2. Rear window & right cab seam water leak
 - 3. Pull rear cab trim around stuck belt bolt & swap rusty screws
-- 4. Steering column & multifunction switch (1995–97 tilt)
+- Dash bezel and radio: take out and refit
+- Dash speaker covers: take off and refit *(left/right)*
+- Turn signal and wiper switch
+- Airbag coil (clockspring)
+- 4. Swap the whole steering column
 - 5. Kenwood DPX502BT 6-speaker wiring (Metra 70-1858)
 
 **Electrical fault-finders**
@@ -218,15 +222,38 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Vacuum brake booster:** Mounting nuts: 27 ft-lb (37 N·m)
 - **Brake master cylinder:** Fluid: DOT 3 | Mounting nuts (1995+): 27 ft-lb (37 N·m)
 - **12 V side-terminal battery:** Group: GM side-terminal (Group 75) *(verify on vehicle)* | Good resting voltage: 12.4 V or more
+- **Engine bay junction block (fusible links):** Where: Left rear of the engine bay | Links out of it: A blower, B and C ignition switch, D and E fuse block | Shape: No clear photo of this one found *(verify on vehicle)*
 - **Windshield wiper motor module:** OEM: `LMC 29-8024` | LMC price: $63.65 with circuit board and cover, for intermittent wipers | Wiper arms: LMC 29-8018 left $38.25, 29-8019 right $49.95 (1995-04)
 - **Horn:** How many: Two, left and right (1995 Sonoma wiring diagram). Haynes says one, on the right, before 1999 *(verify on vehicle)* | Bolt: 13 mm (video of a 1994-2004 S10) *(verify on vehicle)*
+- **Dash bezel, gauges to radio:** Held by: 4 screws and spring clips | Most broken when: It is pried off with a screw still in | Shape: From photos of 1995 to 1997 parts *(verify on vehicle)*
+- **Dash bezel screws:** Above the gauges: 2, cross head | Below: 2, 7 mm: one under the lamp switch, one above the ashtray
+- **Knee panel under the steering column:** Carries: Parking brake release, center vent, power outlets | Shape: From photos of 1995 to 1997 parts *(verify on vehicle)*
+- **Knee panel screws:** Large: 3, T30 Torx: two beside the column, one hidden at the ashtray end | Small: 7 mm, along the lower edge. Count yours *(verify on vehicle)*
+- **Steering column dash nuts:** How many: 2, 15 mm | Torque: 22 ft-lb (30 N·m) | Tip: Off these two, the column drops and the bezel comes out
+- **Steering column firewall bolts:** How many: 2, 10 mm head | Torque: No value found *(verify on vehicle)* | Remove for: The whole column only, not for the bezel
+- **Heater and A/C control panel:** Held by: 4 screws, behind the bezel
 - **Steering column (1995–97 tilt & cruise, RPO N33 / K34 / ZQ3):** OEM: `GM 26050517 (coil 26087273)` | Factory RPOs: N33 tilt wheel, K34 cruise control, ZQ3 convenience package | Airbag coil (1995–97): GM 26087273 (replaces 26034560) | Support bracket nuts: 22 ft-lb (30 N·m) | Steering wheel nut: 30 ft-lb (41 N·m) | Switch / Lock / Shroud screws: Switch & lower shroud 53 in-lb (6.0 N·m) · Upper shroud & ign switch 12 in-lb (1.4 N·m)
-- **Yellow airbag CPA connector (base of column):** Rule: Pull Fuse 22 (AIR BAG 10 A), wait 10 min, unplug before column work | 2-pin SIR loom: Pin A WHT (ckt 347, DERM B9) · Pin B DK GRN (ckt 348, DERM B8) — separate from 48-pin C206
+- **Yellow airbag plug (base of column):** Rule: Pull Fuse 22 (AIR BAG 10 A), wait 10 min, unplug before column work | 2-pin SIR loom: Pin A WHT (ckt 347, DERM B9) · Pin B DK GRN (ckt 348, DERM B8) — separate from 48-pin C206
 - **Lower steering shaft and pinch joint:** Pinch bolt torque: 26 ft-lb (35 N·m) | Lower joint: Shown with a rubber disc (rag joint), as on other 1994-2004 trucks; the manual calls it a U-joint. Look under the plastic shield *(verify on vehicle)* | Play: Cracked or loose rubber disc feels like a loose steering box
+- **Driver airbag (center pad):** Held by: 4 pins in spring locks, freed from behind the wheel (1995) | Wires: One yellow plug at its back | Lay it down: Pad side up, nothing on top
+- **Steering wheel nut:** Torque: 30 ft-lb (41 N·m) | Socket: 21 mm in one video *(verify on vehicle)*
+- **Upper column cover:** Held by: 2 screws | Torque: 12 in-lb (1.4 N·m)
+- **Lower column cover:** Held by: 2 screws from below | Comes off: First, before the upper cover
+- **Column cover screws:** Torque: 53 in-lb (6 N·m)
+- **Ignition lock cylinder:** Comes out: Key at START, press the pin with a 1/16 in Allen wrench, turn to RUN, pull
+- **Lock plate, cancel cam and horn pin:** Order from the wheel: Wave washer, snap ring, lock plate, white cancel cam, spring | Shape: From the 1995 parts drawing. Size fitted to this model *(verify on vehicle)*
+- **Multifunction switch screws:** How many: 2 | Torque: 53 in-lb (6 N·m)
+- **Tilt lever:** Comes out: Pull it straight out
+- **Fuse block cover:** Where: Left end of the dash. Open the driver door to reach it | Inside: Chart of the fuses
+- **Power distribution blocks A and B:** Where: Under the left of the dash. B is the one near the column | Shape and exact place: Not found in any picture *(verify on vehicle)*
+- **Airbag coil (clockspring) and its yellow lead:** OEM: `GM 26087273` | Runs from: Plug behind the airbag | Runs to: Yellow plug below the column | Shape: From photos of the 1995 to 1997 part. Exact wire path is an estimate *(verify on vehicle)*
+- **Glove box door with air vent:** Shape: From photos of 1995 trucks. Size fitted to this model *(verify on vehicle)*
+- **Dash speaker cover:** Held by: 2 screws at the edge toward the seat, clips at the rest | Fits: 1994 to 1997. The 1998 and later covers are another shape | Shape: From photos of the part. Size fitted to this model *(verify on vehicle)*
+- **Speaker cover screws:** How many: 2 in each cover
 - **Turn signal / wiper / cruise multifunction switch (RPO K34):** OEM: `GM 26100985` | Connector: C206 (48-pin): A2 turn PPL, A11 horn BLK
-- **Interior fuse block (left side of dash, 1995 S-series):** Fuse 1 / 2 / 3: STOP-HAZ 20 A / HORN-DIM 20 A / T/L-CTSY 20 A | Fuse 4 / 5 / 7: GAUGES 20 A / ENG1 20 A / PWR AUX 25 A (DLC) | Fuse 9 / 10: ECM BATT 15 A (fuel pump) / ECM IGN 10 A (TBI) | Fuse 11 / 13 / 16 / 17: RADIO 20 A / RDO-BATT 15 A / TURN-B/U 15 A / WIPER 25 A | Fuse 18 / 22 / 23 / 24: BRAKE 15 A / AIR BAG 10 A / TRANS 10 A / PRNDL 10 A
-- **Relay center (behind glove box):** OEM: `GM 13500126 (replaces 12077866)` | Horn / Fuel / DRL relay: GM 13500126 (ACDelco D1780C)
-- **Convenience center (behind center dash):** OEM: `GM 19209674 (flasher)` | Turn / Hazard flasher: GM 19209674 — Pin E (PNK in) -> Pin D (PPL out)
+- **Interior fuse block (left side of dash, 1995 S-series):** Read it: From the open door: 1 to 6 down the right column, 19 to 24 down the left. Two breakers on top | Fuse 1 / 2 / 3: STOP-HAZ 20 A / HORN-DIM 20 A / T/L-CTSY 20 A | Fuse 4 / 5 / 7: GAUGES 20 A / ENG1 20 A / PWR AUX 25 A (DLC) | Fuse 9 / 10: ECM BATT 15 A (fuel pump) / ECM IGN 10 A (TBI) | Fuse 11 / 13 / 16 / 17: RADIO 20 A / RDO-BATT 15 A / TURN-B/U 15 A / WIPER 25 A | Fuse 18 / 22 / 23 / 24: BRAKE 15 A / AIR BAG 10 A / TRANS 10 A / PRNDL 10 A
+- **Relay center (behind the glove box, upper inner corner):** OEM: `GM 13500126 (replaces 12077866)` | Get to it: Open the glove box, take the access panel off | Which relay is which: Horn is one of the three. The order is a guess *(verify on vehicle)* | Horn / Fuel / DRL relay: GM 13500126 (ACDelco D1780C)
+- **Convenience center (under the radio, behind the knee panel):** OEM: `GM 19209674 (flasher)` | On it: Round turn and hazard flashers, relays, chime module | Order and exact place: From drawings, not from your truck *(verify on vehicle)* | Turn / Hazard flasher: GM 19209674 — Pin E (PNK in) -> Pin D (PPL out)
 - **Diagnostic Link Connector (ALDL 16-pin):** Data stream: GM A217 (8192 baud) | Pin 5 / 6 / 9 / 16: GND / Diag enable / Serial data / +12 V (do not connect)
 - **Parking brake front cable:** OEM: `GM 15157283 (int. 15052592)`
 - **Parking brake connector, equalizer and adjuster:** OEM: `GM 15714664` | Pedal travel: 9–13 clicks
@@ -246,7 +273,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Brake warning Diode Module:** Location: On harness above left dash fuse block (Fig. 39)
 - **Daytime Running Lamps (DRL) Module (RPO T61):** OEM: `GM 12088547` | Location: Above left dash fuse block
 - **Vehicle Speed Sensor (VSS) Buffer / DRAC (A/T):** Location: Under right side of dash next to PCM (Component Locator VIN Z p.4, 4L60-E A/T) | Output (Chilton 12-43): 4000 pulses/mile speed signal to cluster, PCM, 4WAL ABS & K34 cruise
-- **Fuel pump relay:** OEM: `GM 13500126` | Location: Behind glove box (Fuse 9 ECM BATT ORG feed -> GRY pump out)
+- **Fuel pump relay:** OEM: `GM 13500126` | Which slot: A guess: one of the two alike *(verify on vehicle)* | Location: Behind glove box (Fuse 9 ECM BATT ORG feed -> GRY pump out)
 - **Starter motor and solenoid:** Location: Lower right side of 4.3L V6 engine
 - **4WAL ABS Brake Pressure Modulator Valve:** Location: Left inner fender near master cylinder; pin H feeds BRAKE lamp
 - **Front ABS wheel speed sensor (w/ brake shield):** OEM: `GM 15725355 (LH) / 15725356 (RH)` | Coil resistance (41–110°F): 1125–1700 ohms (920–1440 ohms <40°F, Chilton 9-23)
@@ -306,6 +333,13 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Extended-cab rear pillar speaker wires (Fig. 53):** Runs from: Radio C2 pins G/H (YEL/BRN LR) & E/F (LT BLU/DK BLU RR) | Runs to: Both door sills & up extended-cab rear pillars | Carries: Rear left & right extended-cab speaker audio
 - **Master dash, PCM & horn ground harness:** Runs from: Dash bus, wiper, PCM & horns | Runs to: G117, G114, G108, G109 | Carries: Chassis ground return
 - **Rear frame lighting, step-bumper license lamps & CHMSL harness to G404:** Runs from: Headlight switch Fuse 3 (CKT 9 BRN), column C206 (CKT 18 YEL / CKT 19 DK GRN), P/N switch (LT GRN) & brake switch (CKT 17 WHT) | Runs to: Left/Right Tail/Stop/Turn, Backup, LH & RH Step-Bumper License Lamps (194 bulbs), cab-roof CHMSL & G404 | Carries: Mitchell Fig. 30 / Chilton 12-42: 0.8–1.0 mm² BRN (CKT 9) + 0.8 mm² BLK (CKT 150) to both bumper license lamps
+- **Crankshaft and flexplate:** Stroke: 3.48 in (88.4 mm) | Crank pins: Split by 30° in each pair, so it fires every 120°
+- **Pistons:** Bore: 4.00 in (101.6 mm) | Firing order: 1-6-5-4-3-2 | Cylinder 1: Front, driver’s side
+- **Connecting rods:** Length: 5.70 in (144.8 mm) between centers
+- **Camshaft:** Speed: Half the speed of the crankshaft
+- **Valves, rocker arms and pushrods:** Valves: 2 per cylinder, 12 in all
+- **Ring gear and differential case:** Teeth: 40 | Diameter: 7.5 in (190 mm)
+- **Pinion gear:** Teeth: 13 | Ratio: 40 to 13, or 3.08 to 1 (RPO GU4)
 - **Window crank:** Held by: A spring clip behind the handle | Replacement: LMC 29-7201, $5.95 (catalog CST.97) | Shape: General GM type. Look at yours *(verify on vehicle)*
 - **Manual window regulator:** Held by: Four 3/16 in rivets | Arms: Two crossed arms with three rollers and a spring that carries the glass | Place in the door: From drawings, not measured *(verify on vehicle)*
 - **Tailgate cables:** Shape and place: Estimate *(verify on vehicle)*
@@ -346,8 +380,8 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 
 ## 1995 GMC Sonoma SL Reg Cab (Queenie) (`gmc-sonoma-1995-reg`)
 
-- **Parts modeled:** 251
-- **Jobs / diagnostic trees:** 22 (4 interactive fault-finders)
+- **Parts modeled:** 284
+- **Jobs / diagnostic trees:** 26 (4 interactive fault-finders)
 - **Routed 3D wiring circuits:** 18
 
 ### Jobs & Diagnostics
@@ -364,7 +398,11 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - Horn dead (check damaged front-left ground G108) *(interactive fault-finder)*
 - Dome & interior light out (Fig. 41 — SL fleet cab) *(interactive fault-finder)*
 - Long cranking when cold (TBI fuel pressure, CTS & spark check) *(interactive fault-finder)*
-- Steering column & multifunction switch check (1995–97 non-tilt)
+- Dash bezel and radio: take out and refit
+- Dash speaker covers: take off and refit *(left/right)*
+- Turn signal and wiper switch
+- Airbag coil (clockspring)
+- Swap the whole steering column
 - Read OBD1 trouble codes (ALDL / A217)
 - Battery test and replacement (side-terminal)
 
@@ -495,16 +533,38 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Vacuum brake booster:** Mounting nuts: 27 ft-lb (37 N·m)
 - **Brake master cylinder:** Fluid: DOT 3 | Mounting nuts (1995+): 27 ft-lb (37 N·m)
 - **12 V side-terminal battery (green-top Interstate):** Group: GM side-terminal (Group 75, green-top Interstate on Queenie scan) | Good resting voltage: 12.4 V or more
+- **Engine bay junction block (fusible links):** Where: Left rear of the engine bay | Links out of it: A blower, B and C ignition switch, D and E fuse block | Shape: No clear photo of this one found *(verify on vehicle)*
 - **Windshield wiper motor module:** OEM: `LMC 29-8024` | LMC price: $63.65 with circuit board and cover, for intermittent wipers | Wiper arms: LMC 29-8018 left $38.25, 29-8019 right $49.95 (1995-04)
 - **Horn:** How many: Two, left and right (1995 Sonoma wiring diagram). Haynes says one, on the right, before 1999 *(verify on vehicle)* | Bolt: 13 mm (video of a 1994-2004 S10) *(verify on vehicle)* | Crash status: CONFIRMED DEAD — test relay click behind glove box, DK GRN 12 V wire & left core-support ground
 - **Ground G108 (left radiator support):** Crash status: IN IMPACT ZONE — clean to bare metal & voltage-drop test (< 0.1 V with headlamps on; 1995 locator: G125/G130/G180)
+- **Dash bezel, gauges to radio:** Held by: 4 screws and spring clips | Most broken when: It is pried off with a screw still in | Shape: From photos of 1995 to 1997 parts *(verify on vehicle)*
+- **Dash bezel screws:** Above the gauges: 2, cross head | Below: 2, 7 mm: one under the lamp switch, one above the ashtray
+- **Knee panel under the steering column:** Carries: Parking brake release, center vent, power outlets | Shape: From photos of 1995 to 1997 parts *(verify on vehicle)*
+- **Knee panel screws:** Large: 3, T30 Torx: two beside the column, one hidden at the ashtray end | Small: 7 mm, along the lower edge. Count yours *(verify on vehicle)*
+- **Steering column dash nuts:** How many: 2, 15 mm | Torque: 22 ft-lb (30 N·m) | Tip: Off these two, the column drops and the bezel comes out
+- **Steering column firewall bolts:** How many: 2, 10 mm head | Torque: No value found *(verify on vehicle)* | Remove for: The whole column only, not for the bezel
+- **Heater and A/C control panel:** Held by: 4 screws, behind the bezel
 - **Steering column (non-tilt, no cruise — confirmed):** OEM: `GM 26050516 (non-tilt) / coil 26087273` | Configuration: Fixed non-tilt column, no cruise (confirmed on truck & RPO sticker — no N33, no K34) | Airbag coil (1995–97): GM 26087273 (replaces 26034560) | Support bracket nuts: 22 ft-lb (30 N·m) | Steering wheel nut: 30 ft-lb (41 N·m) | Switch / Lock / Shroud screws: Switch & lower shroud 53 in-lb (6.0 N·m) · Upper shroud & ign switch 12 in-lb (1.4 N·m)
-- **Yellow airbag CPA connector (base of column):** Rule: Pull Fuse 22 (AIR BAG 10 A), wait 10 min, unplug before front-end/column work | 2-pin SIR loom: Pin A WHT (ckt 347, DERM B9) · Pin B DK GRN (ckt 348, DERM B8) — separate from 48-pin C206
+- **Yellow airbag plug (base of column):** Rule: Pull Fuse 22 (AIR BAG 10 A), wait 10 min, unplug before front-end/column work | 2-pin SIR loom: Pin A WHT (ckt 347, DERM B9) · Pin B DK GRN (ckt 348, DERM B8) — separate from 48-pin C206
 - **Lower steering shaft and pinch joint:** Pinch bolt torque: 26 ft-lb (35 N·m) | Lower joint: Shown with a rubber disc (rag joint), as on other 1994-2004 trucks; the manual calls it a U-joint. Look under the plastic shield *(verify on vehicle)* | Play: Cracked or loose rubber disc feels like a loose steering box
+- **Driver airbag (center pad):** Held by: 4 pins in spring locks, freed from behind the wheel (1995) | Wires: One yellow plug at its back | Lay it down: Pad side up, nothing on top
+- **Steering wheel nut:** Torque: 30 ft-lb (41 N·m) | Socket: 21 mm in one video *(verify on vehicle)*
+- **Upper column cover:** Held by: 2 screws | Torque: 12 in-lb (1.4 N·m)
+- **Lower column cover:** Held by: 2 screws from below | Comes off: First, before the upper cover
+- **Column cover screws:** Torque: 53 in-lb (6 N·m)
+- **Ignition lock cylinder:** Comes out: Key at START, press the pin with a 1/16 in Allen wrench, turn to RUN, pull
+- **Lock plate, cancel cam and horn pin:** Order from the wheel: Wave washer, snap ring, lock plate, white cancel cam, spring | Shape: From the 1995 parts drawing. Size fitted to this model *(verify on vehicle)*
+- **Multifunction switch screws:** How many: 2 | Torque: 53 in-lb (6 N·m)
+- **Fuse block cover:** Where: Left end of the dash. Open the driver door to reach it | Inside: Chart of the fuses
+- **Power distribution blocks A and B:** Where: Under the left of the dash. B is the one near the column | Shape and exact place: Not found in any picture *(verify on vehicle)*
+- **Airbag coil (clockspring) and its yellow lead:** OEM: `GM 26087273` | Runs from: Plug behind the airbag | Runs to: Yellow plug below the column | Shape: From photos of the 1995 to 1997 part. Exact wire path is an estimate *(verify on vehicle)*
+- **Glove box door with air vent:** Shape: From photos of 1995 trucks. Size fitted to this model *(verify on vehicle)*
+- **Dash speaker cover:** Held by: 2 screws at the edge toward the seat, clips at the rest | Fits: 1994 to 1997. The 1998 and later covers are another shape | Shape: From photos of the part. Size fitted to this model *(verify on vehicle)*
+- **Speaker cover screws:** How many: 2 in each cover
 - **Turn signal / wiper multifunction switch (no cruise):** OEM: `GM 26100986`
-- **Interior fuse block (left side of dash, 1995 S-series):** Fuse 1 / 2 / 3: STOP-HAZ 20 A / HORN-DIM 20 A / T/L-CTSY 20 A | Fuse 4 / 5 / 7: GAUGES 20 A / ENG1 20 A / PWR AUX 25 A (DLC) | Fuse 9 / 10: ECM BATT 15 A (fuel pump) / ECM IGN 10 A (TBI) | Fuse 11 / 13 / 16 / 17: RADIO 20 A / RDO-BATT 15 A / TURN-B/U 15 A / WIPER 25 A | Fuse 18 / 22 / 23 / 24: BRAKE 15 A / AIR BAG 10 A / TRANS 10 A / PRNDL 10 A
-- **Relay center (behind glove box):** OEM: `GM 13500126 (replaces 12077866)` | Horn / Fuel relay: GM 13500126 (ACDelco D1780C)
-- **Convenience center (behind center dash):** OEM: `GM 19209674 (flasher)`
+- **Interior fuse block (left side of dash, 1995 S-series):** Read it: From the open door: 1 to 6 down the right column, 19 to 24 down the left. Two breakers on top | Fuse 1 / 2 / 3: STOP-HAZ 20 A / HORN-DIM 20 A / T/L-CTSY 20 A | Fuse 4 / 5 / 7: GAUGES 20 A / ENG1 20 A / PWR AUX 25 A (DLC) | Fuse 9 / 10: ECM BATT 15 A (fuel pump) / ECM IGN 10 A (TBI) | Fuse 11 / 13 / 16 / 17: RADIO 20 A / RDO-BATT 15 A / TURN-B/U 15 A / WIPER 25 A | Fuse 18 / 22 / 23 / 24: BRAKE 15 A / AIR BAG 10 A / TRANS 10 A / PRNDL 10 A
+- **Relay center (behind the glove box, upper inner corner):** OEM: `GM 13500126 (replaces 12077866)` | Get to it: Open the glove box, take the access panel off | Which relay is which: Horn is one of the three. The order is a guess *(verify on vehicle)* | Horn / Fuel relay: GM 13500126 (ACDelco D1780C)
+- **Convenience center (under the radio, behind the knee panel):** OEM: `GM 19209674 (flasher)` | On it: Round turn and hazard flashers, relays, chime module | Order and exact place: From drawings, not from your truck *(verify on vehicle)*
 - **Diagnostic Link Connector (ALDL 16-pin):** Data stream: GM A217 (8192 baud) | Pin 5 / 6 / 9 / 16: GND / Diag enable / Serial data / +12 V (do not connect)
 - **Parking brake front cable:** OEM: `GM 15157283`
 - **Parking brake connector, equalizer and adjuster:** OEM: `GM 15714664` | Pedal travel: 9–13 clicks
@@ -521,7 +581,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Powertrain Control Module (PCM):** Location: Behind right side of dash (4.3L VIN Z A/T)
 - **Brake warning Diode Module:** Location: On harness above left dash fuse block (Fig. 39)
 - **Vehicle Speed Sensor (VSS) Buffer / DRAC (A/T):** Location: Under right side of dash next to PCM (Component Locator VIN Z p.4, 4L60-E A/T) | Output (Chilton 12-43): 4000 pulses/mile speed signal to cluster, PCM & 4WAL ABS
-- **Fuel pump relay:** OEM: `GM 13500126` | Location: Behind glove box (Fuse 9 ECM BATT ORG feed -> GRY pump out)
+- **Fuel pump relay:** OEM: `GM 13500126` | Which slot: A guess: one of the two alike *(verify on vehicle)* | Location: Behind glove box (Fuse 9 ECM BATT ORG feed -> GRY pump out)
 - **Starter motor and solenoid:** Location: Lower right side of 4.3L V6 engine
 - **4WAL ABS Brake Pressure Modulator Valve:** Location: Left inner fender near master cylinder; pin H feeds BRAKE lamp
 - **Front ABS wheel speed sensor (w/ brake shield):** OEM: `GM 15725355 (LH) / 15725356 (RH)` | Crash check (41–110°F): 1125–1700 ohms (920–1440 ohms <40°F, Chilton 9-23 — ohm-test left sensor after median hit)
@@ -577,6 +637,13 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Front door speaker wires (Fig. 53 — 6 1/2 in door pair):** Runs from: Radio harness (GRY/TAN LF, DK GRN/LT GRN RF) | Runs to: Upgraded 6 1/2 in door speakers via C209/C214 boots | Carries: Front left & right door speaker audio
 - **Master dash, PCM & horn ground harness:** Runs from: Dash bus, wiper, PCM & horns | Runs to: G117, G114, G108, G109 | Carries: Chassis ground return
 - **Rear frame lighting, step-bumper license lamps & CHMSL harness to G404:** Runs from: Headlight switch Fuse 3 (CKT 9 BRN), column C206 (CKT 18 YEL / CKT 19 DK GRN), P/N switch (LT GRN) & brake switch (CKT 17 WHT) | Runs to: Left/Right Tail/Stop/Turn, Backup, LH & RH Step-Bumper License Lamps (194 bulbs), cab-roof CHMSL & G404 | Carries: Mitchell Fig. 30 / Chilton 12-42: 0.8–1.0 mm² BRN (CKT 9) + 0.8 mm² BLK (CKT 150) to both bumper license lamps
+- **Crankshaft and flexplate:** Stroke: 3.48 in (88.4 mm) | Crank pins: Split by 30° in each pair, so it fires every 120°
+- **Pistons:** Bore: 4.00 in (101.6 mm) | Firing order: 1-6-5-4-3-2 | Cylinder 1: Front, driver’s side
+- **Connecting rods:** Length: 5.70 in (144.8 mm) between centers
+- **Camshaft:** Speed: Half the speed of the crankshaft
+- **Valves, rocker arms and pushrods:** Valves: 2 per cylinder, 12 in all
+- **Ring gear and differential case:** Teeth: 40 | Diameter: 7.5 in (190 mm)
+- **Pinion gear:** Teeth: 13 | Ratio: 40 to 13, or 3.08 to 1 (RPO GU4)
 - **Window crank:** Held by: A spring clip behind the handle | Replacement: LMC 29-7201, $5.95 (catalog CST.97) | Shape: General GM type. Look at yours *(verify on vehicle)*
 - **Manual window regulator:** Held by: Four 3/16 in rivets | Arms: Two crossed arms with three rollers and a spring that carries the glass | Place in the door: From drawings, not measured *(verify on vehicle)*
 - **Tailgate cables:** Shape and place: Estimate *(verify on vehicle)*

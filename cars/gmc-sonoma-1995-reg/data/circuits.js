@@ -321,7 +321,7 @@ export default {
     legs: [
       {
         name: 'SIR DERM -> Yellow conduit -> Column CPA -> Clockspring -> Driver airbag',
-        path: ['fuse_block', 'sir_derm', 'wire_sir_airbag', 'airbag_cpa_connector', 'steering_column', 'steering_wheel'],
+        path: ['fuse_block', 'sir_derm', 'wire_sir_airbag', 'airbag_cpa_connector', 'airbag_coil', 'airbag_module'],
       },
     ],
   },

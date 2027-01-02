@@ -7,8 +7,7 @@ export default {
     steps: {
       fuse2: {
         part: 'fuseBlock',
-        view: { from: [11, 9.0, -12], at: [7.2, 8.4, -8.5] },
-        seeThrough: ['door'],
+        view: { from: [12.2, 9.3, -9.4], at: [7.3, 8.45, -6.8] }, seeThrough: ['door', 'doorGlass', 'mirror', 'doorPanel', 'windowCrank', 'fuseCover'],
         area: 'cabin',
         do: 'Check interior Fuse 2 (HORN-DIM 20 A) on the left end of the dash. Also check if the dome light or power outlets work (all share fusible link D).',
         tools: ['testLight', 'flashlight'],
@@ -20,8 +19,8 @@ export default {
       },
       relayFeed: {
         part: 'relayCenter',
-        view: { from: [-4, 10.5, -13.5], at: [-4.8, 8.2, -7.8] },
-        seeThrough: ['dashboard'],
+        view: { from: [-2.4, 10.2, -11.4], at: [-2.86, 9.3, -6.6] },
+        seeThrough: ['dashboard', 'gloveDoor', 'dashSpeakerCover', 'dashBezel', 'instrumentCluster', 'kneePanel'],
         area: 'cabin',
         do: 'Open the access panel behind the glove box, pull the horn relay (GM 12077866), and probe socket pins C3 and C4 to body ground with a test light.',
         tools: ['testLight', 'flashlight'],
@@ -33,8 +32,8 @@ export default {
       },
       columnGround: {
         part: 'relayCenter',
-        view: { from: [-4, 10.5, -13.5], at: [-4.8, 8.2, -7.8] },
-        seeThrough: ['dashboard'],
+        view: { from: [-2.4, 10.2, -11.4], at: [-2.86, 9.3, -6.6] },
+        seeThrough: ['dashboard', 'gloveDoor', 'dashSpeakerCover', 'dashBezel', 'instrumentCluster', 'kneePanel'],
         area: 'cabin',
         do: 'Clip the test light to +12 V and probe relay socket pin A3 while a helper presses the steering wheel horn pad.',
         tools: ['testLight', 'helper'],
@@ -107,8 +106,8 @@ export default {
       },
       flasherCheck: {
         part: 'convenienceCenter',
-        view: { from: [0.3, 10.5, -14], at: [0.3, 7.8, -8] },
-        seeThrough: ['dashboard'],
+        view: { from: [0.7, 7.3, -11.2], at: [0.2, 7.7, -6.4] },
+        seeThrough: ['dashboard', 'gloveDoor', 'dashSpeakerCover', 'dashBezel', 'instrumentCluster', 'kneePanel'],
         area: 'cabin',
         do: 'Locate the convenience center behind the center of the dash and swap or test the turn signal flasher (pin E PNK input -> pin D PPL output).',
         tools: ['testLight', 'flashlight'],
@@ -144,7 +143,7 @@ export default {
       badSwitch: {
         name: 'Multifunction switch or column housing fault',
         part: 'multifunctionSwitch',
-        advice: ['Power reaches C206 pin A2, so the column multifunction switch or its mounting is at fault. Use the Steering column & multifunction switch job.'],
+        advice: ['Power reaches C206 pin A2, so the column multifunction switch or its mounting is at fault. Use the Turn signal and wiper switch job.'],
       },
       none: {
         name: 'Trace open purple wire or clean G117 cluster ground',
@@ -159,8 +158,7 @@ export default {
     steps: {
       fuse17: {
         part: 'fuseBlock',
-        view: { from: [11, 9.0, -12], at: [7.2, 8.4, -8.5] },
-        seeThrough: ['door'],
+        view: { from: [12.2, 9.3, -9.4], at: [7.3, 8.45, -6.8] }, seeThrough: ['door', 'doorGlass', 'mirror', 'doorPanel', 'windowCrank', 'fuseCover'],
         area: 'cabin',
         do: 'Turn key to ACC/RUN and probe both tabs of interior Fuse 17 (WIPER 25 A) with a test light.',
         tools: ['testLight', 'key'],
@@ -229,8 +227,7 @@ export default {
     steps: {
       domeFuse: {
         part: 'fuseBlock',
-        view: { from: [11, 9.0, -12], at: [7.2, 8.4, -8.5] },
-        seeThrough: ['door'],
+        view: { from: [12.2, 9.3, -9.4], at: [7.3, 8.45, -6.8] }, seeThrough: ['door', 'doorGlass', 'mirror', 'doorPanel', 'windowCrank', 'fuseCover'],
         area: 'cabin',
         do: 'Check Fuse 2 (HORN-DIM 20 A) on the left dash fuse block. It supplies constant 12 V on the orange wire to the dome lamp and courtesy lamps.',
         tools: ['testLight', 'flashlight'],

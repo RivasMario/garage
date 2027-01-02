@@ -201,12 +201,19 @@ def alternator(alt, m, k):
     for y0, y1, z0, z1 in ((8.55, 8.85, 1.10, 1.40), (8.55, 8.85, 2.02, 2.32)):
         soft(alt, (2.68, y0, z0), (3.0, y1, z1), .10, k['cast'], None, 3)
         lathe(alt, (2.86, y0 + .15, z0 - .02), 'z', [(.09, 0), (.09, .34), (0, .34)], m['steel'], 14)
-    lathe(alt, c, 'z', [(.10, 2.44), (.10, 2.56), (.33, 2.56), (.36, 2.60)] + [q for i in range(5) for q in ((.355, 2.62 + .055 * i), (.31, 2.645 + .055 * i))] +
-          [(.36, 2.91), (.33, 2.94), (.20, 2.92), (.14, 2.86), (0, 2.86)], k['black'], 40)
-    bolt(alt, (2.03, 9.0, 2.86), 'z', .09, m, .10)
     soft(alt, (1.62, 9.10, .92), (1.98, 9.38, 1.10), .05, k['plastic'])
     lathe(alt, (2.40, 9.22, 1.10), (0, 0, -1), [(.12, 0), (.12, .16), (.07, .20), (0, .20)], m['red'], 14)
     soft(alt, (1.25, 7.62, 1.72), (2.85, 8.32, 2.22), .14, k['cast'], None, 3)
+
+
+def alternator_pulley(alt, m, k):
+    c = (2.03, 9.00, 0)
+    lathe(alt, c, 'z', [(.10, 2.44), (.10, 2.56), (.33, 2.56), (.36, 2.60)] + [q for i in range(5) for q in ((.355, 2.62 + .055 * i), (.31, 2.645 + .055 * i))] +
+          [(.36, 2.91), (.33, 2.94), (.20, 2.92), (.14, 2.86), (0, 2.86)], k['black'], 40)
+    bolt(alt, (2.03, 9.0, 2.86), 'z', .09, m, .10)
+    for i in range(3):
+        q = around(c, 'z')[0](.245, 2.925, TAU * i / 3)
+        lathe(alt, q, 'z', [(.06, .004), (0, .005)], k['hole'], 14)
 
 
 def compressor(acc, m, k):
@@ -248,7 +255,7 @@ def drier(dry, m, k):
 
 def tensioner(ten, m, k, variant='ext'):
     can = (-.46, 9.08, 0) if variant == 'reg' else (-.48, 9.26, 0)               # Kinger: round shape measured on both of its bay scans
-    lathe(ten, can, 'z', [(0, 1.90), (.40, 1.90), (.44, 1.96), (.45, 2.60), (.42, 2.78), (.36, 2.88), (.18, 2.92), (.16, 2.86), (0, 2.86)], k['cast'], 40)
+    lathe(ten, can, 'z', [(0, 1.90), (.40, 1.90), (.44, 1.96), (.45, 2.58), (0, 2.58)], k['cast'], 40)
     for i in range(5):
         a = TAU * i / 5 + .3
         p = around(can, 'z')[0](.45, 0, a)
@@ -258,20 +265,34 @@ def tensioner(ten, m, k, variant='ext'):
         for x in (-2.95, -1.55):
             soft(ten, (x - .14, 8.05, 1.62), (x + .14, 9.02, 2.12), .08, k['cast'], None, 2)
             bolt(ten, (x, 8.88, 2.12), 'z', .065, m)
-        c = (-2.28, 8.38, .29)                                                  # brought forward into the plane of the belt
-        lathe(ten, c, 'z', [(.12, 1.84), (.68, 2.20), (.72, 2.24), (.72, 2.58), (.64, 2.62), (.60, 2.40), (.20, 2.38), (0, 2.54)], k['black'], 48)
-        bolt(ten, (-2.28, 8.38, 2.83), 'z', .075, m)
         return
     soft(ten, (-1.42, 8.35, 1.72), (-.75, 9.42, 2.12), .14, k['cast'], None, 3)
     soft(ten, (-2.78, 7.70, 1.66), (-1.05, 8.42, 2.18), .16, k['cast'], None, 3)
     for x, y in ((-1.18, 9.22), (-1.18, 8.6), (-2.55, 8.05)):
         bolt(ten, (x, y, 2.12), 'z', .07, m)
     soft(ten, (-2.10, 8.30, 1.80), (-1.54, 9.02, 2.30), .12, k['cast'], None, 3)
+
+
+def tensioner_pulleys(a, b, m, k, variant='ext'):
+    """Wheel of the tensioner, which runs on the back of the belt, and the idler."""
+    can = (-.46, 9.08, 0) if variant == 'reg' else (-.48, 9.26, 0)
+    lathe(a, can, 'z', [(0, 2.59), (.45, 2.60), (.45, 2.88), (.40, 2.90), (.36, 2.86), (.18, 2.86), (.16, 2.92), (0, 2.92)], k['cast'], 40)
+    for i in range(4):
+        q = around(can, 'z')[0](.27, 2.862, TAU * i / 4)
+        lathe(a, q, 'z', [(.055, 0), (0, .001)], k['hole'], 14)
+    if variant == 'reg':
+        c = (-2.28, 8.38, .29)                                                  # brought forward into the plane of the belt
+        lathe(b, c, 'z', [(.12, 1.84), (.68, 2.20), (.72, 2.24), (.72, 2.58), (.64, 2.62), (.60, 2.40), (.20, 2.38), (0, 2.54)], k['black'], 48)
+        bolt(b, (-2.28, 8.38, 2.83), 'z', .075, m)
+        for i in range(5):
+            q = around(c, 'z')[0](.40, 2.395, TAU * i / 5)
+            lathe(b, q, 'z', [(.11, 0), (0, .001)], k['hole'], 16)
+        return
     c = (-1.82, 8.76, 0)                                                        # idler: middle, size and depth from the scans
-    lathe(ten, c, 'z', [(.20, 2.28), (.20, 2.56), (.50, 2.58), (.53, 2.61), (.53, 2.87), (.50, 2.90), (.46, 2.76), (.22, 2.72), (.20, 2.88), (0, 2.88)], k['black'], 48)
-    bolt(ten, (c[0], c[1], 2.88), 'z', .08, m)
+    lathe(b, c, 'z', [(.20, 2.28), (.20, 2.56), (.50, 2.58), (.53, 2.61), (.53, 2.87), (.50, 2.90), (.46, 2.76), (.22, 2.72), (.20, 2.88), (0, 2.88)], k['black'], 48)
+    bolt(b, (c[0], c[1], 2.88), 'z', .08, m)
     for i in range(6):
-        band(ten, c, 'z', (.43, .27), 2.759, 2.733, TAU * i / 6, TAU * i / 6 + .55, k['hole'], 4)
+        band(b, c, 'z', (.43, .27), 2.759, 2.733, TAU * i / 6, TAU * i / 6 + .55, k['hole'], 4)
 
 
 def radiator(rad, m, k):
@@ -508,8 +529,12 @@ def fit(sc, m, new, variant='ext'):
         if name in names:
             make(new(name), m, k)
     from ac import CRANK, STEER                                                  # wheels of the belt, in one plane
-    from service import wheel
-    for (x, y, r), name in ((CRANK, 'engine_block'), (STEER, 'power_steering_pump')):
-        wheel(next(p for p in sc.parts if p.name == name), x, y, r, k['black'])
+    import service
+    service.HOLE[0] = k['hole']
+    for (x, y, r), name in ((CRANK, 'crank_pulley'), (STEER, 'steering_pump_pulley')):
+        service.wheel(sc.part(name), x, y, r, k['black'])
+    lathe(sc.parts[-2], (0, 5.2, 0), 'z', [(0, 2.37), (.72, 2.37), (.72, 2.56), (0, 2.56)], k['cast'], 44)                   # balancer behind the wheel
+    alternator_pulley(sc.part('alternator_pulley'), m, k)
+    tensioner_pulleys(sc.part('tensioner_pulley'), sc.part('idler_pulley'), m, k, variant)
     valve_cover(new('valve_cover'), m, k, 1)
     valve_cover(new('valve_cover_r'), m, k, -1)

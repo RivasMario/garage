@@ -66,12 +66,10 @@ def cabin(sc, m, k):
     behind_glass(a)
     for x0, x1 in ((-4.2, -.3), (.3, 4.2)):                                     # openings for the defroster
         soft(a, (x0, 10.70, -5.0), (x1, 10.745, -4.75), .02, k['hole'])
-    # Bezel cover 29-8786-BL: one frame around the lamp switch, one around gauges, radio and heater controls, open under the column
-    a, abs_ = sc.part('lmc_bezel'), sc.mat('abs_black', (.028, .028, .03, 1.0), 0, .55)
-    f, b = -8.02, -7.74
-    for x0, y0, x1, y1 in ((-1.62, 10.05, 6.85, 10.30), (6.58, 8.45, 6.85, 10.30), (5.50, 8.45, 5.68, 10.30), (5.50, 8.45, 6.85, 8.70), (1.12, 7.95, 1.88, 10.30),
-                           (-1.62, 7.95, -1.28, 10.30), (-1.62, 7.95, 1.88, 8.17), (-1.62, 9.43, 1.88, 9.58), (1.70, 8.58, 2.75, 8.80), (4.75, 8.58, 5.68, 8.80)):
-        soft(a, (x0, y0, f), (x1, y1, b), .05, abs_)
+    # Bezel cover 29-8786-BL: a shell over the stock bezel
+    import cabin as cab
+    cab.bezel(sc.part('lmc_bezel'), sc.mat('abs_black', (.028, .028, .03, 1.0), 0, .55), cab.FACE - .05)
+    abs_ = sc.mat('abs_black', (.028, .028, .03, 1.0), 0, .55)
     # Inside handles 29-7332/-7333 and window cranks 29-7201, both doors
     a = sc.part('lmc_door_handle')
     inner_handle(a, m, abs_)

@@ -8,8 +8,7 @@ export default {
     steps: {
       fuse2: {
         part: 'fuseBlock',
-        view: { from: [11, 9.0, -12], at: [7.2, 8.4, -8.5] },
-        seeThrough: ['door'],
+        view: { from: [12.2, 9.3, -9.4], at: [7.3, 8.45, -6.8] }, seeThrough: ['door', 'doorHurt', 'doorGlass', 'mirror', 'doorPanel', 'windowCrank', 'doorSpeaker', 'fuseCover'],
         area: 'cabin',
         do: 'Check interior Fuse 2 (HORN-DIM 20 A) on the left end of the dash. Since Queenie’s dome light still lights when the broken visor plug is bridged, Fuse 2 and fusible link D are likely alive.',
         tools: ['testLight', 'flashlight'],
@@ -21,8 +20,8 @@ export default {
       },
       relayFeed: {
         part: 'relayCenter',
-        view: { from: [-4, 10.5, -13.5], at: [-4.8, 8.2, -7.8] },
-        seeThrough: ['dashboard'],
+        view: { from: [-2.4, 10.2, -11.4], at: [-2.86, 9.3, -6.6] },
+        seeThrough: ['dashboard', 'gloveDoor', 'dashSpeakerCover', 'dashBezel', 'instrumentCluster', 'kneePanel'],
         area: 'cabin',
         do: 'Open the access panel behind the glove box, listen for the horn relay (GM 12077866) clicking, and probe socket pins C3 and C4 to body ground.',
         tools: ['testLight', 'flashlight'],
@@ -34,8 +33,8 @@ export default {
       },
       columnGround: {
         part: 'relayCenter',
-        view: { from: [-4, 10.5, -13.5], at: [-4.8, 8.2, -7.8] },
-        seeThrough: ['dashboard'],
+        view: { from: [-2.4, 10.2, -11.4], at: [-2.86, 9.3, -6.6] },
+        seeThrough: ['dashboard', 'gloveDoor', 'dashSpeakerCover', 'dashBezel', 'instrumentCluster', 'kneePanel'],
         area: 'cabin',
         do: 'Clip the test light to +12 V and probe relay socket pin A3 while a helper presses the steering wheel horn pad.',
         tools: ['testLight', 'helper'],
@@ -96,8 +95,7 @@ export default {
     steps: {
       domeFuse: {
         part: 'fuseBlock',
-        view: { from: [11, 9.0, -12], at: [7.2, 8.4, -8.5] },
-        seeThrough: ['door'],
+        view: { from: [12.2, 9.3, -9.4], at: [7.3, 8.45, -6.8] }, seeThrough: ['door', 'doorHurt', 'doorGlass', 'mirror', 'doorPanel', 'windowCrank', 'doorSpeaker', 'fuseCover'],
         area: 'cabin',
         do: 'Check Fuse 2 (HORN-DIM 20 A) on the left dash fuse block — it feeds constant 12 V ORG up the left A-pillar through C208 to the overhead dome lamp (Queenie is a base SL fleet truck with unpowered visors and a plain manual rearview mirror).',
         tools: ['testLight', 'flashlight'],

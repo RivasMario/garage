@@ -1,5 +1,6 @@
 // Key part relationships on the 1995 GMC Sonoma Regular Cab.
 import { shopJoins } from './shop.js';
+import { insideJoins } from './inside.js';
 
 export default {
   oilDrainPlug: { on: ['oilPan'] },
@@ -54,11 +55,32 @@ export default {
   batteryNegCable: { on: ['battery'] },
   batteryPosCable: { on: ['battery'] },
   batteryHoldDown: { holds: ['battery'] },
-  airbagCpaConnector: { on: ['steeringColumn'] },
+  airbagCpaConnector: { on: ['airbagCoil'] },
+  steeringWheelNut: { holds: ['steeringWheel'] },
+  columnCoverUpper: { on: ['steeringColumn'] },
+  columnCoverLower: { on: ['steeringColumn'] },
+  columnCoverScrews: { holds: ['columnCoverLower'] },
+  lockCylinder: { on: ['steeringColumn'] },
+  shaftLockPlate: { on: ['steeringColumn'] },
+  switchScrews: { holds: ['multifunctionSwitch'] },
+  fuseCover: { on: ['dashboard'] },
+  airbagCoil: { on: ['steeringColumn'] },
+  airbagModule: { on: ['steeringWheel'] },
+  gloveDoor: { on: ['dashboard'] },
+  dashSpeakerCover: { on: ['dashboard'] },
+  speakerCoverScrews: { holds: ['dashSpeakerCover'] },
+  bezelScrews: { holds: ['dashBezel'] },
+  dashBezel: { on: ['dashboard'] },
+  kneeScrews: { holds: ['kneePanel'] },
+  kneePanel: { on: ['dashboard'] },
+  columnNuts: { holds: ['steeringColumn'] },
+  columnBaseBolts: { holds: ['steeringColumn'] },
+  heaterControl: { on: ['dashboard'] },
   columnShaftJoint: { on: ['steeringColumn', 'steeringBox'] },
   steeringBox: { on: ['frameRails'] },
   pitmanArm: { on: ['steeringBox'] },
   upperControlArm: { on: ['frameRails', 'frontSpindle'] },
   lowerControlArm: { on: ['frontCrossmember', 'frontSpindle'] },
+  ...insideJoins,
   ...shopJoins,
 };

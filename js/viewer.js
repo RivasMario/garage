@@ -575,8 +575,8 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
     stripFrame(on) { noFrame = on; settle(); look = true; if (split.far) { spread(split.far); if (!moved && !sel) go(last); } }, hasFrame: () => rails.size > 0 && !atFrame(), unframed, inFrame: id => list(id).some(n => rails.has(n)),
     drive(stands, lamps, away = null) { rejoin(); const old = driven; driven = stands; sway = away; if (Object.keys(old).some(n => !stands[n])) restPose(); for (const n in stands) if (nodes[n]) { pose(nodes[n], stands[n]); if (stands[n].bent) { nodes[n].matrixAutoUpdate = false; nodes[n].matrix.copy(M); nodes[n].matrixWorldNeedsUpdate = true; } } shine(lamps); stale ||= tick % 2 === 0; dirty = 2; }, scene, camera,
     dim(on) { if (dark !== on) { dark = on; daylight(); dirty = 3; } }, // night while driving
-    // a place to look from, with `only` some parts of the car on show, also of files that come in later
-    look(v) { reset(v?.only ? but(v.only.flatMap(id => parts[id].nodes)) : null); mark(); settle(); look = true; if (v) go(v); else go(areas.car.view); },
+    // a place to look from, with `only` some parts of the car on show, also of files that come in later, and `through` more of them, see-through
+    look(v) { const on = ids => ids.flatMap(id => parts[id].nodes); reset(v?.only ? but(on([...v.only, ...v.through || []])) : null); if (v?.through) trace = on(v.only).flatMap(n => [n, n + '_r']).filter(n => nodes[n]); mark(); settle(); look = true; if (v) go(v); else go(areas.car.view); },
     setReplay(t, cfg) {
       if (t == null || !cfg) { replay = null; resetReplayPos(); clearLight(); settle(); look = true; return ''; }
       resetReplayPos();

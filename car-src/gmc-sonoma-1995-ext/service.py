@@ -10,12 +10,18 @@ from engine import TAU, around, band, bolt, hose, lathe, soft, span, sheet
 PUMP = (0, 6.8)                                                                 # middle of the pump's pulley, as in ac.py
 
 
+HOLE = [None]                                                                   # set by engine.fit
+
+
 def wheel(p, x, y, r, mat):
     """Wheel of the belt, all in one plane."""
     lathe(p, (x, y, 0), 'z', [(0, 2.38), (.20, 2.38), (.20, 2.58), (r - .03, 2.58), (r, 2.60), (r, 2.88), (r - .03, 2.90), (r - .07, 2.70), (.2, 2.70), (.2, 2.80), (0, 2.80)], mat, 56)
+    for i in range(3 if r < .6 else 5):                                         # holes in the web
+        t = TAU * i / (3 if r < .6 else 5)
+        lathe(p, (x + (r + .13) / 2 * math.cos(t), y + (r + .13) / 2 * math.sin(t), 2.703), 'z', [((r - .27) / 2.6, 0), (0, .001)], HOLE[0], 18)
 
 
-def water_pump(a, m, k):
+def water_pump(sc, a, m, k):
     x, y = PUMP
     lathe(a, (x, y, 0), 'z', [(0, 2.30), (.66, 2.30), (.70, 2.34), (.70, 2.44), (.60, 2.50), (.30, 2.54), (.16, 2.56), (0, 2.56)], k['cast'], 44)
     for s in (1, -1):                                                           # four ears, two on each side
@@ -26,10 +32,11 @@ def water_pump(a, m, k):
     lathe(a, (-1.28, 6.33, 2.40), (-1, -.25, -.18), [(.20, 0), (.20, .34), (.17, .36), (0, .36)], k['cast'], 24)
     lathe(a, (-.45, 7.20, 2.38), 'y', [(.13, 0), (.13, .10), (.095, .12), (.095, .42), (0, .42)], m['steel'], 18)     # heater hose, on top
     lathe(a, (.30, 6.10, 2.42), 'z', [(.045, 0), (.045, .03), (.03, .032), (.03, 0)], k['hole'], 12)     # weep hole
-    wheel(a, x, y, .58, k['black'])
+    w = sc.part('water_pump_pulley')
+    wheel(w, x, y, .58, k['black'])
     for i in range(4):
         t = TAU * i / 4 + .6
-        bolt(a, (x + .13 * math.cos(t), y + .13 * math.sin(t), 2.80), 'z', .035, m, .04)
+        bolt(w, (x + .13 * math.cos(t), y + .13 * math.sin(t), 2.80), 'z', .035, m, .04)
 
 
 def fan(a, m, k):

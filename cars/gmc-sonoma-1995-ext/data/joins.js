@@ -1,5 +1,6 @@
 // Key part relationships on the 1995 GMC Sonoma Extended Cab.
 import { shopJoins } from './shop.js';
+import { insideJoins } from './inside.js';
 
 export default {
   oilDrainPlug: { on: ['oilPan'] },
@@ -55,7 +56,28 @@ export default {
   batteryPosCable: { on: ['battery'] },
   batteryHoldDown: { holds: ['battery'] },
   leerCanopy: { on: ['bedOuter'] },
-  airbagCpaConnector: { on: ['steeringColumn'] },
+  airbagCpaConnector: { on: ['airbagCoil'] },
+  steeringWheelNut: { holds: ['steeringWheel'] },
+  columnCoverUpper: { on: ['steeringColumn'] },
+  columnCoverLower: { on: ['steeringColumn'] },
+  columnCoverScrews: { holds: ['columnCoverLower'] },
+  lockCylinder: { on: ['steeringColumn'] },
+  shaftLockPlate: { on: ['steeringColumn'] },
+  switchScrews: { holds: ['multifunctionSwitch'] },
+  tiltLever: { on: ['steeringColumn'] },
+  fuseCover: { on: ['dashboard'] },
+  airbagCoil: { on: ['steeringColumn'] },
+  airbagModule: { on: ['steeringWheel'] },
+  gloveDoor: { on: ['dashboard'] },
+  dashSpeakerCover: { on: ['dashboard'] },
+  speakerCoverScrews: { holds: ['dashSpeakerCover'] },
+  bezelScrews: { holds: ['dashBezel'] },
+  dashBezel: { on: ['dashboard'] },
+  kneeScrews: { holds: ['kneePanel'] },
+  kneePanel: { on: ['dashboard'] },
+  columnNuts: { holds: ['steeringColumn'] },
+  columnBaseBolts: { holds: ['steeringColumn'] },
+  heaterControl: { on: ['dashboard'] },
   columnShaftJoint: { on: ['steeringColumn', 'steeringBox'] },
   radioHarness: { on: ['radioUnit'] },
   seatbeltUpperAnchor: { on: ['cabShell'] },
@@ -74,7 +96,7 @@ export default {
   lmcUpperBushings: { on: ['upperControlArm'] },
   lmcExhaust: { on: ['frameRails'] },
   lmcDashCover: { on: ['dashboard'] },
-  lmcBezel: { on: ['dashboard'] },
+  lmcBezel: { on: ['dashBezel'] },
   lmcDoorHandle: { on: ['door'] },
   lmcWindowCrank: { on: ['door'] },
   lmcSillPlate: { on: ['cabShell'] },
@@ -98,5 +120,6 @@ export default {
   parkingBrakeLeftCable: { on: ['parkingBrakeEqualizer', 'rearDrum'] },
   parkingBrakeRightCable: { on: ['parkingBrakeEqualizer', 'rearDrum'] },
   acCondenser: { on: ['radiator'] },
+  ...insideJoins,
   ...shopJoins,
 };

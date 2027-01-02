@@ -10,7 +10,7 @@ export const hood = {
 export const opens = shopOpens(-27.5, ['door_hurt', 'mirror_hurt'], 'frontLeft');
 
 export const together = [
-  ['steeringWheel', 'steeringColumn', 'multifunctionSwitch'],
+  ['steeringWheel', 'airbagModule', 'airbagCoil', 'steeringColumn', 'multifunctionSwitch', 'steeringWheelNut', 'columnCoverUpper', 'columnCoverLower', 'columnCoverScrews', 'lockCylinder', 'shaftLockPlate', 'switchScrews'],
   ['airCleaner', 'tbiUnit'],
 ];
 

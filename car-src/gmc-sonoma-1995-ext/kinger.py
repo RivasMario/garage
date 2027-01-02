@@ -1135,9 +1135,6 @@ def bay(sc, m, variant='ext'):
     hold.bevel_box(-4.42, 7.18, 3.9, -4.06, 7.5, 4.6, .05, m['steel'])                # place of the wedge is an estimate
     hold.cyl((-4.24, 7.5, 4.25), (-4.24, 7.8, 4.25), .09, .09, m['chrome'], segs=6)
 
-    jb = new('junction_block')
-    jb.bevel_box(5.95, 8.88, -2.27, 6.50, 9.45, -1.58, .08, m['trim'])
-    jb.cyl((6.22, 9.45, -1.95), (6.22, 9.62, -1.95), .12, .12, m['red'], segs=8)
     wm = new('wiper_motor')
     wm.bevel_box(1.0, 9.35, -3.5, 2.3, 10.05, -2.75, .10, m['trim'])
     wm.cyl((1.0, 9.7, -3.1), (.3, 9.7, -3.1), .32, .32, m['iron'], segs=16)
@@ -1198,7 +1195,7 @@ def bay(sc, m, variant='ext'):
     # 3. Water pump, fan, thermostat, heater hoses and heater core: service.py
     import service
     ek = engine.paints(sc)
-    service.water_pump(sc.part('water_pump'), m, ek)
+    service.water_pump(sc, sc.part('water_pump'), m, ek)
     service.fan(sc.part('cooling_fan'), m, ek)
     service.thermostat(sc.part('thermostat_housing'), m, ek)
     service.heater_hoses(sc.part('heater_hose_intake'), sc.part('heater_hose_pump'), m, ek)
@@ -1264,25 +1261,29 @@ def bay(sc, m, variant='ext'):
     sjoint.cyl((3.72, 7.72, -4.15), (3.76, 7.36, -3.32), .36, .24, m['tire'], segs=16)
     # From here one straight shaft to the gear box
     import chassis
-    chassis.column_shaft(sjoint, m, chassis.paints(sc))
+    chassis.column_shaft(sc.part('steering_shaft'), sc.part('steering_rag_joint'), m, chassis.paints(sc))
 
     # The cab's upper parts, moved in to the real pillars, and a trim cowl lip bridging dash top (-4.15) to windshield base (-3.55)
     belt = new('seatbelt_upper_anchor')
     belt.bevel_box(6.20, 12.6, -16.55, 6.62, 13.7, -15.95, .08, m['steel'])
     belt.cyl((6.05, 13.25, -16.25), (6.45, 13.25, -16.25), .16, .16, m['chrome'], segs=8)
     both('seatbelt_upper_anchor')
+    import cabin
+    for name in ('dash_bezel', 'bezel_screws', 'knee_panel', 'knee_screws', 'column_nuts', 'column_base_bolts', 'heater_control', 'airbag_module', 'airbag_coil',
+                 'glove_door', 'speaker_cover', 'speaker_cover_r', 'speaker_cover_screws', 'speaker_cover_screws_r', 'dash_speaker', 'dash_speaker_r',
+                 'steering_wheel_nut', 'column_cover_upper', 'column_cover_lower', 'column_cover_screws', 'lock_cylinder', 'shaft_lock_plate', 'tilt_lever', 'switch_screws',
+                 'fuse_cover', 'power_blocks'):
+        if name == 'tilt_lever' and variant == 'reg':
+            continue
+        if name not in parts:
+            parts[name] = sc.part(name)
+    cabin.fill(sc, m, variant, new)
+    for name in ('speaker_cover', 'speaker_cover_screws', 'dash_speaker'):
+        both(name)
     dash = parts['dashboard']
     behind_glass(dash)
-
-    def lip(x, t):                                                              # dash top forward to the foot of the windshield
-        _, fy, fz = glass_foot(x / 7.36)
-        return x, 10.62 + (min(10.66, fy - .16) - 10.62) * t, -5.9 + (fz - .06 + 5.9) * t
-    sheet(dash, span(-6.9, 6.9, .3), 0, 1, 6, lip, m['trim'], out=lambda p: (0, 1, 0))
-    if variant == 'reg':                                                        # no dash speakers or jump seats; rear speakers stay behind the seat
+    if variant == 'reg':                                                        # no jump seats; rear speakers stay behind the seat
         return
-    dspk = new('dash_speaker')                                                  # an add-on: 4x6 in the dash corner; exact place is an estimate
-    oval(dspk, lambda a, b, h: (6.0 + a, 10.62 + h, -5.75 + b), .76, .51, m, (0, 1, 0))
-    both('dash_speaker')
     seat = new('jump_seat')
     # Side-facing extended-cab jump seat (RPO A78) folded UP and tucked flush into the cab side wall under the quarter window
     seat.bevel_box(7.22, 6.20, -20.80, 7.62, 10.05, -18.20, .12, m['seat'])     # flush side-wall backrest pad
@@ -1318,6 +1319,9 @@ def wiring(sc, m, variant='ext'):
     k = engine.paints(sc)
     engine.brake_unit(new('abs_bpmv'), m, k)
     engine.heater_box(new('hvac_blower'), m, k, variant)
+    import boxes
+    import cabin
+    boxes.relay(new('fuel_pump_relay'), boxes.RELAYS[2], boxes.RELAY_Y, boxes.RELAY_Z, m, cabin.paints(sc))
     c = new('conn_c100')
     x, y = PLUG                                                                 # flanged connector through the firewall, held by one middle bolt; back half goes to the fuse block
     c.bevel_box(x - .53, y - .38, FW_Z, x + .53, y + .38, FW_Z + .09, .03, m['trim'])
@@ -1333,7 +1337,7 @@ def wiring(sc, m, variant='ext'):
 
     # Align dash/column modules, connectors & dash-zone harnesses +1.85 forward to match the shifted dashboard/column/pedals
     dash_boxes = (
-        'pcm_module', 'diode_module', 'drl_module', 'vss_buffer', 'fuel_pump_relay', 'headlamp_switch',
+        'pcm_module', 'diode_module', 'drl_module', 'vss_buffer', 'headlamp_switch',
         'conn_c200', 'conn_c201', 'conn_c206', 'conn_c207', 'conn_c208', 'conn_c210',
         'conn_c211', 'conn_c215', 'conn_c217', 'conn_c220', 'conn_c221', 'conn_c224',
     )

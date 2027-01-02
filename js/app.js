@@ -1,6 +1,7 @@
 import { cars, shown, show as showCar, car, parts, procedures, jobs, menu, checks, safety, toolbox, places, circuits, colors, areas, files, first, pathsFile, insideFile, sideName, opens, jam } from './car.js';
 import { createViewer } from './viewer.js';
 import { replayer } from './replay.js';
+import { watcher, canWatch } from './watch.js';
 import { store, savedIn, connect } from './saved.js';
 
 const $ = id => document.getElementById(id), finger = matchMedia('(hover: none) and (pointer: coarse)'); // a touch screen: nothing hovers
@@ -189,7 +190,8 @@ const bullets = list => el('ul', { className: 'bullets' }, ...list.map(t => el('
 
 // off to another screen, first thing: keeps a note that is being written, and takes off what was only tried on, before anything is worked out for the new screen
 let draft = null; // { save, text } while a note is being written
-function leave() { draft?.save(); draft = null; if (trying) { trying = null; view?.refresh(); } }
+const watch = watcher(); // a job that plays by itself
+function leave() { watch.stop(); draft?.save(); draft = null; if (trying) { trying = null; view?.refresh(); } }
 addEventListener('pagehide', () => draft?.save());
 // the same screen again, with a half-written note as it was
 let rewrite = null;
@@ -478,6 +480,7 @@ function openJob(id) {
   const ends = tree && rows(Object.entries(tree.ends).filter(([, e]) => e.procedures?.length).map(([k, e]) => { const own = j + '/' + k, at = place(own); return row(e.name, at >= 0 ? `Step ${at + 1} of ${plan(own).steps.length}` : e.installs && onCar(e.installs) ? 'Fitted' : '', () => openJob(own)); }));
   const lines = [...need.map(p => el('li', {}, el('span', { textContent: parts[p].name }), el('b', { textContent: parts[p].number || '' }))), ...supplies.map(t => el('li', { textContent: t }))];
   $('sheet').replaceChildren(...[sides, job.why && el('p', { id: 'does', textContent: job.why }), ...(job.installs ? clashNotes(job.installs) : []), job.advice && block('What to do next', bullets(job.advice)), tree && !tree.start && block(tree.ask || 'Which one do you have?', ends),
+    !tree && canWatch(steps) && el('p', { className: 'saved' }, el('button', { id: 'watch', textContent: '▶ Watch the whole job', on: () => guide(id, watch.first(steps), true) })),
     el('div', { className: 'folds' }, ...[
       tree?.start && fold('causes', 'Causes', ends.children.length, ends),
       lines.length > 0 && !tree && fold('parts', 'Parts', lines.length, el('ul', { className: 'lines' }, ...lines)),
@@ -561,14 +564,14 @@ function centre() {
   const top = box.firstChild.offsetHeight; // the title stays on top of the list
   box.scrollTop = here ? Math.max(here.closest('ol').parentElement.offsetTop - top, here.offsetTop + (here.offsetHeight - box.clientHeight - top) / 2) : box.scrollHeight;
 }
-function guide(id, at) {
+function guide(id, at, plays) {
   leave();
   const { job, list, steps, before } = plan(id), s = steps[at], total = steps.length; area = areaFor(job, s); screen = () => guide(id, at); awake(true);
-  store.set('at-' + key(id), { proc: s.proc, i: s.i });
+  if (!plays) store.set('at-' + key(id), { proc: s.proc, i: s.i });
   frame({ mode: 'guide', title: procedures[s.proc].name, up: [job.name, () => openJob(id)], far: (at + 1) / total, count: `Step ${at + 1} of ${total}`, tag: s.part ? parts[s.part].name : '' });
-  const next = () => { if (at < total - 1) return guide(id, at + 1); finish(id); }, back = () => at ? guide(id, at - 1) : openJob(id);
-  stepSheet(s, back, nextButton(at === total - 1 ? 'Finish' : 'Next', next), null, outline(list, steps, at, k => guide(id, k)));
-  live = { mode: 'guide', job: id, next, back }; view?.enter(area, using(job, area), job.shows, s.side); when(needs(job, area, s), areas[area].name, () => { view.show(follow(s), offCar(steps, at, before, root(id)), areas[area].view, held(steps, at, before), atRest(root(id))); bodyButtons(); });
+  const play = i => guide(id, i, true), over = () => openJob(id), next = () => { if (plays) return watch.skip(steps, at, play, over); if (at < total - 1) return guide(id, at + 1); finish(id); }, back = () => at ? guide(id, at - 1) : openJob(id);
+  stepSheet(s, back, plays ? nextButton('Stop', () => guide(id, at)) : nextButton(at === total - 1 ? 'Finish' : 'Next', next), null, outline(list, steps, at, k => guide(id, k)));
+  live = { mode: 'guide', job: id, next, back }; view?.enter(area, using(job, area), job.shows, s.side); when(needs(job, area, s), areas[area].name, () => { view.show(follow(s), offCar(steps, at, before, root(id)), areas[area].view, held(steps, at, before), atRest(root(id))); bodyButtons(); if (plays) watch.after(steps, at, play, over); });
 }
 
 // a place with `button` has a switch on the 3D view too: between what the car came with and its first option. Not in a job, whose steps are made for the parts on the car

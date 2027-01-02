@@ -505,7 +505,7 @@ def steering(sc, m, k):
         bolt(f, (-4.19, q[1] + .07, z), (-1, 0, 0), .10, m, .09)
 
 
-def column_shaft(part, m, k):
+def column_shaft(part, rag, m, k):
     """Steering shaft between column and gear box, after scans of this truck's bay and two 1994-2004 replacement videos."""
     d = unit(plus(RAG, COLUMN_END, -1))
     long = math.dist(RAG, COLUMN_END)
@@ -520,25 +520,25 @@ def column_shaft(part, m, k):
     lathe(part, at(3.55), d, [(.10, 0), (.155, .02), (.155, long - 4.42), (.10, long - 4.36), (.10, long - 3.70)], m['steel'], 28)   # steel tube, drawn in at its end
     # Rag joint: a flange on the shaft, the rubber disc, the clamp hub on the box's splines; two pins each way
     lathe(part, at(long - .22), d, [(.10, 0), (.15, 0), (.15, .10), (.30, .12), (.32, .14), (.32, .17), (0, .17)], k['cast'], 32)
-    lathe(part, plus(RAG, WORM, -.045), WORM, [(0, 0), (.335, 0), (.335, .09), (0, .09)], k['rubber'], 32)
+    lathe(rag, plus(RAG, WORM, -.045), WORM, [(0, 0), (.335, 0), (.335, .09), (0, .09)], k['rubber'], 32)
     e, f = (1, 0, 0), UP
     for s in (1, -1):
         p = plus(plus(RAG, e, s * .23), WORM, -.10)
-        part.cyl(p, plus(p, WORM, .22), .05, .05, m['steel'], segs=14)
-        bolt(part, plus(p, WORM, .16), WORM, .06, m, .06)
+        rag.cyl(p, plus(p, WORM, .22), .05, .05, m['steel'], segs=14)
+        bolt(rag, plus(p, WORM, .16), WORM, .06, m, .06)
         p = plus(plus(RAG, f, s * .23), WORM, -.14)
-        part.cyl(p, plus(p, WORM, .22), .05, .05, m['steel'], segs=14)
-        bolt(part, plus(p, WORM, .03), tuple(-q for q in WORM), .06, m, .06)
+        rag.cyl(p, plus(p, WORM, .22), .05, .05, m['steel'], segs=14)
+        bolt(rag, plus(p, WORM, .03), tuple(-q for q in WORM), .06, m, .06)
     hub = plus(RAG, WORM, .045)
-    beam(part, [plus(hub, e, -.31), plus(hub, e, .31)], [(.07, .22)] * 2, k['cast'], .03, .1, up=UP)
-    lathe(part, hub, WORM, [(.09, 0), (.165, 0), (.165, .27), (.15, .29), (.09, .29)], k['cast'], 28)
+    beam(rag, [plus(hub, e, -.31), plus(hub, e, .31)], [(.07, .22)] * 2, k['cast'], .03, .1, up=UP)
+    lathe(rag, hub, WORM, [(.09, 0), (.165, 0), (.165, .27), (.15, .29), (.09, .29)], k['cast'], 28)
     lug = plus(plus(hub, WORM, .16), UP, .20)                                   # split clamp on top, pinch bolt across it
     for s in (1, -1):
         q = plus(lug, e, s * .075)
-        soft(part, (-.05, -.10, -.10), (.05, .09, .10), .02, k['cast'], lambda x, y, z, q=q: plus(plus(plus(q, e, x), UP, y), WORM, z))
-    part.cyl(plus(lug, e, -.20), plus(lug, e, .18), .04, .04, m['steel'], segs=12)
-    bolt(part, plus(lug, e, .125), 'x', .07, m, .07)
-    bolt(part, plus(lug, e, -.125), (-1, 0, 0), .065, m, .05)
+        soft(rag, (-.05, -.10, -.10), (.05, .09, .10), .02, k['cast'], lambda x, y, z, q=q: plus(plus(plus(q, e, x), UP, y), WORM, z))
+    rag.cyl(plus(lug, e, -.20), plus(lug, e, .18), .04, .04, m['steel'], segs=12)
+    bolt(rag, plus(lug, e, .125), 'x', .07, m, .07)
+    bolt(rag, plus(lug, e, -.125), (-1, 0, 0), .065, m, .05)
 
 
 # ---- Rear axle, springs, driveshaft ----

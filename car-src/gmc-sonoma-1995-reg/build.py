@@ -12,6 +12,7 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, os.path.join(HERE, '..', 'gmc-sonoma-1995-ext'))
+import inside  # noqa: E402
 from sonoma_model import build_truck  # noqa: E402
 
 KEY = 'gmc-sonoma-1995-reg'
@@ -33,8 +34,11 @@ def optimize_glb(path):
 
 def main():
     with tempfile.TemporaryDirectory() as tmp:
-        base_glb, body_glb, wiring_glb = build_truck('reg', tmp)
-        for name, path in (('base', base_glb), ('body', body_glb), ('wiring', wiring_glb)):
+        made = [('inside', os.path.join(tmp, 'inside.glb'))]
+        inside.build(made[0][1], 'reg')
+        if sys.argv[1:] != ['inside']:
+            made += zip(('base', 'body', 'wiring'), build_truck('reg', tmp))
+        for name, path in made:
             subprocess.run([sys.executable, os.path.join(ROOT, 'car-src', 'tools', 'finish.py'), path, path], check=True)   # shade and grain
             optimize_glb(path)
             subprocess.run(['node', os.path.join(ROOT, 'scripts', 'put-model.mjs'), KEY, name, path], check=True)
