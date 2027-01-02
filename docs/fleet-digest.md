@@ -32,7 +32,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 
 ## 1995 GMC Sonoma SLS Ext Cab (Kinger) (`gmc-sonoma-1995-ext`)
 
-- **Parts modeled:** 323
+- **Parts modeled:** 337
 - **Jobs / diagnostic trees:** 31 (5 interactive fault-finders)
 - **Routed 3D wiring circuits:** 20
 
@@ -106,7 +106,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Exhaust manifolds:** OEM: `LMC 29-1960 (LH) / 29-1963 (RH)` | LMC price: $158.95 left, $156.95 right. Gasket set 30-4246 $7.95 | Ticking when cold: Often a leak from a broken bolt or a crack | Shape: Estimate from a drawing of the 1988-95 part *(verify on vehicle)*
 - **Center link (relay rod):** OEM: `LMC 29-5510` | LMC price: $32.95 | Nuts to pitman and idler arm: 35 ft-lb (47 N·m)
 - **Inner tie rod end:** OEM: `LMC 29-5422 (1982-95)` | LMC price: $10.95 each | Year: 1996 and later ends do not match
-- **Tie rod adjusting sleeve:** OEM: `LMC 29-5425 (1982-95)` | LMC price: $6.95 each | Clamp bolts: 168 in-lb (19 N·m) | After any change: Get a wheel alignment
+- **Tie rod adjusting sleeve:** OEM: `LMC 29-5425 (1982-95)` | Clamps: Bolts about level, and the gap of the clamp not over the slot of the sleeve | LMC price: $6.95 each | Clamp bolts: 168 in-lb (19 N·m) | After any change: Get a wheel alignment
 - **Fuel pump and gauge sending unit:** OEM: `LMC 29-3126 (sending unit)` | LMC price: $65.95. Two styles exist, so compare the pipes first | Reach it: From the top of the tank: lower the tank or lift the bed | Safety: Fuel vapor can ignite. Disconnect the battery and release fuel pressure first
 - **Manual side mirror (RPO D44):** OEM: `GM 15150849 (LH) / 15150850 (RH)`
 - **Tail / stop / backup lamp:** Tail / stop / backup: 3057
@@ -121,7 +121,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Front brake pads:** OEM: `GM 19152030` | Min pad lining: 1/8 in (3.2 mm, Chilton 1-36) | Replace: Both front wheels together | LMC Truck: 29-6455, $37.95
 - **Front brake hose:** Bolt at the caliper: 32 ft-lb (43 N·m) | Washers: New copper washers every time (Chilton 9-8) | Part number: Listings disagree: match the old hose or look it up by VIN *(verify on vehicle)*
 - **Front wheel bearings, seal & spindle nut:** 2WD bearing preload: 12 ft-lb (16 N·m) while spinning wheel forward -> back off just loose -> finger-tight snug -> NEW cotter pin (Mitchell) | Order from the truck out: Grease seal, inner bearing, hub, outer bearing, washer, nut, lock, cotter pin | Races: Bearing and race are a matched set. Never mix old and new (Chilton 1-27)
-- **Rear axle (GM 7.5 / 7.625 10-bolt, RPO GU4 3.08):** Ratio (RPO GU4): 3.08:1 open differential (no G80 locker — confirmed on glove box RPO sticker) | Lubricant: 80W-90 GL-5, ~2.0 qt | Pinion shaft lock bolt: 25 ft-lb (34 N·m)
+- **Rear axle (GM 7.5 / 7.625 10-bolt, RPO GU4 3.08):** Ratio (RPO GU4): 3.08:1 open differential (no G80 locker — confirmed on glove box RPO sticker) | Lubricant: 80W-90 GL-5, ~2.0 qt | Pinion shaft lock bolt: 27 ft-lb (36 N·m), new bolt (Chilton, 1994-95)
 - **Rear brake drum:** Largest safe size: Cast into the drum: past that, replace it (Chilton 9-23) | Will not come off: Back off the star adjuster through the hole in the backing plate (Chilton 9-10)
 - **Rear brake shoes, springs & star adjuster:** OEM: `GM 19152704` | Min shoe lining: 1/8 in (3.2 mm) | Which shoe goes where: Shorter lining faces the front of the truck | Replace: Both rear wheels together, one side at a time | Dust: Do not blow it out or breathe it. Use brake cleaner
 - **Rear wheel cylinder:** OEM: `GM 19213357` | Mounting bolts: 115 in-lb (13 N·m) | Leak check: Peel back a rubber boot: wet inside means it leaks | After: Bleed the brakes
@@ -135,7 +135,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Upper control arm bolts & alignment shims:** Shims here: 2 front and 3 rear are only an example. Count your own *(verify on vehicle)* | Bolts: Heads on the wheel side, nuts on the engine side | Sizes seen in videos: Nut 18 mm, bolt head 15/16 in (24 mm) *(verify on vehicle)* | Frame nuts: 65 ft-lb (88 N·m) | Equal change front and rear: Changes camber | Different change: Changes caster
 - **Front upper ball joint (2WD):** OEM: `GM 19133669` | Nut: 61 ft-lb (83 N·m), then only tighter to line up a new cotter pin | Most play allowed: 0.125 in at the wheel rim (Chilton 10-6) | Replace: Drill out 4 factory rivets. The new one bolts in | LMC Truck: 29-5450, $14.25 each
 - **Front steering knuckle / spindle:** OEM: `GM 18060563 (LH) / 18060564 (RH)` | Keep with it: Dust shield, caliper bracket and steering arm
-- **Front coil spring (2WD, RPO Z83 / 6MR & 7MR):** OEM: `GM 15058961` | Factory spring codes: 6MR (LH) / 7MR (RH), Z83 Smooth Ride 2WD (3,976 lb catalog load — not Queenie 15058960) | LMC Truck: 29-5946, extended cab set, $89.95
+- **Front coil spring (2WD, RPO Z83 / 6MR & 7MR):** OEM: `GM 15058961` | Size: About 5.5 in across, 10.75 in long at ride height (Moog listings) | Seats: Flat end and rubber insulator up in the frame pocket. Lower end covers one drain hole of the arm and leaves the other open | Factory spring codes: 6MR (LH) / 7MR (RH), Z83 Smooth Ride 2WD (3,976 lb catalog load — not Queenie 15058960) | LMC Truck: 29-5946, extended cab set, $89.95
 - **Front shock absorber:** OEM: `GM 22064445` | Upper stem nut: 132 in-lb (14.9 N·m) | Lower bolts: 20 ft-lb (27 N·m)
 - **Front stabilizer bar (25 mm, RPO Z83):** OEM: `GM 15677614` | Bushing / Clamp: GM 3927019 / GM 334671 | Frame clamp bolts: 26 ft-lb (35 N·m)
 - **Front stabilizer end link:** OEM: `GM 15991383` | Link nut: 150 in-lb (17.0 N·m)
@@ -338,7 +338,19 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Connecting rods:** Length: 5.70 in (144.8 mm) between centers
 - **Camshaft:** Speed: Half the speed of the crankshaft
 - **Valves, rocker arms and pushrods:** Valves: 2 per cylinder, 12 in all
-- **Ring gear and differential case:** Teeth: 40 | Diameter: 7.5 in (190 mm)
+- **Ring gear:** Teeth: 40 | Diameter: 7.5 in (190 mm) | Bolts: Left-hand thread, so they turn off clockwise. New ones each time (GM 2004)
+- **Differential case and side bearings:** Type: Open, without the G80 locker | Shape: After GM’s drawing for 2004. Sizes are estimates *(verify on vehicle)*
+- **Side bearing cups and caps:** Before taking them off: Mark left and right: each cap fits only its own side | Shape: Estimate *(verify on vehicle)*
+- **Differential pinion shaft (cross shaft):** Held by: One small lock bolt
+- **Pinion shaft lock bolt:** Torque: 27 ft-lb (36 N·m), with a new bolt (Chilton, 1994-95) | Known trouble: It can snap. Use a 6-point socket
+- **Differential pinion gears (spider gears):** How many: 2, each with a thrust washer | Teeth: 10 drawn, an estimate *(verify on vehicle)*
+- **Differential side gears:** How many: 2, one on the splines of each axle shaft | Teeth: 14 drawn, an estimate *(verify on vehicle)*
+- **Axle shaft C-clips:** Place: In a groove at the inner end of each axle shaft, sunk into the side gear
+- **Steering box worm shaft:** Thread: Right-hand, about 8 mm per turn here. An estimate *(verify on vehicle)*
+- **Steering box balls:** Number and size: Estimate *(verify on vehicle)*
+- **Steering box rack piston (ball nut):** Damaged teeth or grooves: GM replaces it together with the worm shaft | Drawn: Cut open on one side to show worm and balls. Size is an estimate *(verify on vehicle)*
+- **Pitman shaft with its gear teeth:** Real gear: Variable ratio: its teeth are not all alike. Drawn with one ratio *(verify on vehicle)*
+- **Steering box control valve:** Not drawn: The spool and the thin twisting bar inside it
 - **Pinion gear:** Teeth: 13 | Ratio: 40 to 13, or 3.08 to 1 (RPO GU4)
 - **Window crank:** Held by: A spring clip behind the handle | Replacement: LMC 29-7201, $5.95 (catalog CST.97) | Shape: General GM type. Look at yours *(verify on vehicle)*
 - **Manual window regulator:** Held by: Four 3/16 in rivets | Arms: Two crossed arms with three rollers and a spring that carries the glass | Place in the door: From drawings, not measured *(verify on vehicle)*
@@ -380,7 +392,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 
 ## 1995 GMC Sonoma SL Reg Cab (Queenie) (`gmc-sonoma-1995-reg`)
 
-- **Parts modeled:** 284
+- **Parts modeled:** 298
 - **Jobs / diagnostic trees:** 26 (4 interactive fault-finders)
 - **Routed 3D wiring circuits:** 18
 
@@ -448,7 +460,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Exhaust manifolds:** OEM: `LMC 29-1960 (LH) / 29-1963 (RH)` | LMC price: $158.95 left, $156.95 right. Gasket set 30-4246 $7.95 | Ticking when cold: Often a leak from a broken bolt or a crack | Shape: Estimate from a drawing of the 1988-95 part *(verify on vehicle)*
 - **Center link (relay rod):** OEM: `LMC 29-5510` | LMC price: $32.95 | Nuts to pitman and idler arm: 35 ft-lb (47 N·m)
 - **Inner tie rod end:** OEM: `LMC 29-5422 (1982-95)` | LMC price: $10.95 each | Year: 1996 and later ends do not match
-- **Tie rod adjusting sleeve:** OEM: `LMC 29-5425 (1982-95)` | LMC price: $6.95 each | Clamp bolts: 168 in-lb (19 N·m) | After any change: Get a wheel alignment
+- **Tie rod adjusting sleeve:** OEM: `LMC 29-5425 (1982-95)` | Clamps: Bolts about level, and the gap of the clamp not over the slot of the sleeve | LMC price: $6.95 each | Clamp bolts: 168 in-lb (19 N·m) | After any change: Get a wheel alignment
 - **Fuel pump and gauge sending unit:** OEM: `LMC 29-3126 (sending unit)` | LMC price: $65.95. Two styles exist, so compare the pipes first | Reach it: From the top of the tank: lower the tank or lift the bed | Safety: Fuel vapor can ignite. Disconnect the battery and release fuel pressure first
 - **Manual side mirror (RPO D44):** OEM: `GM 15150849 (LH) / 15150850 (RH)`
 - **Tail / stop / backup lamp:** Tail / stop / backup: 3057
@@ -466,7 +478,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Front brake pads:** OEM: `GM 19152030` | Min pad lining: 1/8 in (3.2 mm, Chilton 1-36) | Replace: Both front wheels together
 - **Front brake hose:** Crash status: INSPECT LEFT HOSE — look for stretch, cracks and a pulled bracket *(verify on vehicle)* | Bolt at the caliper: 32 ft-lb (43 N·m) | Washers: New copper washers every time (Chilton 9-8) | Part number: Listings disagree: match the old hose or look it up by VIN *(verify on vehicle)*
 - **Front wheel bearings, seal & spindle nut:** Crash status: INSPECT LEFT — check both bearings and races for dents from the hit *(verify on vehicle)* | 2WD bearing preload: 12 ft-lb (16 N·m) while spinning wheel forward -> back off just loose -> finger-tight snug -> NEW cotter pin (Mitchell) | Order from the truck out: Grease seal, inner bearing, hub, outer bearing, washer, nut, lock, cotter pin | Races: Bearing and race are a matched set. Never mix old and new (Chilton 1-27)
-- **Rear axle (GM 7.5 / 7.625 10-bolt, RPO GU4 3.08):** Ratio (RPO GU4): 3.08:1 open differential (no G80 locker) | Lubricant: 80W-90 GL-5, ~2.0 qt | Pinion shaft lock bolt: 25 ft-lb (34 N·m)
+- **Rear axle (GM 7.5 / 7.625 10-bolt, RPO GU4 3.08):** Ratio (RPO GU4): 3.08:1 open differential (no G80 locker) | Lubricant: 80W-90 GL-5, ~2.0 qt | Pinion shaft lock bolt: 27 ft-lb (36 N·m), new bolt (Chilton, 1994-95)
 - **Rear brake drum:** Largest safe size: Cast into the drum: past that, replace it (Chilton 9-23) | Will not come off: Back off the star adjuster through the hole in the backing plate (Chilton 9-10)
 - **Rear brake shoes, springs & star adjuster:** OEM: `GM 19152704` | Min shoe lining: 1/8 in (3.2 mm) | Which shoe goes where: Shorter lining faces the front of the truck | Replace: Both rear wheels together, one side at a time | Dust: Do not blow it out or breathe it. Use brake cleaner
 - **Rear wheel cylinder:** OEM: `GM 19213357` | Mounting bolts: 115 in-lb (13 N·m) | Leak check: Peel back a rubber boot: wet inside means it leaks | After: Bleed the brakes
@@ -480,7 +492,7 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Upper control arm bolts & alignment shims:** Crash status: COUNT FIRST — write down and bag the left stacks, front and rear apart *(verify on vehicle)* | Shims here: 2 front and 3 rear are only an example. Count your own *(verify on vehicle)* | Bolts: Heads on the wheel side, nuts on the engine side | Sizes seen in videos: Nut 18 mm, bolt head 15/16 in (24 mm) *(verify on vehicle)* | Frame nuts: 65 ft-lb (88 N·m) | Equal change front and rear: Changes camber | Different change: Changes caster
 - **Front upper ball joint (2WD):** OEM: `GM 19133669` | Crash status: HIGH RISK (LEFT) — check with the upper arm *(verify on vehicle)* | Nut: 61 ft-lb (83 N·m), then only tighter to line up a new cotter pin | Most play allowed: 0.125 in at the wheel rim (Chilton 10-6) | Replace: Drill out 4 factory rivets. The new one bolts in
 - **Front steering knuckle / spindle:** OEM: `GM 18060563 (LH) / 18060564 (RH)` | Crash status: HIGH RISK (LEFT) — ~6° negative camber; still need 1994–95 2WD single-piston spindle (verify Included Angle) *(verify on vehicle)* | Keep with it: Dust shield, caliper bracket and steering arm
-- **Front coil spring (2WD, RPO Z83 / 6MP / 7MP):** OEM: `GM 15058960` | Crash status: REPLACEMENT IN HAND — verify tag matches 6MP/7MP (GM 15058960) & free height vs right side *(verify on vehicle)* | Factory spring codes: Z83 Smooth Ride, 6MP (L) / 7MP (R) on glove box RPO sticker (3,549 lb catalog load — not Kinger 15058961)
+- **Front coil spring (2WD, RPO Z83 / 6MP / 7MP):** OEM: `GM 15058960` | Size: About 5.5 in across, 10.75 in long at ride height (Moog listings) | Seats: Flat end and rubber insulator up in the frame pocket. Lower end covers one drain hole of the arm and leaves the other open | Crash status: REPLACEMENT IN HAND — verify tag matches 6MP/7MP (GM 15058960) & free height vs right side *(verify on vehicle)* | Factory spring codes: Z83 Smooth Ride, 6MP (L) / 7MP (R) on glove box RPO sticker (3,549 lb catalog load — not Kinger 15058961)
 - **Front shock absorber:** OEM: `GM 22064445` | Crash status: CONFIRMED LEAKING (Firestone 10/05/26) — replace as a matched front pair | Upper stem nut: 132 in-lb (14.9 N·m) | Lower bolts: 20 ft-lb (27 N·m)
 - **Front stabilizer bar (25 mm, RPO Z83):** OEM: `GM 15677614` | Bushing / Clamp: GM 3927019 / GM 334671 | Frame clamp bolts: 26 ft-lb (35 N·m)
 - **Front stabilizer end link:** OEM: `GM 15991383` | Crash status: REPLACEMENT IN HAND (left end link) | Link nut: 150 in-lb (17.0 N·m)
@@ -642,7 +654,19 @@ Safe for public GitHub / Claude Project / NotebookLM sync (zero VINs, zero home 
 - **Connecting rods:** Length: 5.70 in (144.8 mm) between centers
 - **Camshaft:** Speed: Half the speed of the crankshaft
 - **Valves, rocker arms and pushrods:** Valves: 2 per cylinder, 12 in all
-- **Ring gear and differential case:** Teeth: 40 | Diameter: 7.5 in (190 mm)
+- **Ring gear:** Teeth: 40 | Diameter: 7.5 in (190 mm) | Bolts: Left-hand thread, so they turn off clockwise. New ones each time (GM 2004)
+- **Differential case and side bearings:** Type: Open, without the G80 locker | Shape: After GM’s drawing for 2004. Sizes are estimates *(verify on vehicle)*
+- **Side bearing cups and caps:** Before taking them off: Mark left and right: each cap fits only its own side | Shape: Estimate *(verify on vehicle)*
+- **Differential pinion shaft (cross shaft):** Held by: One small lock bolt
+- **Pinion shaft lock bolt:** Torque: 27 ft-lb (36 N·m), with a new bolt (Chilton, 1994-95) | Known trouble: It can snap. Use a 6-point socket
+- **Differential pinion gears (spider gears):** How many: 2, each with a thrust washer | Teeth: 10 drawn, an estimate *(verify on vehicle)*
+- **Differential side gears:** How many: 2, one on the splines of each axle shaft | Teeth: 14 drawn, an estimate *(verify on vehicle)*
+- **Axle shaft C-clips:** Place: In a groove at the inner end of each axle shaft, sunk into the side gear
+- **Steering box worm shaft:** Thread: Right-hand, about 8 mm per turn here. An estimate *(verify on vehicle)*
+- **Steering box balls:** Number and size: Estimate *(verify on vehicle)*
+- **Steering box rack piston (ball nut):** Damaged teeth or grooves: GM replaces it together with the worm shaft | Drawn: Cut open on one side to show worm and balls. Size is an estimate *(verify on vehicle)*
+- **Pitman shaft with its gear teeth:** Real gear: Variable ratio: its teeth are not all alike. Drawn with one ratio *(verify on vehicle)*
+- **Steering box control valve:** Not drawn: The spool and the thin twisting bar inside it
 - **Pinion gear:** Teeth: 13 | Ratio: 40 to 13, or 3.08 to 1 (RPO GU4)
 - **Window crank:** Held by: A spring clip behind the handle | Replacement: LMC 29-7201, $5.95 (catalog CST.97) | Shape: General GM type. Look at yours *(verify on vehicle)*
 - **Manual window regulator:** Held by: Four 3/16 in rivets | Arms: Two crossed arms with three rollers and a spring that carries the glass | Place in the door: From drawings, not measured *(verify on vehicle)*

@@ -148,7 +148,7 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
   }
 
   // ---- hidden, isolated and faint parts. All kept by part id.
-  const glass = F.glass(), night = matchMedia('(prefers-color-scheme: dark)'); let hidden = [], iso = null, bare = false, noWheels = false, noFrame = false, past = [], trace = null, web = false; // `trace`: the objects of the circuit on show, or with `web` all the wiring of the car
+  const glass = F.glass(), night = matchMedia('(prefers-color-scheme: dark)'); let hidden = [], iso = null, bare = false, noWheels = false, noFrame = false, past = [], trace = null, web = false, pane = false; // `pane`: see-through cases while driving, drawn a little stronger. `trace`: the objects of the circuit on show, or with `web` all the wiring of the car
   const lone = () => iso || trace, wiry = n => isWiring(parts[owner[n]]), weave = () => { trace = Object.keys(nodes).filter(n => wiry(n) && !n.includes('_loom_')); }; // the tape around modeled wires (`_loom_`) goes faint, so their colors show
   // with a part isolated the faint car is drawn first and its depth wiped, so nothing crosses the part
   const wipe = new THREE.Mesh(new THREE.PlaneGeometry(.001, .001), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false })); Object.assign(wipe, { renderOrder: -1, frustumCulled: false, visible: false, onBeforeRender: r => r.clearDepth() }); scene.add(wipe);
@@ -184,7 +184,7 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
   function settle(now) {
     fill(need, step ? [step.part, ...(step.with || []), ...(step.fits || []), ...(step.removes || [])] : focus ? [focus.id] : []); fill(gone, hidden.flatMap(kit), true); fill(stay, iso ? kit(iso) : []); if (trace && !iso) for (const n of trace) stay.add(n);
     // lines are dark on the light stage and light over dark metal
-    const theme = document.documentElement.dataset.theme, paper = lone() && !(theme ? theme === 'dark' : night.matches); glass.uniforms.ink.value.setScalar(paper ? .1 : .86); glass.uniforms.face.value = iso ? .02 : web ? .02 : trace ? .012 : .035; glass.uniforms.edge.value = iso ? .34 : web ? .26 : trace ? .2 : .42;
+    const theme = document.documentElement.dataset.theme, paper = lone() && !(theme ? theme === 'dark' : night.matches); glass.uniforms.ink.value.setScalar(paper ? .1 : .86); glass.uniforms.face.value = iso ? .02 : web ? .02 : pane ? .045 : trace ? .012 : .035; glass.uniforms.edge.value = iso ? .34 : web ? .26 : pane ? .5 : trace ? .2 : .42;
     for (const n in nodes) { const o = nodes[n], to = !faint(n) ? 0 : trace && !iso && wiry(n) ? .85 : 1; o.visible = shown(n); if (o.fade.to !== to || now && o.fade.k !== to) { o.fade.to = to; if (now || still || !o.visible || mine(n)) wane(o, to); else moving.add(o); } }
     if (wipe.visible !== !!lone()) { wipe.visible = !!lone(); for (const n in nodes) if (nodes[n].fade.k) nodes[n].meshes.forEach(dress); }
     for (const n in nodes) for (const m of nodes[n].meshes) { if (m.userData.base.name === 'wire_jacket') m.visible = !trace; if (m.userData.wired) m.receiveShadow = !trace; } // the wires inside a cable show their colors
@@ -425,7 +425,7 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
   const place = v => { if (v.fit) { if (v.fit.length) return around(v); v = areas.car.view; } const a = v.flip ? new THREE.Vector3(-v.at[0], v.at[1], v.at[2]) : V(v.at), p = v.flip ? new THREE.Vector3(-v.from[0], v.from[1], v.from[2]) : V(v.from); if (v.wide) p.sub(a).multiplyScalar(Math.max(1, 1.3 / camera.aspect)).add(a); return [p, a]; };
   function go(v, now) { last = v; moved = roamed = false; look = true; const [p, a] = place(v); if (now) { camera.position.copy(p); controls.target.copy(a); dirty = 3; return; } flight(p, a); }
 
-  function reset(off, keep, rest = resting()) { look = fresh = true; letGo(); idle = rest; held = { ...idle, ...keep }; away = off; step = focus = sel = null; ghosts = []; trace = null; web = false; if (iso) { iso = null; past = past.map(([h]) => [h, null]).filter(([h], i, all) => h !== (all[i + 1]?.[0] ?? hidden)); onPeel?.(); } }
+  function reset(off, keep, rest = resting()) { look = fresh = true; letGo(); idle = rest; held = { ...idle, ...keep }; away = off; step = focus = sel = null; ghosts = []; trace = null; web = pane = false; if (iso) { iso = null; past = past.map(([h]) => [h, null]).filter(([h], i, all) => h !== (all[i + 1]?.[0] ?? hidden)); onPeel?.(); } }
   function restPose() { for (const n in home) { nodes[n].matrixAutoUpdate = true; nodes[n].position.copy(home[n].p); nodes[n].quaternion.copy(home[n].q); nodes[n].scale.copy(home[n].s); } holdAll(); lift(); ajar(); for (const n in driven) if (nodes[n]) pose(nodes[n], driven[n]); for (const n in split.off) nodes[n].position.add(split.off[n]); }
   // every object but these, also of files that come in later
   const but = list => { const left = new Set(list); return new Set([...Object.keys(nodes), ...Object.values(parts).flatMap(p => p.nodes.flatMap(n => [n, n + '_r']))].filter(n => !left.has(n) && !left.has(pair(n)))); };
@@ -576,7 +576,7 @@ export async function createViewer(canvas, { paths, parts, areas, files, inside,
     drive(stands, lamps, away = null) { rejoin(); const old = driven; driven = stands; sway = away; if (Object.keys(old).some(n => !stands[n])) restPose(); for (const n in stands) if (nodes[n]) { pose(nodes[n], stands[n]); if (stands[n].bent) { nodes[n].matrixAutoUpdate = false; nodes[n].matrix.copy(M); nodes[n].matrixWorldNeedsUpdate = true; } } shine(lamps); stale ||= tick % 2 === 0; dirty = 2; }, scene, camera,
     dim(on) { if (dark !== on) { dark = on; daylight(); dirty = 3; } }, // night while driving
     // a place to look from, with `only` some parts of the car on show, also of files that come in later, and `through` more of them, see-through
-    look(v) { const on = ids => ids.flatMap(id => parts[id].nodes); reset(v?.only ? but(on([...v.only, ...v.through || []])) : null); if (v?.through) trace = on(v.only).flatMap(n => [n, n + '_r']).filter(n => nodes[n]); mark(); settle(); look = true; if (v) go(v); else go(areas.car.view); },
+    look(v) { const on = ids => ids.flatMap(id => parts[id].nodes); reset(v?.only ? but(on([...v.only, ...v.through || []])) : null); if (v?.through) pane = true, trace = on(v.only).flatMap(n => [n, n + '_r']).filter(n => nodes[n]); mark(); settle(); look = true; if (v) go(v); else go(areas.car.view); },
     setReplay(t, cfg) {
       if (t == null || !cfg) { replay = null; resetReplayPos(); clearLight(); settle(); look = true; return ''; }
       resetReplayPos();

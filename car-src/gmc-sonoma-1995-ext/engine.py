@@ -326,8 +326,8 @@ def radiator(rad, m, k):
     tag(rad, -.68, -.02, 5.33, 5.62, 9.245, m['plastic_w'])
     for x in (-2.55, 3.1, .25):
         bolt(rad, (x, 9.24, 5.46), 'y', .07, m)
-    for a, b in ((-3.3, -2.3), (2.4, 3.8)):
-        rad.box(a, 4.5, 3.9, b, 8.95, 4.75, k['plastic'])
+    for a, b, z in ((-3.3, -2.3, 3.9), (2.4, 3.8, 4.08)):                       # the driver's side ends flush with the top, clear of the steering box
+        rad.box(a, 4.5, z, b, 8.95, 4.75, k['plastic'])
     rad.box(-2.3, 4.35, 3.9, 2.4, 4.68, 4.75, k['plastic'])
     for s in (1, -1):                                                           # lower pads
         soft(rad, (s * 2.4, 4.56, 4.66), (s * 3.9, 4.76, 5.18), .05, k['rubber'])

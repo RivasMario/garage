@@ -130,10 +130,10 @@ def axle_shafts(sc, m, k, L):
     """Semi-floating shaft 26-7/8 in long, held by a C-shaped clip in the differential, with its roller bearing and seal in the end of the housing."""
     y, c = 3.44, k['cast']
     a = sc.part('axle_shaft')
-    lathe(a, (0, y, L), 'x', [(0, .42), (.10, .42), (.10, .47), (.13, .47), (.15, .50), (.15, 5.1), (.165, 5.12), (.165, 5.72), (.24, 5.9), (.30, 6.10), (.72, 6.12), (.72, 6.19), (.41, 6.20), (.41, 6.30), (0, 6.32)], c, 40)
+    lathe(a, (0, y, L), 'x', [(0, .115), (.14, .115), (.145, .12), (.145, .13), (.105, .13), (.105, .17), (.145, .17), (.15, .18), (.15, 5.1), (.165, 5.12), (.165, 5.72), (.24, 5.9), (.30, 6.10), (.72, 6.12), (.72, 6.19), (.41, 6.20), (.41, 6.30), (0, 6.32)], c, 40)
     for i in range(26):                                                         # splines at the inner end
         t = TAU * i / 26
-        soft(a, (.52, y - .012, L - .012), (1.15, y + .012, L + .012), .004, c, lambda px, py, pz, t=t: (px, py + .155 * math.cos(t), pz + .155 * math.sin(t)), 1)
+        soft(a, (.19, y - .012, L - .012), (.80, y + .012, L + .012), .004, c, lambda px, py, pz, t=t: (px, py + .148 * math.cos(t), pz + .148 * math.sin(t)), 1)
     sc.mirror(a)
     a = sc.part('axle_bearing')
     lathe(a, (0, y, L), 'x', [(.205, 5.18), (.238, 5.18), (.238, 5.44), (.205, 5.44)], m['steel'], 36)

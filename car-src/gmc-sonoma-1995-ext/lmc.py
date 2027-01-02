@@ -38,7 +38,7 @@ def ride(sc, m, k):
     taken(sc, lambda: chassis.caliper(sc, m, braid), {'front_brake_hose': 'lmc_front_brake_hose'})
     taken(sc, lambda: chassis.axle(sc, m, braid, L), {'rear_brake_hose': 'lmc_rear_brake_hose'})
     shell, poly = sc.mat('zinc_gold', (.62, .47, .17, 1.0), .7, .38), sc.mat('polyurethane', (.03, .03, .034, 1.0), 0, .5)
-    for name, p0, r, half, far in (('lmc_lower_bushings', (3.6, 2.80), .235, .29, 1.3), ('lmc_upper_bushings', (4.3, 5.98), .205, .16, 1.12)):
+    for name, p0, r, half, far in (('lmc_lower_bushings', (3.6, 2.80), .235, .23, chassis.LEG), ('lmc_upper_bushings', (4.3, 5.98), .205, .16, 1.12)):
         a = sc.part(name)
         for s in (1, -1):
             c = (*p0, s * far)

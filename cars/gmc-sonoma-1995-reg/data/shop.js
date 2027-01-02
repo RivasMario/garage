@@ -97,7 +97,7 @@ export const shopTools = {
 
 const away = (out, id, kind = 'pull') => ({ motion: { kind, out }, [kind === 'pull' ? 'removes' : 'fits']: [id] });
 export const shopProcedures = L => {
-  const wheel = { from: [20, 5.5, L + 3], at: [6.5, 3.6, L] }, cover = { from: [5, 2.5, L - 11], at: [0, 3.5, L] }, bed = ['bedOuter', 'spareTire', 'bumperRear', 'tailgate', 'muffler'];
+  const wheel = { from: [20, 5.5, L + 3], at: [6.5, 3.6, L] }, cover = { from: [5, 2.5, L - 11], at: [0, 3.5, L] }, bed = ['bedOuter', 'spareTire', 'bumperRear', 'tailgate', 'muffler'], gears = { from: [-1.9, 4.9, L - 4.5], at: [0, 3.44, L] }, open = [...bed, 'rearAxle', 'diffCase'];
   const P = [[0, 0.5, 0.5], [0, 6, 1.5]], F = [[0, 0, 0.45], [0, 5.5, 0.9]], W = [[0, 0, 0.5], [0, 6, 1.2]], T = [[0, 0.5, 0], [0, 4, 0.5]], R = [[-0.6, 0, 0], [-4.5, 0.5, 0]], D = [[1, 0, 0], [4.5, 0, 0]], A = [[2, 0, 0], [8, 0, 0]];
   return {
     drainCoolant: { name: 'Drain the coolant', safety: ['coolantHot', 'coolantPoison', 'impactSensors', 'batteryShort'], steps: [
@@ -162,17 +162,20 @@ export const shopProcedures = L => {
     ] },
     axleShaftOut: { name: 'Take the axle shaft out', steps: [
       { part: 'rearAxle', side: 'both', do: 'Put a pan under the differential. Undo the cover bolts, leave one at the top, and pry the bottom open to let the oil out. Then take the cover off.', tools: ['drainPan', 'socket13?', 'ratchet', 'scraper'], view: cover, seeThrough: bed },
-      { part: 'rearAxle', side: 'both', do: 'Turn the wheel hub until the small lock bolt shows. Undo it and slide the pinion shaft out. Do not turn the axle after that, or the small gears fall out.', tools: ['socket516?', 'ratchet'], stuck: ['Use a 6-point socket. This bolt is known to snap.'], view: cover, seeThrough: bed },
-      { part: 'axleShaft', do: 'Push the shaft inward. The C-shaped clip on its inner end comes loose: pick it out.', tools: ['helper', 'pliers?'], view: wheel },
+      { part: 'diffLockBolt', side: 'both', do: 'Turn the wheel hub until the small lock bolt shows. Undo it and pull it out.', tools: ['socket516?', 'ratchet'], stuck: ['Use a 6-point socket. This bolt is known to snap.'], ...away([[-.3, 0, 0], [-1.6, 0, 0]], 'diffLockBolt'), view: gears, seeThrough: open },
+      { part: 'diffPinionShaft', side: 'both', do: 'Slide the pinion shaft out. Do not turn the axle after that, or the small gears fall out.', tools: ['workGloves'], ...away([[0, -.3, 0], [0, -1.8, 0]], 'diffPinionShaft'), view: gears, seeThrough: open },
+      { part: 'axleClips', do: 'Have a helper push the shaft inward. The C-shaped clip on its inner end comes loose: pick it out.', tools: ['helper', 'pliers?'], ...away([[0, 0, -.2], [0, 0, -1.6]], 'axleClips'), view: gears, seeThrough: open },
       { part: 'axleShaft', do: 'Pull the shaft straight out and hold it up so the splines do not cut the seal. Look at where the bearing runs: pits or grooves mean a new shaft.', tools: ['workGloves'], ...away(A, 'axleShaft'), view: wheel },
     ] },
     swapAxleSeal: { name: 'Replace the seal and bearing', supplies: ['Rear axle seal', 'Axle bearing, if the old one is rough or the shaft is marked', 'Brake shoes, if gear oil got on them'], steps: [
       { part: 'axleSeal', do: 'Pry the old seal out. If the bearing is rough or loose, pull it out with the slide hammer.', tools: ['sealPuller', 'slideHammer?'], ...away(D, 'axleSeal'), view: wheel },
       { part: 'axleSeal', do: 'Wipe the tube clean. Oil the new bearing and drive it in with its numbers facing out. Grease the lip of the seal and drive it in flush.', tools: ['sealDriver', 'rags'], specs: [['Seal depth', 'Flush with the end of the tube']], ...away(D, 'axleSeal', 'fit'), view: wheel },
     ] },
-    axleShaftIn: { name: 'Fit the axle shaft and fill the axle', supplies: ['80W-90 GL-5 gear oil, about 2 qt', 'Differential cover gasket or RTV sealant', 'Blue threadlocker, or a new lock bolt'], steps: [
-      { part: 'axleShaft', do: 'Slide the shaft in, held up off the seal, until its splines catch. Push it in, fit the C-clip, and pull the shaft back out to seat the clip.', tools: ['workGloves'], ...away(A, 'axleShaft', 'fit'), view: wheel },
-      { part: 'rearAxle', side: 'both', do: 'Slide the pinion shaft in and line up its hole. Put threadlocker on the lock bolt and tighten it.', tools: ['socket516?', 'torqueFt'], specs: [['Torque', '25 ft-lb (34 N·m)']], view: cover, seeThrough: bed },
+    axleShaftIn: { name: 'Fit the axle shaft and fill the axle', supplies: ['80W-90 GL-5 gear oil, about 2 qt', 'Differential cover gasket or RTV sealant', 'New pinion shaft lock bolt', 'Blue threadlocker'], steps: [
+      { part: 'axleShaft', do: 'Slide the shaft in, held up off the seal, until its splines catch.', tools: ['workGloves'], ...away(A, 'axleShaft', 'fit'), view: wheel },
+      { part: 'axleClips', do: 'Push the shaft in, fit the C-clip, and pull the shaft back out to seat the clip in the side gear.', tools: ['helper', 'pliers?'], ...away([[0, 0, -.2], [0, 0, -1.6]], 'axleClips', 'fit'), view: gears, seeThrough: open },
+      { part: 'diffPinionShaft', side: 'both', do: 'Slide the pinion shaft in and line up its hole with the hole in the case.', tools: ['workGloves'], ...away([[0, -.3, 0], [0, -1.8, 0]], 'diffPinionShaft', 'fit'), view: gears, seeThrough: open },
+      { part: 'diffLockBolt', side: 'both', do: 'Put in a new lock bolt with threadlocker and tighten it.', tools: ['socket516?', 'torqueFt'], specs: [['Torque', '27 ft-lb (36 N·m), 1994-95']], ...away([[-.3, 0, 0], [-1.6, 0, 0]], 'diffLockBolt', 'fit'), view: gears, seeThrough: open },
       { part: 'rearAxle', side: 'both', do: 'Clean both faces and bolt the cover on with a gasket or RTV. Fill through the side plug until oil reaches the bottom of the hole.', tools: ['scraper', 'socket13?', 'torqueFt', 'funnel'], specs: [['Oil', '80W-90 GL-5, about 2.0 qt'], ['Cover bolts', 'See your manual', 'check']], view: cover, seeThrough: bed },
     ] },
     drumOnLowerRear: { name: 'Fit the drum and wheel and lower the truck', safety: ['stands'], steps: [
@@ -190,7 +193,7 @@ export const shopJobs = L => ({
   waterPumpSwap: { name: 'Water pump', area: 'bay', files: ['base', 'body'], part: 'waterPump', parts: ['waterPump'], procedures: cooling(pumpWork), related: [['coolantLeak', 'If you don’t know yet where the coolant comes from.'], ['thermostatSwap', 'A new thermostat is cheap while the coolant is out.']], view: pump },
   thermostatSwap: { name: 'Thermostat', area: 'bay', files: ['base', 'body'], part: 'thermostatHousing', parts: ['thermostatHousing'], procedures: cooling(['swapThermostat']), related: [['coolantLeak', 'If coolant is going missing too.']], view: top },
   windowLift: { name: 'Window crank and regulator', area: 'cabin', files: ['base', 'body'], part: 'windowRegulator', parts: ['windowRegulator', 'windowCrank'], sides: true, procedures: ['openDoorPanel', 'swapRegulator', 'closeDoorPanel'], view: inside },
-  axleSealSwap: { name: 'Rear axle seal and bearing', area: 'bed', files: ['base', 'body'], part: 'axleSeal', parts: ['axleSeal', 'axleShaft'], sides: true, procedures: ['raiseRearDrumOff', 'axleShaftOut', 'swapAxleSeal', 'axleShaftIn', 'drumOnLowerRear'], view: { from: [20, 5.5, L + 3], at: [6.5, 3.6, L] } },
+  axleSealSwap: { name: 'Rear axle seal and bearing', area: 'bed', files: ['base', 'body', 'inside'], part: 'axleSeal', parts: ['axleSeal', 'axleShaft'], sides: true, procedures: ['raiseRearDrumOff', 'axleShaftOut', 'swapAxleSeal', 'axleShaftIn', 'drumOnLowerRear'], view: { from: [20, 5.5, L + 3], at: [6.5, 3.6, L] } },
 });
 
 const dry = no => ({ ask: 'Does the system hold its pressure, and is everything dry?', no });

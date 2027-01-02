@@ -1,4 +1,4 @@
-"""What turns inside the 4.3L V6, the 4L60-E and the rear axle of both Sonomas, for the see-through views of Drive.
+"""What moves inside the 4.3L V6, the 4L60-E, the rear axle and the steering box of both Sonomas, for the see-through views of Drive.
 
     python3 car-src/gmc-sonoma-1995-ext/build.py inside            # builds model/inside.glb.txt
 
@@ -9,8 +9,8 @@ block, which is more than on the real one. The gearbox shows converter, input dr
 import math
 
 import ac
-from chassis import paints
-from engine import TAU, around, bolt, lathe, plus, soft, unit
+from chassis import BOSS, RAG, UP, WORM, paints
+from engine import TAU, around, bolt, hose, lathe, lay, plus, soft, unit
 
 CRANK_Y, CAM = 5.2, 1.148                                                       # crankshaft above the ground, camshaft above the crankshaft
 STROKE, ROD, BORE, DECK = .884, 1.448, 1.016, 2.29
@@ -211,19 +211,245 @@ def gear_output(p, m, k):
 
 def ring_gear(p, m, k, L):
     o = (0, 3.44, L)
-    lathe(p, o, 'x', [(.60, .36), (.93, .30), (.95, .33), (.95, .48), (.60, .50), (.60, .36)], m['steel'], 80)
-    lathe(p, o, 'x', [(.17, -.78), (.30, -.76), (.30, -.55), (.50, -.48), (.52, .34), (.62, .36), (.62, .56), (.30, .60), (.30, .78), (.17, .80)], k['cast'], 48)
-    at = around(o, 'x')[0]
+    lathe(p, o, 'x', [(.62, .36), (.93, .30), (.95, .33), (.95, .48), (.62, .50), (.62, .36)], m['steel'], 80)
     for i in range(40):
         a = TAU * i / 40
         u, v = (0, math.cos(a), math.sin(a)), (0, -math.sin(a), math.cos(a))
         soft(p, (.62, -.035, .27), (.93, .035, .34), .012, m['steel'], lambda x, y, z, u=u, v=v: (z, o[1] + u[1] * x + v[1] * (y + (x - .78) * .5), o[2] + u[2] * x + v[2] * (y + (x - .78) * .5)), 1)
-    for i in range(8):
-        q = around(o, 'x')[0](.57, .56, TAU * i / 8)
-        bolt(p, q, 'x', .045, m, .07)
-    for i in range(2):                                                          # open windows of the case
-        q = at(.515, -.08, TAU * i / 2)
-        lathe(p, q, tuple(b - a for a, b in zip(o, at(.515, 0, TAU * i / 2))), [(.22, 0), (0, .006)], k['hole'], 20)
+
+
+# ---- Differential, open type, after GM's drawings of the 2004 S10/Sonoma axle (figures 1, 41 and 77). Tooth counts and sizes are estimates ----
+
+SIDE, SMALL = 14, 10                                                            # teeth of a side gear and of a pinion gear of the differential
+
+
+def bevel(p, o, axis, up, teeth, other, r0, r1, back, bore, mat, shift=0, neck=None):
+    """Bevel gear whose cone ends at o. Its first tooth points along up; back: where its body ends along the axis; neck: radius there."""
+    g = math.atan2(teeth, other)
+    side, mid = cross(axis, up), (r0 + r1) / 2
+    high = .9 * mid * math.sin(g) * 2 / teeth
+    for i in range(teeth):
+        t = TAU * (i + shift) / teeth
+        u = tuple(up[j] * math.cos(t) + side[j] * math.sin(t) for j in range(3))
+        v = tuple(side[j] * math.cos(t) - up[j] * math.sin(t) for j in range(3))
+        n = plus(tuple(q * math.cos(g) for q in u), axis, -math.sin(g))
+
+        def f(x, y, z, u=u, v=v, n=n):
+            s = x / mid                                                         # a tooth gets smaller toward the middle
+            return plus(plus(plus(plus(o, axis, x * math.cos(g)), u, x * math.sin(g)), v, y * s * (1 - 4.5 * z)), n, z * s)
+        w = .25 * TAU * mid * math.sin(g) / teeth
+        soft(p, (r0, -w * .93, -high * 1.25), (r1, w * .93, high * .85), .008, mat, f, 1)
+    root = lambda r: (r * math.sin(g) - 1.15 * high * r / mid * math.cos(g), r * math.cos(g) + 1.15 * high * r / mid * math.sin(g))
+    a, b = root(r0), root(r1)
+    neck = neck or b[0]
+    lathe(p, o, axis, [(bore, a[1]), a, b, (b[0], max(b[1], back - .06)), (neck, back - .04), (neck, back), (bore, back), (bore, a[1])], mat, 48)
+
+
+def cross(a, b):
+    return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+
+
+def shell(p, o, x0, x1, a0, a1, outer, inner, mat, n=24, steps=10):
+    """Piece of the case between two angles around the axle, 0 = up. inner: radius of the hollow at a place x."""
+    at = lambda r, x, a: (x, o[1] + r * math.cos(a), o[2] + r * math.sin(a))
+    angles, xs = [a0 + (a1 - a0) * i / n for i in range(n + 1)], [x0 + (x1 - x0) * i / steps for i in range(steps + 1)]
+    lay(p, [[at(outer, x, a) for x in xs] for a in angles], [[(0, math.cos(a), math.sin(a)) for x in xs] for a in angles], mat)
+    lay(p, [[at(inner(x), x, a) for x in xs[::-1]] for a in angles], [[unit((-x, -inner(x) * math.cos(a), -inner(x) * math.sin(a))) for x in xs[::-1]] for a in angles], mat)
+    for a, s in ((a0, -1), (a1, 1)):
+        nn = (0, -s * math.sin(a), s * math.cos(a))
+        rows = [[at(r(x), x, a) for x in xs] for r in ((inner, lambda x: outer) if s > 0 else (lambda x: outer, inner))]
+        lay(p, rows, [[nn] * len(xs)] * 2, mat)
+
+
+def case(p, m, k, L):
+    """One-piece cast case with two windows; the ring gear sits on its flange, and a tapered roller bearing on each end."""
+    o, hollow = (0, 3.44, L), lambda x: math.sqrt(.462 ** 2 - min(abs(x), .41) ** 2)
+    arc = [(hollow(x), x) for x in (.412, .38, .34, .30, .27)]
+    lathe(p, o, 'x', [(.162, -.412), (.162, -.80), (.21, -.80), (.21, -.60), (.25, -.58), (.44, -.55), (.54, -.49), (.54, -.27)] + [(r, -x) for r, x in arc[::-1]] + [(.162, -.412)], k['cast'], 56)
+    lathe(p, o, 'x', [(.162, .412)] + arc + [(.54, .27), (.54, .355), (.62, .355), (.62, .36), (.68, .50), (.68, .575), (.40, .60), (.25, .62), (.21, .64), (.21, .82), (.162, .82), (.162, .412)], k['cast'], 56)
+    for mid in (0, math.pi):                                                    # the two posts, which carry the cross shaft
+        shell(p, o, -.27, .27, mid - .80, mid + .80, .54, hollow, k['cast'])
+    for i in range(10):                                                         # ring gear bolts, left-hand thread
+        q = around(o, 'x')[0](.60, .575, TAU * i / 10)
+        bolt(p, q, 'x', .042, m, .07)
+    for s, x in ((-1, .60), (1, .64)):
+        lathe(p, (s * x, o[1], o[2]), (s, 0, 0), [(.21, 0), (.255, 0), (.255, .02), (.235, .03), (.225, .15), (.24, .16), (.21, .16), (.21, 0)], m['steel'], 40)
+        for i in range(16):
+            q = around((s * (x + .03), o[1], o[2]), (s, 0, 0))[0]
+            a, b = q(.283, 0, TAU * i / 16), q(.262, .12, TAU * i / 16)
+            p.cyl(a, b, .034, .030, m['chrome'], segs=10)
+
+
+def caps(p, m, k, L):
+    """What holds the case in the housing: bearing cups, and a cap with two bolts over the rear half of each."""
+    y = 3.44
+    for s, x in ((-1, .60), (1, .64)):
+        lathe(p, (s * (x + .02), y, L), (s, 0, 0), [(.322, 0), (.37, 0), (.37, .14), (.298, .14), (.322, 0)], m['steel'], 40)
+        ring(p, (s * (x + .03), y, L), math.pi, TAU, .372, .47, .11, k['cast'])
+        for e in (1, -1):
+            soft(p, (s * (x + .03) - .07, y + e * .45 - .09, L - .13), (s * (x + .03) + .19 * s, y + e * .45 + .09, L + .02), .03, k['cast'])
+            bolt(p, (s * (x + .09), y + e * .46, L - .13), (0, 0, -1), .06, m)
+
+
+def ring(p, c, a0, a1, r0, r1, wide, mat, n=24):
+    """Half ring around the axle, from angle a0 to a1, 0 = up, going forward."""
+    s = 1 if c[0] > 0 else -1
+    x0, x1 = sorted((c[0], c[0] + s * wide))
+    at = lambda r, x, a: (x, c[1] + r * math.cos(a), c[2] + r * math.sin(a))
+    angles = [a0 + (a1 - a0) * i / n for i in range(n + 1)]
+    for (ra, xa), (rb, xb), nr, nx in (((r1, x0), (r1, x1), 1, 0), ((r0, x1), (r0, x0), -1, 0), ((r1, x1), (r0, x1), 0, 1), ((r0, x0), (r1, x0), 0, -1)):
+        lay(p, [[at(ra, xa, a), at(rb, xb, a)] for a in angles], [[(nx, nr * math.cos(a), nr * math.sin(a))] * 2 for a in angles], mat)
+
+
+def differential(sc, m, k, L):
+    o, X, Y = (0, 3.44, L), (1, 0, 0), (0, 1, 0)
+    case(sc.part('diff_case'), m, k, L)
+    caps(sc.part('diff_bearing_caps'), m, k, L)
+    p = sc.part('diff_pinion_shaft')
+    lathe(p, (0, o[1] - .535, L), 'y', [(0, 0), (.09, 0), (.10, .01), (.10, 1.06), (.09, 1.07), (0, 1.07)], m['chrome'], 28)
+    p = sc.part('diff_lock_bolt')                                               # goes in from the end without the ring gear, through the lower end of the shaft
+    p.cyl((-.52, o[1] - .500, L), (.10, o[1] - .500, L), .022, .022, m['steel'], segs=12)
+    bolt(p, (-.53, o[1] - .500, L), (-1, 0, 0), .05, m, .06)
+    for name, d in (('diff_gear_top', 1), ('diff_gear_bottom', -1)):
+        p = sc.part(name)
+        bevel(p, o, (0, d, 0), X, SMALL, SIDE, .27, .40, .415, .102, m['copper'], .5, .20)
+        lathe(p, o, (0, d, 0), [(.102, .418), (.19, .418), (.17, .428), (.102, .445), (.102, .418)], k['brass'], 32)          # thrust washer
+    p = sc.part('diff_side_gear')
+    bevel(p, o, X, Y, SIDE, SMALL, .27, .40, .393, .158, m['alum'], 0, .225)
+    lathe(p, o, X, [(.165, .396), (.222, .396), (.222, .409), (.165, .409), (.165, .396)], k['brass'], 40)
+    sc.mirror(p)
+    p = sc.part('axle_clip')                                                    # C-shaped clip in the groove of the axle shaft, held by the hollow of the side gear
+    n, r0, r1 = 30, .108, .195
+    angles = [.55 + (TAU - 1.1) * i / n for i in range(n + 1)]
+    at = lambda r, x, a: (x, o[1] + r * math.cos(a), L + r * math.sin(a))
+    for (ra, xa), (rb, xb), nr, nx in (((r1, .132), (r1, .168), 1, 0), ((r0, .168), (r0, .132), -1, 0), ((r1, .168), (r0, .168), 0, 1), ((r0, .132), (r1, .132), 0, -1)):
+        lay(p, [[at(ra, xa, a), at(rb, xb, a)] for a in angles], [[(nx, nr * math.cos(a), nr * math.sin(a))] * 2 for a in angles], m['yellow'])
+    for a, s in ((angles[0], -1), (angles[-1], 1)):
+        lay(p, [[at(r0, x, a) for x in (.132, .168)], [at(r1, x, a) for x in (.132, .168)]][::s], [[(0, -s * math.sin(a), s * math.cos(a))] * 2] * 2, m['yellow'])
+    sc.mirror(p)
+
+
+# ---- Inside the steering box, after GM's drawings of the recirculating-ball gear (S10 2000-01, figures 1 and 13). Sizes are estimates that fit the box ----
+
+MIDDLE, HIGH = (sum((BOSS[i] - RAG[i]) * WORM[i] for i in range(3)), sum((RAG[i] - BOSS[i]) * UP[i] for i in range(3)))   # where worm and pitman shaft pass each other
+ARC, SWING = .17, .078                                                          # pitch radius of the sector, turn of the pitman shaft per turn of the worm
+LEAD, BALL, TRACK = TAU * ARC * SWING, .028, .125                               # way of the nut per turn of the worm, ball radius, radius of their path
+NUT = (1.08, 1.76)                                                              # rear and front end of the nut, from the rag joint
+
+CIRCUITS = (MIDDLE - 4 * LEAD, MIDDLE - 2 * LEAD)                                # where both loops of balls are: whole turns from the middle, so they sit in the groove
+
+
+def down_worm(q):
+    return plus(RAG, WORM, q)
+
+
+def about_worm(a):
+    """Direction square to the worm: 0 = away from the pitman shaft, a quarter turn = the way that makes a right-hand thread."""
+    v = cross(WORM, (1, 0, 0))
+    return (math.cos(a), v[1] * math.sin(a), v[2] * math.sin(a))
+
+
+def worm_shaft(p, m, k):
+    q0, q1, n, turn = .93, 1.60, 200, 40
+
+    def r(q, a):
+        d = abs(((q - MIDDLE) / LEAD - a / TAU) % 1 - .5) * LEAD                # from the middle of the groove
+        return TRACK - math.sqrt(BALL ** 2 * 1.06 - d * d) if d < BALL * .98 else .119
+    point = lambda q, a: plus(down_worm(q), about_worm(a), r(q, a))
+    grid = [[point(q0 + (q1 - q0) * i / n, TAU * j / turn) for i in range(n + 1)] for j in range(turn + 1)]
+    normal = []
+    for j in range(turn + 1):
+        row = []
+        for i in range(n + 1):
+            q, a = q0 + (q1 - q0) * i / n, TAU * j / turn
+            dq, da = (r(q + .002, a) - r(q - .002, a)) / .004, (r(q, a + .01) - r(q, a - .01)) / .02 / .12
+            row.append(unit(plus(plus(about_worm(a), WORM, -dq), about_worm(a + math.pi / 2), -da)))
+        normal.append(row)
+    lay(p, grid, normal, m['chrome'])
+    lathe(p, down_worm(q1), WORM, [(.118, 0), (.10, .015), (0, .015)], m['chrome'], 32)
+    lathe(p, down_worm(0), WORM, [(0, .825), (.20, .825), (.20, .865), (.118, .87), (.118, .93)], m['chrome'], 36)            # flange, turned by two lugs of the valve
+    lathe(p, down_worm(0), WORM, [(.125, .868), (.23, .868), (.23, .88), (.125, .88)], m['steel'], 36)                        # thrust bearing between two races
+    lathe(p, down_worm(0), WORM, [(.125, .905), (.23, .905), (.23, .917), (.125, .917)], m['steel'], 36)
+    for i in range(18):
+        u = about_worm(TAU * i / 18)
+        p.cyl(plus(down_worm(.892), u, .14), plus(down_worm(.892), u, .222), .011, .011, m['steel'], segs=8)
+
+
+def rack_piston(p, m, k):
+    """The nut: rides on the balls, is pushed by the oil, and turns the pitman shaft with its teeth."""
+    cut = .300                                                                  # flat side with the teeth, from the middle of the worm
+    o = down_worm(0)
+    a, b = MIDDLE - .375, MIDDLE + .18
+    lathe(p, o, WORM, [(.145, a), (.145, NUT[0]), (.30, NUT[0]), (.32, NUT[0] + .015), (.32, a), (.145, a)], m['steel'], 56)
+    # the middle is drawn cut open beside the teeth, to show worm and balls; the cut faces are red
+    a0, a1, n = math.radians(150) - TAU, math.radians(72), 72
+    angles = [a0 + (a1 - a0) * i / n for i in range(n + 1)]
+    wide = lambda t: min(.32, cut / -math.cos(t) if math.cos(t) < -.5 else 9)
+    at = lambda r, q, t: plus(down_worm(q), about_worm(t), r)
+    minus = lambda t: about_worm(t + math.pi)
+    lay(p, [[at(wide(t), a, t), at(wide(t), b, t)] for t in angles], [[(-1, 0, 0) if wide(t) < .3199 else about_worm(t)] * 2 for t in angles], m['steel'])
+    lay(p, [[at(.145, b, t), at(.145, a, t)] for t in angles], [[minus(t)] * 2 for t in angles], m['steel'])
+    for t, s in ((angles[0], -1), (angles[-1], 1)):
+        face = about_worm(t + s * math.pi / 2)
+        rows = [[at(.145, q, t), at(wide(t), q, t)] for q in (a, b)]
+        lay(p, rows[::s], [[face] * 2] * 2, k['cover'])
+    for q, s in ((a + .001, 1), (b - .001, -1)):
+        turn = [a1 + (a0 + TAU - a1) * i / 12 for i in range(13)]
+        rows = [[at(.145, q, t), at(.32, q, t)] for t in turn]
+        lay(p, rows[::s], [[tuple(s * d for d in WORM)] * 2] * 13, k['cover'])
+    lathe(p, o, WORM, [(.145, b), (.32, b + .001), (.32, 1.695), (.305, 1.70), (.305, 1.73), (.32, 1.735), (.32, NUT[1] - .015), (.30, NUT[1]), (0, NUT[1])], m['steel'], 56)
+    lathe(p, o, WORM, [(.306, 1.702), (.3235, 1.702), (.3235, 1.728), (.306, 1.728)], k['black'], 56)                          # piston ring of plastic
+    lathe(p, o, WORM, [(.13, NUT[1]), (.13, NUT[1] + .012), (0, NUT[1] + .012)], k['cast'], 6)                                 # its end plug
+    step = TAU * ARC / 12
+    for i in (-1.5, -.5, .5, 1.5):
+        f = lambda x, y, z, i=i: plus(plus(plus(o, WORM, MIDDLE + i * step + z * (1 + 7 * (x + .33))), (1, 0, 0), x), UP, y)
+        soft(p, (-.362, -.155, -.020), (-.295, .155, .020), .008, m['steel'], f, 1)
+    for i, q in enumerate(CIRCUITS):                        # tubes that lead the balls back, under one clamp
+        side = lambda s, h, z: plus(plus(plus(o, WORM, q + z), about_worm(.35 - math.pi / 2), s), about_worm(.35), h)
+        hose(p, [side(-.11, .20, -.05), side(-.10, .29, -.05), side(0, .318, 0), side(.10, .29, .05), side(.11, .20, .05)], .030, k['brass'], 12, 20)
+    soft(p, (-.03, .315, CIRCUITS[0] - .09), (.03, .332, CIRCUITS[1] + .09), .006, k['black'], lambda x, y, z: plus(plus(plus(o, WORM, z), about_worm(.35 - math.pi / 2), x), about_worm(.35), y))
+
+
+def balls(p, m, k):
+    for q in CIRCUITS:
+        for i in range(-10, 11):                                                # more than one and a half turns in each of both circuits
+            a = i * TAU / 12
+            z = q + LEAD * (a / TAU + .5)
+            c = plus(down_worm(z), about_worm(a), TRACK)
+            lathe(p, c, WORM, [(BALL * math.sin(math.pi * j / 6), -BALL * math.cos(math.pi * j / 6)) for j in range(7)], m['yellow'], 10)
+
+
+def sector_shaft(p, m, k):
+    o = plus(BOSS, UP, HIGH)
+    lathe(p, o, UP, [(0, -1.83), (.1245, -1.83), (.1245, .30), (.05, .31), (.05, .42), (0, .42)], m['copper'], 32)
+    z = cross(UP, (1, 0, 0))
+    for i in (-1, 0, 1):
+        t = TAU * i / 12
+        u, v = (tuple(a * math.cos(t) + b * math.sin(t) for a, b in zip((1, 0, 0), z)), tuple(b * math.cos(t) - a * math.sin(t) for a, b in zip((1, 0, 0), z)))
+        soft(p, (.08, -.021, -.155), (.196, .021, .155), .008, m['copper'], lambda x, y, h, u=u, v=v: plus(plus(plus(o, u, x), v, y * (1 - 7 * (x - ARC))), UP, h), 1)
+
+
+def valve_body(p, m, k):
+    """Turns with the steering wheel. The spool and the twisting bar inside it are not drawn."""
+    o = down_worm(0)
+    prof, q = [(0, .44), (.12, .44), (.12, .47), (.27, .47)], .47
+    for i in range(3):
+        prof += [(.30, q + .01), (.30, q + .075), (.262, q + .08), (.262, q + .105)]
+        q += .105
+    lathe(p, o, WORM, prof + [(.30, q + .005), (.30, .815), (0, .815)], k['brass'], 48)
+    for i in range(4):
+        z = .47 + .04 + .105 * i - (.02 if i == 3 else 0)
+        lathe(p, o, WORM, [(.301, z), (.312, z), (.312, z + .02), (.301, z + .02)], k['black'], 48)
+    at, way = around(o, WORM)
+    for i in range(3):
+        for j in range(4):
+            t = TAU * (j + i / 2) / 4
+            lathe(p, plus(at(.2625, .5625 + .105 * i, t), way(1, 0, t), 0), way(1, 0, t), [(.011, 0), (0, .001)], k['hole'], 10)
+
+
+def oil(sc, mat):
+    for name, a, b, r0 in (('steering_oil_rear', .925, NUT[0] - .004, .125), ('steering_oil_front', NUT[1] + .014, 1.92, 0)):
+        lathe(sc.part(name), down_worm(0), WORM, [(r0, a), (.325, a), (.325, b), (r0, b)] + ([(r0, a)] if r0 else []), mat, 48)
 
 
 def pinion(p, m, k, L):
@@ -248,6 +474,10 @@ def build(out_path, variant='ext'):
         make(sc.part(name), m, k)
     ring_gear(sc.part('ring_gear'), m, k, L)
     pinion(sc.part('pinion_gear'), m, k, L)
+    differential(sc, m, k, L)
+    for name, make in (('steering_worm', worm_shaft), ('rack_piston', rack_piston), ('steering_balls', balls), ('pitman_shaft', sector_shaft), ('steering_valve', valve_body)):
+        make(sc.part(name), m, k)
+    oil(sc, sc.mat('steering_oil', (.75, .20, .10, .38), 0, .25, 'BLEND'))
     for c in cylinders():
         piston(sc.part('piston_%d' % c['name']), c, m, k)
         rod(sc.part('rod_%d' % c['name']), c, m, k)
